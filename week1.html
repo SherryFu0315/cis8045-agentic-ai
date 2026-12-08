@@ -25,7 +25,7 @@
 <tr><td>5:30</td><td>Quiz on the videos, then the three ideas below, with the room.</td></tr>
 <tr><td>6:10</td><td>Lab 1, First loop. Two paths, one output sheet.</td></tr>
 <tr><td>7:50</td><td>Break.</td></tr>
-<tr><td>8:05</td><td>Studio. Teams form, pick a job, and start the opportunity audit. I sit with two teams at a time.</td></tr>
+<tr><td>8:05</td><td>Studio. Teams form, take a company brief, and start the opportunity audit and the route. I sit with two teams at a time.</td></tr>
 <tr><td>9:15</td><td>Synthesis, and what to do before week 2.</td></tr>
 </table>
 
@@ -127,9 +127,9 @@
 <li>Two sentences: what tools could this loop call, and what was it allowed to touch.</li>
 </ul>
 
-<h2 id="studio">Studio: teams and the opportunity audit</h2>
-<p>Form teams of four and assign the roles for the term: builder, evaluator, red team and governance, product owner. Then pick a job. Where a sponsor brief is available, start from it. Otherwise bring a job from a current or former workplace, with data you are allowed to use: public, synthetic, or de-identified with the owner's permission. No team connects to a production system.</p>
-<p>The opportunity audit is the first one-page deliverable, due before week 2. It answers six things about the job.</p>
+<h2 id="studio">Studio: teams, the opportunity audit and the route</h2>
+<p>Form teams of four and assign the roles for the term: builder, evaluator, red team and governance, product owner. Tonight your team is a consulting team, and the client is a company that wants an agent. Take one of the five company briefs in the starter files. They are real requests with the names removed. A team with a sponsor uses the sponsor's brief. A team may also bring a job from a current or former workplace, with data you are allowed to use: public, synthetic, or de-identified with the owner's permission. No team connects to a production system.</p>
+<p>The first deliverable is one page in two halves, due before week 2. The first half is the opportunity audit. It answers six things about the job.</p>
 <ol>
 <li>The job: who does it today, how often, and how long it takes.</li>
 <li>The user and the tasks: one user, a bounded list of tasks.</li>
@@ -139,7 +139,18 @@
 <li>The autonomy you would allow at first, as a position on the table above.</li>
 </ol>
 <p>If you cannot answer the third item, pick a different job. When I sit with your team I will ask the four questions about the job as it is done today, before any agent exists.</p>
-<p>A team working from a sponsor brief also writes the sponsor a one-page scoping letter, due with the audit: the phase-one scope, what done means, the named owner and approver on the sponsor's side, the manual baseline in minutes per task, and what is deferred. The discovery kit in the starter files has an interview guide and a template for the letter, and the <a href="project.html">project page</a> says what a phase one usually keeps and what it defers.</p>
+<p>The second half is the route: how should the client get this agent?</p>
+<table class="plain">
+<thead><tr><th>Route</th><th>What the client gets</th><th>In this course</th></tr></thead>
+<tbody>
+<tr><td>Write it</td><td>Its own loop in code, on a hosted model or a local one through Ollama, with a framework such as LangGraph or with none.</td><td>The code path.</td></tr>
+<tr><td>Configure it</td><td>An agent set up in a builder such as Fleet or n8n. The vendor runs the loop, and the client sets the tools, the instructions and the approvals.</td><td>The no-code path, in Fleet.</td></tr>
+<tr><td>Rent it</td><td>A finished agent sold as a service, priced per seat or per task.</td><td>Assessed on paper, never built.</td></tr>
+</tbody>
+</table>
+<p>Five tests decide it, one line each: whether the data may leave the company, how many tasks a month and what one task may cost, who keeps the agent working after launch, which existing systems it must reach, and what it would cost to leave the platform. Put the recommendation in the first line, and mark every answer as a fact from the brief or a guess. In week 6 you rewrite this half with numbers from your own traces. The starter files have a template and a filled example.</p>
+<p>The route is advice to the client. Your team still builds a service this term, in Python on the code path or in Fleet on the no-code path, and tonight you choose which. A team that recommends renting builds on one of the two anyway, because you cannot judge a vendor's agent until you have run one yourself.</p>
+<p>A team working from a sponsor brief also sends the sponsor a one-page scoping letter, due with the page. The discovery kit in the starter files has an interview guide and a template, and the <a href="project.html">project page</a> lists what the letter covers and what a phase one usually defers.</p>
 
 <h2 id="synthesis">Synthesis</h2>
 <ul>
@@ -148,7 +159,7 @@
 <li>The harness is a design object: tools, context, stop conditions, gates, trace. Two agents on the same model can behave completely differently.</li>
 <li>Autonomy is a setting per action, and most services launch at Draft or Gated.</li>
 </ul>
-<p>Before week 2: watch videos 2.1 to 2.3 and read Anthropic, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a>. Submit the team roster and the opportunity audit. Next week you give the agent hands: tool schemas, MCP, and the approval gate, and you expose the loop so other software can call it.</p>
+<p>Before week 2: watch videos 2.1 to 2.3 and read Anthropic, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a>. Submit the team roster and the one page with the opportunity audit and the route. Next week you give the agent hands: tool schemas, MCP, and the approval gate, and you expose the loop so other software can call it.</p>
 
 <h2 id="sources">Sources</h2>
 <ul>
