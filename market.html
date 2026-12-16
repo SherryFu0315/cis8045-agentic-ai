@@ -14,10 +14,10 @@
 <h1>The model market</h1>
 <p class="meta">A running case for weeks 1 to 6, built on OpenRouter's public data: which models agents use, what they cost, and how to read that data. Figures were read on December 16, 2026, and they change every week.</p>
 
-<p>Every agent in this course calls a model, and the model is something you buy. It has a price per token, a context window, a list of features such as tool calling, and a company behind it that can change any of them. Most teams choose a model once, in week 1, and never look again. This page asks one question about the market each week, and each question uses that week's topic.</p>
+<p>Every agent you build calls a model, and choosing that model is a procurement decision: it comes with token pricing, a context window, specific capabilities such as tool calling, and a company behind it that can change any of those terms. Most teams pick a model in week 1 and never revisit it. This page pairs each of the first six weeks with one practical question about the model market, grounded in that week's topic.</p>
 
 <h2 id="what">What OpenRouter is</h2>
-<p>OpenRouter sits between applications and the companies that serve models. An application sends every request to one address, in the OpenAI format, with one key, and names the model it wants. OpenRouter passes the request to a provider that serves that model, tries another provider if the first one fails, and bills per token. Stripe agreed to buy OpenRouter in August 2026.</p>
+<p>OpenRouter is a model router sitting between applications and inference providers. Using one OpenAI-compatible endpoint and a single API key, an application specifies the model it wants. OpenRouter routes the request to an eligible provider, fails over to another provider if needed, and bills per token. Stripe agreed to acquire OpenRouter in August 2026.</p>
 <p>Because so much traffic passes through it, OpenRouter can publish what no single model maker can: which models receive the most tokens, which applications send them, and what each model costs. We use three public sources.</p>
 <ul>
 <li>The <a href="https://openrouter.ai/rankings">rankings</a>: tokens by model and by model maker, week by week, and the applications that send the most. OpenRouter publishes the rankings data under a CC BY 4.0 license, so it can be reused with credit.</li>
@@ -25,8 +25,8 @@
 <li>The yearly State of AI reports. The <a href="https://arxiv.org/abs/2601.10088">2025 report</a>, written with a16z, studies 100 trillion tokens. The <a href="https://openrouter.ai/state-of-ai/2026">2026 report</a> covers 3.13 quadrillion tokens from December 2025 through November 2026.</li>
 </ul>
 
-<h2 id="glance">The list on one day</h2>
-<p>We read the models list on December 16, 2026. The figures count each model once. Free and batch copies of a model, aliases and OpenRouter's own routers are left out.</p>
+<h2 id="glance">A snapshot of the models list</h2>
+<p>Snapshot from OpenRouter's public models list on December 16, 2026, deduplicated to distinct models (excluding free/batch variants, aliases, and OpenRouter's own routers).</p>
 <table class="plain">
 <thead><tr><th>Measure</th><th>December 16, 2026</th></tr></thead>
 <tbody>
@@ -395,12 +395,12 @@
 <figcaption>Output price per million tokens for the 320 paid models. Each dot is one model, and the line marks the median. OpenRouter models list, December 16, 2026.</figcaption>
 </figure>
 
-<h2 id="read">How to read it</h2>
-<p>OpenRouter shows its own traffic, not the whole market. Three cautions come before any conclusion.</p>
+<h2 id="read">Reading the data carefully</h2>
+<p>OpenRouter's rankings reflect traffic through its own gateway rather than the whole market. Keep three measurement caveats in mind when interpreting these figures:</p>
 <ul>
-<li>Who is missing. Many large companies buy models straight from the maker or through their cloud provider, so OpenRouter's traffic leans toward developers, startups and coding tools. On December 16, 2026, the applications sending the most tokens were agents such as Claude Code, Hermes Agent and Kilo Code, and only applications that identify themselves are ranked at all.</li>
-<li>Tokens are not value. In October 2026 the average request from an agent carried 86,200 tokens, against about 3,500 for keys used by people. A model with many tokens is used a lot, which is not the same as used well.</li>
-<li>Prices move the counts. In the week to December 15, 2026, the second-busiest model was a free one, Meta's Muse Ember 1.1, and the models list showed that free version expiring on December 16. A model offered free for a few weeks can climb the rankings and fall back when the price arrives.</li>
+<li>Selection bias: Many large enterprises buy directly from model makers or through cloud providers, so OpenRouter traffic skews toward developers, startups, and coding tools. On December 16, 2026, top token-generating apps included Claude Code, Hermes Agent, and Kilo Code, and only applications that self-identify appear in the rankings.</li>
+<li>Token volume vs. business value: In October 2026, agentic API keys averaged 86,200 tokens per request compared to roughly 3,500 for human-driven keys. High token volume reflects heavy multi-turn usage rather than higher task quality or ROI.</li>
+<li>Promotional pricing effects: In the week ending December 15, 2026, the second-busiest model was a free release, Meta's Muse Ember 1.1, whose free version was listed to expire on December 16. Temporary free access can lift a model in the rankings until paid pricing takes effect.</li>
 </ul>
 <p>Ask the room: if your company's own model spending appeared on this page, would it look like the market, and why or why not?</p>
 
@@ -410,19 +410,19 @@
 <p>Ask the room: open-weight models carry most of the tokens and closed models most of the spend. What does that say about which jobs each is used for?</p>
 
 <h2 id="w2">Week 2: which models can use your tools?</h2>
-<p>Eighty-five percent of the models on the list accept tools. Accepting a tool schema is not the same as filling it in correctly. OpenRouter checks every tool call it relays for valid JSON, a tool name that was offered and arguments that match the schema, and since March 2026 it has ranked providers for tool requests partly by how often their calls fail these checks. That change alone cut the tool-call error rates of two GLM models from about 8 percent to about 1 percent, so the provider matters as well as the model.</p>
+<p>While 85 percent of the models on the list advertise tool-calling support, accepting a schema does not guarantee reliable execution. OpenRouter validates relayed tool calls for well-formed JSON, valid tool names, and schema-compliant arguments. Since March 2026, it has ranked providers for tool requests partly by call error rate. That routing change alone cut tool-call errors on two GLM models from roughly 8 percent to 1 percent, so inference provider quality matters alongside model choice.</p>
 <p>In Lab 2, run the same task on three models, one open-weight, one mid-priced and one frontier, and count the invented arguments on each, with its price beside the count. On the code path, the starter loop takes <code>--openrouter --model vendor/model</code> and changes nothing else. On the no-code path, Fleet chooses the model inside each tier (Fast, Pro or Max), so compare two tiers instead. A higher tier draws more from the organization's monthly allowance, so keep that comparison to a few runs.</p>
 <p>Ask the room: if the cheapest of your three models invents one argument in ten, and the gate catches it, is that model good enough?</p>
 
 <h2 id="w3">Week 3: what does context cost?</h2>
-<p>Half the models on the list take 400,000 tokens or more in one call, so a whole document set often fits in the window. It is paid for on every call. A team corpus of 200,000 tokens, sent with each of ten questions to a model that charges a dollar per million input tokens, costs two dollars. The retrieved passages, at 3,000 tokens a question, cost three cents. Tool definitions count too: OpenRouter measured that the 46 default tools of GitHub's MCP server add 19,436 tokens to every request on Claude Sonnet 5.5. In Lab 3, price your own ten questions both ways at the list prices of the model you use.</p>
+<p>Half the models on the list accept 400,000 tokens or more per request, making it technically possible to fit an entire corpus into the prompt, but you pay for those input tokens on every call. Sending a 200,000-token corpus with each of ten questions to a model priced at one dollar per million input tokens costs two dollars, whereas sending 3,000 tokens of retrieved passages per question costs three cents. Tool schemas add overhead as well: OpenRouter measured that the 46 default tools in GitHub's MCP server add 19,436 tokens to every request on Claude Sonnet 5.5. In Lab 3, price your ten test questions both ways using your model's list rates.</p>
 <p>Caching changes the arithmetic. Most paid models list a cached-input price, at a median of 12 percent of the normal input price, and a prefix that repeats across calls can be billed at that rate. For agent traffic on OpenRouter, the share of input read from cache rose from 55 percent in December 2025 to 91 percent in November 2026.</p>
 
 <h2 id="w4">Week 4: is the bigger model worth it?</h2>
-<p>Cost per session varies as much as quality. In OpenRouter's data from October 4 to November 2, 2026, a median Claude Code session of 10 to 49 turns cost 1.33 dollars on Claude Opus 5.5 and about 2 cents on GPT-6 Luna. A cheaper model that fails more often can still cost less per success, or more. Run your golden set on a second model and put the two side by side: pass^k and cost per successful task. Give the judge a model from a different family than the agent's, because judges favor answers from their own family (video 4.3). Through a router, that is one string to change.</p>
+<p>Session costs vary as sharply as quality. In OpenRouter's data from October 4 to November 2, 2026, a median Claude Code session of 10 to 49 turns cost 1.33 dollars on Claude Opus 5.5 versus roughly 2 cents on GPT-6 Luna. A cheaper model with a lower pass rate may still win on cost per successful task, or lose once retries are factored in. Run your golden set on a second model and compare pass^k alongside cost per successful task. For LLM-as-judge, select a different model family than your agent to avoid self-preference bias (video 4.3). Through a router, that is a single model-string change.</p>
 
 <h2 id="w5">Week 5: who sees the prompt?</h2>
-<p>A router adds one more company to the data path. By its own documentation, OpenRouter does not store prompts or responses unless the account opts in, either to logging for its own debugging or to letting OpenRouter use the data in return for a 1 percent discount, or unless content is flagged as possible child sexual abuse material. Some endpoints are marked Safety Retention: there the provider or OpenRouter may keep prompts to prevent abuse, but not for training. The provider that runs the model has its own policy on top of that.</p>
+<p>Using a router introduces another vendor into your data path. According to OpenRouter's privacy documentation, prompts and responses are not stored by default unless an account opts into debug logging or a 1 percent data-sharing discount, or content is flagged as possible child sexual abuse material. Endpoints marked Safety Retention may retain prompts for abuse monitoring without training on them, and each underlying inference provider maintains its own retention policy.</p>
 <p>Two request settings narrow the choice. <code>data_collection</code> set to <code>"deny"</code> uses only providers that do not store data, and <code>zdr</code> set to <code>true</code> uses only endpoints with zero data retention. Both shrink the menu. Of the 14 free models on December 16, 2026, only 3 had an endpoint with strict zero data retention.</p>
 <p>Ask the room: if your agent went live with real customer records, which of these settings would your governance reviewer require, and which models would that remove from your shortlist?</p>
 
