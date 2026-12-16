@@ -10,7 +10,7 @@
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
-<h1>Week 4: If you can't measure it, you haven't built it</h1>
+<h1>Week 4: Evaluating Reliability and Error Analysis</h1>
 <p class="meta">Module II, How do we make it dependable? · The question this week: how do we know the agent did the right thing, reliably, and which failure do we fix first?</p>
 
 <h2 id="before">Before class</h2>
@@ -30,17 +30,17 @@
 </table>
 
 <h2 id="golden">A golden set, run more than once</h2>
-<p>A golden set is a fixed list of tasks with known correct outcomes. Each case has three parts: the input, a description of what done looks like, and a way to check it, by exact match, by a rule, or by a person. Your project needs twenty. Start with ten tonight. Cases come from three places. Real requests, anonymized. The failures you have already seen in traces. And edge cases: an empty input, a question with two valid answers, a request the agent should refuse. A golden set made only of easy cases measures nothing.</p>
+<p>A golden set is a fixed list of tasks with known correct outcomes. Each case has three parts: the input, a description of what done looks like, and a way to check it, by exact match, by a rule, or by a person. Your project needs twenty. Start with ten tonight. Cases come from three places. Real requests, anonymized. The failures you have already seen in traces. And edge cases: an empty input, a question with two valid answers, a request the agent should refuse. A golden set made only of straightforward cases gives a false sense of reliability.</p>
 <p>In a negative case the right outcome is that nothing happens: the agent declines, explains, and calls no write tool. For an ambiguous case, decide in advance what counts as a pass: either answer, or a clarifying question with no tool call.</p>
 <p>Why run each case more than once? Because agents are not deterministic. The same input can take a different path next time. The clearest demonstration is <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>, from June 2024, a benchmark of customer-service tasks with a simulated user and real tools. The best agents of the time passed fewer than half the tasks on a single run. Asked to pass the same task eight times in a row, they managed it on fewer than a quarter. The paper introduced pass^k, the chance that a task passes k runs in a row, to make that gap visible.</p>
 <figure><img src="assets/shots/tau_bench.png" alt="arXiv abstract page for τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains" loading="lazy"><figcaption><a href="https://arxiv.org/abs/2406.12045">arXiv</a>, Yao et al., τ-bench, June 17, 2024.</figcaption></figure>
-<p>Take an agent that passes a task 90 percent of the time. Two runs in a row, 81 percent. Eight, 43 percent. A customer who uses it once a day for a working week sees a clean week less than six times in ten. That is the number a manager needs, and the number a demo hides.</p>
+<p>Take an agent that passes a task 90 percent of the time. Two runs in a row, 81 percent. Eight, 43 percent. A customer who uses it once a day for a working week sees a clean week less than six times in ten. That reliability drop is what matters operationally, and it rarely shows up in a single demo.</p>
 <figure>
 <svg viewBox="0 0 1680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart: an agent that passes a task 90 percent of the time passes k runs in a row 90, 81, 73, 66, 59, 53, 48 and 43 percent of the time, for k from 1 to 8."><line x1="0" y1="480" x2="1680" y2="480" stroke="#5a6069" stroke-width="4"/><rect x="30" y="120" width="150" height="360" fill="#0039a6"/><text x="105" y="102" font-size="56" fill="#16181d" text-anchor="middle">90%</text><text x="105" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 1</text><rect x="240" y="156" width="150" height="324" fill="#0039a6"/><text x="315" y="138" font-size="56" fill="#16181d" text-anchor="middle">81%</text><text x="315" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 2</text><rect x="450" y="189" width="150" height="291" fill="#0039a6"/><text x="525" y="171" font-size="56" fill="#16181d" text-anchor="middle">73%</text><text x="525" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 3</text><rect x="660" y="218" width="150" height="262" fill="#0039a6"/><text x="735" y="200" font-size="56" fill="#16181d" text-anchor="middle">66%</text><text x="735" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 4</text><rect x="870" y="244" width="150" height="236" fill="#0039a6"/><text x="945" y="226" font-size="56" fill="#16181d" text-anchor="middle">59%</text><text x="945" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 5</text><rect x="1080" y="268" width="150" height="212" fill="#0039a6"/><text x="1155" y="250" font-size="56" fill="#16181d" text-anchor="middle">53%</text><text x="1155" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 6</text><rect x="1290" y="289" width="150" height="191" fill="#0039a6"/><text x="1365" y="271" font-size="56" fill="#16181d" text-anchor="middle">48%</text><text x="1365" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 7</text><rect x="1500" y="308" width="150" height="172" fill="#0039a6"/><text x="1575" y="290" font-size="56" fill="#16181d" text-anchor="middle">43%</text><text x="1575" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 8</text></svg>
 <figcaption>pass^k for a 90 percent agent.</figcaption>
 </figure>
 <p>So for every case you run the agent k times, at least three, and report two numbers side by side: the share of runs that passed, and the share of cases that passed every time. The gap between the two numbers tells you how consistent the agent is.</p>
-<p>Ask the room: your retrieval report gave recall@k on ten questions, one run each. Which would you bet pass three times in a row?</p>
+<p>Ask the room: your retrieval report measured recall@k across ten questions on a single run each. Which of those cases would you expect to pass three runs in a row?</p>
 
 <h2 id="outcome">Grade the outcome, and the path when it matters</h2>
 <p>What counts as a pass? Anthropic's <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">January 2026 guide to agent evals</a> makes a distinction you should copy. Grade the outcome: did the state of the world end up right? The refund was issued for the right amount. The file exists and contains the right table. And grade the path when it matters: which tools were called, in what order, with what arguments. An agent that reached the right answer by calling a tool it was not supposed to call did not pass.</p>
@@ -55,7 +55,7 @@
 <p>The procedure is short. Pull twenty failed traces, chosen at random rather than the ones that look interesting. For each one, read from the top until you find the first step where it went wrong, and write one sentence: what happened and why. Do not fix anything yet. When you have twenty sentences, group them. Five to eight categories usually appear: wrong tool, invented argument, retrieved the wrong passage, ignored an instruction, stopped too early, kept going too long. Count them. Fix the biggest category first, because one fix there moves the pass rate more than ten fixes elsewhere. Re-run the golden set, and do it again.</p>
 <p>In research terms: open coding, then a taxonomy, then counts, then priority.</p>
 <p>Most of the failures you find will be harness problems rather than model problems: a tool description that misled the model, a tool result trimmed so hard the answer was cut off, a stop condition that fired a step early. Genuine model problems, where the context was right and the reasoning was wrong, are rarer than people expect once the harness is fixed. Harness problems are yours to fix, this week.</p>
-<p>Ask the room: take the last failure you saw in your own agent's trace. What was the first wrong step, harness problem or model problem?</p>
+<p>Ask the room: think of the most recent failure you saw in your agent's trace. What was the first step that went wrong: a harness issue or a model issue?</p>
 
 <h2 id="judge">A judge is a second model with a rubric, calibrated against your labels</h2>
 <p>Some of your checks cannot be a rule: is this summary faithful, is this email appropriate, did the agent explain the refusal politely. For those you use a judge: a second model call that reads the task, the output and often the trace, and answers a narrow question against a rubric you wrote, pass or fail, with a reason. Keep it binary. Scores out of ten drift from run to run, and nobody can say what a seven means. A judge scales what you learned from reading traces. It does not replace the reading.</p>
@@ -74,18 +74,18 @@
 <svg viewBox="0 0 1680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The calibration loop: label 30 to 50 traces by hand as pass or fail, write the rubric and run the judge, compare the verdicts and find where they differ, fix the rubric and run again."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="0" y="40" width="720" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="360" y="122">Label 30 to 50 traces</text><text x="360" y="192">by hand: pass or fail</text><rect x="960" y="40" width="720" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1320" y="122">Write the rubric;</text><text x="1320" y="192">run the judge</text><rect x="960" y="320" width="720" height="200" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="1320" y="402" fill="#0039a6">Compare the verdicts:</text><text x="1320" y="472" fill="#0039a6">where do they differ?</text><rect x="0" y="320" width="720" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="360" y="402">Fix the rubric;</text><text x="360" y="472">run again</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="720" y1="140" x2="950" y2="140"/><line x1="1320" y1="240" x2="1320" y2="310"/><line x1="960" y1="420" x2="730" y2="420"/><line x1="360" y1="320" x2="360" y2="250"/></g></svg>
 <figcaption>The calibration loop.</figcaption>
 </figure>
-<p>A judge nobody calibrated is an opinion with a cost per call. So the report includes the rubric verbatim, the agreement with the human labels and on how many cases, the kinds of failure the judge tends to miss, and which model judged and whether it shares a family with the agent.</p>
+<p>An uncalibrated judge adds API cost without giving you numbers you can rely on. So the report includes the rubric verbatim, the agreement with the human labels and on how many cases, the kinds of failure the judge tends to miss, and which model judged and whether it shares a family with the agent.</p>
 <p>Rule checks come first. An uncalibrated judge will pass a summary that invented steps and fail a correct refusal. A rule catches both. Keep the judge for what a rule cannot read.</p>
 
 <h2 id="gdpx">The GDPx exercise: one task, four harnesses</h2>
 <p>In class you also read traces that are not yours. <a href="https://gdpx.semianalysis.com/">GDPx</a> is a benchmark released by SemiAnalysis in November 2026: 206 tasks written by partner firms in eleven domains, each run by several frontier models with their own harnesses, and graded by the firms. For one task per partner, every run is public, including the full trace. As of November 2026 the best model scored about 16 percent.</p>
 <figure><img src="assets/shots/gdpx.png" alt="SemiAnalysis GDPx page: measuring frontier model capabilities in the most valuable domains" loading="lazy"><figcaption><a href="https://gdpx.semianalysis.com/">SemiAnalysis</a>, GDPx, November 2026.</figcaption></figure>
-<p>We read those transcripts ourselves while preparing this course. One finding to take with you: a final message that announced the work had been verified was no more likely to score well than one that did not. The claim of checking is not checking.</p>
+<p>When we reviewed those transcripts while preparing this course, one pattern stood out: runs whose final message claimed the work had been verified were no more likely to score well than those that did not. Self-reported verification did not correlate with actual accuracy.</p>
 <p>Tonight every team opens one task in the GDPx viewer and reads the four coding harnesses' transcripts on it, at the viewer. For each harness you write one line: what it claimed, what it actually did, and where it first went wrong. The method is the one from the <a href="https://xinyufu.org/cis4394-agentic-ai/week11/local.html">CIS 4394 week 11 trace lab</a>.</p>
-<p>Ask the room: which of the four would you have trusted from its final message alone? Did the trace agree?</p>
+<p>Ask the room: which of the four harnesses would you have trusted based on its final message alone, and did the trace back that up?</p>
 
 <h2 id="trace">Trace of the week</h2>
-<p>One team opens the evening with one trace from its agent: what it did, step by step, and what it taught them. Ten minutes, the actual trace on the screen, never slides about the trace. The room's job as it watches: find the first wrong step rather than the last one, and say which of the error-analysis categories it belongs to.</p>
+<p>One team opens class with a ten-minute walkthrough of a single trace directly from the trace view. As you follow along, look for the first step that went wrong, not just the final failure, and identify which error-analysis category it falls under.</p>
 
 <h2 id="lab">Lab 4: Evaluate</h2>
 <p>Goal: ten golden cases run three times each, an error analysis of twenty traces, and a judge checked against your own labels. Starter files are posted on iCollege before class. One output sheet per team at 7:50. Sponsor teams take the per-stage retrieval measurement, statistics for flags and test-data segments in the studio as their project needs.</p>
@@ -137,12 +137,12 @@
 
 <h2 id="synthesis">Synthesis</h2>
 <ul>
-<li>A golden set is cases you can check. Without negative and ambiguous cases it measures nothing. Ten tonight, twenty by the final report.</li>
+<li>A golden set consists of verifiable cases, including negative and ambiguous cases so the evaluation reflects real usage. Ten tonight, twenty by the final report.</li>
 <li>Every case runs at least three times, whole conversations included, and the report shows the pass rate per run next to pass^k.</li>
 <li>Error analysis is reading twenty traces from the top, one sentence each, then grouping and counting. Fix the biggest category first.</li>
 <li>A judge is a second model with a binary rubric, worth exactly the agreement rate you measured against your own labels. Rule checks come first.</li>
 </ul>
-<p>Before week 5: watch videos 5.1 to 5.3 and read Willison, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta</a>, and OWASP, <a href="https://genai.owasp.org/">Top 10 for Agentic Applications</a>. Submit the evaluation report, first version. Next week we change sides. You attack your own agent, and you learn why the fixes are architecture rather than better prompts.</p>
+<p>Before week 5: watch videos 5.1 to 5.3 and read Willison, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta</a>, and OWASP, <a href="https://genai.owasp.org/">Top 10 for Agentic Applications</a>. Submit the evaluation report, first version. Next week we shift to security and governance: red-teaming your own service and building architectural controls.</p>
 
 <h2 id="sources">Sources</h2>
 <ul>
@@ -157,7 +157,7 @@
 <li>LangChain, <a href="https://docs.langchain.com/langsmith/multi-turn-simulation">How to simulate multi-turn interactions</a>, LangSmith documentation.</li>
 </ul>
 
-<div class="pager"><a href="week3.html">← Week 3: Context is the interface</a><a href="week5.html">Week 5: Autonomy is a permission, not a feature →</a></div>
+<div class="pager"><a href="week3.html">← Week 3: Context Engineering, Retrieval, and Memory</a><a href="week5.html">Week 5: Security, Guardrails, and Governance →</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>

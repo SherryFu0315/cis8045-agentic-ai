@@ -10,7 +10,7 @@
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
-<h1>Week 6: A service has an owner, a cost per task and an SLA</h1>
+<h1>Week 6: Unit Economics, Observability, and SLAs</h1>
 <p class="meta">Module III, How do we run it, and when do we stop? · The question this week: what does it take to run an agent as a service, is it worth it, and what changes for the people around it?</p>
 
 <h2 id="before">Before class</h2>
@@ -30,16 +30,16 @@
 </table>
 
 <h2 id="cost">What one task costs</h2>
-<p>Cost is the number an executive will ask for first, and the one most teams cannot produce. Providers charge per token, separately for input and output, priced per million on the <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a>. Output costs several times more than input, and cached input costs a fraction of fresh input. The exact numbers change every few months. The structure does not.</p>
+<p>Cost is the number an executive will ask for first, and the one most teams cannot produce. Providers charge per token, separately for input and output, priced per million on the <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a>. Output costs several times more than input, and cached input costs a fraction of fresh input. While token prices shift regularly, the underlying cost structure stays consistent.</p>
 <figure><img src="assets/shots/pricing.png" alt="Claude Platform Docs pricing page: a table of prices per million tokens for input, output and prompt caching, by model" loading="lazy"><figcaption><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Platform Docs</a>, pricing page, November 2026.</figcaption></figure>
 <p>For an agent, two things follow. Input is most of the bill, because the whole context is sent on every turn, so the input for turn six includes everything from turns one to five, and a task that takes twelve turns costs far more than twice a task that takes six. Multiply by the runs, including retries and failures, and you have the cost of the service. And caching the stable part of the context, the instructions and the tool schemas, is the single cheapest optimization there is.</p>
 <figure>
 <svg viewBox="0 0 1680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six turns drawn as stacked bars: the input tokens of each turn grow from turn one to turn six because the whole context is re-sent, and the output tokens of each turn stay small."><text x="0" y="60" font-size="56" fill="#16181d">Each turn re-sends the whole context, so input grows.</text><rect x="0" y="96" width="40" height="40" fill="#0039a6"/><text x="60" y="130" font-size="56" fill="#5a6069">input tokens</text><rect x="460" y="96" width="40" height="40" fill="#9aa0a6"/><text x="520" y="130" font-size="56" fill="#5a6069">output tokens</text><line x1="0" y1="500" x2="1680" y2="500" stroke="#5a6069" stroke-width="4"/><rect x="60" y="450" width="160" height="50" fill="#0039a6"/><rect x="60" y="415" width="160" height="35" fill="#9aa0a6"/><text x="140" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 1</text><rect x="330" y="415" width="160" height="85" fill="#0039a6"/><rect x="330" y="380" width="160" height="35" fill="#9aa0a6"/><text x="410" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 2</text><rect x="600" y="375" width="160" height="125" fill="#0039a6"/><rect x="600" y="340" width="160" height="35" fill="#9aa0a6"/><text x="680" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 3</text><rect x="870" y="330" width="160" height="170" fill="#0039a6"/><rect x="870" y="295" width="160" height="35" fill="#9aa0a6"/><text x="950" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 4</text><rect x="1140" y="280" width="160" height="220" fill="#0039a6"/><rect x="1140" y="245" width="160" height="35" fill="#9aa0a6"/><text x="1220" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 5</text><rect x="1410" y="220" width="160" height="280" fill="#0039a6"/><rect x="1410" y="185" width="160" height="35" fill="#9aa0a6"/><text x="1490" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 6</text></svg>
 <figcaption>Cost per task is the sum over turns.</figcaption>
 </figure>
-<p>You measure it from traces. For each run: input, output and cached tokens per turn, which model served each call, and latency, split between the model and waiting on tools. For the service: cost per task as a mean and a 95th percentile, because the long tail is where budgets die. Cost per successful task, total cost divided by passes, which is the honest number. And the cost of a failure, what a person spends afterwards fixing what the agent got wrong, which is usually the largest and never appears on the invoice.</p>
+<p>You measure it from traces. For each run: input, output and cached tokens per turn, which model served each call, and latency, split between the model and waiting on tools. For the service as a whole, track cost per task (mean and 95th percentile, since tail runs often drive unexpected spend), cost per successful task (total spend divided by passing runs, the true unit cost), and the cost of failure (human time spent catching and correcting errors, which is often the largest component and never appears on the API invoice).</p>
 <p>Five ways to cut it. Cache the stable prefix. Route: a small model for routine turns, a large one only where judgment is needed, and measure that the pass rate holds. Trim tool results and context, as in week 3. Cap the steps, because a loop that does not stop is the most expensive failure an agent can have. And count the retries: when error analysis removes a failure category, cost per successful task falls too.</p>
-<p>Ask the room: question four asks "What does it cost, in money and in people's time, to find out?" Which of the three costs above would you have to guess for your service today?</p>
+<p>Ask the room: question four asks, "What does it cost, in money and in people's time, to find out?" Which of the three cost components above would you currently have to estimate for your service?</p>
 
 <h2 id="observe">Seeing what the service is doing</h2>
 <p>Observability is being able to see what the service is doing. Regression is finding out that a change made it worse before your users do. For every run you need the full trace, the outcome, which is pass, fail, unknown or escalated to a person, and the version of everything involved, because the model, the prompt, the tools and the skills all change independently. For every day: volume, pass rate, cost per task and latency, gate approvals and denials, and the failure categories from your error analysis, counted.</p>
@@ -50,7 +50,7 @@
 </figure>
 <p>The defense is the regression run. Before any change goes live, run the golden set k times and compare the pass rate and the cost with the last known good. Same or better: ship it and record the new baseline. Worse: investigate with error analysis. The whole run should be a single command or a single button, or nobody will do it on a Friday afternoon.</p>
 <p>The golden set only covers what you thought of. Sampling: the reviewer named in your memo reads a fixed share of real traces every week, and the surprising ones become golden cases. Alerts: pass rate below a threshold, cost above a threshold, a tool called too many times in one run, or a gate denied twice in a row. Alerts are how an Unattended agent earns its position on the dial.</p>
-<p>Ask the room: which of the five reasons agents regress has already happened to your team this term, and how did you find out?</p>
+<p>Ask the room: which of these five regression causes has your team already encountered this term, and how did you catch it?</p>
 
 <h2 id="sla">The service-level agreement in plain terms</h2>
 <p>For your service, the SLA is four plain answers the owner can be held to.</p>
@@ -63,21 +63,21 @@
 <tr><td>Owner</td><td>Who answers for it.</td><td>One named person who is paged when an alert fires.</td></tr>
 </tbody>
 </table>
-<p>The fallback is the row teams skip. A model provider, a tracing service, your tools or your documents can each be down on a Tuesday morning, and the person who did the task before needs to still be in the role and still have the time. The owner is one person with a name. If the honest answer to who is paged is a team or a vendor, write that down as a risk in the memo.</p>
+<p>The fallback is the row teams skip. A model provider, a tracing service, your tools or your documents can each be down on a Tuesday morning, and the person who did the task before needs to still be in the role and still have the time. The owner is one person with a name. If escalation falls to an unnamed team or an external vendor, flag that as an operational risk in the memo.</p>
 
 <h2 id="buy">Build, buy or wait</h2>
 <p>In week 1 your team picked a route for a client, write it, configure it or rent it, mostly on guesses. Tonight you have numbers. The executive reading your memo has three options. Build, which covers writing it and configuring it: you control the tools, the data and the dial, and you own the evaluation and the fixes, paid for in engineers and time. Buy, which is renting it: faster to start, and the vendor's evaluation is not yours, so ask for the pass rate on your own cases. Wait: capability keeps improving, but waiting forfeits the value and, more importantly, the learning. A small pilot that measures carefully is the good way to wait.</p>
-<p>Two cautionary tales. First, platform risk. OpenAI launched Agent Builder, a visual agent builder, in October 2025. In June 2026 it announced that the visual builder would be retired, with a final date of November 30, 2026, and pointed users to the code-first SDK. Thirteen months from launch to retirement. If your memo recommends buying, say what happens to the service when the platform changes its mind.</p>
+<p>Two practical risks to plan for. First, platform risk. OpenAI launched Agent Builder, a visual agent builder, in October 2025. In June 2026 it announced that the visual builder would be retired, with a final date of November 30, 2026, and pointed users to the code-first SDK. Thirteen months from launch to retirement. If your memo recommends buying, say what happens to the service when the platform changes its mind.</p>
 <figure><img src="assets/shots/agentkit_sunset.png" alt="OpenAI Developers deprecations page: Agent Builder listed as deprecated with a shutdown date of November 30, 2026, and the Agents SDK named as the replacement" loading="lazy"><figcaption><a href="https://developers.openai.com/api/docs/deprecations">OpenAI Developers</a>, deprecations page, 2026.</figcaption></figure>
-<p>Second, agent washing. When Gartner predicted in June 2025 that <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">more than 40 percent of agentic AI projects would be canceled by the end of 2027</a>, for rising cost, unclear business value and weak risk controls, it also estimated that only a small fraction of the vendors selling agentic AI had a genuine agent rather than a rebranded chatbot or a scripted automation. A vendor who cannot show you a trace is selling you a dial position they have not earned.</p>
+<p>Second, agent washing. When Gartner predicted in June 2025 that <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">more than 40 percent of agentic AI projects would be canceled by the end of 2027</a>, for rising cost, unclear business value and weak risk controls, it also estimated that only a small fraction of the vendors selling agentic AI had a genuine agent rather than a rebranded chatbot or a scripted automation. If a vendor cannot walk you through real traces and evaluation results, you have no way to verify the dial position they are promising.</p>
 <figure><img src="assets/shots/gartner_40pct.png" alt="IT Brief US headline: Over 40% of agentic AI projects set for cancellation by 2027, dated June 24, 2025" loading="lazy"><figcaption><a href="https://itbrief.news/story/over-40-of-agentic-ai-projects-set-for-cancellation-by-2027">IT Brief US</a>, reporting Gartner, June 24, 2025.</figcaption></figure>
-<p>Ask the room: a vendor offers your team's job as a product, priced per task, with a pass rate on their own demo set. What do you ask for first?</p>
+<p>Ask the room: suppose a vendor pitches a turnkey product for your team's job, priced per task, backed by pass rates on their own demo set. What do you ask to see first?</p>
 
 <h2 id="roi">Is it worth it, and for whom</h2>
 <p>The return on investment goes in the memo as unit economics, with measured numbers. Benefits: minutes saved per task, times tasks per month, times the loaded hourly cost of the person who does it today, plus faster cycle time if someone will pay for speed, plus errors avoided, priced at what an error costs today. Costs: cost per successful task from your traces, review and approval time priced in minutes, and the build and run costs, meaning people, licenses, the regression run and the dashboard. If the benefit depends on the agent being Unattended and your pass^k does not support Unattended, the memo says so and prices the Gated version instead.</p>
 <p>Then the people. Brynjolfsson, Li and Raymond followed more than five thousand customer-support agents after an AI assistant was introduced (<a href="https://www.nber.org/papers/w31161">NBER Working Paper 31161</a>). Issues resolved per hour rose about 14 percent on average and about 34 percent for the least experienced workers, and the most experienced gained little. The assistant carried the practices of the best workers to the newest ones.</p>
 <p>So the memo says what changes for three groups: the user, who becomes a reviewer, the experienced people, whose knowledge became the instructions and the golden set and who must keep them current, and the owner, the reviewer and the approver, which are new jobs with hours attached. If those hours are not in the cost column, the return is overstated.</p>
-<p>Ask the room: for your team's job, who is the novice and who is the expert, and which one should review the agent's output?</p>
+<p>Ask the room: for your team's job, who represents the novice, who represents the experienced practitioner, and who should own output review?</p>
 
 <h2 id="trace">Trace of the week</h2>
 <p>One team opens the evening with one trace, in the actual trace view, ten minutes. While they present, count the tokens per turn and find the turn where the context grew most, which is usually a tool result that came back larger than anyone expected. Ask the team what they would trim.</p>
@@ -138,7 +138,7 @@
 
 <h2 id="synthesis">Synthesis</h2>
 <ul>
-<li>Cost per task is the sum over turns, input is most of the bill, and cost per successful task is the honest number.</li>
+<li>Cost per task is the sum over turns, input tokens drive most of the bill, and cost per successful task is the unit metric that matters.</li>
 <li>Observability is the trace, the outcome and the version of everything. The regression run compares the golden set with the last known good before a change ships.</li>
 <li>The SLA in plain terms is availability, latency, the fallback and a named owner.</li>
 <li>Build, buy or wait is decided with measured numbers, and the memo prices the platform changing its mind.</li>
@@ -158,7 +158,7 @@
 <li>Cemri et al., <a href="https://arxiv.org/abs/2503.13657">Why do multi-agent LLM systems fail?</a>, arXiv, March 2025.</li>
 </ul>
 
-<div class="pager"><a href="week5.html">← Week 5: Autonomy is a permission, not a feature</a><a href="week7.html">Week 7: More agents, more autonomy, more ways to fail →</a></div>
+<div class="pager"><a href="week5.html">← Week 5: Security, Guardrails, and Governance</a><a href="week7.html">Week 7: Multi-Agent Systems, Frontiers, and Limits →</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>

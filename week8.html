@@ -10,7 +10,7 @@
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
-<h1>Week 8: Would you sign off on this?</h1>
+<h1>Week 8: Executive Review and Final Presentations</h1>
 <p class="meta">Final presentations, in the exam slot. The panel plays the buyer. Each team answers the four questions about its own service.</p>
 
 <h2 id="before">Before class</h2>
@@ -47,7 +47,7 @@
 <tbody>
 <tr><td>Tools</td><td>Every tool named, read or write, with its limits in code and shown in the trace.</td></tr>
 <tr><td>Reach</td><td>Permissions, gates and the lethal-trifecta check answered with evidence, and the open risks stated.</td></tr>
-<tr><td>Reliability</td><td>A golden set of at least twenty cases, pass^k reported honestly, the error analysis and the calibrated judge.</td></tr>
+<tr><td>Reliability</td><td>A golden set of at least twenty cases, pass^k reported transparently, the error analysis and the calibrated judge.</td></tr>
 <tr><td>Cost</td><td>Cost per task and per successful task from traces, latency, and who pays in time when it fails.</td></tr>
 <tr><td>Match</td><td>The demo, the numbers and the memo tell the same story.</td></tr>
 </tbody>
@@ -58,17 +58,17 @@
 
 <h2 id="synthesis">Course synthesis</h2>
 <ul>
-<li>The loop is the product, and the harness around it is where the design lives: tools, context, stop conditions, gates and the trace.</li>
-<li>Capability is designed. A tool is a permission, and limits belong in code.</li>
-<li>Context is the interface. What the model sees on a turn decides what it can do, and retrieval has to be measured, not assumed.</li>
-<li>If you cannot measure it, you have not built it. A golden set, pass^k and twenty traces read from the top beat any demo.</li>
-<li>Autonomy is a permission. Every agent that reads untrusted content and holds private data needs a gate before it can send anything out.</li>
-<li>A service has an owner, a cost per task and an SLA, and a decision memo that someone signs.</li>
-<li>More agents and longer horizons add value only when the task is wide, parallel and valuable enough, and they add failure modes every time.</li>
+<li>Loops and harnesses: Wrapping a model in a loop makes it useful, and the harness around it (tools, context, stop conditions, gates, and traces) makes it dependable.</li>
+<li>Tool design and permissions: Clear schemas drive reliability, and every write tool requires code-level limits and approval gates.</li>
+<li>Context and retrieval: What the model sees on each turn governs what it can do, so context budgets, retrieval recall, and scoped memory must be measured rather than assumed.</li>
+<li>Evaluation and error analysis: A golden set, pass^k, and systematic trace review give you real reliability numbers that a one-off demo cannot.</li>
+<li>Security and governance: Any agent combining private data, untrusted content, and external actions needs architectural isolation or gating, plus named human accountability.</li>
+<li>Operations and economics: Production services require a named owner, measured cost per successful task, regression runs, and an explicit fallback SLA.</li>
+<li>Multi-agent trade-offs: Adding agents or longer horizons pays off only for wide, parallel tasks, and introduces coordination and verification failure modes every time.</li>
 </ul>
-<p>Thank you for the term. The services you built, the traces you read, and the memos you wrote are the portfolio. Keep them.</p>
+<p>Thank you for a strong term. Your working service, trace analyses, and executive decision memo form a practical portfolio piece. Keep them as a reference for your own work.</p>
 
-<div class="pager"><a href="week7.html">← Week 7: More agents, more autonomy, more ways to fail</a><a href="index.html#schedule">Schedule</a></div>
+<div class="pager"><a href="week7.html">← Week 7: Multi-Agent Systems, Frontiers, and Limits</a><a href="index.html#schedule">Schedule</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>

@@ -4,7 +4,7 @@
 
 This is the graduate course on agentic AI in the Master of Science in Information Systems at Georgia State University's J. Mack Robinson College of Business, taught by **Dr. Xinyu Fu** ([faculty profile](https://robinson.gsu.edu/profile/xinyu-fu/) · [personal site](https://xinyufu.org)). It runs for eight weeks in Spring 2027, Mini-Mester 1.
 
-The undergraduate course, [CIS 4394](https://xinyufu.org/cis4394-agentic-ai/), asks whether you can build an agent. This course asks whether you can turn an agent into a service that someone will sign off on. Four questions run through every week: what tools may the loop call, what is it allowed to touch, how do we know it did the right thing reliably, and what does it cost to find out.
+The undergraduate course, [CIS 4394](https://xinyufu.org/cis4394-agentic-ai/), focuses on building agents from first principles. This graduate course focuses on turning an agent into a dependable service that an organization can approve and run. Four questions anchor every week: what tools the loop may call, what it is allowed to touch, how we know it did the right thing reliably and not once in a demo, and what it costs, in money and in people's time, to find out.
 
 ## What is in this repository
 
@@ -18,15 +18,15 @@ The course site, as static HTML.
 
 ## The seven themes
 
-1. The loop is the product
-2. Capability is designed, not prompted
-3. Context is the interface
-4. If you can't measure it, you haven't built it
-5. Autonomy is a permission, not a feature
-6. A service has an owner, a cost per task and an SLA
-7. More agents, more autonomy, more ways to fail
+1. From Model Calls to Agent Loops
+2. Tool Design, MCP, and Approval Gates
+3. Context Engineering, Retrieval, and Memory
+4. Evaluating Reliability and Error Analysis
+5. Security, Guardrails, and Governance
+6. Unit Economics, Observability, and SLAs
+7. Multi-Agent Systems, Frontiers, and Limits
 
-Week 8 is the final presentations: would you sign off on this?
+Week 8: Executive Review and Final Presentations.
 
 ## Tech
 

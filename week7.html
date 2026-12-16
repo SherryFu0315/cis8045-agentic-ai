@@ -10,7 +10,7 @@
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
-<h1>Week 7: More agents, more autonomy, more ways to fail</h1>
+<h1>Week 7: Multi-Agent Systems, Frontiers, and Limits</h1>
 <p class="meta">Module III, How do we run it, and when do we stop? · The question this week: when do more agents and longer horizons help, and how do we design for failure?</p>
 
 <h2 id="before">Before class</h2>
@@ -37,30 +37,30 @@
 </figure>
 <p>In June 2025 Anthropic described its research system: a lead agent that plans and spawns sub-agents to search in parallel, each with a fresh context (<a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a>). On their internal research evaluation it beat a single agent using the same top model by about 90 percent. It used roughly fifteen times the tokens of a chat. Their own conclusion was that the pattern pays off when the task is wide, parallel and valuable enough. That describes open-ended research and few capstone services.</p>
 <figure><img src="assets/shots/anthropic_multiagent.png" alt="Anthropic engineering post: How we built our multi-agent research system" loading="lazy"><figcaption><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic</a>, June 13, 2025.</figcaption></figure>
-<p>One day earlier Cognition, which builds the Devin coding agent, had argued against multi-agent systems for work that produces one coherent thing, such as a codebase or a document (<a href="https://cognition.ai/blog/dont-build-multi-agents">Don't build multi-agents</a>). Sub-agents that each see part of the context make decisions that conflict, and the conflicts are plausible enough to slip through. Their two principles: share the full context, including the history of decisions, and remember that every action carries an implicit decision the next agent needs to know about. Search parallelises and construction does not, so ask which your service does.</p>
+<p>One day earlier Cognition, which builds the Devin coding agent, had argued against multi-agent systems for work that produces one coherent thing, such as a codebase or a document (<a href="https://cognition.ai/blog/dont-build-multi-agents">Don't build multi-agents</a>). Sub-agents that each see part of the context make decisions that conflict, and the conflicts are plausible enough to slip through. Their two principles: share the full context, including the history of decisions, and remember that every action carries an implicit decision the next agent needs to know about. Search parallelizes cleanly, whereas building one cohesive artifact does not, so start by asking which kind of work your service does.</p>
 <figure><img src="assets/shots/cognition_multiagent.png" alt="Cognition blog post: Don't build multi-agents" loading="lazy"><figcaption><a href="https://cognition.ai/blog/dont-build-multi-agents">Cognition</a>, June 12, 2025.</figcaption></figure>
-<p>Ask the room: is your service's work parallel, like search, or one artifact, like a report? What would a second agent not see?</p>
+<p>Ask the room: is your service's work naturally parallel (like research) or centered on a single cohesive output (like a report)? What context would a second agent miss?</p>
 
 <h2 id="failures">How multi-agent systems fail</h2>
 <p>A Berkeley team catalogued how multi-agent systems fail in a paper first posted in March 2025 (<a href="https://arxiv.org/abs/2503.13657">Why do multi-agent LLM systems fail?</a>). They read 150 traces from seven popular frameworks, with expert annotators, and found fourteen failure modes in three groups. Specification and design: unclear roles, missing stop conditions, violated task specifications. Inter-agent misalignment: agents ignoring each other, withholding information, talking past each other. Task verification: agents declaring work done without checking it. Most failures were design failures, the same lesson as week 4 with more agents in the trace.</p>
 <figure><img src="assets/shots/mast.png" alt="arXiv abstract page: Why Do Multi-Agent LLM Systems Fail?" loading="lazy"><figcaption><a href="https://arxiv.org/abs/2503.13657">arXiv</a>, March 17, 2025.</figcaption></figure>
-<p>Before your team adds a second agent, ask whether a workflow step would do, whether the work is parallel or one artifact, what each agent sees and who holds the record of decisions, how you will evaluate the whole and each part with the golden set you have, and what it costs per task against the single agent you have now. For most capstone projects the honest answer is one agent with good tools, and tonight each team gives its own answer in two sentences.</p>
+<p>Before your team adds a second agent, ask whether a workflow step would do, whether the work is parallel or one artifact, what each agent sees and who holds the record of decisions, how you will evaluate the whole and each part with the golden set you have, and what it costs per task against the single agent you have now. For most capstone services, a single well-tooled agent is the stronger choice. Tonight each team states its own architectural call in two sentences.</p>
 
 <h2 id="frontier">Agents that run for hours, write code and use a computer</h2>
 <p>A task that takes a model hours or days cannot fit one context window, so the work is split into sessions, and each session starts with no memory of the last one. Anthropic's November 2025 write-up is the model to copy (<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a>). Continuity lives in the harness: a progress file the agent reads first and updates last, a task list with items marked done, a clean checkpoint at the end of each session, and tests that define what done means, so the agent cannot simply declare victory. All of it is week 1's harness and week 4's evaluation at a longer time scale.</p>
 <figure><img src="assets/shots/anthropic_harness.png" alt="Anthropic engineering post: Effective harnesses for long-running agents" loading="lazy"><figcaption><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic</a>, November 26, 2025.</figcaption></figure>
 <p>Coding agents are agents whose tools are a file system, a shell and a test runner. They work unusually well for two reasons. Code has tests, so the agent can check its own work. Errors are cheap inside a sandbox, and version control undoes mistakes. Most business domains have neither: there is no test suite for a customer email and no undo for a payment.</p>
-<p>Computer-use agents look at the screen, move the mouse and type. They matter because much organisational work happens in systems with no API: legacy applications and vendor portals. They are slow and expensive, since every step costs a screenshot's worth of tokens, and every screen is untrusted content, so the lethal trifecta applies in full. Pass rates on long tasks are still well below human, and improving. For a capstone, a computer-use step belongs behind an approval gate, if it belongs at all.</p>
-<p>Ask the room: in your domain, what plays the role of the test, and what plays the role of the undo? If neither exists, which autonomy position is left?</p>
+<p>Computer-use agents look at the screen, move the mouse and type. They matter because much organizational work happens in systems with no API: legacy applications and vendor portals. They are slow and expensive, since every step costs a screenshot's worth of tokens, and every screen is untrusted content, so the lethal trifecta applies in full. Pass rates on long tasks are still well below human, and improving. For a capstone, a computer-use step belongs behind an approval gate, if it belongs at all.</p>
+<p>Ask the room: in your domain, what serves as the equivalent of a test suite, and what serves as the undo button? If neither exists, which autonomy position makes sense?</p>
 
 <h2 id="benchmarks">What the benchmarks say about the limits</h2>
-<p>In March 2025 METR published a better measure of agent capability than a score: the length of a task, measured in how long it takes a skilled human, that an agent can complete with 50 percent reliability (<a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">Measuring AI ability to complete long software tasks</a>). They found that length doubling roughly every seven months since 2019, with signs of a faster pace in the most recent models. Read the fine print. These are software tasks, at 50 percent reliability, and the trend line is a forecast, which can be wrong.</p>
+<p>In March 2025 METR published a better measure of agent capability than a score: the length of a task, measured in how long it takes a skilled human, that an agent can complete with 50 percent reliability (<a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">Measuring AI ability to complete long software tasks</a>). They found that length doubling roughly every seven months since 2019, with signs of a faster pace in the most recent models. Keep the caveats in mind: these are software-engineering tasks at 50 percent reliability, and extrapolating the trend line is still a forecast.</p>
 <figure><img src="assets/shots/metr.png" alt="METR blog post: Measuring AI Ability to Complete Long Software Tasks" loading="lazy"><figcaption><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">METR</a>, March 19, 2025.</figcaption></figure>
 <p>Benchmarks make three kinds of claim.</p>
 <table class="plain">
 <thead><tr><th>Kind</th><th>What it measures</th><th>What the scores do</th></tr></thead>
 <tbody>
-<tr><td>Tasks with tests</td><td>Software, maths, puzzles. A program checks the answer.</td><td>Climb fastest. The numbers in launch announcements.</td></tr>
+<tr><td>Tasks with tests</td><td>Software, math, puzzles. A program checks the answer.</td><td>Climb fastest. The numbers in launch announcements.</td></tr>
 <tr><td>Expert-graded work</td><td><a href="https://arxiv.org/abs/2510.04374">GDPval</a>: real work products, graded blind by professionals.</td><td>Near parity, on tasks that arrive fully specified.</td></tr>
 <tr><td>Interactive tasks</td><td><a href="https://arxiv.org/abs/2406.12045">τ-bench</a>: a simulated user, real tools, rules to follow.</td><td>Lowest. Closest to your project.</td></tr>
 </tbody>
@@ -86,10 +86,10 @@
 <li>How do we know it did the right thing, reliably, and not once in a demo?</li>
 <li>What does it cost, in money and in people's time, to find out?</li>
 </ol>
-<p>Ask the room: in tonight's trace, which stop condition fired, and which should have?</p>
+<p>Ask the room: in tonight's trace, which stop condition fired, and which one should have?</p>
 
 <h2 id="trace">Trace of the week</h2>
-<p>The last team presents tonight: ten minutes, the actual trace, never slides. Look for a stop condition that fired, or should have: a step budget reached, a gate that paused a write, a loop that declared itself done without checking, or a run that ended only because someone closed it.</p>
+<p>The final team presents tonight: ten minutes walking through the actual trace directly from the trace view. Look for a stop condition that fired, or should have: a step budget reached, a gate that paused a write, a loop that declared itself done without checking, or a run that ended only because someone closed it.</p>
 
 <h2 id="lab">Lab 7: Clinic</h2>
 <p>Goal: review another team's service as the panel will, from their golden set, traces and memo, and leave with the three fixes that matter most for your own. Starter files are posted on iCollege before class. Teams are paired, with one output sheet per team at 7:50. The rubric is the <a href="project.html">project page</a>'s six requirements and the four questions above. Sponsor teams also run a five-user usability test in the clinic, with the script from the discovery kit, and carry the results into the final report.</p>
@@ -153,7 +153,7 @@
 <li>SemiAnalysis, <a href="https://gdpx.semianalysis.com/">GDPx</a>, November 2026.</li>
 </ul>
 
-<div class="pager"><a href="week6.html">← Week 6: A service has an owner, a cost per task and an SLA</a><a href="week8.html">Week 8: Would you sign off on this? →</a></div>
+<div class="pager"><a href="week6.html">← Week 6: Unit Economics, Observability, and SLAs</a><a href="week8.html">Week 8: Executive Review and Final Presentations →</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>

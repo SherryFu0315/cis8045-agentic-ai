@@ -10,7 +10,7 @@
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
-<h1>Week 3: Context is the interface</h1>
+<h1>Week 3: Context Engineering, Retrieval, and Memory</h1>
 <p class="meta">Module II, How do we make it dependable? · The question this week: how do we get the right information into the window at the right moment, and prove retrieval worked?</p>
 
 <h2 id="before">Before class</h2>
@@ -30,16 +30,16 @@
 </table>
 
 <h2 id="window">What the model sees on a turn</h2>
-<p>Everything the model knows about your task on a given turn is whatever is in its context window at that moment. Nothing else exists for it unless the harness put it there. That makes the window the interface between your service and the model, and a well-designed harness treats it as a budget.</p>
-<p>Here is a typical turn, by tokens. The system prompt and instructions are usually small. Tool schemas take more room than people expect, and they are sent on every call. Retrieved documents, if you use retrieval, are often the biggest block. Then the conversation so far, which grows every turn. Then the latest tool result, which can be anything from one line to a whole web page.</p>
+<p>On any given turn, the model only sees what the harness places in its context window. Because everything else is invisible to it, the context window acts as the interface between your service and the model, and a well-designed harness manages it like a budget.</p>
+<p>A typical turn breaks down into five token blocks: system instructions (usually small), tool schemas (often larger than expected, and re-sent on every call), retrieved documents (frequently the largest block), conversation history (which grows every turn), and the latest tool output (anywhere from a single line to a full web page).</p>
 <figure>
 <svg viewBox="0 0 1680 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="What fills the context window on one turn, drawn as five bars of illustrative size: instructions are the smallest, tool schemas are larger, retrieved documents are the largest, the conversation so far is almost as large, and the latest tool result sits in between."><g font-size="56" fill="#16181d"><text x="0" y="80">Instructions</text><rect x="760" y="30" width="120" height="64" fill="#0039a6"/><text x="0" y="190">Tool schemas</text><rect x="760" y="140" width="300" height="64" fill="#0039a6"/><text x="0" y="300">Retrieved documents</text><rect x="760" y="250" width="780" height="64" fill="#0039a6"/><text x="0" y="410">Conversation so far</text><rect x="760" y="360" width="680" height="64" fill="#0039a6"/><text x="0" y="520">Latest tool result</text><rect x="760" y="470" width="420" height="64" fill="#0039a6"/></g><line x1="740" y1="10" x2="740" y2="560" stroke="#d9dce2" stroke-width="4"/><text x="1670" y="612" font-size="56" fill="#5a6069" text-anchor="end">illustrative shares of one turn</text></svg>
 <figcaption>One turn, by tokens, with illustrative shares. Draw this chart for your own agent's longest turn.</figcaption>
 </figure>
-<p>All of it competes for the same window, and the window is not just a limit on length. Models get measurably worse at using what is in the window as it fills up, a pattern researchers call context rot. Irrelevant documents make the relevant passage harder to find.</p>
-<p>Anthropic's engineering piece from September 2025 puts it this way. Prompt engineering was about choosing the words of one instruction. Context engineering is about choosing everything the model sees on a turn, instructions, tools, documents, history, results, and keeping that set as small as the task allows. Their phrase is the smallest set of high-signal tokens.</p>
+<p>These blocks compete for the same window, and capacity is not just a token limit. Models degrade measurably as context fills up (a phenomenon often called context rot), where irrelevant text crowds out the passage the model actually needs.</p>
+<p>Anthropic's September 2025 engineering post frames the shift clearly: prompt engineering focuses on wording a single instruction, whereas context engineering curates everything the model sees on a turn (instructions, tools, documents, history, and tool results), aiming for the smallest set of high-signal tokens.</p>
 <figure><img src="assets/shots/anthropic_context.png" alt="Anthropic engineering post: Effective context engineering for AI agents" loading="lazy"><figcaption><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>, September 29, 2025.</figcaption></figure>
-<p>Ask the room: for the agent you built in Lab 2, what was in the window on its longest turn, and which block do you think was largest?</p>
+<p>Ask the room: in the agent you built in Lab 2, what occupied the context window on its longest turn, and which block took up the most space?</p>
 
 <h2 id="moves">Four moves the harness makes</h2>
 <p>There are four moves, and you will use all of them in Lab 3. The first two reduce what goes into the window. The other two replace what is there with something smaller.</p>
@@ -73,7 +73,7 @@
 </table>
 <p>The most useful habit is to measure retrieval on its own, before you look at the answers. Write test questions. For each one, mark which chunks actually contain the answer. Then compute recall@k: the share of questions for which at least one of those chunks is in the top k results. Ten questions will get you started. Fifty is better. If recall@k is 60 percent, no prompt will make the answers more than 60 percent right.</p>
 <p>Only then look at the answers, and check three things: whether the model used the retrieved text, whether every claim has a citation whose chunk actually supports it, and whether the model said it could not answer when nothing relevant came back. That last behavior is the one you have to design for. Models do not refuse by default. The right answer to a question the corpus cannot answer is: I cannot find that. Combine keyword search with embeddings (hybrid search), because product codes, names and error numbers are keywords and embeddings are bad at them. And keep the source and the location with every chunk, so a citation can point to a page a person can open.</p>
-<p>Ask the room: think of a question your users will ask that your corpus cannot answer. What should the agent say, and what should it do next?</p>
+<p>Ask the room: what is a realistic question your users will ask that your corpus cannot answer? How should the agent respond, and what fallback should it trigger?</p>
 
 <h2 id="memory">Memory is retrieval, and skills are files</h2>
 <p>Two topics answer the same question: what does the agent know that is not in this turn's context? Memory is what it keeps between runs. Skills are instructions it loads when a task calls for them.</p>
@@ -88,10 +88,10 @@
 <figure><img src="assets/shots/anthropic_memory.png" alt="Anthropic engineering post: The components of agent memory" loading="lazy"><figcaption><a href="https://www.anthropic.com/engineering/components-of-agent-memory">Anthropic</a>, November 6, 2026.</figcaption></figure>
 <p>Four failures to design against. Stale: the fact was true in March and the agent still acts on it. Wrong scope: one user's preference applied to another user, a privacy incident. Poisoned: an instruction that arrived inside a document got saved as a fact and now returns on every run. Unexplained: nobody can see why the agent believes it. The remedies are the same in every case: timestamps, scope by user and team, a store a person can read, and a way to delete.</p>
 <p>A skill is a folder: a file of instructions, plus optional scripts and reference material. The agent sees a short description of each up front and loads the full instructions into the context when the task matches. Anthropic <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">introduced the format in October 2025</a>. Expertise becomes a file your team can review, version and test. The system prompt stays short. And a skill does not require programming, so the product owner or the domain expert on your team can write one. Write one for your agent's job and test it on three tasks.</p>
-<p>Ask the room: name one thing your agent would be tempted to remember that it must never store. Who is harmed if it does, and how would you find out?</p>
+<p>Ask the room: what is one type of information your agent might be tempted to save in memory that it must never store? Who would be affected if it did, and how would you detect it?</p>
 
 <h2 id="trace">Trace of the week</h2>
-<p>One team opens the evening with one trace: what the agent did, step by step, and what it taught them. Ten minutes, the actual trace, never slides about it. This week the room looks at the context rather than the actions: how many tokens went in on each turn and which block grew, whether an instruction the model ignored was buried in the middle of a long history, and whether a tool result brought in text that the model then treated as an instruction. That last one is the seed of week 5.</p>
+<p>One team opens class with a ten-minute walkthrough of a single trace directly from the trace view. This week, focus on context rather than just tool calls: how many tokens went in on each turn, which block expanded fastest, whether an ignored instruction was buried mid-history, and whether a tool result introduced text the model treated as an instruction (a preview of Week 5).</p>
 
 <h2 id="lab">Lab 3: Context</h2>
 <p>Goal: build retrieval over your team's own corpus, prove with ten questions that it finds the right passage, and make the agent say so when it cannot. Starter files are posted on iCollege before class. Each team hands in one output sheet at 7:50. Sponsor teams whose corpus is PDF, Word or Excel, or whose sponsor wants a vector database, take the documents and vector database segments in the studio, with a version filter, a tenant-isolation test and an embedding-model swap in the starters.</p>
@@ -159,7 +159,7 @@
 <li>Yao et al., <a href="https://arxiv.org/abs/2406.12045">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a>, June 2024.</li>
 </ul>
 
-<div class="pager"><a href="week2.html">← Week 2: Capability is designed, not prompted</a><a href="week4.html">Week 4: If you can't measure it, you haven't built it →</a></div>
+<div class="pager"><a href="week2.html">← Week 2: Tool Design, MCP, and Approval Gates</a><a href="week4.html">Week 4: Evaluating Reliability and Error Analysis →</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>
