@@ -1,157 +1,109 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.717
-Welcome to week seven, the last week of new material.
+00:00:00.000 --> 00:00:04.353
+Welcome to Week 7, our final week of new material.
 
 2
-00:00:03.767 --> 00:00:07.485
-The theme: more agents, more autonomy, more ways to fail.
+00:00:04.403 --> 00:00:10.077
+This week covers multi-agent systems, emerging agent frontiers, and where current limits sit.
 
 3
-00:00:07.535 --> 00:00:15.774
-This video is about multi-agent systems, which are fashionable, sometimes right, and more often a way to make a simple problem hard.
+00:00:10.127 --> 00:00:21.085
+We start with multi-agent architectures: popular in industry right now, effective in specific settings, and often unnecessary complexity when a single agent would perform better.
 
 4
-00:00:16.524 --> 00:00:19.328
-Multi-agent systems come in two main shapes.
+00:00:21.835 --> 00:00:24.807
+Multi-agent designs generally follow two patterns.
 
 5
-00:00:19.378 --> 00:00:29.522
-An orchestrator with workers: one lead agent breaks the job up, sends pieces to worker agents, each with its own context, and assembles the results.
+00:00:24.857 --> 00:00:35.887
+In an orchestrator-and-workers setup, a lead agent decomposes the task, delegates sub-tasks to worker agents with separate contexts, and synthesizes the outputs.
 
 6
-00:00:29.572 --> 00:00:40.124
-And a handoff chain: the task moves from one specialized agent to the next, triage to expert to closer, each with its own instructions and tools.
+00:00:35.937 --> 00:00:47.470
+In a handoff chain, the task passes sequentially across specialized agents (such as triage, specialist, and closer), each with distinct instructions and tools.
 
 7
-00:00:40.174 --> 00:00:47.056
-Both exist because one context window cannot hold everything, and because specialized instructions beat one giant prompt.
+00:00:47.520 --> 00:00:54.521
+Both patterns address context limits and prompt specialization, while multiplying coordination and failure points.
 
 8
-00:00:47.106 --> 00:00:50.318
-Both also multiply the ways things go wrong.
+00:00:55.271 --> 00:00:57.807
+Here is when it pays off.
 
 9
-00:00:51.068 --> 00:00:52.926
-Here is the case for.
+00:00:57.857 --> 00:01:07.723
+In June 2025, Anthropic published details on its multi-agent research system, where a lead agent spawns parallel sub-agents to search with fresh contexts.
 
 10
-00:00:52.976 --> 00:01:02.467
-In June 2025 Anthropic described its research system: a lead agent that plans and spawns sub-agents to search in parallel, each with a fresh context.
+00:01:07.773 --> 00:01:20.655
+On their internal research evaluation, it outperformed a single agent using the same frontier model by roughly 90 percent, while consuming about fifteen times the tokens of a standard chat.
 
 11
-00:01:02.517 --> 00:01:09.718
-On their internal research evaluation it beat a single agent using the same top model by about 90 percent.
+00:01:20.705 --> 00:01:33.588
+Their conclusion was clear: the architecture makes sense when tasks are broad, naturally parallel, and high-value enough to justify the token cost, like open-ended research, rather than routine form processing.
 
 12
-00:01:09.768 --> 00:01:11.245
-It is not cheap.
+00:01:34.338 --> 00:01:48.914
+One day earlier, Cognition, the team behind the Devin coding agent, published the counterpoint: avoid multi-agent setups for tasks that produce one cohesive artifact, such as a codebase or unified document.
 
 13
-00:01:11.295 --> 00:01:18.496
-Agents already use several times the tokens of a chat, and this system used roughly fifteen times as many.
+00:01:48.964 --> 00:01:56.463
+Sub-agents operating on partial context make conflicting assumptions that look plausible individually and slip through review.
 
 14
-00:01:18.546 --> 00:01:25.365
-Their own conclusion was that the pattern pays off when the task is wide, parallel and valuable enough.
+00:01:56.513 --> 00:02:06.842
+Their two guidelines are to share full decision context and recognize that every action encodes an implicit decision downstream steps depend on.
 
 15
-00:01:25.415 --> 00:01:26.892
-That describes open-ended research.
+00:02:06.892 --> 00:02:12.975
+Both perspectives align: search parallelizes cleanly, whereas building one cohesive artifact does not.
 
 16
-00:01:26.942 --> 00:01:30.708
-It does not describe a form that needs filling in.
+00:02:13.725 --> 00:02:25.808
+In a March 2025 paper, Berkeley researchers analyzed 150 execution traces across seven popular multi-agent frameworks and catalogued fourteen failure modes across three clusters.
 
 17
-00:01:31.458 --> 00:01:35.014
-Here is the case against, published one day earlier.
+00:02:25.858 --> 00:02:31.369
+Specification and design flaws, like unclear roles and missing stop conditions.
 
 18
-00:01:35.064 --> 00:01:45.830
-Cognition, the company behind the Devin coding agent, argued against building multi-agent systems for work that produces one coherent thing, such as a codebase or a document.
+00:02:31.419 --> 00:02:36.424
+Inter-agent misalignment, where agents ignore or talk past each other.
 
 19
-00:01:45.880 --> 00:01:54.242
-Sub-agents that each see part of the context make decisions that conflict, and the conflicts are plausible enough to slip through.
+00:02:36.474 --> 00:02:41.480
+And verification failures, where agents declare tasks done without checking.
 
 20
-00:01:54.292 --> 00:02:05.860
-Their two principles: share the full context, including the history of decisions, and remember that every action carries an implicit decision that the next agent needs to know about.
+00:02:41.530 --> 00:02:49.568
+Most failures stemmed from system design: the same lesson from Week 4, compounded across multiple loops.
 
 21
-00:02:05.910 --> 00:02:08.263
-The two posts are not contradictory.
+00:02:50.318 --> 00:02:55.650
+Before adding a second agent, ask five questions: would a deterministic workflow step suffice?
 
 22
-00:02:08.313 --> 00:02:09.064
-Search parallelises.
+00:02:55.700 --> 00:02:59.494
+Is the work naturally parallel or a single cohesive artifact?
 
 23
-00:02:09.114 --> 00:02:10.266
-Construction does not.
+00:02:59.544 --> 00:03:04.107
+What context does each agent see, and where is decision history stored?
 
 24
-00:02:11.016 --> 00:02:18.737
-Researchers at Berkeley catalogued how multi-agent systems fail, in a paper first posted in March 2025.
+00:03:04.157 --> 00:03:09.488
+How will you evaluate both individual agents and end-to-end behavior with your golden set?
 
 25
-00:02:18.787 --> 00:02:27.964
-They read 150 traces from seven popular frameworks, with expert annotators, and found fourteen failure modes in three groups.
+00:03:09.538 --> 00:03:13.717
+And how does cost per task compare with a single agent?
 
 26
-00:02:28.014 --> 00:02:33.306
-Specification and design: unclear roles, missing stop conditions, violated task specifications.
+00:03:13.767 --> 00:03:18.329
+For most capstone services, a single well-tooled agent is the stronger choice.
 
 27
-00:02:33.356 --> 00:02:39.134
-Inter-agent misalignment: agents ignoring each other, withholding information, talking past each other.
-
-28
-00:02:39.184 --> 00:02:43.990
-And task verification: agents declaring work done without checking it.
-
-29
-00:02:44.040 --> 00:02:46.418
-Most failures were design failures.
-
-30
-00:02:46.468 --> 00:02:51.275
-The same lesson as week four, now with more agents.
-
-31
-00:02:52.025 --> 00:02:55.363
-So before your team adds a second agent, five questions.
-
-32
-00:02:55.413 --> 00:02:57.057
-Would a workflow step do?
-
-33
-00:02:57.107 --> 00:03:01.123
-Routing and fixed sub-tasks usually do not need an agent at all.
-
-34
-00:03:01.173 --> 00:03:05.188
-Is the work parallel, like search, or one artifact, like a report?
-
-35
-00:03:05.238 --> 00:03:09.254
-What does each agent see, and who holds the record of decisions?
-
-36
-00:03:09.304 --> 00:03:15.014
-How will you evaluate the whole system and each part, with the golden set you already have?
-
-37
-00:03:15.064 --> 00:03:20.096
-And what does it cost per task compared with the single agent you have now?
-
-38
-00:03:20.146 --> 00:03:24.500
-For most capstone projects the honest answer is one agent with good tools.
-
-39
-00:03:24.550 --> 00:03:28.566
-Next video: agents that run for hours, write code and use computers.
+00:03:18.379 --> 00:03:21.020
+Next video: long-running, coding, and computer-use agents.

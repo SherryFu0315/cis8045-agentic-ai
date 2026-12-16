@@ -1,185 +1,117 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.285
-Welcome to week three.
+00:00:00.000 --> 00:00:01.450
+Welcome to Week 3.
 
 2
-00:00:01.335 --> 00:00:03.956
-The theme is that context is the interface.
+00:00:01.500 --> 00:00:04.827
+This week is about context engineering, retrieval, and memory.
 
 3
-00:00:04.006 --> 00:00:10.967
-Everything the model knows about your task on a given turn is whatever is in its context window at that moment.
+00:00:04.877 --> 00:00:12.707
+On any given turn, everything the model knows about your task is whatever sits in its context window at that moment.
 
 4
-00:00:11.017 --> 00:00:18.312
-This video is about what goes in there, what it costs, and why a well-designed harness treats the window as a budget.
+00:00:12.757 --> 00:00:20.211
+This video covers what fills that window, what it costs, and why a well-designed harness treats context as a budget.
 
 5
-00:00:19.062 --> 00:00:21.426
-Here is a typical turn, by tokens.
+00:00:20.961 --> 00:00:24.455
+A typical turn breaks down into five token blocks.
 
 6
-00:00:21.476 --> 00:00:24.185
-The system prompt and instructions are usually small.
+00:00:24.505 --> 00:00:26.817
+System instructions, which are usually small.
 
 7
-00:00:24.235 --> 00:00:29.357
-Tool schemas take more room than people expect, and they are sent on every call.
+00:00:26.867 --> 00:00:32.724
+Tool schemas, which often take more space than expected and are re-sent on every call.
 
 8
-00:00:29.407 --> 00:00:33.150
-Retrieved documents, if you use retrieval, are often the biggest block.
+00:00:32.774 --> 00:00:35.087
+Retrieved documents, frequently the largest block.
 
 9
-00:00:33.200 --> 00:00:36.253
-Then the conversation so far, which grows every turn.
+00:00:35.137 --> 00:00:37.843
+Conversation history, which grows on every turn.
 
 10
-00:00:36.303 --> 00:00:42.116
-Then the latest tool result, which can be anything from one line to a whole web page.
+00:00:37.893 --> 00:00:44.537
+And the latest tool output, which can range from a single line to a full web page.
 
 11
-00:00:42.166 --> 00:00:44.874
-All of it competes for the same window.
+00:00:44.587 --> 00:00:50.838
+All five blocks compete for the same window, and capacity is not merely a length ceiling.
 
 12
-00:00:44.924 --> 00:00:48.322
-And the window is not just a limit on length.
+00:00:50.888 --> 00:00:57.926
+Models degrade measurably at using relevant details as the window fills up: a pattern researchers call context rot.
 
 13
-00:00:48.372 --> 00:00:55.564
-Models get measurably worse at using what is in the window as it fills up, a pattern researchers call context rot.
+00:00:57.976 --> 00:01:00.682
+Adding more text does not improve performance.
 
 14
-00:00:55.614 --> 00:00:56.943
-More is not better.
+00:01:00.732 --> 00:01:03.439
+Keeping the window focused and relevant does.
 
 15
-00:00:56.993 --> 00:00:57.978
-Relevant is better.
+00:01:04.189 --> 00:01:23.950
+Anthropic's September 2025 engineering post frames the shift cleanly: prompt engineering focused on wording a single instruction, whereas context engineering curates everything the model sees on a turn (instructions, tools, documents, history, and results), aiming for the smallest set of high-signal tokens.
 
 16
-00:00:58.728 --> 00:01:02.596
-Anthropic's engineering piece from September 2025 puts it this way.
+00:01:24.000 --> 00:01:40.459
+In practice, that means concrete engineering choices: passing only the tools needed for the current step, retrieving ten relevant lines instead of an entire document, and summarizing forty prior turns rather than replaying them verbatim.
 
 17
-00:01:02.646 --> 00:01:06.514
-Prompt engineering was about choosing the words of one instruction.
+00:01:41.209 --> 00:01:46.790
+There are four main techniques, all of which you will apply in Lab 3.
 
 18
-00:01:06.564 --> 00:01:17.484
-Context engineering is about choosing everything the model sees on a turn: instructions, tools, documents, history, results, and about keeping that set as small as the task allows.
+00:01:46.840 --> 00:02:03.282
+The first two reduce inputs: select tools per step rather than exposing every tool at once, and trim tool results to what the next decision requires, returning titles and snippets instead of entire web pages, and passages instead of full files.
 
 19
-00:01:17.534 --> 00:01:21.011
-Their phrase is the smallest set of high-signal tokens.
+00:02:03.332 --> 00:02:17.762
+The other two replace accumulated context: compaction summarizes earlier turns and drops raw history, while external notes or sub-tasks let the agent offload working state into a file or fresh context and return only the result.
 
 20
-00:01:21.061 --> 00:01:23.753
-In practice that means decisions like these.
+00:02:17.812 --> 00:02:21.382
+Anthropic's long-running harness from Week 1 combined all four.
 
 21
-00:01:23.803 --> 00:01:28.063
-Which tools does this step need, rather than all of them.
+00:02:22.132 --> 00:02:26.861
+When you inspect traces this week, look closely at context rather than just tool calls.
 
 22
-00:01:28.113 --> 00:01:31.981
-Which ten lines of the document, rather than the document.
+00:02:26.911 --> 00:02:31.002
+How many tokens went in on each turn, and which block grew fastest?
 
 23
-00:01:32.031 --> 00:01:36.683
-A summary of the last forty turns, rather than the forty turns.
+00:02:31.052 --> 00:02:34.825
+Was an ignored instruction buried in the middle of a long history?
 
 24
-00:01:37.433 --> 00:01:42.205
-There are four moves, and you will use all of them in lab three.
+00:02:34.875 --> 00:02:38.967
+Did a tool output pull in text the model treated as an instruction?
 
 25
-00:01:42.255 --> 00:01:44.616
-The first two reduce what goes in.
+00:02:39.017 --> 00:02:40.879
+That last question previews Week 5.
 
 26
-00:01:44.666 --> 00:01:48.404
-Select tools per step rather than giving every step every tool.
+00:02:40.929 --> 00:02:47.250
+Also check the cost: for most agents, input tokens drive most of the bill, and input is your context window.
 
 27
-00:01:48.454 --> 00:01:55.292
-Trim tool results to what the next decision needs; a search tool should return titles and snippets, not entire pages.
+00:02:48.000 --> 00:03:01.430
+Your first task in Lab 3 is measurement: chart tokens per turn by block for your agent's longest trace, then trim context by a third without breaking passing cases, documenting what you cut and why.
 
 28
-00:01:55.342 --> 00:01:56.670
-Retrieve passages, not files.
+00:03:01.480 --> 00:03:06.822
+Most teams find their biggest savings in unused tool schemas and untrimmed tool outputs.
 
 29
-00:01:56.720 --> 00:02:00.803
-The other two replace what is in the window with something smaller.
-
-30
-00:02:00.853 --> 00:02:03.558
-Compaction summarizes old turns and drops the originals.
-
-31
-00:02:03.608 --> 00:02:09.069
-Notes in a file let the agent write down what matters and read it back later.
-
-32
-00:02:09.119 --> 00:02:15.613
-And a sub-task can run in a fresh context, with only its result coming back to the main loop.
-
-33
-00:02:15.663 --> 00:02:19.057
-Anthropic's long-running harness from week one used all of these.
-
-34
-00:02:19.807 --> 00:02:24.383
-When you read a trace this week, look at the context, not just the actions.
-
-35
-00:02:24.433 --> 00:02:28.084
-How many tokens went in on each turn, and which block grew?
-
-36
-00:02:28.134 --> 00:02:34.870
-Was the instruction the model ignored sitting near the top of the window, or buried in the middle of a long history?
-
-37
-00:02:34.920 --> 00:02:39.496
-Did a tool result bring in text that the model then treated as an instruction?
-
-38
-00:02:39.546 --> 00:02:42.272
-That last one is the seed of week five.
-
-39
-00:02:42.322 --> 00:02:44.123
-And what did the turn cost?
-
-40
-00:02:44.173 --> 00:02:49.057
-For most agents, input tokens are most of the bill, and the input is the context.
-
-41
-00:02:49.807 --> 00:02:52.571
-In lab three, the first task is measurement.
-
-42
-00:02:52.621 --> 00:02:57.143
-Take your agent's longest trace and chart the tokens per turn, by block.
-
-43
-00:02:57.193 --> 00:03:02.067
-Then cut the context by a third without losing a result that passed before.
-
-44
-00:03:02.117 --> 00:03:04.529
-Write down what you removed and why.
-
-45
-00:03:04.579 --> 00:03:09.805
-Most teams find the savings in tool schemas and in tool results they never trimmed.
-
-46
-00:03:09.855 --> 00:03:15.432
-The next video is about the biggest block in most windows: retrieval, and why it fails.
+00:03:06.872 --> 00:03:12.985
+Next video: retrieval, often the largest block in the window, and the four places it fails.

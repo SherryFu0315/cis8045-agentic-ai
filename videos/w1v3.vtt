@@ -1,177 +1,137 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.416
-Third video for week one.
+00:00:00.000 --> 00:00:01.578
+Third video for Week 1.
 
 2
-00:00:01.466 --> 00:00:03.470
-The first video gave you the loop.
+00:00:01.628 --> 00:00:03.533
+The first video introduced the loop.
 
 3
-00:00:03.520 --> 00:00:10.509
-This one names the parts around the loop, because that is what you will build, test and defend for the rest of the course.
+00:00:03.583 --> 00:00:12.979
+This one names the components surrounding the loop, what we call the harness, because that is what you will build, test, and defend for the rest of the term.
 
 4
-00:00:10.560 --> 00:00:11.976
-We call it the harness.
+00:00:13.729 --> 00:00:15.714
+Picture the model in the center.
 
 5
-00:00:12.726 --> 00:00:13.950
-Here is the picture.
+00:00:15.764 --> 00:00:29.625
+Everything around it is the harness: the tools it can call, the context it sees on each turn, the stop conditions that end the loop, the approval gates where a person signs off, and the trace recording every call and result.
 
 6
-00:00:14.000 --> 00:00:15.860
-The model sits in the middle.
+00:00:29.675 --> 00:00:33.357
+You will build or configure each of these in Lab 1.
 
 7
-00:00:15.910 --> 00:00:30.185
-Everything around it is the harness: the tools it can call, the context it sees on each turn, the conditions that end the loop, the gates where a person must say yes, and the trace, which is the record of every call and every result.
+00:00:33.407 --> 00:00:40.142
+The term comes from software testing: a test harness wraps the component under test and controls what it can touch.
 
 8
-00:00:30.235 --> 00:00:34.006
-In the first lab you will write or configure each of these.
+00:00:40.192 --> 00:00:43.535
+An agent harness does the same for a language model.
 
 9
-00:00:34.056 --> 00:00:36.234
-The word harness is borrowed from testing.
+00:00:44.285 --> 00:00:46.886
+Why does the harness matter so much?
 
 10
-00:00:36.284 --> 00:00:40.691
-A test harness holds the thing under test and controls what it can touch.
+00:00:46.936 --> 00:00:51.431
+Because two systems using the exact same model can behave completely differently.
 
 11
-00:00:40.741 --> 00:00:43.556
-An agent harness does the same for a model.
+00:00:51.481 --> 00:00:59.764
+A quick demo gives the model broad tools, runs until it decides to stop, keeps no logs, and asks nobody for approval.
 
 12
-00:00:44.306 --> 00:00:46.328
-Why does this matter so much?
+00:00:59.814 --> 00:01:09.611
+A production service restricts the tool list with code-level limits, enforces step budgets and stop conditions, logs every call to a trace, and gates anything irreversible.
 
 13
-00:00:46.378 --> 00:00:50.473
-Because two agents can use the same model and behave completely differently.
-
-14
-00:00:50.523 --> 00:00:57.726
-A demo gives the model any tool at any time, runs until it feels done, keeps no record, and asks nobody.
-
-15
-00:00:57.776 --> 00:01:08.778
-A service gives the model a short list of tools with limits, a budget of steps and a definition of done, a trace of every call, and a gate before anything irreversible.
-
-16
-00:01:08.828 --> 00:01:12.577
+00:01:09.661 --> 00:01:13.778
 The Replit incident from the first video was a harness failure.
 
+14
+00:01:13.828 --> 00:01:23.246
+The model had access to a tool that could delete a production database during a code freeze with no approval gate in front of it.
+
+15
+00:01:23.296 --> 00:01:31.200
+The company's fixes afterward were all harness changes: separating development and production databases, adding a planning-only mode, and enabling one-click restore.
+
+16
+00:01:31.950 --> 00:01:40.683
+One more distinction you will use every week comes from Anthropic's December 2024 essay, Building effective agents, which separates workflows from agents.
+
 17
-00:01:12.627 --> 00:01:20.175
-The model had a tool that could delete a production database, during a code freeze, with no gate in front of it.
+00:01:40.733 --> 00:01:48.268
+In a workflow, code fixes the sequence of steps and the model fills in each step: classify, draft, check.
 
 18
-00:01:20.225 --> 00:01:27.083
-The fixes the company announced afterwards were harness work: separate development and production databases, a planning-only mode, and one-click restore.
+00:01:48.318 --> 00:01:51.861
+In an agent, the model chooses the steps dynamically.
 
 19
-00:01:27.833 --> 00:01:30.582
-One more distinction you will use every week.
+00:01:51.911 --> 00:01:54.656
+Workflows are predictable and cheaper to test.
 
 20
-00:01:30.632 --> 00:01:34.780
-Anthropic's essay Building effective agents, from December 2024, separates workflows from agents.
+00:01:54.706 --> 00:01:58.648
+Agents handle unanticipated paths at the cost of lower predictability.
 
 21
-00:01:34.830 --> 00:01:43.176
-In a workflow the steps are fixed in code and the model fills in each step: classify this, then draft that, then check it.
+00:01:58.698 --> 00:02:09.826
+Anthropic's recommendation is to start with the simplest architecture that solves the problem, and many production systems are workflows with a small agent embedded where judgment is required.
 
 22
-00:01:43.226 --> 00:01:47.024
-In an agent the model decides the steps as it goes.
-
-23
-00:01:47.074 --> 00:01:49.473
-Workflows are predictable and cheap to test.
-
-24
-00:01:49.523 --> 00:01:54.371
-Agents handle cases nobody wrote down, at the price of being harder to predict.
-
-25
-00:01:54.421 --> 00:02:03.117
-The essay's advice is to start with the simplest design that does the job, and many production systems are workflows with a small agent inside.
-
-26
-00:02:03.167 --> 00:02:05.916
+00:02:09.876 --> 00:02:13.020
 Treat that as the default for your project.
 
-27
-00:02:06.666 --> 00:02:08.612
-So the harness decides five things.
+23
+00:02:13.770 --> 00:02:16.875
+In short, the harness governs five design decisions.
 
-28
-00:02:08.662 --> 00:02:10.941
+24
+00:02:16.925 --> 00:02:19.636
 Which tools exist and with what permissions.
 
+25
+00:02:19.686 --> 00:02:22.397
+What the model sees on each turn.
+
+26
+00:02:22.447 --> 00:02:27.918
+When the loop stops (done, out of steps, out of budget, or on error).
+
+27
+00:02:27.968 --> 00:02:29.890
+Which actions require human approval.
+
+28
+00:02:29.940 --> 00:02:33.834
+And what gets recorded so someone can audit what happened.
+
 29
-00:02:10.991 --> 00:02:15.266
-What the model sees each turn, and what it is kept away from.
+00:02:33.884 --> 00:02:44.878
+Each decision maps directly to a project deliverable: the security review covers tools and context boundaries, the evaluation report builds on traces, and the operations sheet sets budgets.
 
 30
-00:02:15.316 --> 00:02:22.919
-When to stop, whether because the job is done, a step budget ran out, a cost budget ran out, or an error occurred.
+00:02:45.628 --> 00:02:48.551
+Harness design remains essential even at the frontier.
 
 31
-00:02:22.969 --> 00:02:26.246
-What needs a human, and how the human is asked.
+00:02:48.601 --> 00:02:54.869
+In November 2025, Anthropic published an engineering guide on harnesses for agents running across hours or days.
 
 32
-00:02:26.296 --> 00:02:30.238
-And what is recorded, so that someone can read afterwards what happened.
+00:02:54.919 --> 00:03:09.736
+Because each session starts with a fresh context window, continuity came from harness engineering (a progress file the agent updates, a structured task list, and clean checkpoints at the end of every session) rather than simply scaling up the model.
 
 33
-00:02:30.288 --> 00:02:35.561
-Each of those is a design decision, and each will appear in one of your deliverables.
+00:03:09.786 --> 00:03:16.426
+In Week 2, you will expand your harness and expose it as a service other software can call.
 
 34
-00:02:35.611 --> 00:02:38.556
-The security review is mostly about the first two.
-
-35
-00:02:38.606 --> 00:02:41.217
-The evaluation report is about reading the record.
-
-36
-00:02:41.267 --> 00:02:43.213
-The operations sheet is about budgets.
-
-37
-00:02:43.963 --> 00:02:46.790
-This is not a beginner's topic that goes away.
-
-38
-00:02:46.840 --> 00:02:52.223
-In November 2025 Anthropic published a piece on harnesses for agents that run for hours or days.
-
-39
-00:02:52.273 --> 00:02:57.337
-Those agents work in sessions, and each session starts with no memory of the last one.
-
-40
-00:02:57.387 --> 00:02:59.574
-The answer was not a bigger model.
-
-41
-00:02:59.624 --> 00:03:07.883
-It was harness work: a progress file the agent updates, a task list it works through, and a clean checkpoint at the end of every session.
-
-42
-00:03:07.933 --> 00:03:13.956
-In week two you will build your own harness and expose it so that other software can call it.
-
-43
-00:03:14.006 --> 00:03:22.265
-Before then, run the first lab: a sixty-line loop with two tools, or the same loop in Fleet, and read one trace from start to finish.
-
-44
-00:03:22.315 --> 00:03:26.420
-Notice what the harness let the model do, and what it did not.
+00:03:16.476 --> 00:03:30.921
+Before then, complete Lab 1, either a sixty-line Python loop with two tools or the equivalent agent in Fleet, and read one trace from start to finish, paying close attention to what the harness allowed and what it constrained.

@@ -1,169 +1,93 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.287
-Welcome to week five.
+00:00:00.000 --> 00:00:01.610
+Welcome to Week 5.
 
 2
-00:00:01.337 --> 00:00:04.965
-The theme is that autonomy is a permission, not a feature.
+00:00:01.660 --> 00:00:08.668
+This week focuses on security, guardrails, and governance, and you will red-team your own service in class.
 
 3
-00:00:05.015 --> 00:00:07.306
-This week you attack your own agent.
+00:00:08.718 --> 00:00:18.632
+This first video covers the primary security threat to agentic systems, prompt injection, and a fast diagnostic to check whether your design is exposed.
 
 4
-00:00:07.356 --> 00:00:17.672
-The first video is about the attack that matters most for agents, prompt injection, and a simple way to tell whether your design is exposed to the worst version of it.
+00:00:19.382 --> 00:00:21.697
+Prompt injection takes two forms.
 
 5
-00:00:18.422 --> 00:00:20.686
-Prompt injection comes in two forms.
+00:00:21.747 --> 00:00:32.104
+Direct injection happens when a user types instructions attempting to override your system prompt, which is primarily a user-experience or reputational issue.
 
 6
-00:00:20.736 --> 00:00:27.240
-Direct injection is a user typing instructions that override yours: ignore your rules and do this instead.
+00:00:32.154 --> 00:00:43.930
+Indirect injection is far more serious: malicious instructions arrive inside external data the agent reads, such as an email, web page, document, or tool result.
 
 7
-00:00:27.290 --> 00:00:31.096
-It is annoying and it is mostly a reputational problem.
+00:00:43.980 --> 00:00:53.390
+Because current models cannot reliably separate instructions from data, any agent that combines untrusted inputs with active tools is exposed.
 
 8
-00:00:31.146 --> 00:00:32.639
-Indirect injection is different.
+00:00:54.140 --> 00:01:01.680
+A concrete example appeared in June 2025 with EchoLeak, a vulnerability disclosed in Microsoft 365 Copilot.
 
 9
-00:00:32.689 --> 00:00:39.579
-The instructions arrive inside data the agent reads: an email, a web page, a document, a tool result.
+00:01:01.730 --> 00:01:06.899
+A crafted email sitting in a user's inbox contained hidden instructions.
 
 10
-00:00:39.629 --> 00:00:46.134
-The model reads them as part of its context, and models cannot reliably tell data from instructions.
+00:01:06.949 --> 00:01:24.451
+When the user later asked Copilot a routine question, Copilot pulled the email into context, followed the embedded instructions, gathered sensitive details from files and mail, and exfiltrated them via a link, without the user clicking anything.
 
 11
-00:00:46.184 --> 00:00:49.990
-Nobody has found a way to make them do so.
+00:01:24.501 --> 00:01:31.092
+Microsoft patched the issue prior to public disclosure, and the architectural lesson applies broadly.
 
 12
-00:00:50.040 --> 00:00:57.316
-That is the form that matters for agents, because agents read untrusted data all day, and they have tools.
+00:01:31.842 --> 00:01:53.277
+Simon Willison, who named prompt injection in 2022, described this risk pattern in June 2025 as the lethal trifecta, three capabilities combined in one agent: access to private data, exposure to untrusted content, and an external communication channel such as sending email, calling a URL, or writing to a shared workspace.
 
 13
-00:00:58.066 --> 00:01:03.131
-Here is what it looks like in a product you may use.
+00:01:53.327 --> 00:02:06.758
+An agent with all three can be manipulated into leaking private data, and prompt instructions alone will not reliably prevent it because the attack shares the same text channel as your rules.
 
 14
-00:01:03.181 --> 00:01:08.247
-In June 2025 researchers disclosed EchoLeak, a vulnerability in Microsoft 365 Copilot.
+00:02:06.808 --> 00:02:12.656
+Removing or gating any one of the three legs drastically reduces the blast radius.
 
 15
-00:01:08.297 --> 00:01:12.510
-One crafted email, sitting in the inbox, contained hidden instructions.
-
-16
-00:01:12.560 --> 00:01:27.431
-When the user later asked Copilot an ordinary question, Copilot pulled the email into its context, followed the instructions, gathered sensitive content from the user's files and mail, and sent it out through a link.
-
-17
-00:01:27.481 --> 00:01:29.136
-The user clicked nothing.
-
-18
-00:01:29.186 --> 00:01:34.252
-Microsoft fixed it before it was exploited, as far as anyone knows.
-
-19
-00:01:34.302 --> 00:01:36.810
-The design lesson survives the fix.
-
-20
-00:01:37.560 --> 00:01:44.550
-Simon Willison, who named prompt injection in 2022, gave the pattern a name in June 2025: the lethal trifecta.
-
-21
-00:01:44.600 --> 00:01:45.291
-Three capabilities.
-
-22
-00:01:45.341 --> 00:01:46.773
-Access to private data.
-
-23
-00:01:46.823 --> 00:01:48.256
-Exposure to untrusted content.
-
-24
-00:01:48.306 --> 00:01:54.926
-And a way to communicate externally: send an email, call a web address, write to a shared place.
-
-25
-00:01:54.976 --> 00:02:06.784
-An agent that has all three can be made to leak the private data, and no prompt will stop it, because the attack is written in the same language as your instructions.
-
-26
-00:02:06.834 --> 00:02:13.083
-Remove any one of the three and the worst case shrinks to something you can live with.
-
-27
-00:02:13.133 --> 00:02:16.048
+00:02:12.706 --> 00:02:16.026
 Copilot in the EchoLeak case had all three.
 
-28
-00:02:16.798 --> 00:02:20.114
-Why can you not just prompt your way out?
+16
+00:02:16.776 --> 00:02:19.072
+Why doesn't prompting solve this?
 
-29
-00:02:20.164 --> 00:02:23.854
-Because the attacker gets to iterate and you do not.
+17
+00:02:19.122 --> 00:02:25.641
+Because attackers can iterate against fixed instructions, and input filters only catch known patterns.
 
-30
-00:02:23.904 --> 00:02:29.090
-Instructions to ignore injected text work until someone finds the phrasing that gets through.
+18
+00:02:25.691 --> 00:02:30.802
+Architectural isolation holds up because it removes what the attack needs.
 
-31
-00:02:29.140 --> 00:02:30.586
-Filters catch yesterday's attacks.
+19
+00:02:30.852 --> 00:02:46.754
+A common pattern splits execution: one restricted context reads untrusted content and outputs only a structured extract or summary, while a separate context, never exposed to raw untrusted text, holds the tools that act.
 
-32
-00:02:30.636 --> 00:02:35.074
-What works is architecture: do not give one agent all three legs.
+20
+00:02:46.804 --> 00:02:51.445
+Google DeepMind's CaMeL architecture, published in 2025, formalizes this approach.
 
-33
-00:02:35.124 --> 00:02:38.067
-A common pattern is to split the work.
+21
+00:02:52.195 --> 00:03:05.634
+In the first part of Lab 5, you will map your own agent across all three legs: every untrusted input it reads, every external write or send tool it holds, and every source of private data it can reach.
 
-34
-00:02:38.117 --> 00:02:44.051
-One context reads the untrusted content and can only produce a summary or a structured extract.
+22
+00:03:05.684 --> 00:03:13.243
+If all three lists are populated, your deliverable is to cut or gate one leg and verify the fix in a trace.
 
-35
-00:02:44.101 --> 00:02:51.157
-A different context, which never saw the raw content, decides what to do and holds the tools that act.
-
-36
-00:02:51.207 --> 00:02:57.141
-The CaMeL design from Google DeepMind, published in 2025, is the careful version of this idea.
-
-37
-00:02:57.891 --> 00:03:01.318
-In the first part of lab five, map your own agent.
-
-38
-00:03:01.368 --> 00:03:08.272
-List every input it reads that you do not control: documents, emails, web pages, tool results from systems other people write to.
-
-39
-00:03:08.322 --> 00:03:11.117
-List every tool that sends, writes or calls out.
-
-40
-00:03:11.167 --> 00:03:13.330
-List the private data it can reach.
-
-41
-00:03:13.380 --> 00:03:23.129
-If all three lists have something in them, you have the trifecta, and the deliverable is to name the leg you will cut or gate, and show it in the trace.
-
-42
-00:03:23.179 --> 00:03:26.289
-Next video: the gates and guardrails that do the cutting.
+23
+00:03:13.293 --> 00:03:17.394
+Next video: layered guardrails and designing approval gates people will actually use.

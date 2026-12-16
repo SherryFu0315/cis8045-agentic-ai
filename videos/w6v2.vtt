@@ -1,125 +1,77 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.961
-This video is about running an agent after launch.
+00:00:00.000 --> 00:00:12.744
+This video covers operating an agent after launch, focusing on observability (seeing what the service is actually doing) and regression testing, which catches quality drops before users encounter them.
 
 2
-00:00:03.011 --> 00:00:13.000
-Two words: observability, which is being able to see what the service is doing, and regression, which is finding out that a change made it worse before your users do.
+00:00:13.494 --> 00:00:16.365
+Start with what needs to be visible.
 
 3
-00:00:13.750 --> 00:00:16.234
-Start with what you need to see.
+00:00:16.415 --> 00:00:31.801
+For every run, capture the full trace (tool calls, arguments, results, tokens, and timing), the outcome (pass, fail, unknown, or escalated), and the exact versions of the model, prompt, tools, and skills involved, since each changes independently.
 
 4
-00:00:16.284 --> 00:00:33.248
-For every run: the full trace, with calls, arguments, results, tokens and timing; the outcome, which can be pass, fail, unknown or escalated to a person; and the version of everything that was involved, because the model, the prompt, the tools and the skills all change independently.
+00:00:31.851 --> 00:00:41.396
+On a daily basis, track volume, pass rate, cost per task, latency, gate approvals and denials, and automated counts of your error-analysis categories.
 
 5
-00:00:33.298 --> 00:00:44.469
-For every day: volume, pass rate, cost per task and latency; gate approvals and denials; and the failure categories from your error analysis, counted automatically where a rule can detect them.
+00:00:41.446 --> 00:00:46.819
+LangSmith captures this from the same tracing setup you built in Week 1.
 
 6
-00:00:44.519 --> 00:00:50.261
-In LangSmith all of this comes from the same tracing you have used since week one.
+00:00:46.869 --> 00:00:50.574
+Your job is deciding which views the owner monitors.
 
 7
-00:00:50.311 --> 00:00:53.881
-The work is deciding which views the owner looks at.
+00:00:51.324 --> 00:00:55.623
+Agents frequently regress even when your own code has not changed.
 
 8
-00:00:54.631 --> 00:00:58.551
-Agents regress for reasons that have nothing to do with your code.
+00:00:55.673 --> 00:01:11.834
+A provider silently updates a model behind an alias, a prompt edit fixes one edge case while breaking three others, an external tool alters its response format, source documents shift so retrieval changes, or user queries drift beyond your golden set.
 
 9
-00:00:58.601 --> 00:01:02.522
-The provider updates the model behind the same name, and behavior shifts.
+00:01:12.584 --> 00:01:15.401
+Your main defense is a repeatable regression run.
 
 10
-00:01:02.572 --> 00:01:06.161
-Someone improves the prompt for one case and breaks three others.
+00:01:15.451 --> 00:01:26.151
+Before shipping any change (a new prompt, model, tool, or re-indexed corpus), run your golden set k times and compare pass rate and cost against your last known good baseline.
 
 11
-00:01:06.211 --> 00:01:08.146
-A tool changes its output format.
+00:01:26.201 --> 00:01:30.092
+If metrics hold or improve, ship and record the new baseline.
 
 12
-00:01:08.196 --> 00:01:10.793
-The documents change, so retrieval returns different passages.
+00:01:30.142 --> 00:01:32.959
+If they drop, run error analysis before releasing.
 
 13
-00:01:10.843 --> 00:01:15.095
-Or users start asking for something new that your golden set never covered.
+00:01:33.009 --> 00:01:39.409
+Make the regression check a single command or button so running it becomes routine rather than a chore.
 
 14
-00:01:15.145 --> 00:01:21.050
-Each of these has happened to every team that has run an agent for more than a month.
+00:01:40.159 --> 00:01:45.725
+Because a golden set only covers known scenarios, pair it with two ongoing habits.
 
 15
-00:01:21.800 --> 00:01:25.959
-The defense is the regression run, and you already own the parts.
+00:01:45.775 --> 00:01:54.952
+First, weekly sampling: the named reviewer inspects a fixed share of live traces, labels them, and promotes novel failures into the golden set.
 
 16
-00:01:26.009 --> 00:01:38.935
-Before any change goes live, a new prompt, a new model version, a new tool, re-indexed documents, run the golden set k times and compare the pass rate and the cost with the last known good result.
+00:01:55.002 --> 00:02:04.581
+Second, automated alerts: trigger notifications when pass rates dip, costs spike, a tool loops excessively in one run, or a gate is rejected repeatedly.
 
 17
-00:01:38.985 --> 00:01:42.442
-Same or better: ship it, and record the new baseline.
+00:02:04.631 --> 00:02:07.389
+Without alerts, running unattended leaves failures invisible.
 
 18
-00:01:42.492 --> 00:01:46.651
-Worse: investigate, with error analysis, before anyone outside the team sees it.
+00:02:08.139 --> 00:02:24.562
+In Lab 6, you will build an owner dashboard covering volume, pass rate, cost, latency, and gate activity, make one deliberate change such as a model swap, run a before-and-after regression check, and configure two alerts with one demonstrated firing.
 
 19
-00:01:46.701 --> 00:01:54.016
-The whole run should be a single command, or a single button, or nobody will do it on a Friday afternoon.
-
-20
-00:01:54.766 --> 00:01:57.738
-The golden set only covers what you thought of.
-
-21
-00:01:57.788 --> 00:01:59.416
-For everything else, two habits.
-
-22
-00:01:59.466 --> 00:02:09.488
-Sampling: a fixed share of real traces is read every week by the reviewer named in your memo, labeled, and added to the golden set when it reveals something new.
-
-23
-00:02:09.538 --> 00:02:19.896
-Alerts: pass rate below a threshold, cost above a threshold, a tool called more than some number of times in a single run, or a gate denied twice in a row.
-
-24
-00:02:19.946 --> 00:02:23.925
-Alerts are how an unattended agent earns its position on the dial.
-
-25
-00:02:23.975 --> 00:02:27.618
-Without them the far right of the dial is not autonomy.
-
-26
-00:02:27.668 --> 00:02:28.625
-It is neglect.
-
-27
-00:02:29.375 --> 00:02:36.188
-In lab six you build the owner's dashboard with volume, pass rate, cost per task, latency and gate activity.
-
-28
-00:02:36.238 --> 00:02:43.412
-You make one deliberate change to your agent, maybe a model swap, and run the regression, reporting before and after.
-
-29
-00:02:43.462 --> 00:02:47.385
-And you define two alerts and show one of them firing.
-
-30
-00:02:47.435 --> 00:02:50.998
-Next video: the decision an executive actually has to make.
-
-31
-00:02:51.048 --> 00:02:53.165
-Build it, buy it, or wait.
+00:02:24.612 --> 00:02:29.091
+Next video: framing the executive choice to build, buy, or wait.

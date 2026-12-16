@@ -1,173 +1,113 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.239
-Welcome to week four.
+00:00:00.000 --> 00:00:01.520
+Welcome to Week 4.
 
 2
-00:00:01.289 --> 00:00:04.786
-The theme: if you can't measure it, you haven't built it.
+00:00:01.570 --> 00:00:05.839
+This week is about evaluating reliability and running systematic error analysis.
 
 3
-00:00:04.836 --> 00:00:16.392
-By the end of this week your team will have an evaluation report, and this video gives you its two foundations: a golden set, and a metric called pass^k, written pass, caret, k.
+00:00:05.889 --> 00:00:17.224
+By the end of the session your team will start its evaluation report, built on two foundations: a golden set and a consistency metric called pass^k.
 
 4
-00:00:17.142 --> 00:00:21.748
-A golden set is a fixed list of tasks with known correct outcomes.
+00:00:17.974 --> 00:00:23.708
+A golden set is a fixed collection of representative tasks with known expected outcomes.
 
 5
-00:00:21.798 --> 00:00:32.491
-Each case has three parts: the input, a description of what done looks like, and a way to check it, by exact match, by a rule, or by a person.
+00:00:23.758 --> 00:00:33.623
+Each case specifies three things: the input, what done looks like, and how to verify it (exact match, a programmatic rule, or human review).
 
 6
-00:00:32.541 --> 00:00:33.923
-Your project needs twenty.
+00:00:33.673 --> 00:00:36.101
+Your final project requires twenty cases.
 
 7
-00:00:33.973 --> 00:00:35.714
-Start with ten this week.
+00:00:36.151 --> 00:00:38.993
+You will start with ten this week.
 
 8
-00:00:35.764 --> 00:00:37.504
-Where do cases come from?
+00:00:39.043 --> 00:00:49.321
+Draw cases from anonymized real requests, actual failures spotted in traces, and edge cases like empty inputs, ambiguous requests, and tasks the agent must refuse.
 
 9
-00:00:37.554 --> 00:00:38.578
-Real requests, anonymized.
+00:00:49.371 --> 00:00:54.692
+A set made only of straightforward cases gives a false sense of reliability.
 
 10
-00:00:38.628 --> 00:00:41.443
-The failures you have already seen in traces.
+00:00:55.442 --> 00:00:57.779
+Why run each case multiple times?
 
 11
-00:00:41.493 --> 00:00:47.889
-And edge cases: an empty input, a question with two valid answers, a request the agent should refuse.
+00:00:57.829 --> 00:01:02.952
+Because agents are non-deterministic: the same input can follow different paths across runs.
 
 12
-00:00:47.939 --> 00:00:51.470
-A golden set made only of easy cases measures nothing.
+00:01:03.002 --> 00:01:10.910
+A clear example is τ-bench, published in June 2024, which evaluated customer-service agents using real tools and a simulated user.
 
 13
-00:00:52.220 --> 00:00:54.711
-Why not just run each case once?
+00:01:10.960 --> 00:01:23.245
+Top models passed fewer than half of tasks on a single run, and when asked to pass the same task eight times in a row, succeeded on fewer than a quarter.
 
 14
-00:00:54.761 --> 00:00:56.526
-Because agents are not deterministic.
+00:01:23.295 --> 00:01:28.020
+The authors introduced pass^k to measure that consistency gap.
 
 15
-00:00:56.576 --> 00:01:00.157
-The same input can take a different path next time.
+00:01:28.770 --> 00:01:30.064
+Look at the math.
 
 16
-00:01:00.207 --> 00:01:07.417
-The clearest demonstration is τ-bench, from June 2024, a benchmark of customer-service tasks with a simulated user and real tools.
+00:01:30.114 --> 00:01:43.168
+If an agent passes a task 90 percent of the time, the probability of passing k consecutive runs drops to 81 percent at k equals 2, 59 percent at k equals 5, and 43 percent at k equals 8.
 
 17
-00:01:07.467 --> 00:01:13.225
-The best agents of the time passed fewer than half the tasks on a single run.
+00:01:43.218 --> 00:01:49.888
+A user relying on the agent once per workday sees an error-free week less than six times out of ten.
 
 18
-00:01:13.275 --> 00:01:20.123
-Asked to pass the same task eight times in a row, they managed it on fewer than a quarter.
+00:01:49.938 --> 00:01:55.264
+That reliability drop is what matters operationally, and it rarely shows up in a single demo.
 
 19
-00:01:20.173 --> 00:01:24.479
-The paper introduced pass^k to make that gap visible.
+00:01:55.314 --> 00:02:08.368
+For every case in your golden set, run the agent at least three times and report two numbers side by side: overall pass rate per run, and pass^k, the share of cases that passed every time.
 
 20
-00:01:25.229 --> 00:01:26.445
-Here is the arithmetic.
-
-21
-00:01:26.495 --> 00:01:29.926
-Suppose an agent passes a task 90 percent of the time.
-
-22
-00:01:29.975 --> 00:01:34.356
-Pass to the k is the chance it passes k runs in a row.
-
-23
-00:01:34.406 --> 00:01:35.938
-For two runs, 81 percent.
-
-24
-00:01:35.988 --> 00:01:37.204
-For five, 59 percent.
-
-25
-00:01:37.254 --> 00:01:38.469
-For eight, 43 percent.
-
-26
-00:01:38.519 --> 00:01:45.748
-A customer who uses the agent once a day for a working week sees a clean week less than six times in ten.
-
-27
-00:01:45.798 --> 00:01:50.494
-That is the number a manager needs, and it is the number a demo hides.
-
-28
-00:01:50.544 --> 00:02:02.203
-So for every case in your golden set you run the agent k times, at least three, and you report two numbers: the share of runs that passed, and the share of cases that passed every time.
-
-29
-00:02:02.953 --> 00:02:04.581
+00:02:09.118 --> 00:02:11.025
 What counts as a pass?
 
-30
-00:02:04.631 --> 00:02:08.944
-Anthropic's January 2026 guide to agent evals makes a distinction you should copy.
+21
+00:02:11.075 --> 00:02:17.287
+Anthropic's January 2026 agent evaluation guide draws a practical line between outcome grading and path grading.
 
-31
-00:02:08.994 --> 00:02:12.972
-Grade the outcome: did the state of the world end up right?
+22
+00:02:17.337 --> 00:02:21.201
+Grade the outcome: did the final state end up right?
 
-32
-00:02:13.022 --> 00:02:18.342
-The refund was issued for the right amount; the file exists and contains the right table.
+23
+00:02:21.251 --> 00:02:27.463
+Was the refund issued for the right amount, and does the file contain the right table?
 
-33
-00:02:18.392 --> 00:02:24.048
-And grade the path when it matters: which tools were called, in what order, with what arguments.
+24
+00:02:27.513 --> 00:02:34.508
+And grade the path where it matters: which tools were called, in what order, and with what arguments?
 
-34
-00:02:24.098 --> 00:02:30.760
-An agent that reached the right answer by calling a tool it was not supposed to call did not pass.
+25
+00:02:34.558 --> 00:02:39.596
+Reaching the right answer while calling an unauthorized tool is still a failure.
 
-35
-00:02:30.810 --> 00:02:37.473
-The trace is where you check the path, which is why every case in your harness should save its trace.
+26
+00:02:39.646 --> 00:02:44.683
+Because path checks require inspecting traces, your harness should log every evaluation run.
 
-36
-00:02:38.223 --> 00:02:40.934
-So here is the skeleton of your evaluation report.
+27
+00:02:45.434 --> 00:02:58.693
+Your evaluation report will capture the twenty-case golden set and its checks, the number of runs per case, pass rate per run alongside pass^k, and links to the traces for every failed case.
 
-37
-00:02:40.984 --> 00:02:44.309
-The golden set itself, twenty cases with the check for each.
-
-38
-00:02:44.359 --> 00:02:47.070
-The number of runs per case, at least three.
-
-39
-00:02:47.120 --> 00:02:51.672
-The pass rate per run and pass^k per case, side by side.
-
-40
-00:02:51.722 --> 00:02:55.660
-The gap between the two numbers tells you how consistent the agent is.
-
-41
-00:02:55.710 --> 00:03:00.262
-And the list of failed cases with a link to the trace of each failure.
-
-42
-00:03:00.312 --> 00:03:03.637
-The next video is about what to do with those failures.
-
-43
-00:03:03.687 --> 00:03:09.160
-It is called error analysis, and it is the most useful hour your team will spend this term.
+28
+00:02:58.743 --> 00:03:06.088
+In the next video, we cover error analysis, the fastest way to turn those failed traces into targeted engineering fixes.

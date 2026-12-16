@@ -1,157 +1,121 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.513
-Last video for week two.
+00:00:00.000 --> 00:00:01.733
+Final video for Week 2.
 
 2
-00:00:01.563 --> 00:00:04.954
-We have the loop, the harness, tools and MCP.
+00:00:01.783 --> 00:00:06.369
+We have covered the loop, the harness, tool schemas, and MCP.
 
 3
-00:00:05.004 --> 00:00:08.395
-The question now is how much the model gets to decide.
+00:00:06.419 --> 00:00:10.292
+Now we address how much decision-making authority to grant the model.
 
 4
-00:00:08.445 --> 00:00:16.840
-We treat that as a dial, not a switch, and the position of the dial is a design choice your team will write down in the proposal.
+00:00:10.342 --> 00:00:19.208
+We treat autonomy as a dial with five positions rather than an on-off switch, and your team will specify its settings in the project proposal.
 
 5
-00:00:17.590 --> 00:00:18.902
-Here is the dial.
+00:00:19.958 --> 00:00:23.003
+There are five positions, from left to right.
 
 6
-00:00:18.952 --> 00:00:26.049
-At the left, the model suggests and a person acts: think of a draft reply the person must copy and send.
+00:00:23.053 --> 00:00:28.806
+Suggest, where the model proposes an action or draft and a person executes it manually.
 
 7
-00:00:26.099 --> 00:00:31.495
-One step right, the model drafts and the person approves every output before it goes anywhere.
+00:00:28.856 --> 00:00:34.608
+Draft, where the model generates an artifact and a person reviews and approves every output.
 
 8
-00:00:31.545 --> 00:00:41.025
-In the middle, the model acts on its own for routine steps, and a gate stops it before anything risky or irreversible, where a person must say yes.
+00:00:34.658 --> 00:00:42.732
+Gated, where the model handles routine steps on its own but pauses before any risky or irreversible action for human sign-off.
 
 9
-00:00:41.075 --> 00:00:46.811
-Further right, the model acts and reports, and a person reviews afterwards, by sampling or by exception.
+00:00:42.782 --> 00:00:48.148
+Report, where the model acts and logs outcomes for post-hoc sampling or exception review.
 
 10
-00:00:46.861 --> 00:00:51.917
-At the far right, the agent runs unattended and nobody looks unless an alert fires.
+00:00:48.198 --> 00:00:54.338
+And Unattended, where the service runs autonomously and notifies a person only when an alert fires.
 
 11
-00:00:51.967 --> 00:00:56.341
-The same model and the same tools can sit anywhere on this dial.
+00:00:54.388 --> 00:00:59.367
+The same model and tools can operate at any position on this dial.
 
 12
-00:00:56.391 --> 00:01:00.766
-What moves it is harness design: who acts, and when a person looks.
+00:00:59.417 --> 00:01:04.009
+Harness design (who executes and when a human reviews) sets the level.
 
 13
-00:01:01.516 --> 00:01:03.570
-Recall the distinction from week one.
+00:01:04.759 --> 00:01:18.596
+Recall the distinction from Week 1: workflows fix the steps in code, making cost and behavior predictable and easier to test, while agents let the model decide the path, handling novel cases at the expense of predictability.
 
 14
-00:01:03.620 --> 00:01:08.128
-A workflow fixes the steps in code and the model fills each step.
+00:01:18.646 --> 00:01:23.851
+Workflows naturally sit toward the left of the dial and agents toward the right.
 
 15
-00:01:08.178 --> 00:01:15.141
-Its cost and behavior are predictable and it is easy to test, because the same input follows the same path.
+00:01:23.901 --> 00:01:31.733
+Most practical production systems combine the two: a deterministic workflow with an agent embedded at the specific step that requires judgment.
 
 16
-00:01:15.191 --> 00:01:17.946
-An agent lets the model choose the steps.
+00:01:32.483 --> 00:01:36.605
+Let us be concrete about how an approval gate works in code.
 
 17
-00:01:17.996 --> 00:01:26.011
-It handles cases nobody wrote down, and it is harder to test, because the same input can take different paths on different runs.
+00:01:36.655 --> 00:01:44.254
+Before a sensitive tool call, such as sending an external email or issuing a refund, the loop pauses and persists its state.
 
 18
-00:01:26.061 --> 00:01:30.569
-Workflows naturally sit toward the left of the dial, agents toward the right.
+00:01:44.304 --> 00:01:50.512
+A human reviewer sees the proposed action, its arguments, and the rationale, then approves, edits, or rejects it.
 
 19
-00:01:30.619 --> 00:01:37.231
-Most good systems are a workflow with an agent inside it, at the one step where judgment is needed.
+00:01:50.561 --> 00:01:57.465
+The loop resumes from saved state with that decision, and the pause, decision, and approver are recorded in the trace.
 
 20
-00:01:37.981 --> 00:01:42.943
-An approval gate is a specific piece of harness code, so let us be concrete.
+00:01:57.515 --> 00:02:00.594
+In LangGraph, this is an interrupt on a node.
 
 21
-00:01:42.993 --> 00:01:48.957
-Before a named tool call, say send email or issue refund, the loop pauses and saves its state.
+00:02:00.644 --> 00:02:04.071
+In Fleet, it is an approval setting on a tool.
 
 22
-00:01:49.007 --> 00:01:54.971
-A person sees the proposed action with its arguments and the reasons, and approves, edits or rejects it.
+00:02:04.121 --> 00:02:09.286
+In both cases, the gate sits in the harness where the model cannot bypass it.
 
 23
-00:01:55.021 --> 00:01:58.312
-The loop resumes from the saved state carrying the decision.
+00:02:10.036 --> 00:02:12.521
+How do you choose the right position?
 
 24
-00:01:58.362 --> 00:02:02.990
-And the pause itself goes into the trace, with who approved what and when.
+00:02:12.571 --> 00:02:21.216
+Move left when mistakes are costly or irreversible, when you lack empirical failure data, or when someone other than the operator absorbs the harm.
 
 25
-00:02:03.040 --> 00:02:05.997
-In LangGraph this is an interrupt on a node.
+00:02:21.266 --> 00:02:32.084
+Move right when errors are cheap and visible, when you have measured an acceptable failure rate, and when reviewing the agent's work is genuinely faster than doing the task manually.
 
 26
-00:02:06.047 --> 00:02:09.339
-In Fleet it is an approval setting on a tool.
+00:02:32.134 --> 00:02:39.692
+Notice that two of the three conditions for moving right require hard numbers, which is why Week 4 focuses on evaluation.
 
 27
-00:02:09.389 --> 00:02:17.024
-In both cases the important part is that the gate lives in the harness, where the model cannot talk its way past it.
+00:02:40.442 --> 00:02:48.221
+In your team proposal after this session, specify the dial position per tool rather than for the agent as a whole.
 
 28
-00:02:17.774 --> 00:02:18.979
-How do you choose?
+00:02:48.271 --> 00:02:53.067
+Reading a calendar can run unattended while sending an external invite stays gated.
 
 29
-00:02:19.029 --> 00:02:29.966
-Move left when a mistake is costly or irreversible, when you have no evidence yet of how often the agent fails, and when the user is not the person who gets hurt by a mistake.
+00:02:53.117 --> 00:03:04.998
+For each gate, name the paused action, the approver, and the expected response time (an unanswered gate stalls the service), and state what evidence would justify moving one step to the right.
 
 30
-00:02:30.016 --> 00:02:40.325
-Move right when errors are cheap and visible, when you have measured the failure rate and can live with it, and when reviewing the agent's work is genuinely faster than doing the task.
-
-31
-00:02:40.375 --> 00:02:44.092
-Notice that two of the three conditions on the right require measurement.
-
-32
-00:02:44.142 --> 00:02:45.976
-That is why week four exists.
-
-33
-00:02:46.026 --> 00:02:49.115
-You cannot earn a position on the dial without numbers.
-
-34
-00:02:49.865 --> 00:02:57.431
-In the proposal your team submits after this week, state the dial position for each tool rather than for the agent as a whole.
-
-35
-00:02:57.481 --> 00:03:01.239
-Reading the calendar can be unattended while sending the invitation is gated.
-
-36
-00:03:01.289 --> 00:03:08.537
-Name the gate: which action pauses, who approves, and how quickly they must answer, because a gate nobody answers is a stuck service.
-
-37
-00:03:08.587 --> 00:03:12.663
-And say what evidence would let you move one step to the right.
-
-38
-00:03:12.713 --> 00:03:16.153
-That sentence is the bridge to the rest of the course.
-
-39
-00:03:16.203 --> 00:03:21.548
-Next week: context, which is what the model sees when it decides, and how to control it.
+00:03:05.048 --> 00:03:11.335
+Next week: context engineering, retrieval, and memory, which control what the model sees when it makes decisions.

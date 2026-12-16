@@ -1,197 +1,145 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.586
-This is the second video for week one.
+00:00:00.000 --> 00:00:02.729
+This is the second video for Week 1.
 
 2
-00:00:02.636 --> 00:00:05.222
-The first video settled what an agent is.
+00:00:02.779 --> 00:00:13.845
+Now that we have defined what an agent is, let us look at the business side: where agents are producing measurable value today, where enterprise pilots stall, and what separates the two.
 
 3
-00:00:05.272 --> 00:00:06.870
-This one is about money.
+00:00:13.895 --> 00:00:18.013
+You will apply this directly to your team's opportunity audit after class.
 
 4
-00:00:06.920 --> 00:00:12.143
-Where are agents producing value right now, where are pilots stalling, and what separates the two?
+00:00:18.763 --> 00:00:35.467
+In August 2025, a report from MIT's NANDA initiative (based on interviews, a survey, and a review of public deployments) concluded that roughly 95 percent of enterprise generative AI pilots had produced no measurable effect on profit and loss.
 
 5
-00:00:12.193 --> 00:00:17.416
-You will need this for the opportunity audit your team hands in after the first class.
+00:00:35.517 --> 00:00:40.192
+Fortune summarized the finding bluntly: 95 percent of pilots are failing.
 
 6
-00:00:18.166 --> 00:00:20.089
-Start with the uncomfortable number.
-
-7
-00:00:20.140 --> 00:00:35.481
-In August 2025 a report from MIT's NANDA initiative, based on interviews, a survey and a review of public deployments, concluded that about 95 percent of enterprise generative AI pilots had produced no measurable effect on profit and loss.
-
-8
-00:00:35.531 --> 00:00:39.428
-Fortune's headline was blunt: 95 percent of pilots are failing.
-
-9
-00:00:39.478 --> 00:00:42.191
+00:00:40.242 --> 00:00:43.199
 Two details matter more than the headline.
 
+7
+00:00:43.249 --> 00:00:52.650
+The pilots that succeeded were usually purchased rather than built from scratch and targeted a single back-office process with a clear owner.
+
+8
+00:00:52.700 --> 00:01:01.242
+The ones that stalled were broad, general-purpose tools that lacked feedback loops and never fit into how teams actually worked.
+
+9
+00:01:01.992 --> 00:01:05.400
+Gartner reached a similar conclusion from another angle.
+
 10
-00:00:42.241 --> 00:00:51.663
-The pilots that worked were usually bought rather than built in house, and they were pointed at one back-office process with a clear owner.
+00:01:05.450 --> 00:01:19.235
+In June 2025, it predicted that more than 40 percent of agentic AI projects would be canceled by the end of 2027, citing rising costs, unclear business value, and weak risk controls.
 
 11
-00:00:51.713 --> 00:01:00.346
-The ones that stalled were general-purpose tools that never learned from feedback and never fit into how the work was actually done.
+00:01:19.285 --> 00:01:22.694
+Notably, model capability did not make the list.
 
 12
-00:01:01.096 --> 00:01:04.572
-Gartner reached a similar conclusion from the other direction.
+00:01:22.744 --> 00:01:35.232
+Those three failure drivers map directly onto our four course questions: cost is question four, verified business value is question three, and risk controls are questions one and two.
 
 13
-00:01:04.622 --> 00:01:18.679
-In June 2025 it predicted that more than 40 percent of agentic AI projects would be canceled by the end of 2027, and it gave three reasons: rising cost, unclear business value, and weak risk controls.
+00:01:35.981 --> 00:01:42.534
+The strongest empirical evidence of value comes from a field study rather than a vendor claim.
 
 14
-00:01:18.729 --> 00:01:24.948
-Hold on to those three, because they map onto the four questions from the first video.
+00:01:42.584 --> 00:01:51.200
+Brynjolfsson, Li, and Raymond tracked more than five thousand customer-support agents at a software company after an AI assistant was introduced.
 
 15
-00:01:24.998 --> 00:01:26.516
-Cost is question four.
+00:01:51.250 --> 00:02:02.343
+Issues resolved per hour rose about 14 percent on average and roughly 34 percent among the least experienced workers, while the most experienced staff saw minimal gains.
 
 16
-00:01:26.566 --> 00:01:29.259
-Business value is question three, measured honestly.
+00:02:02.393 --> 00:02:03.993
+Two practical lessons follow.
 
 17
-00:01:29.309 --> 00:01:32.002
-Risk controls are questions one and two.
+00:02:04.043 --> 00:02:13.072
+First, the most dependable wins so far keep a person in the loop, with the AI drafting, suggesting, and looking up information.
 
 18
-00:01:32.052 --> 00:01:34.745
-Notice what is not on the list.
+00:02:13.122 --> 00:02:20.913
+Second, the largest gains come from codifying the practices of experienced employees so newer staff can apply them consistently.
 
 19
-00:01:34.795 --> 00:01:37.487
-Nobody said the models were too weak.
+00:02:21.663 --> 00:02:24.620
+Meanwhile, underlying model capability is moving quickly.
 
 20
-00:01:38.237 --> 00:01:43.578
-Now the good news, and it comes from a careful study rather than a vendor.
+00:02:24.670 --> 00:02:37.935
+In September 2025, OpenAI released GDPval, a benchmark built from 1,320 real work products across 44 occupations, written and graded blind by professionals averaging 14 years of experience.
 
 21
-00:01:43.628 --> 00:01:51.124
-Brynjolfsson, Li and Raymond followed more than five thousand customer-support agents at a software company after an AI assistant was introduced.
+00:02:37.985 --> 00:02:43.949
+The leading model matched or outperformed the human professional in 47.6 percent of comparisons.
 
 22
-00:01:51.174 --> 00:01:55.795
-Productivity, measured as issues resolved per hour, rose about 14 percent on average.
+00:02:43.999 --> 00:02:53.828
+Keep the caveat in mind, though: every GDPval task arrives with a clear brief and all required files already assembled.
 
 23
-00:01:55.845 --> 00:01:59.388
-For the least experienced workers it rose about 34 percent.
+00:02:53.878 --> 00:03:00.701
+Inside an organization, tracking down the brief and the right files is often half the job.
 
 24
-00:01:59.438 --> 00:02:01.545
-The most experienced workers gained little.
+00:03:00.751 --> 00:03:11.010
+GDPval shows that drafting and analysis hold up well, not that an agent can navigate an unstructured workplace on its own.
 
 25
-00:02:01.595 --> 00:02:03.701
-Two things to take from this.
+00:03:11.760 --> 00:03:15.792
+Putting the evidence together gives us a clear selection filter.
 
 26
-00:02:03.751 --> 00:02:13.043
-First, the clearest wins so far are in assisted work, where a person stays in the loop and the AI drafts, suggests and looks things up.
+00:03:15.842 --> 00:03:31.712
+Agents fit best where one user runs a bounded workflow, outputs can be verified, and mistakes are either reversible or reviewed by a person first, such as customer support, document drafting, data pulls, internal help desks, and first-pass reviews.
 
 27
-00:02:13.093 --> 00:02:23.105
-Second, the value went mostly to novices, which tells you where to point an agent: at work where the knowledge of the best people can be written down.
+00:03:31.762 --> 00:03:43.550
+They fit poorly where goals are open-ended with no clear definition of done, where actions are irreversible and unsupervised, or where the required knowledge lives only in people's heads.
 
 28
-00:02:23.855 --> 00:02:26.143
-The capability side is moving fast.
+00:03:44.300 --> 00:03:46.237
+That filter forms your first deliverable.
 
 29
-00:02:26.193 --> 00:02:38.614
-In September 2025 OpenAI released GDPval, a benchmark built from 1,320 real work products across 44 occupations, each written and graded by professionals with about 14 years of experience.
+00:03:46.287 --> 00:03:50.209
+The opportunity audit asks five things about the job your team selects.
 
 30
-00:02:38.664 --> 00:02:44.849
-Expert graders compared the model's output with the professional's own work without knowing which was which.
+00:03:50.259 --> 00:03:53.851
+Who does it today, how often, and how long it takes.
 
 31
-00:02:44.899 --> 00:02:53.033
-The best model at the time was rated as good as or better than the professional in 47.6 percent of comparisons.
+00:03:53.901 --> 00:03:58.155
+Who the primary user is and what the bounded task list looks like.
 
 32
-00:02:53.083 --> 00:02:54.982
-Read the fine print, though.
+00:03:58.205 --> 00:04:00.473
+What done looks like in verifiable terms.
 
 33
-00:02:55.032 --> 00:03:01.997
-Every GDPval task arrives with a clear brief and all the files the model needs.
+00:04:00.523 --> 00:04:03.452
+What goes wrong today and what an error costs.
 
 34
-00:03:02.047 --> 00:03:07.453
-In a company, finding the brief and the files is most of the job.
+00:04:03.502 --> 00:04:07.425
+And how much autonomy makes sense at launch: suggest, draft, or act.
 
 35
-00:03:07.503 --> 00:03:12.519
-So GDPval tells you the writing and analysis hold up.
+00:04:07.475 --> 00:04:12.391
+If you cannot define what done looks like in concrete terms, pick a different job.
 
 36
-00:03:12.569 --> 00:03:17.975
-It does not tell you the agent will find its way around your organization.
-
-37
-00:03:18.725 --> 00:03:21.624
-Put the evidence together and a pattern appears.
-
-38
-00:03:21.674 --> 00:03:33.419
-Agents fit where one user does one workflow with a bounded set of tasks, where the result can be checked, and where mistakes can be undone or a person reviews them first.
-
-39
-00:03:33.469 --> 00:03:37.474
-Customer support, document drafting, data pulls, internal help desks, first-pass reviews.
-
-40
-00:03:37.524 --> 00:03:51.112
-They fit badly where the goal is open-ended and nobody can say what done looks like, where actions are irreversible and unsupervised, and where the knowledge needed lives only in people's heads and was never written down.
-
-41
-00:03:51.862 --> 00:03:53.713
-That pattern is your first deliverable.
-
-42
-00:03:53.763 --> 00:03:57.516
-The opportunity audit asks five things about the job your team picks.
-
-43
-00:03:57.566 --> 00:04:01.319
-Who does it today, how often, and how long does it take.
-
-44
-00:04:01.369 --> 00:04:05.121
-Who the user is and what the bounded list of tasks is.
-
-45
-00:04:05.171 --> 00:04:08.290
-What done looks like, in a form you can check.
-
-46
-00:04:08.340 --> 00:04:11.459
-What goes wrong today, and how costly a mistake is.
-
-47
-00:04:11.509 --> 00:04:15.578
-And how much autonomy you would allow at first: suggest, draft, or act.
-
-48
-00:04:15.628 --> 00:04:19.064
-If you cannot answer the third question, pick a different job.
-
-49
-00:04:19.114 --> 00:04:25.401
-The next video opens up the harness, the code around the model, which is where most of this course lives.
+00:04:12.441 --> 00:04:19.013
+In the next video, we open up the harness, the engineering around the model where most of this course lives.

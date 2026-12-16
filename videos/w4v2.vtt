@@ -1,149 +1,89 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.762
-This video is about error analysis: the discipline of reading your agent's failures one at a time, naming what went wrong, and counting.
+00:00:00.000 --> 00:00:08.591
+This video covers error analysis: systematically reading your agent's failed traces, categorizing root causes, and prioritizing fixes by frequency.
 
 2
-00:00:07.812 --> 00:00:08.781
-It sounds slow.
+00:00:08.641 --> 00:00:19.507
+Although it looks manual, it is consistently the fastest way to improve an agent, and the habit transfers across almost all applied AI work.
 
 3
-00:00:08.831 --> 00:00:18.632
-It is the fastest way anyone has found to improve an agent, and it is the part of this course that transfers to every other kind of AI work.
+00:00:20.257 --> 00:00:34.507
+In an October 2025 two-part letter, Andrew Ng highlighted a pattern practitioners see constantly: teams that improve agents quickly inspect their traces, while teams that stall guess at prompt tweaks from final outputs alone.
 
 4
-00:00:19.382 --> 00:00:26.227
-Andrew Ng wrote a two-part letter in October 2025 making a point that practitioners had been making for a while.
+00:00:34.557 --> 00:00:37.871
+A final output tells you something went wrong.
 
 5
-00:00:26.277 --> 00:00:36.223
-The teams that improve agents fastest are the ones that read their failures, and the teams that stall are the ones that guess at fixes from the final output.
+00:00:37.921 --> 00:00:44.180
+The trace shows you exactly where: which tool call, argument, retrieved passage, or instruction failed.
 
 6
-00:00:36.273 --> 00:00:39.326
-The final output tells you that something went wrong.
+00:00:44.930 --> 00:00:46.461
+The procedure is straightforward.
 
 7
-00:00:39.376 --> 00:00:44.841
-Only the trace tells you where: which tool call, which argument, which retrieved passage, which instruction.
+00:00:46.511 --> 00:00:50.809
+Pull twenty failed traces at random rather than cherry-picking interesting ones.
 
 8
-00:00:45.591 --> 00:00:46.994
-The procedure is short.
+00:00:50.859 --> 00:01:02.271
+Read each trace from the top until you reach the first step that went wrong, and write a single sentence describing what happened and why, without fixing anything yet.
 
 9
-00:00:47.044 --> 00:00:51.715
-Pull twenty failed traces, chosen at random, not the ones that look interesting.
+00:01:02.321 --> 00:01:05.829
+Once you have twenty notes, cluster them into categories.
 
 10
-00:00:51.765 --> 00:01:00.794
-For each one, read from the top until you find the first step where it went wrong, and write one sentence: what happened and why.
+00:01:05.879 --> 00:01:13.734
+Typically five to eight emerge, such as wrong tool, invented argument, poor retrieval, ignored instruction, early stop, or runaway loop.
 
 11
-00:01:00.844 --> 00:01:02.610
-Do not fix anything yet.
+00:01:13.784 --> 00:01:20.453
+Count the frequency of each category, fix the largest bucket first, re-run your golden set, and repeat.
 
 12
-00:01:02.660 --> 00:01:05.152
-When you have twenty sentences, group them.
+00:01:21.203 --> 00:01:31.639
+Expect most of your early failures to be harness issues rather than model limitations: an ambiguous tool description, an over-trimmed tool output, or an early stop condition.
 
 13
-00:01:05.202 --> 00:01:13.868
-Five to eight categories usually appear: wrong tool, invented argument, retrieved the wrong passage, ignored an instruction, stopped too early, kept going too long.
+00:01:31.689 --> 00:01:40.572
+Genuine reasoning failures, where the context was clean and the model still got it wrong, are usually rarer once the harness is tightened.
 
 14
-00:01:13.918 --> 00:01:14.595
-Count them.
+00:01:40.622 --> 00:01:45.233
+That is encouraging, because harness problems are directly within your team's control.
 
 15
-00:01:14.645 --> 00:01:21.132
-Fix the biggest category first, because one fix there moves the pass rate more than ten fixes elsewhere.
+00:01:45.983 --> 00:02:03.396
+In class, you will also practice error analysis on public traces from GDPx, a benchmark released by SemiAnalysis in November 2026 featuring 206 tasks written and graded by partner firms across eleven domains, run by frontier models with their own harnesses.
 
 16
-00:01:21.182 --> 00:01:24.037
-Re-run the golden set, and do it again.
+00:02:03.446 --> 00:02:11.334
+As of November 2026, the top score sat around 16 percent, showing how much room remains on complex real-world work.
 
 17
-00:01:24.787 --> 00:01:27.621
-Here is a pattern worth knowing in advance.
+00:02:11.384 --> 00:02:25.622
+When we reviewed those public transcripts while preparing this course, one pattern stood out: runs whose final message claimed the work had been verified were no more likely to score well than those that did not.
 
 18
-00:01:27.671 --> 00:01:32.308
-Most of the failures you find will be harness problems, not model problems.
+00:02:25.672 --> 00:02:33.559
+Self-reported verification did not correlate with actual accuracy, and you will likely see the same behavior in your own agents.
 
 19
-00:01:32.358 --> 00:01:34.832
-A tool description that misled the model.
+00:02:34.310 --> 00:02:38.003
+This is also the purpose of our weekly trace walkthrough.
 
 20
-00:01:34.882 --> 00:01:38.797
-A tool result trimmed so hard the answer was cut off.
+00:02:38.053 --> 00:02:47.736
+Each session, one team spends ten minutes walking through an actual trace, not summary slides, explaining what happened step by step and what it taught them.
 
 21
-00:01:38.847 --> 00:01:41.682
-A stop condition that fired a step early.
+00:02:47.786 --> 00:02:51.105
+Failed traces make the best lessons for the room.
 
 22
-00:01:41.732 --> 00:01:51.055
-Genuine model problems, where the context was right and the reasoning was wrong, exist, and they are rarer than people expect once the harness is fixed.
-
-23
-00:01:51.105 --> 00:01:52.497
-This is good news.
-
-24
-00:01:52.547 --> 00:01:55.381
-Harness problems are yours to fix, this week.
-
-25
-00:01:56.131 --> 00:02:00.940
-In class you will do error analysis on traces that are not yours.
-
-26
-00:02:00.990 --> 00:02:14.770
-GDPx is a benchmark released by SemiAnalysis in November 2026: 206 tasks written by partner firms across eleven domains, each run by several frontier models with their own harnesses, and graded by the firms.
-
-27
-00:02:14.820 --> 00:02:19.629
-For one task per partner, every run is public, including the full trace.
-
-28
-00:02:19.679 --> 00:02:26.730
-As of November 2026 the best model scored about 16 percent, which tells you how much room there is.
-
-29
-00:02:26.780 --> 00:02:30.094
-We read those transcripts ourselves while preparing this course.
-
-30
-00:02:30.144 --> 00:02:40.559
-One finding to take with you: a final message that announced the work had been verified was no more likely to score well than one that did not.
-
-31
-00:02:40.609 --> 00:02:43.176
-The claim of checking is not checking.
-
-32
-00:02:43.226 --> 00:02:46.539
-You will see this in your own agents too.
-
-33
-00:02:47.289 --> 00:02:50.663
-This is also what the trace of the week is for.
-
-34
-00:02:50.713 --> 00:02:56.576
-Each week one team presents one trace: what the agent did, step by step, and what it taught them.
-
-35
-00:02:56.626 --> 00:03:00.311
-Ten minutes, and show the actual trace, not slides about the trace.
-
-36
-00:03:00.361 --> 00:03:06.535
-The best ones are failures, because a failure read carefully is a design lesson for every team in the room.
-
-37
-00:03:06.585 --> 00:03:11.826
-Next video: using a model to grade a model, and how to know whether to trust it.
+00:02:51.155 --> 00:02:57.843
+Next video: scaling evaluation with LLM-as-judge, and how to calibrate a judge so you can trust its verdicts.
