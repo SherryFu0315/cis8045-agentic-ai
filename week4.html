@@ -8,7 +8,7 @@
 <script src="assets/anchor.js" defer></script>
 </head>
 <body>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="origins.html">Origins</a></div></nav>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
 <h1>Week 4: Evaluating Reliability and Error Analysis</h1>
 <p class="meta">Module II, How do we make it dependable? · The question this week: how do we know the agent did the right thing, reliably, and which failure do we fix first?</p>
@@ -98,7 +98,7 @@
 <li>If your service is a conversation, add one multi-turn case to the starter's case file: the script, the step keys, the expected ending. Run it three times against your endpoint and report pass^3 over conversations next to the single-turn number.</li>
 <li>Compute the pass rate per run (the share of thirty runs that passed) and pass^3 (the share of ten cases that passed all three times).</li>
 <li>Pull twenty traces from LangSmith, failures first. Read each from the top, write one sentence naming the first wrong step, group, count, make one fix in the biggest category, re-run, and record what the two numbers did.</li>
-<li>Write a binary rubric for one check that needs a person. Two of you label ten answers independently, then run the judge script on the same ten and report the agreement rate.</li>
+<li>Write a binary rubric for one check that needs a person. Two of you label ten answers independently, then run the judge script on the same ten, with a judge from <a href="market.html#w4">another model family</a>, and report the agreement rate.</li>
 </ol>
 </div>
 <div>

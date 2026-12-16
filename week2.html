@@ -8,7 +8,7 @@
 <script src="assets/anchor.js" defer></script>
 </head>
 <body>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="origins.html">Origins</a></div></nav>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
 <h1>Week 2: Tool Design, MCP, and Approval Gates</h1>
 <p class="meta">Module I, What are we building? · The question this week: how do we give an agent hands, how much autonomy do we grant, and how do others call it?</p>
@@ -105,7 +105,7 @@
 <li>Port the harness to LangGraph: the loop becomes a graph and the gate an interrupt on the node that calls the write tool.</li>
 <li>Expose the graph as an endpoint another program can POST to. Call it from a second program and save the request and response, including the paused run.</li>
 <li>Add one MCP server as a tool source, after the checklist from video 2.2: who maintains it, which tools you need (expose only those), read or write, how many tokens its schemas add, where it runs.</li>
-<li>Read one run end to end and mark the invented arguments and the pause.</li>
+<li>Read one run end to end and mark the invented arguments and the pause. Then run the same task on two other <a href="market.html#w2">models</a> through OpenRouter (the starter loop takes <code>--openrouter</code>), and count the invented arguments on each.</li>
 </ol>
 </div>
 <div>
@@ -117,6 +117,7 @@
 <li>Call the agent from the small bridge application from <a href="https://xinyufu.org/cis4394-agentic-ai/week2/">CIS 4394, week 2</a>, so another program makes the request. Save the call and the reply.</li>
 <li>Add one MCP server. Answer the same checklist first, expose only the tools you need, and read in the trace how many tokens its schemas added.</li>
 <li>Read one run end to end and mark the invented arguments and the pause.</li>
+<li>Fleet picks the model inside each tier, so run the same task on a second tier and compare the invented arguments, as on the <a href="market.html#w2">model market</a> page.</li>
 </ol>
 </div>
 </div>
@@ -127,6 +128,7 @@
 <li>One trace of a gate pausing an action, with what the person saw and decided.</li>
 <li>The endpoint or bridge call and its response.</li>
 <li>Two sentences: what the MCP server added, and what it could touch.</li>
+<li>On the code path, the invented arguments per model for the same task, with each model's price.</li>
 </ul>
 
 <h2 id="studio">Studio: the proposal</h2>

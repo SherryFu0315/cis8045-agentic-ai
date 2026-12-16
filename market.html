@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The model market · CIS 8045</title>
+<meta name="description" content="A running case for weeks 1 to 6, built on OpenRouter's public data: which models agents use, what they cost, and how to read that data.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/anchor.js" defer></script>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a class="here" href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
+<main class="wrap">
+<h1>The model market</h1>
+<p class="meta">A running case for weeks 1 to 6, built on OpenRouter's public data: which models agents use, what they cost, and how to read that data. Figures were read on December 16, 2026, and they change every week.</p>
+
+<p>Every agent in this course calls a model, and the model is something you buy. It has a price per token, a context window, a list of features such as tool calling, and a company behind it that can change any of them. Most teams choose a model once, in week 1, and never look again. This page asks one question about the market each week, and each question uses that week's topic.</p>
+
+<h2 id="what">What OpenRouter is</h2>
+<p>OpenRouter sits between applications and the companies that serve models. An application sends every request to one address, in the OpenAI format, with one key, and names the model it wants. OpenRouter passes the request to a provider that serves that model, tries another provider if the first one fails, and bills per token. Stripe agreed to buy OpenRouter in August 2026.</p>
+<p>Because so much traffic passes through it, OpenRouter can publish what no single model maker can: which models receive the most tokens, which applications send them, and what each model costs. We use three public sources.</p>
+<ul>
+<li>The <a href="https://openrouter.ai/rankings">rankings</a>: tokens by model and by model maker, week by week, and the applications that send the most. OpenRouter publishes the rankings data under a CC BY 4.0 license, so it can be reused with credit.</li>
+<li>The <a href="https://openrouter.ai/models">models list</a>: each model's price for input and output tokens, its context window and the features it supports. The same list is public as JSON at <code>openrouter.ai/api/v1/models</code>, with no key needed. For any one model, <code>/api/v1/models/&lt;id&gt;/endpoints</code> lists every provider that serves it, with its price and recent uptime.</li>
+<li>The yearly State of AI reports. The <a href="https://arxiv.org/abs/2601.10088">2025 report</a>, written with a16z, studies 100 trillion tokens. The <a href="https://openrouter.ai/state-of-ai/2026">2026 report</a> covers 3.13 quadrillion tokens from December 2025 through November 2026.</li>
+</ul>
+
+<h2 id="glance">The list on one day</h2>
+<p>We read the models list on December 16, 2026. The figures count each model once. Free and batch copies of a model, aliases and OpenRouter's own routers are left out.</p>
+<table class="plain">
+<thead><tr><th>Measure</th><th>December 16, 2026</th></tr></thead>
+<tbody>
+<tr><td>Models</td><td>330, from 54 makers</td></tr>
+<tr><td>Added in 2026</td><td>219 of the 330</td></tr>
+<tr><td>Accept tools</td><td>279 (85 percent)</td></tr>
+<tr><td>Open-weight</td><td>150 (45 percent), more than half of them from Chinese labs such as Qwen, DeepSeek, Z.ai and Moonshot AI</td></tr>
+<tr><td>Offered free</td><td>14, all of which accept tools</td></tr>
+<tr><td>Input price</td><td>2 cents to 30 dollars per million tokens, median 50 cents</td></tr>
+<tr><td>Output price</td><td>3 cents to 180 dollars per million tokens, median 1.60 dollars</td></tr>
+<tr><td>Open-weight median</td><td>20 cents in, 68 cents out</td></tr>
+<tr><td>Closed median</td><td>1.34 dollars in, 6 dollars out</td></tr>
+<tr><td>Context window</td><td>4,096 to 2 million tokens, median 400,000</td></tr>
+<tr><td>Cached input</td><td>Priced for 232 of the 320 paid models, at a median of 12 percent of the normal input price</td></tr>
+</tbody>
+</table>
+<figure>
+<svg viewBox="0 0 1680 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pricechart-t pricechart-d" style="max-width:100%;height:auto;font-family:inherit">
+<title id="pricechart-t">Output price per million tokens, open-weight and closed models</title>
+<desc id="pricechart-d">Open-weight: 148 models, median 0.68 dollars. Closed: 172 models, median 6.00 dollars</desc>
+<line x1="380.0" y1="60" x2="380.0" y2="418" stroke="#e6e8eb" stroke-width="2"/>
+<text x="380.0" y="464" font-size="34" fill="#5a6069" text-anchor="middle">$0.01</text>
+<line x1="659.2" y1="60" x2="659.2" y2="418" stroke="#e6e8eb" stroke-width="2"/>
+<text x="659.2" y="464" font-size="34" fill="#5a6069" text-anchor="middle">$0.10</text>
+<line x1="938.4" y1="60" x2="938.4" y2="418" stroke="#e6e8eb" stroke-width="2"/>
+<text x="938.4" y="464" font-size="34" fill="#5a6069" text-anchor="middle">$1</text>
+<line x1="1217.6" y1="60" x2="1217.6" y2="418" stroke="#e6e8eb" stroke-width="2"/>
+<text x="1217.6" y="464" font-size="34" fill="#5a6069" text-anchor="middle">$10</text>
+<line x1="1496.8" y1="60" x2="1496.8" y2="418" stroke="#e6e8eb" stroke-width="2"/>
+<text x="1496.8" y="464" font-size="34" fill="#5a6069" text-anchor="middle">$100</text>
+<line x1="380" y1="418" x2="1630" y2="418" stroke="#9aa0a6" stroke-width="2"/>
+<text x="1005" y="514" font-size="34" fill="#5a6069" text-anchor="middle">Price of a million output tokens, in dollars (log scale)</text>
+<text x="0" y="132" font-size="38" fill="#16181d" font-weight="600">Open-weight</text>
+<text x="0" y="180" font-size="34" fill="#5a6069">148 models</text>
+<g fill="#0039a6" fill-opacity="0.55" stroke="#ffffff" stroke-width="2">
+<circle cx="513.2" cy="158.7" r="9"><title>Mistral: Mistral Nemo: $0.03</title></circle>
+<circle cx="575.2" cy="86.2" r="9"><title>Sao10K: Llama 3 8B Lunaris: $0.05</title></circle>
+<circle cx="603.2" cy="94.6" r="9"><title>inclusionAI: Ling 3.0 Flash: $0.06</title></circle>
+<circle cx="632.1" cy="164.5" r="9"><title>Mistral: Mistral Small 3: $0.08</title></circle>
+<circle cx="632.1" cy="190.7" r="9"><title>Meta: Llama 3.1 8B Instruct: $0.08</title></circle>
+<circle cx="659.2" cy="125.3" r="9"><title>Reka Edge: $0.10</title></circle>
+<circle cx="659.2" cy="84.2" r="9"><title>Mistral: Ministral 3 3B 2512: $0.10</title></circle>
+<circle cx="659.2" cy="100.5" r="9"><title>Google: Gemma 3 4B: $0.10</title></circle>
+<circle cx="668.5" cy="91.8" r="9"><title>Qwen: Qwen3.5-9B: $0.11</title></circle>
+<circle cx="670.8" cy="145.0" r="9"><title>MythoMax 13B: $0.11</title></circle>
+<circle cx="691.0" cy="88.2" r="9"><title>PrismML: Ternary Bonsai 2 9B: $0.13</title></circle>
+<circle cx="691.0" cy="175.8" r="9"><title>OpenAI: gpt-oss-20b: $0.13</title></circle>
+<circle cx="700.0" cy="93.6" r="9"><title>Microsoft: Phi 4: $0.14</title></circle>
+<circle cx="703.4" cy="156.9" r="9"><title>Qwen: Qwen4 35B A3B: $0.14</title></circle>
+<circle cx="708.4" cy="139.5" r="9"><title>Inference.net: Schematron V2 Turbo: $0.15</title></circle>
+<circle cx="708.4" cy="173.6" r="9"><title>IBM: Granite 4.2 8B: $0.15</title></circle>
+<circle cx="708.4" cy="155.9" r="9"><title>NVIDIA: Nemotron 3.5 Lightning: $0.15</title></circle>
+<circle cx="708.4" cy="94.4" r="9"><title>Mistral: Ministral 3 8B 2512: $0.15</title></circle>
+<circle cx="708.4" cy="97.1" r="9"><title>Google: Gemma 3 12B: $0.15</title></circle>
+<circle cx="708.4" cy="183.8" r="9"><title>Cohere: Command R7B (12-2024): $0.15</title></circle>
+<circle cx="716.2" cy="102.4" r="9"><title>Google: Gemma 3 27B: $0.16</title></circle>
+<circle cx="728.4" cy="133.5" r="9"><title>Tencent: Hy-MT2-1.8B: $0.18</title></circle>
+<circle cx="730.5" cy="110.3" r="9"><title>DeepSeek: DeepSeek V4 Flash 0731: $0.18</title></circle>
+<circle cx="730.5" cy="132.6" r="9"><title>DeepSeek: DeepSeek V4 Flash 0423: $0.18</title></circle>
+<circle cx="730.5" cy="84.1" r="9"><title>Meta: Llama Guard 4 12B: $0.18</title></circle>
+<circle cx="743.2" cy="188.8" r="9"><title>LiquidAI: LFM3-1.7B: $0.20</title></circle>
+<circle cx="743.2" cy="142.6" r="9"><title>Mistral: Ministral 3 14B 2512: $0.20</title></circle>
+<circle cx="743.2" cy="82.7" r="9"><title>ByteDance: UI-TARS 7B : $0.20</title></circle>
+<circle cx="743.2" cy="98.0" r="9"><title>Mistral: Mistral Small 3.2 24B: $0.20</title></circle>
+<circle cx="743.2" cy="123.1" r="9"><title>Reka Flash 3: $0.20</title></circle>
+<circle cx="757.5" cy="139.7" r="9"><title>inclusionAI: Ling 3.1 Flash: $0.22</title></circle>
+<circle cx="760.2" cy="95.6" r="9"><title>Inference.net: Schematron V2 Small: $0.23</title></circle>
+<circle cx="765.4" cy="172.7" r="9"><title>Z.ai: GLM 5.3 Flash: $0.24</title></circle>
+<circle cx="765.4" cy="97.5" r="9"><title>NVIDIA: Nemotron 3 Nano 30B A3B: $0.24</title></circle>
+<circle cx="765.4" cy="114.2" r="9"><title>Qwen: Qwen3 14B: $0.24</title></circle>
+<circle cx="770.3" cy="160.8" r="9"><title>DeepSeek: DeepSeek V4.1 Flash 1017: $0.25</title></circle>
+<circle cx="779.6" cy="156.0" r="9"><title>Google: Gemma 4 26B A4B : $0.27</title></circle>
+<circle cx="784.0" cy="158.1" r="9"><title>Xiaomi: MiMo-V2.6-Flash: $0.28</title></circle>
+<circle cx="784.0" cy="130.5" r="9"><title>Qwen: Qwen3 32B: $0.28</title></circle>
+<circle cx="784.5" cy="163.0" r="9"><title>Tencent: Hy4 flash: $0.28</title></circle>
+<circle cx="790.4" cy="108.1" r="9"><title>Tencent: Hy-MT2-30B-A3B: $0.29</title></circle>
+<circle cx="790.4" cy="151.1" r="9"><title>Tencent: Hy-MT2-7B: $0.29</title></circle>
+<circle cx="792.4" cy="87.6" r="9"><title>Thinking Machines: Inkling 2 Mini: $0.30</title></circle>
+<circle cx="792.4" cy="92.1" r="9"><title>Mistral: Voxtral Small 24B 2507: $0.30</title></circle>
+<circle cx="792.4" cy="157.9" r="9"><title>Qwen: Qwen3 30B A3B Instruct 2507: $0.30</title></circle>
+<circle cx="792.4" cy="92.6" r="9"><title>Meta: Llama 4 Scout: $0.30</title></circle>
+<circle cx="804.0" cy="110.7" r="9"><title>Meta: Llama 3.2 3B Instruct: $0.33</title></circle>
+<circle cx="814.5" cy="189.1" r="9"><title>inclusionAI: LingSante 3.1 Air VL: $0.36</title></circle>
+<circle cx="814.5" cy="157.0" r="9"><title>OpenAI: gpt-oss-safeguard-20b: $0.36</title></circle>
+<circle cx="814.5" cy="84.4" r="9"><title>OpenAI: gpt-oss-120b: $0.36</title></circle>
+<circle cx="827.3" cy="92.1" r="9"><title>Google: Gemma 4 31B: $0.40</title></circle>
+<circle cx="827.3" cy="95.2" r="9"><title>NVIDIA: Nemotron 3 Super: $0.40</title></circle>
+<circle cx="827.3" cy="194.3" r="9"><title>Z.ai: GLM 4.7 Flash: $0.40</title></circle>
+<circle cx="827.3" cy="96.7" r="9"><title>TheDrummer: UnslopNemo 12B: $0.40</title></circle>
+<circle cx="827.3" cy="91.4" r="9"><title>Qwen2.5 72B Instruct: $0.40</title></circle>
+<circle cx="830.3" cy="125.1" r="9"><title>DeepSeek: DeepSeek V3.2 Exp: $0.41</title></circle>
+<circle cx="833.2" cy="161.7" r="9"><title>DeepSeek: DeepSeek V3.2: $0.42</title></circle>
+<circle cx="846.8" cy="158.0" r="9"><title>NVIDIA: Nemotron 3.5 Super VL: $0.47</title></circle>
+<circle cx="849.4" cy="166.3" r="9"><title>DeepSeek: DeepSeek V4.1 Flash: $0.48</title></circle>
+<circle cx="854.3" cy="182.3" r="9"><title>Qwen: Qwen3.8 Flash Next: $0.50</title></circle>
+<circle cx="854.3" cy="160.0" r="9"><title>Thinking Machines: Inkling 2 Small: $0.50</title></circle>
+<circle cx="854.3" cy="188.3" r="9"><title>PrismML: Ternary Bonsai 2 27B: $0.50</title></circle>
+<circle cx="854.3" cy="82.6" r="9"><title>TheDrummer: Cydonia 24B V4.1: $0.50</title></circle>
+<circle cx="854.3" cy="145.7" r="9"><title>Qwen: Qwen3 30B A3B: $0.50</title></circle>
+<circle cx="865.9" cy="117.2" r="9"><title>Qwen: Qwen3 235B A22B Instruct 2507: $0.55</title></circle>
+<circle cx="867.0" cy="96.9" r="9"><title>Mistral: Mistral Small 3.1 24B: $0.55</title></circle>
+<circle cx="876.5" cy="108.3" r="9"><title>Ricursive: Ripple 65B Preview: $0.60</title></circle>
+<circle cx="876.5" cy="151.5" r="9"><title>MiniMax: MiniMax M3.1 Flash: $0.60</title></circle>
+<circle cx="876.5" cy="113.9" r="9"><title>Mistral: Mistral Small 4: $0.60</title></circle>
+<circle cx="876.5" cy="186.1" r="9"><title>Qwen: Qwen3 VL 30B A3B Instruct: $0.60</title></circle>
+<circle cx="876.5" cy="193.4" r="9"><title>Qwen: Qwen3 Coder 30B A3B Instruct: $0.60</title></circle>
+<circle cx="876.5" cy="152.8" r="9"><title>Cohere: Command R (08-2024): $0.60</title></circle>
+<circle cx="885.6" cy="192.1" r="9"><title>DeepSeek: DeepSeek V4 Flash Vision Exp: $0.65</title></circle>
+<circle cx="886.2" cy="94.7" r="9"><title>Google: Gemma 2 27B: $0.65</title></circle>
+<circle cx="895.1" cy="190.9" r="9"><title>LiquidAI: LFM2.5-24B-A2B: $0.70</title></circle>
+<circle cx="898.6" cy="99.7" r="9"><title>Meta: Llama 3.1 70B Instruct: $0.72</title></circle>
+<circle cx="903.5" cy="163.2" r="9"><title>Qwen: Qwen3 VL 8B Instruct: $0.75</title></circle>
+<circle cx="909.8" cy="156.9" r="9"><title>Meta: Llama 3.3 70B Instruct: $0.79</title></circle>
+<circle cx="911.3" cy="118.0" r="9"><title>Qwen: Qwen3 Coder Next: $0.80</title></circle>
+<circle cx="911.3" cy="123.7" r="9"><title>TheDrummer: Skyfall 36B V2: $0.80</title></circle>
+<circle cx="921.5" cy="176.6" r="9"><title>Xiaomi: MiMo-V2.6-Pro: $0.87</title></circle>
+<circle cx="922.9" cy="89.2" r="9"><title>Qwen: Qwen3 VL 235B A22B Instruct: $0.88</title></circle>
+<circle cx="925.6" cy="197.6" r="9"><title>inclusionAI: Ling 3.2 Flash: $0.90</title></circle>
+<circle cx="925.6" cy="121.4" r="9"><title>Meta: Muse Glimmer 30B: $0.90</title></circle>
+<circle cx="925.6" cy="181.9" r="9"><title>Qwen: Qwen3.6 35B A3B: $0.90</title></circle>
+<circle cx="925.6" cy="179.0" r="9"><title>Z.ai: GLM 4.6V: $0.90</title></circle>
+<circle cx="925.6" cy="168.6" r="9"><title>Venice: Uncensored: $0.90</title></circle>
+<circle cx="932.2" cy="190.4" r="9"><title>DeepSeek: DeepSeek V3.1: $0.95</title></circle>
+<circle cx="938.4" cy="163.1" r="9"><title>inclusionAI: Ling 3.2 Air: $1.00</title></circle>
+<circle cx="938.4" cy="146.6" r="9"><title>Xiaomi: MiMo-V2.6-Flash-MOPD: $1.00</title></circle>
+<circle cx="938.4" cy="191.9" r="9"><title>Reflection: Beam 1.0 501B A23B: $1.00</title></circle>
+<circle cx="938.4" cy="142.8" r="9"><title>Qwen: Qwen3.5-35B-A3B: $1.00</title></circle>
+<circle cx="938.4" cy="159.4" r="9"><title>DeepSeek: DeepSeek V3.1 Terminus: $1.00</title></circle>
+<circle cx="938.4" cy="168.3" r="9"><title>Qwen: Qwen3 Coder 480B A35B: $1.00</title></circle>
+<circle cx="938.4" cy="96.4" r="9"><title>Meta: Llama 4 Maverick: $1.00</title></circle>
+<circle cx="938.4" cy="186.6" r="9"><title>DeepSeek: DeepSeek V3 0324: $1.00</title></circle>
+<circle cx="938.4" cy="107.0" r="9"><title>Qwen: Qwen2.5 VL 72B Instruct: $1.00</title></circle>
+<circle cx="938.4" cy="136.2" r="9"><title>Qwen2.5 Coder 32B Instruct: $1.00</title></circle>
+<circle cx="941.8" cy="93.2" r="9"><title>DeepSeek: DeepSeek V3: $1.03</title></circle>
+<circle cx="950.0" cy="142.5" r="9"><title>Qwen: Qwen3 Next 80B A3B Instruct: $1.10</title></circle>
+<circle cx="950.0" cy="138.1" r="9"><title>Z.ai: GLM 4.5 Air: $1.10</title></circle>
+<circle cx="953.2" cy="161.2" r="9"><title>Baidu: ERNIE-5.5-Flash-Preview: $1.13</title></circle>
+<circle cx="955.3" cy="154.4" r="9"><title>StepFun: Step 3.7 Flash: $1.15</title></circle>
+<circle cx="960.5" cy="127.3" r="9"><title>DeepSeek: DeepSeek V4.1 Flash 1214: $1.20</title></circle>
+<circle cx="960.5" cy="145.1" r="9"><title>Motif Technologies: Motif 3: $1.20</title></circle>
+<circle cx="960.5" cy="138.3" r="9"><title>Thinking Machines: Inkling Small: $1.20</title></circle>
+<circle cx="960.5" cy="101.9" r="9"><title>MiniMax: MiniMax M3: $1.20</title></circle>
+<circle cx="960.5" cy="104.8" r="9"><title>MiniMax: MiniMax M2.5: $1.20</title></circle>
+<circle cx="965.5" cy="84.4" r="9"><title>Tencent: Hy4: $1.25</title></circle>
+<circle cx="979.2" cy="143.2" r="9"><title>Z.ai: GLM 5.3: $1.40</title></circle>
+<circle cx="987.6" cy="85.5" r="9"><title>Cohere: Command A+: $1.50</title></circle>
+<circle cx="987.6" cy="83.0" r="9"><title>Qwen: Qwen3.8 27B: $1.50</title></circle>
+<circle cx="987.6" cy="123.0" r="9"><title>Mistral: Mistral Large 3 2512: $1.50</title></circle>
+<circle cx="987.8" cy="114.8" r="9"><title>DeepSeek: DeepSeek V4 Pro 0423: $1.50</title></circle>
+<circle cx="995.4" cy="191.1" r="9"><title>AionLabs: Aion-RP 1.0 (8B): $1.60</title></circle>
+<circle cx="1006.3" cy="94.5" r="9"><title>Z.ai: GLM 4.7: $1.75</title></circle>
+<circle cx="1009.7" cy="106.4" r="9"><title>MiniMax: MiniMax M2.7: $1.80</title></circle>
+<circle cx="1009.7" cy="171.1" r="9"><title>Z.ai: GLM 4.5V: $1.80</title></circle>
+<circle cx="1014.6" cy="174.4" r="9"><title>RadixArk: DaisyRose 27B: $1.88</title></circle>
+<circle cx="1022.4" cy="102.7" r="9"><title>Z.ai: GLM 4.6: $2.00</title></circle>
+<circle cx="1027.2" cy="88.5" r="9"><title>Qwen: Qwen3.5-122B-A10B: $2.08</title></circle>
+<circle cx="1028.4" cy="114.6" r="9"><title>Mistral: Mistral Large 4: $2.10</title></circle>
+<circle cx="1031.2" cy="84.0" r="9"><title>DeepSeek: R1 0528: $2.15</title></circle>
+<circle cx="1034.0" cy="145.9" r="9"><title>NVIDIA: Nemotron 3 Ultra: $2.20</title></circle>
+<circle cx="1034.0" cy="102.2" r="9"><title>Z.ai: GLM 4.5: $2.20</title></circle>
+<circle cx="1045.6" cy="147.9" r="9"><title>Z.ai: GLM 5.2: $2.42</title></circle>
+<circle cx="1049.5" cy="148.8" r="9"><title>MoonshotAI: Kimi K2.5: $2.50</title></circle>
+<circle cx="1054.3" cy="104.0" r="9"><title>Qwen: Qwen3.5-27B: $2.60</title></circle>
+<circle cx="1055.4" cy="92.6" r="9"><title>TNG: DeepSeek R1T2 Chimera: $2.62</title></circle>
+<circle cx="1058.8" cy="118.3" r="9"><title>StepFun: Step 5: $2.70</title></circle>
+<circle cx="1069.7" cy="145.6" r="9"><title>Z.ai: GLM 5.1: $2.95</title></circle>
+<circle cx="1071.6" cy="159.6" r="9"><title>Amazon Ergo: $3.00</title></circle>
+<circle cx="1071.6" cy="173.2" r="9"><title>Nous: Hermes 4 405B: $3.00</title></circle>
+<circle cx="1079.4" cy="192.6" r="9"><title>Qwen: Qwen3.6 27B: $3.20</title></circle>
+<circle cx="1079.4" cy="180.4" r="9"><title>Z.ai: GLM 5: $3.20</title></circle>
+<circle cx="1087.1" cy="112.6" r="9"><title>MoonshotAI: Kimi K2.6: $3.41</title></circle>
+<circle cx="1090.3" cy="169.6" r="9"><title>MoonshotAI: Kimi K2.7 Code: $3.50</title></circle>
+<circle cx="1093.7" cy="141.2" r="9"><title>Qwen: Qwen3.5 397B A17B: $3.60</title></circle>
+<circle cx="1105.3" cy="169.6" r="9"><title>DeepSeek: DeepSeek V4 Pro 0813: $3.96</title></circle>
+<circle cx="1113.8" cy="154.7" r="9"><title>Meta: Muse Spark Open: $4.25</title></circle>
+<circle cx="1118.0" cy="137.5" r="9"><title>Z.ai: GLM 5.4: $4.40</title></circle>
+<circle cx="1133.5" cy="109.0" r="9"><title>Thinking Machines: Inkling: $5.00</title></circle>
+<circle cx="1155.7" cy="190.3" r="9"><title>Qwen: Qwen3.8 2.4T A95B: $6.00</title></circle>
+<circle cx="1182.7" cy="188.0" r="9"><title>Mistral: Mistral Medium 3.5: $7.50</title></circle>
+<circle cx="1192.0" cy="98.1" r="9"><title>MoonshotAI: Kimi K3.1 Pro: $8.10</title></circle>
+<circle cx="1217.6" cy="157.0" r="9"><title>Cohere: Command A: $10.00</title></circle>
+<circle cx="1217.6" cy="145.1" r="9"><title>Cohere: Command R+ (08-2024): $10.00</title></circle>
+<circle cx="1273.8" cy="94.2" r="9"><title>MoonshotAI: Kimi K3: $15.90</title></circle>
+</g>
+<line x1="890.7" y1="70" x2="890.7" y2="210" stroke="#16181d" stroke-width="4"/>
+<text x="902.7" y="62" font-size="34" fill="#16181d">median $0.68</text>
+<text x="0" y="310" font-size="38" fill="#16181d" font-weight="600">Closed</text>
+<text x="0" y="358" font-size="34" fill="#5a6069">172 models</text>
+<g fill="#0039a6" fill-opacity="0.55" stroke="#ffffff" stroke-width="2">
+<circle cx="681.3" cy="335.7" r="9"><title>Upstage: Solar Mini 4.5: $0.12</title></circle>
+<circle cx="691.0" cy="355.4" r="9"><title>Qwen: Qwen3.7 Flash: $0.13</title></circle>
+<circle cx="700.0" cy="313.7" r="9"><title>Amazon: Nova Micro 1.0: $0.14</title></circle>
+<circle cx="743.2" cy="340.8" r="9"><title>Meta: Muse Spark 1.3 Contributor: $0.20</title></circle>
+<circle cx="743.2" cy="370.9" r="9"><title>Meta: Muse Spark 1.2 Contributor: $0.20</title></circle>
+<circle cx="765.4" cy="369.3" r="9"><title>Amazon: Nova Lite 1.0: $0.24</title></circle>
+<circle cx="775.1" cy="351.8" r="9"><title>Qwen: Qwen3.5-Flash: $0.26</title></circle>
+<circle cx="814.5" cy="308.6" r="9"><title>Upstage: Solar Pro 4 Contributor: $0.36</title></circle>
+<circle cx="827.3" cy="274.6" r="9"><title>ByteDance Seed: Seed-2.0-Mini: $0.40</title></circle>
+<circle cx="827.3" cy="329.4" r="9"><title>OpenAI: GPT-5 Nano: $0.40</title></circle>
+<circle cx="827.3" cy="288.5" r="9"><title>Google: Gemini 2.5 Flash Lite: $0.40</title></circle>
+<circle cx="827.3" cy="281.5" r="9"><title>OpenAI: GPT-4.1 Nano: $0.40</title></circle>
+<circle cx="846.8" cy="319.8" r="9"><title>Qwen: Qwen3.8 Omni Flash: $0.47</title></circle>
+<circle cx="846.8" cy="268.2" r="9"><title>Qwen: Qwen3.8 Flash: $0.47</title></circle>
+<circle cx="854.3" cy="318.7" r="9"><title>Meta: Muse Ember: $0.50</title></circle>
+<circle cx="854.3" cy="312.1" r="9"><title>Particle AI: Particle-1: $0.50</title></circle>
+<circle cx="854.3" cy="360.3" r="9"><title>Anthropic: Claude Haiku 5.5: $0.50</title></circle>
+<circle cx="854.3" cy="262.3" r="9"><title>OpenAI: GPT-6 Luna Pro: $0.50</title></circle>
+<circle cx="854.3" cy="313.5" r="9"><title>OpenAI: GPT-6 Luna: $0.50</title></circle>
+<circle cx="876.5" cy="360.7" r="9"><title>Upstage: Solar Pro 4: $0.60</title></circle>
+<circle cx="876.5" cy="346.0" r="9"><title>OpenAI: GPT-4o-mini: $0.60</title></circle>
+<circle cx="876.5" cy="284.0" r="9"><title>OpenAI: GPT-4o-mini (2024-07-18): $0.60</title></circle>
+<circle cx="908.3" cy="349.4" r="9"><title>Qwen: Qwen-Plus: $0.78</title></circle>
+<circle cx="911.3" cy="307.3" r="9"><title>KT: Mi:dm K 3.0 Pro: $0.80</title></circle>
+<circle cx="925.6" cy="332.7" r="9"><title>Mistral: Codestral 2508: $0.90</title></circle>
+<circle cx="935.3" cy="297.3" r="9"><title>Qwen: Qwen3 Coder Flash: $0.97</title></circle>
+<circle cx="938.4" cy="371.1" r="9"><title>Perplexity: Sonar: $1.00</title></circle>
+<circle cx="952.7" cy="283.0" r="9"><title>Qwen: Qwen3.6 Flash: $1.12</title></circle>
+<circle cx="960.5" cy="333.2" r="9"><title>OpenAI: GPT-5.6 Luna Pro: $1.20</title></circle>
+<circle cx="960.5" cy="360.6" r="9"><title>OpenAI: GPT-5.6 Luna: $1.20</title></circle>
+<circle cx="960.5" cy="307.1" r="9"><title>Morph: Morph V3 Fast: $1.20</title></circle>
+<circle cx="965.5" cy="306.4" r="9"><title>Z.ai: GLM 5.3 FlashX Legal: $1.25</title></circle>
+<circle cx="965.5" cy="281.1" r="9"><title>Z.ai: GLM 5.3 FlashX: $1.25</title></circle>
+<circle cx="965.5" cy="284.1" r="9"><title>OpenAI: GPT-5.4 Nano: $1.25</title></circle>
+<circle cx="965.5" cy="357.8" r="9"><title>Relace: Relace Apply 3: $1.25</title></circle>
+<circle cx="968.3" cy="335.5" r="9"><title>Qwen: Qwen3.7 Plus: $1.28</title></circle>
+<circle cx="979.2" cy="301.5" r="9"><title>AionLabs: Aion 3.5 Mini: $1.40</title></circle>
+<circle cx="979.2" cy="279.5" r="9"><title>AionLabs: Aion-3.0-Mini: $1.40</title></circle>
+<circle cx="987.6" cy="282.8" r="9"><title>Perceptron: Perceptron Mk1.5: $1.50</title></circle>
+<circle cx="987.6" cy="366.1" r="9"><title>Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image): $1.50</title></circle>
+<circle cx="987.6" cy="337.3" r="9"><title>Perceptron: Perceptron Mk1: $1.50</title></circle>
+<circle cx="987.6" cy="299.2" r="9"><title>Google: Gemini 3.1 Flash Lite: $1.50</title></circle>
+<circle cx="987.6" cy="274.8" r="9"><title>Google: Gemini 3.1 Flash Lite Preview: $1.50</title></circle>
+<circle cx="992.3" cy="298.8" r="9"><title>Qwen: Qwen3.5 Plus 2026-02-15: $1.56</title></circle>
+<circle cx="995.4" cy="300.8" r="9"><title>AionLabs: Aion-2.0: $1.60</title></circle>
+<circle cx="995.4" cy="266.4" r="9"><title>OpenAI: GPT-4.1 Mini: $1.60</title></circle>
+<circle cx="1009.7" cy="289.1" r="9"><title>Qwen: Qwen3.5 Plus 2026-04-20: $1.80</title></circle>
+<circle cx="1016.2" cy="327.9" r="9"><title>Morph: Morph V3 Large: $1.90</title></circle>
+<circle cx="1019.4" cy="307.5" r="9"><title>Qwen: Qwen3.6 Plus: $1.95</title></circle>
+<circle cx="1022.4" cy="273.4" r="9"><title>ByteDance Seed: Seed-2.0-Lite: $2.00</title></circle>
+<circle cx="1022.4" cy="325.3" r="9"><title>OpenAI: GPT-5.1-Codex-Mini: $2.00</title></circle>
+<circle cx="1022.4" cy="372.9" r="9"><title>OpenAI: GPT-5 Mini: $2.00</title></circle>
+<circle cx="1044.5" cy="374.5" r="9"><title>OpenAI: GPT Audio Mini: $2.40</title></circle>
+<circle cx="1049.5" cy="304.8" r="9"><title>ByteDance Seed: Seed 2.1 Turbo: $2.50</title></circle>
+<circle cx="1049.5" cy="304.9" r="9"><title>Google: Gemini 3.5 Flash Lite: $2.50</title></circle>
+<circle cx="1049.5" cy="370.9" r="9"><title>SpaceXSI: Grok 4.3: $2.50</title></circle>
+<circle cx="1049.5" cy="291.2" r="9"><title>SpaceXSI: Grok 4.20 Multi-Agent: $2.50</title></circle>
+<circle cx="1049.5" cy="289.7" r="9"><title>SpaceXSI: Grok 4.20: $2.50</title></circle>
+<circle cx="1049.5" cy="362.2" r="9"><title>Google: Nano Banana (Gemini 2.5 Flash Image): $2.50</title></circle>
+<circle cx="1061.1" cy="267.4" r="9"><title>Amazon: Nova 2 Lite: $2.75</title></circle>
+<circle cx="1071.6" cy="337.7" r="9"><title>Elorian: Glimpse: $3.00</title></circle>
+<circle cx="1071.6" cy="263.1" r="9"><title>Google: Nano Banana 2 (Gemini 3.1 Flash Image): $3.00</title></circle>
+<circle cx="1071.6" cy="265.1" r="9"><title>Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview): $3.00</title></circle>
+<circle cx="1071.6" cy="265.3" r="9"><title>Google: Gemini 3 Flash Preview: $3.00</title></circle>
+<circle cx="1071.6" cy="283.9" r="9"><title>Relace: Relace Search: $3.00</title></circle>
+<circle cx="1075.6" cy="341.5" r="9"><title>MiniMax: MiniMax M4: $3.10</title></circle>
+<circle cx="1079.4" cy="310.4" r="9"><title>Amazon: Nova Pro 1.0: $3.20</title></circle>
+<circle cx="1098.7" cy="341.1" r="9"><title>Google: Gemini 3.7 Flash: $3.75</title></circle>
+<circle cx="1098.7" cy="330.4" r="9"><title>Google: Gemini 3.6 Flash: $3.75</title></circle>
+<circle cx="1104.7" cy="314.2" r="9"><title>Baidu: ERNIE-Light-DT-1.0: $3.94</title></circle>
+<circle cx="1106.5" cy="366.8" r="9"><title>Z.ai: GLM 5V Turbo: $4.00</title></circle>
+<circle cx="1106.5" cy="269.8" r="9"><title>Z.ai: GLM 5 Turbo: $4.00</title></circle>
+<circle cx="1110.2" cy="296.1" r="9"><title>Google: Gemini 3.8 Flash: $4.12</title></circle>
+<circle cx="1113.8" cy="319.3" r="9"><title>Meta: Muse Spark 1.3: $4.25</title></circle>
+<circle cx="1113.8" cy="285.9" r="9"><title>Meta: Muse Spark 1.2: $4.25</title></circle>
+<circle cx="1113.8" cy="276.8" r="9"><title>Meta: Muse Spark 1.1: $4.25</title></circle>
+<circle cx="1114.6" cy="372.2" r="9"><title>Qwen: Qwen4 Max: $4.27</title></circle>
+<circle cx="1118.7" cy="272.9" r="9"><title>Qwen: Qwen3.7 Max: $4.42</title></circle>
+<circle cx="1120.8" cy="365.0" r="9"><title>OpenAI: GPT-5.4 Mini: $4.50</title></circle>
+<circle cx="1133.5" cy="344.6" r="9"><title>OpenAI: GPT-6.1 Terra Pro: $5.00</title></circle>
+<circle cx="1133.5" cy="307.8" r="9"><title>OpenAI: GPT-6.1 Terra: $5.00</title></circle>
+<circle cx="1133.5" cy="281.8" r="9"><title>Anthropic: Claude Haiku 4.5: $5.00</title></circle>
+<circle cx="1140.2" cy="284.0" r="9"><title>Z.ai: GLM 5.3 Prime: $5.28</title></circle>
+<circle cx="1155.7" cy="285.5" r="9"><title>Mistral: Pixtral Large 2502: $6.00</title></circle>
+<circle cx="1155.7" cy="299.7" r="9"><title>AionLabs: Aion 3.5: $6.00</title></circle>
+<circle cx="1155.7" cy="325.9" r="9"><title>SpaceXSI: Grok 4.7: $6.00</title></circle>
+<circle cx="1155.7" cy="301.9" r="9"><title>Sakana: Fugu Max: $6.00</title></circle>
+<circle cx="1155.7" cy="331.1" r="9"><title>Qwen: Qwen3.8 Max (0902): $6.00</title></circle>
+<circle cx="1155.7" cy="309.3" r="9"><title>SpaceXSI: Grok 4.6: $6.00</title></circle>
+<circle cx="1155.7" cy="295.9" r="9"><title>Sakana: Sakana Namazu: $6.00</title></circle>
+<circle cx="1155.7" cy="364.4" r="9"><title>SpaceXSI: Grok 4.5: $6.00</title></circle>
+<circle cx="1155.7" cy="346.5" r="9"><title>AionLabs: Aion-3.0: $6.00</title></circle>
+<circle cx="1155.7" cy="331.3" r="9"><title>Writer: Palmyra X5: $6.00</title></circle>
+<circle cx="1182.7" cy="298.6" r="9"><title>Google: Nano Banana 3: $7.50</title></circle>
+<circle cx="1182.7" cy="310.1" r="9"><title>Google: Gemini 4 Hydrogen: $7.50</title></circle>
+<circle cx="1182.7" cy="372.7" r="9"><title>Google: Nano Banana 2.1: $7.50</title></circle>
+<circle cx="1190.5" cy="329.0" r="9"><title>OpenAI: GPT-4.1: $8.00</title></circle>
+<circle cx="1190.5" cy="345.4" r="9"><title>Perplexity: Sonar Reasoning Pro: $8.00</title></circle>
+<circle cx="1190.5" cy="357.3" r="9"><title>Perplexity: Sonar Deep Research: $8.00</title></circle>
+<circle cx="1200.7" cy="326.4" r="9"><title>Xiaomi: MiMo-V2.6-Pro-UltraSpeed: $8.70</title></circle>
+<circle cx="1204.8" cy="300.7" r="9"><title>Google: Gemini Omni 1.2 Flash: $9.00</title></circle>
+<circle cx="1204.8" cy="338.6" r="9"><title>Google: Gemini Omni 1.1 Flash: $9.00</title></circle>
+<circle cx="1204.8" cy="330.0" r="9"><title>Google: Gemini 3.5 Flash: $9.00</title></circle>
+<circle cx="1217.6" cy="291.8" r="9"><title>OpenAI: GPT-6.2 Sol Pro: $10.00</title></circle>
+<circle cx="1217.6" cy="278.3" r="9"><title>OpenAI: GPT-6.2 Sol: $10.00</title></circle>
+<circle cx="1217.6" cy="269.3" r="9"><title>OpenAI: GPT-6.1 Sol Pro: $10.00</title></circle>
+<circle cx="1217.6" cy="305.3" r="9"><title>OpenAI: GPT-6.1 Sol: $10.00</title></circle>
+<circle cx="1217.6" cy="366.0" r="9"><title>Anthropic: Claude Sonnet 5.5: $10.00</title></circle>
+<circle cx="1217.6" cy="300.8" r="9"><title>OpenAI: GPT-6 Sol Pro: $10.00</title></circle>
+<circle cx="1217.6" cy="264.0" r="9"><title>OpenAI: GPT-6 Sol: $10.00</title></circle>
+<circle cx="1217.6" cy="286.0" r="9"><title>Anthropic: Claude Sonnet 5: $10.00</title></circle>
+<circle cx="1217.6" cy="284.6" r="9"><title>OpenAI: GPT Audio: $10.00</title></circle>
+<circle cx="1217.6" cy="287.3" r="9"><title>OpenAI: GPT-5.1-Codex-Max: $10.00</title></circle>
+<circle cx="1217.6" cy="332.9" r="9"><title>OpenAI: GPT-5.1: $10.00</title></circle>
+<circle cx="1217.6" cy="269.7" r="9"><title>OpenAI: GPT-5.1-Codex: $10.00</title></circle>
+<circle cx="1217.6" cy="323.5" r="9"><title>OpenAI: GPT-5: $10.00</title></circle>
+<circle cx="1217.6" cy="333.4" r="9"><title>Google: Gemini 2.5 Pro Preview 06-05: $10.00</title></circle>
+<circle cx="1217.6" cy="374.4" r="9"><title>OpenAI: GPT-4o (2024-11-20): $10.00</title></circle>
+<circle cx="1217.6" cy="273.7" r="9"><title>OpenAI: GPT-4o (2024-08-06): $10.00</title></circle>
+<circle cx="1217.6" cy="313.7" r="9"><title>OpenAI: GPT-4o: $10.00</title></circle>
+<circle cx="1239.7" cy="282.3" r="9"><title>Qwen: Qwen3.8 Max Prime: $12.00</title></circle>
+<circle cx="1239.7" cy="366.3" r="9"><title>OpenAI: GPT-5.6 Terra Pro: $12.00</title></circle>
+<circle cx="1239.7" cy="264.6" r="9"><title>OpenAI: GPT-5.6 Terra: $12.00</title></circle>
+<circle cx="1239.7" cy="327.0" r="9"><title>Google: Nano Banana Pro (Gemini 3 Pro Image): $12.00</title></circle>
+<circle cx="1239.7" cy="348.1" r="9"><title>Google: Gemini 3.1 Pro Preview Custom Tools: $12.00</title></circle>
+<circle cx="1239.7" cy="364.0" r="9"><title>Google: Gemini 3.1 Pro Preview: $12.00</title></circle>
+<circle cx="1239.7" cy="366.4" r="9"><title>Google: Nano Banana Pro (Gemini 3 Pro Image Preview): $12.00</title></circle>
+<circle cx="1258.4" cy="322.7" r="9"><title>OpenAI: GPT-5.3-Codex: $14.00</title></circle>
+<circle cx="1258.4" cy="374.3" r="9"><title>OpenAI: GPT-5.2-Codex: $14.00</title></circle>
+<circle cx="1258.4" cy="318.3" r="9"><title>OpenAI: GPT-5.2 Chat: $14.00</title></circle>
+<circle cx="1258.4" cy="348.7" r="9"><title>OpenAI: GPT-5.2: $14.00</title></circle>
+<circle cx="1266.8" cy="342.2" r="9"><title>Google: Gemini 4 Neon: $15.00</title></circle>
+<circle cx="1266.8" cy="343.8" r="9"><title>Fireworks: Ember-1: $15.00</title></circle>
+<circle cx="1266.8" cy="340.1" r="9"><title>OpenAI: GPT-5.4 Image 2: $15.00</title></circle>
+<circle cx="1266.8" cy="368.6" r="9"><title>OpenAI: GPT-5.4: $15.00</title></circle>
+<circle cx="1266.8" cy="373.8" r="9"><title>Anthropic: Claude Sonnet 4.6: $15.00</title></circle>
+<circle cx="1266.8" cy="356.4" r="9"><title>Perplexity: Sonar Pro Search: $15.00</title></circle>
+<circle cx="1266.8" cy="375.5" r="9"><title>Anthropic: Claude Sonnet 4.5: $15.00</title></circle>
+<circle cx="1266.8" cy="356.6" r="9"><title>Perplexity: Sonar Pro: $15.00</title></circle>
+<circle cx="1266.8" cy="299.7" r="9"><title>OpenAI: GPT-4o (2024-05-13): $15.00</title></circle>
+<circle cx="1301.6" cy="272.5" r="9"><title>Google: Gemini 4 Carbon: $20.00</title></circle>
+<circle cx="1301.6" cy="350.4" r="9"><title>Google: Gemini 4 Argon: $20.00</title></circle>
+<circle cx="1301.6" cy="311.8" r="9"><title>Meta: Muse Wonder: $20.00</title></circle>
+<circle cx="1301.6" cy="351.9" r="9"><title>Anthropic: Claude Opus 5.5: $20.00</title></circle>
+<circle cx="1313.2" cy="296.6" r="9"><title>MagicPath: Juice 1: $22.00</title></circle>
+<circle cx="1328.7" cy="261.5" r="9"><title>Anthropic: Claude Opus 5: $25.00</title></circle>
+<circle cx="1328.7" cy="338.1" r="9"><title>Anthropic: Claude Opus 4.8: $25.00</title></circle>
+<circle cx="1328.7" cy="319.7" r="9"><title>Anthropic: Claude Opus 4.7: $25.00</title></circle>
+<circle cx="1328.7" cy="276.3" r="9"><title>Anthropic: Claude Opus 4.6: $25.00</title></circle>
+<circle cx="1328.7" cy="319.9" r="9"><title>Anthropic: Claude Opus 4.5: $25.00</title></circle>
+<circle cx="1350.8" cy="319.1" r="9"><title>Sakana: Fugu Ultra v2: $30.00</title></circle>
+<circle cx="1350.8" cy="333.8" r="9"><title>OpenAI: GPT-5.6 Sol Pro: $30.00</title></circle>
+<circle cx="1350.8" cy="273.8" r="9"><title>OpenAI: GPT-5.6 Sol: $30.00</title></circle>
+<circle cx="1350.8" cy="290.5" r="9"><title>Sakana: Fugu Ultra: $30.00</title></circle>
+<circle cx="1350.8" cy="351.1" r="9"><title>OpenAI: GPT Chat Latest: $30.00</title></circle>
+<circle cx="1350.8" cy="341.0" r="9"><title>OpenAI: GPT-5.5: $30.00</title></circle>
+<circle cx="1385.7" cy="271.2" r="9"><title>OpenAI: GPT-6.3 Astra: $40.00</title></circle>
+<circle cx="1385.7" cy="350.5" r="9"><title>OpenAI: GPT-6.2 Astra Pro: $40.00</title></circle>
+<circle cx="1385.7" cy="374.3" r="9"><title>OpenAI: GPT-6.2 Astra: $40.00</title></circle>
+<circle cx="1385.7" cy="343.5" r="9"><title>Anthropic: Claude Fable 5.2: $40.00</title></circle>
+<circle cx="1385.7" cy="277.7" r="9"><title>Anthropic: Claude Mythos 5.2: $40.00</title></circle>
+<circle cx="1412.7" cy="302.2" r="9"><title>Anthropic: Claude Mythos 5: $50.00</title></circle>
+<circle cx="1412.7" cy="349.5" r="9"><title>Anthropic: Claude Mythos 5.1: $50.00</title></circle>
+<circle cx="1412.7" cy="263.7" r="9"><title>OpenAI: GPT-6 Astra: $50.00</title></circle>
+<circle cx="1412.7" cy="360.0" r="9"><title>OpenAI: GPT-6 Astra Pro: $50.00</title></circle>
+<circle cx="1412.7" cy="295.0" r="9"><title>Anthropic: Claude Fable 5.1: $50.00</title></circle>
+<circle cx="1412.7" cy="302.3" r="9"><title>Anthropic: Claude Fable 5: $50.00</title></circle>
+<circle cx="1461.9" cy="338.2" r="9"><title>OpenAI: GPT-5.6 Cyber: $75.00</title></circle>
+<circle cx="1461.9" cy="276.2" r="9"><title>Anthropic: Claude Opus 4.1: $75.00</title></circle>
+<circle cx="1559.7" cy="279.5" r="9"><title>OpenAI: GPT-5.2 Pro: $168.00</title></circle>
+<circle cx="1568.1" cy="334.7" r="9"><title>OpenAI: GPT-5.5 Pro: $180.00</title></circle>
+<circle cx="1568.1" cy="310.9" r="9"><title>OpenAI: GPT-5.4 Pro: $180.00</title></circle>
+</g>
+<line x1="1155.7" y1="248" x2="1155.7" y2="388" stroke="#16181d" stroke-width="4"/>
+<text x="1167.7" y="240" font-size="34" fill="#16181d">median $6.00</text>
+</svg>
+<figcaption>Output price per million tokens for the 320 paid models. Each dot is one model, and the line marks the median. OpenRouter models list, December 16, 2026.</figcaption>
+</figure>
+
+<h2 id="read">How to read it</h2>
+<p>OpenRouter shows its own traffic, not the whole market. Three cautions come before any conclusion.</p>
+<ul>
+<li>Who is missing. Many large companies buy models straight from the maker or through their cloud provider, so OpenRouter's traffic leans toward developers, startups and coding tools. On December 16, 2026, the applications sending the most tokens were agents such as Claude Code, Hermes Agent and Kilo Code, and only applications that identify themselves are ranked at all.</li>
+<li>Tokens are not value. In October 2026 the average request from an agent carried 86,200 tokens, against about 3,500 for keys used by people. A model with many tokens is used a lot, which is not the same as used well.</li>
+<li>Prices move the counts. In the week to December 15, 2026, the second-busiest model was a free one, Meta's Muse Ember 1.1, and the models list showed that free version expiring on December 16. A model offered free for a few weeks can climb the rankings and fall back when the price arrives.</li>
+</ul>
+<p>Ask the room: if your company's own model spending appeared on this page, would it look like the market, and why or why not?</p>
+
+<h2 id="w1">Week 1: who is buying what?</h2>
+<p>The 2026 report finds three shifts in one year. By November 2026, API keys that behave like agents sent 79 percent of tokens, up from 19 percent a year earlier. Open-weight models took 78 percent of tokens by late November, up from 31 percent, yet closed models still took nearly three quarters of the spend. The blended price of a paid token fell 84 percent from January to November, and the report credits caching, open-weight models and input-heavy traffic more than price cuts.</p>
+<p>For the route memo, the model is part of the route. It can be bought from its maker, through a cloud provider, through a router such as OpenRouter, or run locally. Look up the models your team is considering on the list, and write down each one's price, context window and whether it is open-weight.</p>
+<p>Ask the room: open-weight models carry most of the tokens and closed models most of the spend. What does that say about which jobs each is used for?</p>
+
+<h2 id="w2">Week 2: which models can use your tools?</h2>
+<p>Eighty-five percent of the models on the list accept tools. Accepting a tool schema is not the same as filling it in correctly. OpenRouter checks every tool call it relays for valid JSON, a tool name that was offered and arguments that match the schema, and since March 2026 it has ranked providers for tool requests partly by how often their calls fail these checks. That change alone cut the tool-call error rates of two GLM models from about 8 percent to about 1 percent, so the provider matters as well as the model.</p>
+<p>In Lab 2, run the same task on three models, one open-weight, one mid-priced and one frontier, and count the invented arguments on each, with its price beside the count. On the code path, the starter loop takes <code>--openrouter --model vendor/model</code> and changes nothing else. On the no-code path, Fleet chooses the model inside each tier (Fast, Pro or Max), so compare two tiers instead. A higher tier draws more from the organization's monthly allowance, so keep that comparison to a few runs.</p>
+<p>Ask the room: if the cheapest of your three models invents one argument in ten, and the gate catches it, is that model good enough?</p>
+
+<h2 id="w3">Week 3: what does context cost?</h2>
+<p>Half the models on the list take 400,000 tokens or more in one call, so a whole document set often fits in the window. It is paid for on every call. A team corpus of 200,000 tokens, sent with each of ten questions to a model that charges a dollar per million input tokens, costs two dollars. The retrieved passages, at 3,000 tokens a question, cost three cents. Tool definitions count too: OpenRouter measured that the 46 default tools of GitHub's MCP server add 19,436 tokens to every request on Claude Sonnet 5.5. In Lab 3, price your own ten questions both ways at the list prices of the model you use.</p>
+<p>Caching changes the arithmetic. Most paid models list a cached-input price, at a median of 12 percent of the normal input price, and a prefix that repeats across calls can be billed at that rate. For agent traffic on OpenRouter, the share of input read from cache rose from 55 percent in December 2025 to 91 percent in November 2026.</p>
+
+<h2 id="w4">Week 4: is the bigger model worth it?</h2>
+<p>Cost per session varies as much as quality. In OpenRouter's data from October 4 to November 2, 2026, a median Claude Code session of 10 to 49 turns cost 1.33 dollars on Claude Opus 5.5 and about 2 cents on GPT-6 Luna. A cheaper model that fails more often can still cost less per success, or more. Run your golden set on a second model and put the two side by side: pass^k and cost per successful task. Give the judge a model from a different family than the agent's, because judges favor answers from their own family (video 4.3). Through a router, that is one string to change.</p>
+
+<h2 id="w5">Week 5: who sees the prompt?</h2>
+<p>A router adds one more company to the data path. By its own documentation, OpenRouter does not store prompts or responses unless the account opts in, either to logging for its own debugging or to letting OpenRouter use the data in return for a 1 percent discount, or unless content is flagged as possible child sexual abuse material. Some endpoints are marked Safety Retention: there the provider or OpenRouter may keep prompts to prevent abuse, but not for training. The provider that runs the model has its own policy on top of that.</p>
+<p>Two request settings narrow the choice. <code>data_collection</code> set to <code>"deny"</code> uses only providers that do not store data, and <code>zdr</code> set to <code>true</code> uses only endpoints with zero data retention. Both shrink the menu. Of the 14 free models on December 16, 2026, only 3 had an endpoint with strict zero data retention.</p>
+<p>Ask the room: if your agent went live with real customer records, which of these settings would your governance reviewer require, and which models would that remove from your shortlist?</p>
+
+<h2 id="w6">Week 6: route by task</h2>
+<p>The same model can cost very different amounts depending on who serves it. On December 16, 2026, DeepSeek V4.1 Flash 1017, the most used model of the week, was served by 43 providers through 63 endpoints, at input prices from 2 cents to 1.20 dollars per million tokens, and some providers ran it at 8-bit or 4-bit precision. Two patterns cut cost or protect the service level. Tiered routing sends routine steps such as classification or formatting to a cheaper model and keeps the stronger one for judgment (video 6.1). Fallback sends the request to another provider or model when the first fails, which helps uptime and can change the 95th percentile latency. When a request lists several models, OpenRouter tries them in order and bills the one that answered, so a fallback from a free model to a paid one is charged. In Lab 6, if the one thing you change is the model, the regression run tells you whether the cheaper route holds.</p>
+
+<h2 id="labs">Using OpenRouter in the labs</h2>
+<p>OpenRouter is optional. Ollama, run on your own laptop, stays the option that needs no key and sends nothing out.</p>
+<ul>
+<li>Key: create one at openrouter.ai, set a credit limit on it, export it as <code>OPENROUTER_API_KEY</code>, and never commit it. The starter loop in Lab 2 takes <code>--openrouter --model vendor/model</code>. In LangChain, the <code>ChatOpenRouter</code> class from the <code>langchain-openrouter</code> package does the same.</li>
+<li>Free models: model ids ending in <code>:free</code> cost nothing but allow 20 requests a minute and 50 a day, or 1,000 a day once the account has bought at least 10 dollars of credits. A golden set of 20 cases run three times is already 60 requests, so plan a free route around this limit.</li>
+<li>Data: send only public or synthetic data through any router, the same rule as the briefs. Free models are served on their providers' own terms.</li>
+<li>Fleet chooses its own models, so OpenRouter does not apply on the no-code path.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>OpenRouter, <a href="https://openrouter.ai/models">Models</a>, the public JSON list at <code>openrouter.ai/api/v1/models</code>, and the provider list for DeepSeek V4.1 Flash 1017, read December 16, 2026.</li>
+<li>OpenRouter, <a href="https://openrouter.ai/rankings">Rankings</a>, read December 16, 2026. Rankings data by OpenRouter, licensed under CC BY 4.0.</li>
+<li>OpenRouter, <a href="https://openrouter.ai/state-of-ai/2026">State of AI 2026</a>, December 2026.</li>
+<li>Aubakirova, M., Atallah, A., Clark, C., Summerville, J., and Midha, A. <a href="https://arxiv.org/abs/2601.10088">State of AI: An Empirical 100 Trillion Token Study with OpenRouter</a>. arXiv:2601.10088, January 2026.</li>
+<li>OpenRouter, <a href="https://openrouter.ai/blog/insights/ai-coding-agents/">AI Coding Agents Ranked by Real Usage and Cost</a>, December 4, 2026.</li>
+<li>OpenRouter, <a href="https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/">MCP vs CLI vs Skills: What Each Costs in Context</a>, November 11, 2026.</li>
+<li>OpenRouter, <a href="https://openrouter.ai/blog/announcements/provider-variance-introducing-exacto/">Provider Variance: Introducing Exacto</a>, October 21, 2025, and <a href="https://openrouter.ai/blog/announcements/auto-exacto/">Auto Exacto</a>, March 12, 2026.</li>
+<li>OpenRouter documentation, read December 16, 2026: <a href="https://openrouter.ai/docs/guides/routing/provider-selection">provider routing</a>, <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">model fallbacks</a>, <a href="https://openrouter.ai/docs/api_reference/limits">limits</a>, <a href="https://openrouter.ai/docs/guides/privacy/data-collection">data collection</a> and <a href="https://openrouter.ai/docs/guides/features/zdr">zero data retention</a>.</li>
+<li>Stripe, <a href="https://stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter">Stripe agrees to acquire OpenRouter</a>, August 19, 2026.</li>
+<li>LangChain, <a href="https://docs.langchain.com/langsmith/fleet/essentials">Fleet essentials</a>, read December 16, 2026.</li>
+</ul>
+
+<div class="pager"><a href="index.html#schedule">← Schedule</a><a href="week1.html">Week 1: From Model Calls to Agent Loops →</a></div>
+</main>
+<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
+</body>
+</html>

@@ -8,7 +8,7 @@
 <script src="assets/anchor.js" defer></script>
 </head>
 <body>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="origins.html">Origins</a></div></nav>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
 <h1>Week 3: Context Engineering, Retrieval, and Memory</h1>
 <p class="meta">Module II, How do we make it dependable? · The question this week: how do we get the right information into the window at the right moment, and prove retrieval worked?</p>
@@ -103,6 +103,7 @@
 <li>Add a search tool that returns the top k passages with the source and location of each, and instruct the agent to cite the passage behind every claim.</li>
 <li>Write ten questions and, for each, the passage that answers it. Make one a question the corpus cannot answer.</li>
 <li>Run the ten against both indexes. Compute recall@k for each chunking setting, and for every miss write down the stage: chunking, retrieval, reading or refusing.</li>
+<li>Price the ten questions two ways at the list prices on <a href="market.html#w3">OpenRouter's models page</a>: with the whole corpus in the window, and with only the retrieved passages.</li>
 <li>Make the agent decline when nothing relevant comes back: decide what counts as nothing relevant, write the response, run the unanswerable question, and keep the trace.</li>
 </ol>
 </div>
@@ -121,6 +122,7 @@
 <ul>
 <li>The ten questions, the passage that answers each, and recall@k, for both chunking settings on the code path.</li>
 <li>Two failures, each with the stage where it failed.</li>
+<li>On the code path, the price of the ten questions both ways, and the model whose prices you used.</li>
 <li>The decline behavior, shown in one trace.</li>
 <li>A memory design in five lines: what is kept per session, what is kept across sessions, and what is never stored.</li>
 </ul>

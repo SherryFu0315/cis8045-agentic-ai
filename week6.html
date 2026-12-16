@@ -8,7 +8,7 @@
 <script src="assets/anchor.js" defer></script>
 </head>
 <body>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="origins.html">Origins</a></div></nav>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
 <h1>Week 6: Unit Economics, Observability, and SLAs</h1>
 <p class="meta">Module III, How do we run it, and when do we stop? · The question this week: what does it take to run an agent as a service, is it worth it, and what changes for the people around it?</p>
@@ -30,7 +30,7 @@
 </table>
 
 <h2 id="cost">What one task costs</h2>
-<p>Cost is the number an executive will ask for first, and the one most teams cannot produce. Providers charge per token, separately for input and output, priced per million on the <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a>. Output costs several times more than input, and cached input costs a fraction of fresh input. While token prices shift regularly, the underlying cost structure stays consistent.</p>
+<p>Cost is the number an executive will ask for first, and the one most teams cannot produce. Providers charge per token, separately for input and output, priced per million on the <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a>. Output costs several times more than input, and cached input costs a fraction of fresh input. While token prices shift regularly, the underlying cost structure stays consistent. OpenRouter's <a href="market.html#w6">models list</a> shows the input and output prices of 437 models side by side, so a cheaper model can be priced before it is tested.</p>
 <figure><img src="assets/shots/pricing.png" alt="Claude Platform Docs pricing page: a table of prices per million tokens for input, output and prompt caching, by model" loading="lazy"><figcaption><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Platform Docs</a>, pricing page, November 2026.</figcaption></figure>
 <p>For an agent, two things follow. Input is most of the bill, because the whole context is sent on every turn, so the input for turn six includes everything from turns one to five, and a task that takes twelve turns costs far more than twice a task that takes six. Multiply by the runs, including retries and failures, and you have the cost of the service. And caching the stable part of the context, the instructions and the tool schemas, is the single cheapest optimization there is.</p>
 <figure>
