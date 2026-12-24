@@ -1,93 +1,193 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:13.278
-This video examines three frontier agent categories you are already seeing in practice: long-running agents, coding agents, and computer-use agents, and how they map onto everything we have covered this term.
+00:00:00.000 --> 00:00:03.483
+Until now, the customer of a business was a person.
 
 2
-00:00:14.028 --> 00:00:15.721
-Start with long-running agents.
+00:00:03.533 --> 00:00:09.489
+In this video the customer is an agent: software that searches, compares and buys for a person.
 
 3
-00:00:15.771 --> 00:00:24.437
-Work spanning hours or days exceeds a single context window, so execution is split across sessions that each start fresh.
+00:00:09.539 --> 00:00:18.675
+We look at five things a business has to offer that agent, and at how much agent shopping there really is at the end of 2026.
 
 4
-00:00:24.487 --> 00:00:43.613
-Anthropic's November 2025 guide on long-running harnesses shows how continuity is engineered outside the model: a progress file read at startup and updated at shutdown, a structured task checklist, clean session checkpoints, and automated tests defining done so the agent cannot simply claim completion.
+00:00:19.425 --> 00:00:22.229
+Five things have to work before an agent buys anything.
 
 5
-00:00:43.663 --> 00:00:51.022
-It is the same harness and evaluation discipline from Weeks 1 and 4 applied over longer horizons.
+00:00:22.279 --> 00:00:24.227
+The agent has to find the business.
 
 6
-00:00:51.772 --> 00:00:56.225
-Coding agents operate with a file system, shell, and test runner.
+00:00:24.277 --> 00:00:32.220
+It has to read the offer, so the price, the stock, the rating and the return policy are published as data, and not only as a designed page.
 
 7
-00:00:56.275 --> 00:01:05.231
-You are welcome to use them in this course, backed by the oral trace check so you can explain what they produced.
+00:00:32.270 --> 00:00:37.929
+It has to call the business, which means actions it can run, such as search, add to cart and checkout.
 
 8
-00:01:05.281 --> 00:01:15.055
-Coding agents perform unusually well because software has structural advantages: automated tests verify correctness, sandboxes make errors cheap, and version control provides instant undo.
+00:00:37.979 --> 00:00:40.212
+It has to pay, with the buyer's approval.
 
 9
-00:01:15.105 --> 00:01:24.470
-Most business domains lack those guardrails: there is no unit-test suite for a client email and no undo button for a wired payment.
+00:00:40.262 --> 00:00:46.207
+And the business has to know who is asking, so that a shopper's agent can be told apart from a scraper.
 
 10
-00:01:24.520 --> 00:01:31.839
-Whenever someone extrapolates coding-agent performance to another business domain, ask what replaces the test suite and the undo.
+00:00:46.957 --> 00:00:49.046
+Start with being found and read.
 
 11
-00:01:32.589 --> 00:01:36.812
-Computer-use agents perceive the screen, move a cursor, and type.
+00:00:49.096 --> 00:00:54.036
+A file called robots.txt tells crawlers where they may go.
 
 12
-00:01:36.862 --> 00:01:44.503
-They are important because much enterprise work still lives in legacy apps and vendor portals with no APIs.
+00:00:54.086 --> 00:01:00.096
+In April 2026, Cloudflare checked the most visited sites on the internet, starting from the top 200,000.
 
 13
-00:01:44.553 --> 00:01:55.186
-Today, however, they are slow and expensive (every step consumes screenshot tokens), and every screen is untrusted input, placing them squarely inside the lethal trifecta.
+00:01:00.146 --> 00:01:06.870
+78 percent had that file, but only 4 percent used it to say how AI may use their content.
 
 14
-00:01:55.236 --> 00:02:00.741
-Reliability on long UI tasks remains well below human levels, though improving steadily.
+00:01:06.920 --> 00:01:12.217
+So most sites have not yet said what they want from AI crawlers and agents.
 
 15
-00:02:00.791 --> 00:02:07.578
-In a capstone service, any computer-use step belongs behind an approval gate, if used at all.
+00:01:12.267 --> 00:01:13.999
+Being read means structured facts.
 
 16
-00:02:08.328 --> 00:02:11.585
-Notice what stays constant across all three frontiers.
+00:01:14.049 --> 00:01:21.485
+A product feed has one row for each item, with a title, a price, availability, a rating and a return policy.
 
 17
-00:02:11.635 --> 00:02:13.651
-The loop, harness, and trace.
+00:01:21.535 --> 00:01:26.832
+These are the fields an agent compares, so they have to be exact and current.
 
 18
-00:02:13.701 --> 00:02:17.784
-Golden sets and pass^k over longer tasks.
+00:01:27.582 --> 00:01:28.985
+Next, calling and paying.
 
 19
-00:02:17.834 --> 00:02:20.677
-The lethal trifecta with broader untrusted surfaces.
+00:01:29.035 --> 00:01:39.516
+An MCP server, or one of the commerce protocols from OpenAI and from Google, lets an agent search the catalog, fill a cart and start a checkout.
 
 20
-00:02:20.727 --> 00:02:22.744
-Higher, more variable unit costs.
+00:01:39.566 --> 00:01:40.968
+Large retailers are joining.
 
 21
-00:02:22.794 --> 00:02:24.397
-And named human ownership.
+00:01:41.018 --> 00:01:50.410
+In January 2026, The Home Depot, here in Atlanta, said it would take part in agentic shopping in Google's AI Mode and in the Gemini app.
 
 22
-00:02:24.447 --> 00:02:30.596
-These newer agent types raise the stakes on every design question without changing the fundamentals.
+00:01:50.460 --> 00:01:54.041
+For payment, the agent should never hold the card number.
 
 23
-00:02:30.646 --> 00:02:37.622
-In our final video, we look at what benchmarks actually reveal about current agent capabilities and limits.
+00:01:54.091 --> 00:02:04.935
+In the wallet that OpenAI launched in November 2026, the buyer reviews the items, the total and the card, and approves with a security check such as a face scan.
+
+24
+00:02:04.985 --> 00:02:08.567
+A payment token then stands in for the card number.
+
+25
+00:02:09.317 --> 00:02:12.237
+The fifth job is knowing who is asking.
+
+26
+00:02:12.287 --> 00:02:17.436
+To a website, a shopping agent can look like a scraper or an attacker.
+
+27
+00:02:17.486 --> 00:02:19.664
+One answer is a signed request.
+
+28
+00:02:19.714 --> 00:02:28.946
+With a method called Web Bot Auth, an agent signs each request, and the site can verify which agent it is before letting it in.
+
+29
+00:02:28.996 --> 00:02:31.174
+The other answer is a wall.
+
+30
+00:02:31.224 --> 00:02:36.001
+Amazon sued Perplexity, saying its shopping agent was disguised as an ordinary browser.
+
+31
+00:02:36.051 --> 00:02:44.542
+A court first sided with Amazon early in 2026, an appeals court set that order aside in August, and the case goes on.
+
+32
+00:02:45.292 --> 00:02:47.700
+How much of this is real?
+
+33
+00:02:47.750 --> 00:02:49.748
+Two different things get counted.
+
+34
+00:02:49.798 --> 00:02:56.713
+The first is visits that an AI assistant sends to a store, where a person then buys.
+
+35
+00:02:56.763 --> 00:02:57.942
+Those are large.
+
+36
+00:02:57.992 --> 00:03:11.053
+Adobe reported that on Cyber Monday 2026, such visits to US retail sites were up 91 percent from the year before, and that they converted 72 percent better than other visits.
+
+37
+00:03:11.103 --> 00:03:14.330
+The second is purchases that an agent completes.
+
+38
+00:03:14.380 --> 00:03:15.969
+Those are still small.
+
+39
+00:03:16.019 --> 00:03:22.115
+In November 2026, Bain estimated that agents made about 0.4 percent of e-commerce transactions worldwide.
+
+40
+00:03:22.165 --> 00:03:34.816
+OpenAI launched a checkout inside ChatGPT in September 2025, stepped back from that first version six months later, and brought payment back in November 2026 as a wallet.
+
+41
+00:03:34.866 --> 00:03:37.684
+So read every forecast against a count.
+
+42
+00:03:38.434 --> 00:03:40.316
+So where does a business start?
+
+43
+00:03:40.366 --> 00:03:44.180
+Decide which crawlers and agents may come in, and write it down.
+
+44
+00:03:44.230 --> 00:03:46.757
+Send a product feed and keep it current.
+
+45
+00:03:46.807 --> 00:03:48.689
+State the facts that agents weigh.
+
+46
+00:03:48.739 --> 00:03:52.553
+Offer actions an agent can call, and a checkout it can finish.
+
+47
+00:03:52.603 --> 00:03:55.130
+And keep the buyer's approval in every purchase.
+
+48
+00:03:55.180 --> 00:04:00.282
+In class, your team runs a store in a market where every buyer is an agent.

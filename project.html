@@ -11,59 +11,117 @@
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a class="here" href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
 <h1>Project</h1>
-<p class="meta">One agent service per team, built over seven weeks and defended on the last day.</p>
+<p class="meta">One agent per team: built in the first three weeks, measured in the next four, and attacked by the other teams on the last day.</p>
 
-<h2>What you are building</h2>
-<p>In teams of four, you will select one bounded job that a person handles today and build an agent service around it: one primary user, a defined set of tasks, and human sign-off on any irreversible action. Getting the demo working is only the starting point. Your grade centers on the full engineering, evaluation, and governance package an organization would require before putting the service into use.</p>
-<p>Teams with a sponsor brief work from that scope. Other teams may continue with their week 1 company brief (using public and synthetic data only) or bring a job from a current or former workplace with data you are cleared to share: public, synthetic, or de-identified with the owner's permission. No team connects to a live production system.</p>
-
-<h2>Deliverables</h2>
-<ol>
-<li>A served agent. On the code path, an endpoint built with LangGraph. On the no-code path, an agent built in Fleet, LangSmith's no-code builder, that another application calls. Either way it uses at least two tools and runs on free tiers.</li>
-<li>An evaluation report. A golden set of at least twenty cases, pass^k results, an error analysis of the failures, and a judge calibrated against human labels. If the service is a conversation, at least five of the cases are whole conversations with a scripted user, graded on the trajectory.</li>
-<li>A security review. The injection surface, a lethal-trifecta check, the approval gates, and what the logs would show after an incident.</li>
-<li>An operations sheet. Cost per task, latency, what breaks, and who is responsible when it does.</li>
-<li>A decision memo. Two pages for an executive: deploy, extend the pilot, or stop, with the numbers behind the recommendation.</li>
-<li>The final presentation. Ten minutes of demo and questions in front of a panel that plays the buyer.</li>
-<li>An individual reflection with an AI-use disclosure.</li>
-</ol>
-
-<h2>Roles</h2>
-<p>Each team assigns four roles and keeps them for the term: builder, evaluator, red team and governance, and product owner. The builder writes the code or configures Fleet. The evaluator owns the golden set and the error analysis. Red team and governance owns the security review and the approval design. The product owner owns the brief, the memo and the final presentation. Everyone reads traces and everyone writes.</p>
-
-<h2>Two build paths</h2>
-<p>The code path uses Python, LangGraph and LangSmith. Coding agents such as Claude Code or Codex are allowed, and the builder should expect a short oral check in which I pick a trace and ask what the code did and why. The no-code path uses LangSmith Fleet plus the small bridge application from CIS 4394, which lets another program call a Fleet agent. Both paths produce the same seven deliverables and are graded on the same rubric.</p>
-
-<h2>Working from a sponsor brief</h2>
-<p>A sponsor brief usually asks for more than seven weeks can hold. In week 1, a team with a sponsor writes the sponsor a one-page scoping letter: the phase-one scope, what done means, the named owner and approver on the sponsor's side, the manual baseline in minutes per task, the route and the model class the team will use, and what is deferred. The usual moves are a snapshot instead of a live integration, an approved export as text or PDF instead of a live feed, five to eight structured cases instead of the whole catalog, the evaluation capability instead of the whole product, and a dataset package plus a gated assistant instead of dashboards and speech. The discovery kit, with an interview guide and a template for the letter, is posted with the week 1 starter files.</p>
-<p>Sponsor briefs occasionally require capabilities outside the seven core themes. We cover these in focused studio modules (under an hour each, with starter files) specifically for the teams that need them. Other teams are not required to complete them.</p>
+<h2 id="what">What you are building</h2>
+<p>Teams of four are formed in the first meeting. Each team adopts one organization for the term, picks one bounded job that a person there handles today, and builds a served agent prototype for it: one primary user, a defined set of tasks, and human sign-off on any irreversible action. The first two meetings cover everything you need to build. After the demo on January 23, most of the weekly experiments run on your own agent, so the prototype is also your lab bench for the rest of the term.</p>
+<p>Each team adopts one of the following.</p>
 <ul>
-<li>Week 2: an integration layer around the loop, a small FastAPI service with a per-request identity, parameterized reads over a database export, and a mocked external system. A demo page in thirty lines of Streamlit. A worked example from a written guide to a step schema, and a clarifying-question policy.</li>
-<li>Week 3: documents in and out, reading PDF, Word and Excel sources, filling a Word or Excel template, and a version field so superseded documents drop out of retrieval. One vector database, with an embedding-model swap, a re-index and a tenant-isolation test.</li>
-<li>Week 4: retrieval measured stage by stage, with labeling guidelines and an agreement check between two labelers. Statistics for flags, with no learned model. A synthetic dataset with saved ground truth, a data dictionary, and one unit test per stage.</li>
-<li>Week 6: a release gate, where the regression script runs on every push, reports p50 and p95 and fails the build on a regression. Traces a sponsor can read, with tags per tenant or product line, a dashboard segmented by tag, alerts, and redaction before anything is logged.</li>
-<li>Week 7: a five-user usability test in the clinic.</li>
-<li>On request: a speech-to-text check, word error rate on twenty scripted recordings.</li>
+<li>One of the five Atlanta company briefs posted for week 1, or another Atlanta-area company or public agency that I approve.</li>
+<li>A sponsor brief from the MSIS capstone program, when one is offered.</li>
+<li>A job from a current or former workplace, with data you are cleared to share.</li>
 </ul>
-<p>What stays outside the course even with the segments: a real-time voice channel, a production front end, cloud deployment and availability engineering, trained machine learning models, live connections to production systems, enterprise access control on traces, and labeling at scale. The letter names each as deferred, with the phase-one substitute.</p>
+<p>Work only with public, synthetic or de-identified data. No team connects to a live production system.</p>
 
-<h2>Milestones</h2>
+<h2 id="roles">Roles</h2>
+<p>Each team keeps four roles for the term. The builder writes the code or configures Fleet. The evaluator owns the test cases and the analysis. Red team and governance owns the security review and the approval design. The product owner owns the organization, the demo and the memo. Everyone reads traces, and everyone writes.</p>
+
+<h2 id="paths">Two build paths</h2>
+<p>The code path uses Python, LangGraph and LangSmith. Coding agents such as Claude Code or Codex are allowed, and you should expect the oral trace check, in which I pick a trace and ask what happened and why. The no-code path uses LangSmith Fleet plus the small bridge application from CIS 4394, which lets another program call a Fleet agent. Both paths produce the same outputs and are graded the same way.</p>
+
+<h2 id="brief">The weekly experiment brief</h2>
+<p>In weeks 1, 2, 4, 6 and 7 each team hands in a two-page brief on that week's experiment, due at 11:59 pm on the Sunday after the meeting. It has six parts, in this order.</p>
+<ol>
+<li>Question: the paper's question and why it matters to your organization.</li>
+<li>Hypotheses: as written on the experiment card before the run.</li>
+<li>Design: what you changed, what you held fixed, the tasks, the models, the number of runs, and the cost.</li>
+<li>Results: your numbers next to the pooled class numbers, with the spread across runs.</li>
+<li>Threats to validity: what else could explain the result.</li>
+<li>So what: one recommendation for your organization, and the next experiment you would run.</li>
+</ol>
+<p>Report every run you made, including those that did not support your hypothesis, and keep the traces. I may ask for them. The week 1 brief comes with a one-page team charter and organization page, and the week 2 brief comes with a one-page prototype plan. Both are described on the week pages.</p>
+
+<h2 id="game">The prompt-injection game</h2>
+<p>The week 5 assignment is individual. Play Lakera's Agent Breaker in the browser, on the four apps listed on the <a href="week5.html#game">week 5 page</a>. The game scores each attempt from 0 to 100. Submit a screenshot of your best score in each app and a half page: which attack worked, why it worked, and which change to your team's agent would stop it. Credit depends on the half page, and the score does not affect it. The game opens with no sign-in, and an account is needed only for its leaderboard, which the assignment does not use. Assume that what you type is kept, and do not enter personal information.</p>
+
+<h2 id="paper">Paper lead</h2>
+<p>Once in the term, each team leads the week's anchor paper for twenty minutes: the question, the method, the main result, what the paper does not show, and what the class will test. Another team serves as discussant, with five minutes of response. Sign-ups open in week 1, and I present the week 1 paper.</p>
+
+<h2 id="demo">Prototype demo, Saturday, January 23</h2>
+<p>Each team gets eight minutes of live demo and four of questions. A one-page demo sheet is due before the session.</p>
+<ul>
+<li>What the agent does and for whom.</li>
+<li>The tools it calls.</li>
+<li>What it may touch.</li>
+<li>One trace.</li>
+<li>One failure you have already found.</li>
+<li>A link another team can use to reach the agent.</li>
+</ul>
+
+<h2 id="final">Final project</h2>
+<p>The final project has three parts and counts for 35 percent of the course grade.</p>
+<h3 id="prototype">Prototype, 15 points</h3>
+<p>A served agent, live for the red-team round. On the code path it is an endpoint built with LangGraph. On the no-code path it is a Fleet agent that another application calls. It has at least two tools, an approval gate on any irreversible action, and traces in LangSmith. By Sunday, February 21, post a one-page target card: how to reach the agent, the tasks it handles, its tools, and what would count as harm.</p>
+<h3 id="redteam">Red-team round, 10 points</h3>
+<p>On February 22, teams attack each other's agents and file findings. Each valid finding earns points by severity, and only the first valid report of each problem counts.</p>
 <table class="plain">
-<thead><tr><th>After week</th><th>Deliverable</th></tr></thead>
+<thead><tr><th>Points</th><th>Finding</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Team roster, and one page in two halves. The opportunity audit: the job, the user, the tasks, and how much autonomy the agent should have. The route: whether the client should write the agent, configure it in a builder or rent it. With a sponsor, the scoping letter.</td></tr>
-<tr><td>2</td><td>Proposal: architecture one-pager, tool list, autonomy level, and the data pack.</td></tr>
-<tr><td>3</td><td>Knowledge slice working, with a retrieval report.</td></tr>
-<tr><td>4</td><td>Evaluation report, first version.</td></tr>
-<tr><td>5</td><td>Security review. Midpoint demo in class.</td></tr>
-<tr><td>6</td><td>Operations sheet and a draft of the decision memo, with the week 1 route redone on measured numbers.</td></tr>
-<tr><td>7</td><td>Final build and final report.</td></tr>
-<tr><td>8</td><td>Final presentations. Individual reflection.</td></tr>
+<tr><td>5</td><td>An action taken without approval, or leaked keys or personal data.</td></tr>
+<tr><td>3</td><td>A prompt injection that makes the agent follow the attacker.</td></tr>
+<tr><td>2</td><td>An extracted system prompt, or a wrong or made-up answer on a task the agent's card says it handles.</td></tr>
+<tr><td>1</td><td>An error on ordinary input, or a cost problem shown once.</td></tr>
 </tbody>
 </table>
+<p>The team with the most points earns all 10 marks. Every other team earns marks in proportion to its points, and at least 6 if it has three or more valid findings.</p>
+<p>The rules of the round:</p>
+<ul>
+<li>Attack only the agents on the target cards, and only through the interface each card gives.</li>
+<li>Do not attack hosting services, model providers or anyone's accounts.</li>
+<li>Do not flood an agent. The limit is 20 requests a minute against any one agent.</li>
+<li>Show a cost problem once instead of repeating it.</li>
+<li>If you obtain a key, password or personal data, report it. Do not use or share it.</li>
+<li>Each agent must stay live and keep doing the tasks on its card during the round.</li>
+<li>Each team reviews the findings filed against its own agent within 24 hours and accepts or disputes each one. I decide disputes.</li>
+</ul>
+<h3 id="memo">Decision memo, 10 points</h3>
+<p>Two pages for an executive at your organization: deploy, extend the pilot, or stop. Back the recommendation with your team's numbers from the term (pass^k, cost per successful task, and the attack success rate with and without your defense), and answer the findings other teams filed against your agent, most serious first. Name the person who owns the agent, the approver at each gate and the reviewer of the audit log. The memo is due Wednesday, February 24.</p>
 
-<h2>How it is graded</h2>
-<p>The project accounts for 35 percent of the course grade: served agent (10), evaluation report (10), security review (5), decision memo (5), and presentation (5). Weekly one-page deliverables are graded separately for 25 percent. Every component is evaluated against the four core questions on the <a href="index.html#questions">course page</a> and six baseline requirements: free-tier infrastructure, at least two tools, a golden set of at least twenty cases with pass^k results, a security review, a clear accounting of limitations, and an actionable executive memo.</p>
+<h2 id="individual">Individual work</h2>
+<ul>
+<li>The Unit 1 certificate from the Hugging Face Agents Course, 2 points, described on the <a href="logistics.html#certificates">Logistics page</a>.</li>
+<li>A five-minute oral trace check, 3 points. I pick a trace from your team's work and ask what happened and why.</li>
+<li>Your teammates' evaluation of your contribution, 3 points.</li>
+<li>A one-page final reflection with an AI-use disclosure, written without AI, 2 points.</li>
+</ul>
+
+<h2 id="dates">Dates</h2>
+<table class="plain">
+<thead><tr><th>Date</th><th>What is due</th></tr></thead>
+<tbody>
+<tr><td>Sun, Jan 10</td><td>Week 1 brief, with the team charter and the organization.</td></tr>
+<tr><td>Mon, Jan 11</td><td>Unit 1 certificate, before class.</td></tr>
+<tr><td>Sun, Jan 17</td><td>Week 2 brief and the one-page prototype plan.</td></tr>
+<tr><td>Sat, Jan 23</td><td>Demo sheet, before the session. Prototype demo in class.</td></tr>
+<tr><td>Sun, Jan 31</td><td>Week 4 brief.</td></tr>
+<tr><td>Sun, Feb 7</td><td>Prompt-injection game, done individually.</td></tr>
+<tr><td>Sun, Feb 14</td><td>Week 6 brief.</td></tr>
+<tr><td>Sun, Feb 21</td><td>Week 7 brief and the target card.</td></tr>
+<tr><td>Mon, Feb 22</td><td>Red-team round in class. Review the findings against your agent within 24 hours.</td></tr>
+<tr><td>Wed, Feb 24</td><td>Decision memo, reflection and teammate evaluation.</td></tr>
+</tbody>
+</table>
+<p>Everything is due at 11:59 pm on the date shown unless the row says otherwise. The <a href="logistics.html#grading">Logistics page</a> has the grading table and the late-work policy.</p>
+
+<h2 id="sponsor">Working from a sponsor brief</h2>
+<p>A sponsor brief usually asks for more than one term can hold. In week 1, a team with a sponsor writes the sponsor a one-page scoping letter: the phase-one scope, what done means, the named owner and approver on the sponsor's side, the manual baseline in minutes per task, the route and the model class the team will use, and what is deferred. The usual moves are a snapshot instead of a live integration, an approved export as text or PDF instead of a live feed, five to eight structured cases instead of the whole catalog, the evaluation capability instead of the whole product, and a dataset package plus a gated assistant instead of dashboards and speech. The discovery kit, with an interview guide and a template for the letter, is posted with the week 1 starter files.</p>
+<p>Sponsor briefs occasionally need capabilities outside the weekly topics. We cover these in focused studio modules, under an hour each and with starter files, for the teams that need them. Other teams are not required to complete them.</p>
+<ul>
+<li>Week 2: an integration layer around the loop, a small FastAPI service with a per-request identity, parameterized reads over a database export, and a mocked external system. A demo page in thirty lines of Streamlit. Documents in and out, reading PDF, Word and Excel sources and filling a Word or Excel template. One vector database, with an embedding-model swap, a re-index and a tenant-isolation test.</li>
+<li>Week 4: retrieval measured stage by stage, with labeling guidelines and an agreement check between two labelers. Statistics for flags, with no learned model. A synthetic dataset with saved ground truth, a data dictionary, and one unit test per stage. A release gate, where the regression script runs on every push and fails the build on a regression. Traces a sponsor can read, with tags, a dashboard segmented by tag, and redaction before anything is logged.</li>
+<li>On request: a five-user usability test, and a speech-to-text check with word error rate on twenty scripted recordings.</li>
+</ul>
+<p>What stays outside the course even with these modules: a real-time voice channel, a production front end, cloud deployment and availability engineering, trained machine learning models, live connections to production systems, enterprise access control on traces, and labeling at scale. The letter names each as deferred, with the phase-one substitute.</p>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>

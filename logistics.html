@@ -11,50 +11,76 @@
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a class="here" href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
 <h1>Logistics</h1>
-<p class="meta">Meetings, tools, grading and policies.</p>
+<p class="meta">Meetings, tools, grading and policies. The syllabus on iCollege is the full statement of each policy.</p>
 
 <h2 id="meetings">Meetings</h2>
-<p>CIS 8045 meets one evening a week during Mini-Mester 1, 5:30 to 9:45 p.m., at the Buckhead Center. The day and the room will appear here once the section is posted. The last session falls in the exam period and is used for the final presentations.</p>
+<p>CIS 8045 (CRN 22244) meets on Mondays, 5:30 to 9:45 pm, in Room 1215 at the Buckhead Center, from January 4 to February 22, 2027. There is no class on Monday, January 18, which is Martin Luther King Jr. Day. Its make-up session is Saturday, January 23, 1:00 to 5:15 pm, and it counts as a regular meeting. The course meets eight times, four hours and fifteen minutes each time. The <a href="index.html#schedule">schedule</a> lists every meeting.</p>
 
 <h2 id="prerequisites">Prerequisites</h2>
 <p>At least one earlier PATH course. Python helps on the code path and is not needed on the no-code path. Bring a laptop you can install software on.</p>
 
 <h2 id="tools">Tools and accounts</h2>
-<p>Everything in the course runs on free tiers. Before the first class, create accounts for LangSmith (tracing, evaluation and Fleet), GitHub, and one model provider with a free tier. A setup guide with the exact steps will be posted on iCollege. Local models through Ollama are an option for anyone who prefers not to send data to a provider. OpenRouter is a third option: a single API key gives you access to hundreds of models, including free-tier options within daily rate limits, as outlined on the <a href="market.html#labs">model market</a> page.</p>
+<p>Before the first class, create accounts for LangSmith and GitHub. LangSmith covers tracing, evaluation and Fleet, its no-code agent builder. The code path also uses LangGraph. A setup guide with the exact steps is posted on iCollege before the first class.</p>
+<p>Each team receives an OpenRouter key with a spending cap of $20 for the term. Experiments use open-weight models by default, and the key also covers comparisons with newer closed models. Keep the key out of shared code and public repositories. Usage on each key is visible to me, and the keys are revoked when the term ends. The <a href="market.html#labs">model market</a> page explains how OpenRouter prices and routes models. Local models through Ollama remain an option for anyone who prefers not to send data to a provider.</p>
 
 <h2 id="certificates">Outside courses and certificates</h2>
-<p>We supplement our sessions with one required foundational unit, one short video course before Week 2, and optional deeper tracks by path.</p>
-<p>Required (all students): Unit 1 of the Hugging Face <a href="https://huggingface.co/learn/agents-course/unit1/introduction">Agents Course</a> (free, roughly three to four hours). It introduces agent fundamentals, message handling, tools, and the thought-action-observation cycle. Pass the unit quiz, claim the Certificate of Fundamentals of Agents, and upload it to iCollege before Week 2 (counts toward participation). The unit includes a hands-on Python section. Since the certificate only requires the quiz, students on the no-code path can read through the code rather than running it. Your Hugging Face profile is public, so feel free to use any username you prefer.</p>
+<p>One outside unit is required, and two deeper tracks are optional.</p>
+<p>Required for everyone: Unit 1 of the Hugging Face <a href="https://huggingface.co/learn/agents-course/unit1/introduction">Agents Course</a> (free, roughly three to four hours). It introduces agent fundamentals, message handling, tools, and the thought-action-observation cycle. Pass the unit quiz, claim the Certificate of Fundamentals of Agents, and upload it to iCollege before class on January 11. It counts for 2 points under individual work. The unit includes a hands-on Python section. Since the certificate only requires the quiz, students on the no-code path can read through the code without running it. Your Hugging Face profile is public, so feel free to use any username you prefer.</p>
 <p>As you go through Unit 1, keep three mappings to our course in mind:</p>
 <ul>
-<li>Their thought-action-observation cycle corresponds to our Week 1 agent loop.</li>
+<li>Their thought-action-observation cycle corresponds to our week 1 agent loop.</li>
 <li>Their introductory agent generates Python snippets as actions, whereas our labs use structured tool calling with named arguments.</li>
 <li>Unit 1 covers the basics up to the point where our focus on harnesses, approval gates, and tracing begins.</li>
 </ul>
-<p>Optional (ungraded): On the code path, you can continue through the rest of the Hugging Face Agents Course for its final certificate (building an agent that scores at least 30 percent on twenty benchmark questions). On the no-code path, <a href="https://n8n.io/education/">n8n Academy</a> offers free Quickstart and Introduction to Agents courses, culminating in a customer-service agent and badge. Our class labs stay on Fleet, so n8n is purely for broadening your exposure to another builder.</p>
-<p>Before Week 2 (ungraded, nothing to submit): Watch <a href="https://www.deeplearning.ai/courses/agent-harness-engineering">Agent Harness Engineering</a>, a one-hour DeepLearning.AI short course taught by Andrew Ng. Its five videos walk through the loop, guardrails on tool calls and results, and memory using a file-sorting agent. Their guardrails map directly to our approval gates and code-level limits. Because the course uses its own OpenWorker Harness SDK while our labs use LangGraph or Fleet, focus on the architectural concepts and treat the hands-on build as optional. The graded quiz and the certificate require a paid membership, and you do not need either.</p>
+<p>Optional and ungraded: on the code path, you can continue through the rest of the Hugging Face Agents Course for its final certificate (building an agent that scores at least 30 percent on twenty benchmark questions). On the no-code path, <a href="https://n8n.io/education/">n8n Academy</a> offers free Quickstart and Introduction to Agents courses, ending with a customer-service agent and a badge. Our class labs stay on Fleet, so n8n is purely for broadening your exposure to another builder.</p>
+<p>Also optional: <a href="https://www.deeplearning.ai/courses/agent-harness-engineering">Agent Harness Engineering</a>, a one-hour DeepLearning.AI short course taught by Andrew Ng. Its five videos walk through the loop, guardrails on tool calls and results, and memory using a file-sorting agent. Their guardrails map directly to our approval gates and code-level limits. The course uses its own OpenWorker Harness SDK while our labs use LangGraph or Fleet, so watch it for the architecture and treat the hands-on build as extra. The graded quiz and the certificate require a paid membership, and you do not need either.</p>
 
 <h2 id="grading">Grading</h2>
 <table class="plain">
-<thead><tr><th>Weight</th><th>Component</th></tr></thead>
+<thead><tr><th>Percentage</th><th>Component</th></tr></thead>
 <tbody>
-<tr><td>25</td><td>Weekly one-page team deliverables, seven in all.</td></tr>
-<tr><td>35</td><td>Project: served agent 10, evaluation report 10, security review 5, decision memo 5, presentation 5.</td></tr>
-<tr><td>15</td><td>Quizzes on the pre-class videos, seven in all, lowest dropped.</td></tr>
-<tr><td>10</td><td>Trace of the week and peer review.</td></tr>
-<tr><td>5</td><td>Oral trace check.</td></tr>
-<tr><td>10</td><td>Participation.</td></tr>
+<tr><td>30</td><td>Weekly assignments, 5 each. Team experiment briefs in weeks 1, 2, 4, 6 and 7, and the prompt-injection game in week 5, done individually.</td></tr>
+<tr><td>5</td><td>Paper lead and discussant, by team.</td></tr>
+<tr><td>10</td><td>Prototype demo and demo sheet on January 23, by team.</td></tr>
+<tr><td>10</td><td>Video quizzes, individual. Six quizzes, lowest dropped.</td></tr>
+<tr><td>35</td><td>Final project, by team. Prototype 15, red-team round 10, decision memo 10.</td></tr>
+<tr><td>10</td><td>Individual work. Unit 1 certificate 2, oral trace check 3, teammate evaluation 3, reflection 2.</td></tr>
 </tbody>
 </table>
+<p>The <a href="project.html">project page</a> describes each graded piece. The letter-grade scale is in the syllabus.</p>
+
+<h2 id="quizzes">Video quizzes</h2>
+<p>Each of the six content meetings opens with a five-question quiz on that week's videos, taken in class on iCollege, closed-book. There is no quiz on January 23 or February 22. The lowest of the six scores is dropped.</p>
+
+<h2 id="extra">Extra credit</h2>
+<p>Five extra-credit opportunities are offered this term. Each is worth 1 point on the final grade and has its own iCollege item, and all five are earned in class. Three are fixed.</p>
+<ul>
+<li>Forecasting league: at the start of each content meeting, before the experiment runs, submit your own forecast of the class result. Forecasts at five of the six content meetings earn the point, and the most accurate forecasters are named on the last day of class.</li>
+<li>Guest sessions: for each guest session, submit a question for the guest before the session and, afterward, a half-page note on what the talk means for your team's organization.</li>
+<li>Marketplace bounty on February 15: find a way to make the buyer agents choose against their buyer's interest, document it so another team can reproduce it, and propose a defense. Each valid, distinct finding earns the point for the team members present.</li>
+</ul>
+<p>The other two will be announced in class on days chosen at random. No extra credit, revision or additional work is accepted after final grades are posted.</p>
 
 <h2 id="ai">Using AI in this course</h2>
-<p>You are welcome to use AI tools across all coursework except the final individual reflection. Two expectations apply: include a brief one- or two-sentence disclosure in each deliverable noting which tools you used and how, and be prepared to walk through and explain any code, trace, or analysis you submit during the oral trace check. Credit requires that you understand and can defend the work you turn in.</p>
+<p>You are welcome to use AI tools in all coursework except the video quizzes and the final individual reflection. End each deliverable with a one- or two-sentence disclosure of which tools you used and how. Be ready to walk through any code, trace or analysis you submit during the oral trace check. Credit requires that you understand and can defend your work.</p>
 
-<h2 id="late">Late work and absences</h2>
-<p>Weekly deliverables are submitted by team before the next class. Each team has one penalty-free one-week extension for a weekly deliverable. Just let me know before the deadline. Because an eight-week mini-mester moves quickly, please reach out in advance if work or travel forces you to miss a session so we can arrange a lab makeup.</p>
+<h2 id="attendance">Attendance</h2>
+<p>The course meets eight times, so each meeting is one eighth of the course. Attendance is expected at every meeting, including Saturday, January 23. If you must miss a meeting, email me before class. Your team covers your role that day, and you complete a short make-up task within one week. The demo on January 23 and the red-team round on February 22 cannot be made up except for a valid excuse with independent documentation. The syllabus lists the valid excuses.</p>
+
+<h2 id="late">Late work</h2>
+<p>Each team has one penalty-free one-week extension for one weekly brief. Ask before the deadline. Other late work loses 20 percent and is accepted up to one week late. Work due on or after February 21 cannot be extended or submitted late, because final grades are due March 2.</p>
+
+<h2 id="disputes">Grading disputes</h2>
+<p>Contact me within one week after a grade is posted. A re-grade covers the whole item. Grading errors can occur both ways, so a re-graded score may go up or down.</p>
 
 <h2 id="honesty">Academic honesty</h2>
-<p>All work is governed by the <a href="https://codeofconduct.gsu.edu/">Georgia State Student Code of Conduct</a>. Within the AI-use guidelines above, copying another team's work, mishandling a sponsor's confidential data, or submitting undisclosed AI-generated work is not permitted.</p>
+<p>All work is governed by the <a href="https://codeofconduct.gsu.edu/">Georgia State Student Code of Conduct</a>, including its policy on academic honesty. Presenting another person's or team's work as your own, unauthorized collaboration, and undisclosed AI-generated work are violations. In a course built on experiments, so are fabricating results, dropping runs that did not support a hypothesis, and citing a paper that does not exist or does not say what you claim. Report every run, keep your traces, and check each citation against its source.</p>
+
+<h2 id="data">Data and confidentiality</h2>
+<p>Use public, synthetic or de-identified data only. Do not put an employer's or sponsor's confidential information into an AI tool or a shared repository. No agent connects to a live production system, and no agent spends real money. The week 7 marketplace uses test storefronts and simulated payments.</p>
+
+<h2 id="guests">Guest speakers</h2>
+<p>Guests from Atlanta-area companies and the public sector may join some sessions. Names and dates are posted on the <a href="index.html#schedule">schedule</a> once confirmed. Do not record a guest, or share what a guest says outside class, without the guest's permission.</p>
 
 <h2 id="accommodations">Accommodations</h2>
 <p>Students who wish to request accommodation for a disability may do so by registering with the Access and Accommodation Center. Students may only be accommodated upon issuance by the Access and Accommodation Center of a signed Accommodation Plan and are responsible for providing a copy of that plan to instructors of all classes in which accommodations are sought. The center is in Student Center East, Suite 304 (<a href="https://access.gsu.edu/">access.gsu.edu</a>, 404-413-1560).</p>

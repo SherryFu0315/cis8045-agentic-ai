@@ -1,109 +1,105 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.098
-Final video for Week 5.
+00:00:00.000 --> 00:00:02.609
+Guardrails and gates are technical controls.
 
 2
-00:00:02.148 --> 00:00:05.536
-Everything so far has focused on technical controls.
-
-3
-00:00:05.586 --> 00:00:17.139
+00:00:02.659 --> 00:00:14.579
 This video addresses organizational governance: who owns the agent, who is accountable when it causes harm, and the two major governance frameworks practitioners are expected to know.
 
-4
-00:00:17.889 --> 00:00:20.705
+3
+00:00:15.329 --> 00:00:18.145
 At its core, governance comes down to three questions.
 
-5
-00:00:20.755 --> 00:00:25.799
+4
+00:00:18.195 --> 00:00:23.239
 Who owns this agent by name and has authority to shut it off within an hour?
 
-6
-00:00:25.849 --> 00:00:30.576
+5
+00:00:23.289 --> 00:00:28.016
 What is it permitted to do, and where is that scope documented and signed off?
 
-7
-00:00:30.626 --> 00:00:35.670
+6
+00:00:28.066 --> 00:00:33.110
 And if it causes harm, who is notified, how quickly, and what is the response plan?
 
-8
-00:00:35.720 --> 00:00:40.447
+7
+00:00:33.160 --> 00:00:37.887
 If a team cannot answer all three clearly, the decision memo should not recommend deployment.
 
-9
-00:00:41.197 --> 00:00:48.840
+8
+00:00:38.637 --> 00:00:45.751
 The first reference framework is the NIST AI Risk Management Framework, version 1.0, published in January 2023.
 
+9
+00:00:45.801 --> 00:00:51.230
+A draft of version 2.0 went out for public comment in December 2026.
+
 10
-00:00:48.890 --> 00:00:52.460
-It is voluntary and structured around four functions.
+00:00:51.280 --> 00:00:55.023
+The framework is voluntary and structured around four functions.
 
 11
-00:00:52.510 --> 00:00:55.176
+00:00:55.073 --> 00:00:57.551
 Govern covers policies, roles, and accountability.
 
 12
-00:00:55.226 --> 00:00:57.891
+00:00:57.601 --> 00:01:00.080
 Map identifies system context and risks.
 
 13
-00:00:57.941 --> 00:01:00.154
+00:01:00.130 --> 00:01:02.187
 Measure handles testing and monitoring.
 
 14
-00:01:00.204 --> 00:01:02.869
+00:01:02.237 --> 00:01:04.715
 And Manage acts on those findings.
 
 15
-00:01:02.919 --> 00:01:18.256
-Your course deliverables align directly with it: the security review is Map, the evaluation report is Measure, the operations sheet and gates are Manage, and the named owner in your decision memo is Govern.
+00:01:04.765 --> 00:01:22.416
+The work in this course lines up with it: listing what your agent can touch is Map, your golden set and attack tests are Measure, approval gates and budget caps are Manage, and the named owner in your decision memo is Govern.
 
 16
-00:01:19.006 --> 00:01:33.927
+00:01:23.165 --> 00:01:38.489
 The second is binding legislation: the EU AI Act, Regulation 2024/1689, which applies to AI systems used in the European Union regardless of where they were built.
 
 17
-00:01:33.977 --> 00:01:36.922
+00:01:38.539 --> 00:01:41.564
 Its obligations scale by risk tier.
 
 18
-00:01:36.972 --> 00:01:49.898
-Certain uses are prohibited, while high-risk applications (including hiring, credit scoring, education, and access to essential services) require formal documentation, human oversight, logging, and accuracy testing.
+00:01:41.614 --> 00:02:03.088
+Certain uses are already prohibited, while high-risk applications (including hiring, credit scoring, education, and access to essential services) will require formal documentation, human oversight, logging, and accuracy testing from December 2027, a date that a 2026 amendment pushed back from August 2026.
 
 19
-00:01:49.948 --> 00:02:01.376
+00:02:03.138 --> 00:02:14.874
 Most course projects fall in lower-risk tiers, yet notice that the high-risk requirements mirror the exact engineering artifacts a well-run service already maintains.
 
 20
-00:02:02.126 --> 00:02:07.795
+00:02:15.624 --> 00:02:21.258
 One principle that organizations frequently overlook: accountability always belongs to people, not the agent.
 
 21
-00:02:07.845 --> 00:02:15.557
+00:02:21.308 --> 00:02:28.972
 Someone approved the deployment, tool permissions, and dial position, and that decision needs a named owner on the record.
 
 22
-00:02:15.607 --> 00:02:24.953
+00:02:29.022 --> 00:02:38.311
 Name specific individuals in your memo, not a team or department, for the service owner, each gate approver, and the weekly trace reviewer.
 
 23
-00:02:25.003 --> 00:02:30.263
-After the Replit database incident, customers did not ask what the model intended.
+00:02:38.361 --> 00:02:43.995
+After the Replit database incident, the useful question was not what the model intended.
 
 24
-00:02:30.313 --> 00:02:33.531
-They asked who had granted it that permission.
+00:02:44.045 --> 00:02:47.243
+It was who had granted it that permission.
 
 25
-00:02:34.281 --> 00:02:46.359
-For this week's deliverable, map your controls to OWASP risks and the four NIST functions, state your EU AI Act risk tier and rationale, and name the owner, approvers, and reviewer.
+00:02:47.993 --> 00:02:59.840
+For your team's decision memo, map your controls to OWASP risks and the four NIST functions, state your EU AI Act risk tier and rationale, and name the owner, approvers, and reviewer.
 
 26
-00:02:46.409 --> 00:02:53.181
-Class also includes your midpoint demo, where you will show one approval gate working live on your service.
-
-27
-00:02:53.231 --> 00:02:59.245
-Next week we shift to operations: unit economics, observability, and the build, buy, or wait decision.
+00:02:59.890 --> 00:03:03.084
+Then show one approval gate working in a trace.

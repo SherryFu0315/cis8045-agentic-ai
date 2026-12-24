@@ -27,8 +27,8 @@ table{border-collapse:collapse;width:100%;font-size:var(--fs-s);margin:12px 0 20
 th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
 td{border-bottom:1px solid var(--line);padding:12px 10px 12px 0;vertical-align:top}
 table.plain td:first-child,table.plain th:first-child{width:9em}
-.sched td.wk{width:4.5em;color:var(--muted)}
-.sched td.theme{width:31%}
+.sched td.wk{width:6.6em;color:var(--muted)}
+.sched td.theme{width:26%}
 .sched td.theme>a{font-weight:700}
 .sched td:nth-child(3){width:22%}
 .sched td:nth-child(4){width:27%}
@@ -52,7 +52,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:20px 0 44px;colo
   .sched td:nth-child(3),.sched td:nth-child(4){width:auto}
   .sched td::before{content:attr(data-l);display:block;color:var(--muted);font-size:var(--fs-xs);font-weight:600}
   .sched td.wk{display:none}
-  .sched td.theme::before{content:"Week " attr(data-w)}
+  .sched td.theme::before{content:attr(data-w)}
 }
 /* Session pages (week1.html to week8.html). Same four sizes; figures and the run-of-show table are the only additions. */
 figure{margin:18px 0 28px}

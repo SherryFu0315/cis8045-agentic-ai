@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.864
+This video is about what a task costs, because cost is usually the first number an executive asks for and the one teams most often fail to measure accurately.
+
+2
+00:00:10.614 --> 00:00:17.109
+Model providers bill per token, separately for input and output, typically priced per million tokens.
+
+3
+00:00:17.159 --> 00:00:24.526
+Output tokens cost several times more than input, while cached input costs a fraction of fresh input.
+
+4
+00:00:24.576 --> 00:00:29.325
+While list prices shift regularly, the underlying cost structure stays consistent.
+
+5
+00:00:29.375 --> 00:00:46.777
+For agents, two consequences stand out: input tokens drive most of the bill because the full context is re-sent on every turn, and caching stable prefixes, such as system instructions and tool schemas, is usually the highest-return cost optimization available.
+
+6
+00:00:47.527 --> 00:00:49.522
+Watch how multi-turn cost compounds.
+
+7
+00:00:49.572 --> 00:00:59.746
+Turn six re-sends everything from turns one through five along with instructions, tools, and the latest tool output, while each turn's output remains relatively small.
+
+8
+00:00:59.796 --> 00:01:07.517
+Summing across turns gives the cost of one run, and multiplying across retries and failures gives total service spend.
+
+9
+00:01:07.567 --> 00:01:13.242
+As a result, a twelve-turn task costs substantially more than twice a six-turn task.
+
+10
+00:01:13.992 --> 00:01:16.748
+Measure all of this directly from traces.
+
+11
+00:01:16.798 --> 00:01:26.368
+Per run, track input, output, and cached tokens per turn, the serving model, and wall-clock latency split between model inference and tool wait time.
+
+12
+00:01:26.418 --> 00:01:41.999
+Across the service, report cost per task as both mean and 95th percentile, since tail runs often drive unexpected spend, alongside cost per successful task, calculated as total spend divided by passing runs, which gives your true unit cost.
+
+13
+00:01:42.049 --> 00:01:52.822
+Finally, estimate the cost of failure: human time spent finding and fixing errors, which is often the largest expense and never shows up on a provider invoice.
+
+14
+00:01:53.572 --> 00:01:55.787
+Five levers bring costs down.
+
+15
+00:01:55.837 --> 00:01:57.147
+Cache stable prefixes.
+
+16
+00:01:57.197 --> 00:02:04.397
+Route routine steps like classification or formatting to smaller, cheaper models while verifying pass rates hold.
+
+17
+00:02:04.447 --> 00:02:06.662
+Trim context and tool outputs.
+
+18
+00:02:06.712 --> 00:02:09.834
+Enforce step caps to prevent runaway loops.
+
+19
+00:02:09.884 --> 00:02:17.538
+And eliminate recurring failure categories through error analysis, which lowers retries and drops cost per successful task.
+
+20
+00:02:18.288 --> 00:02:36.365
+When you report cost, give the mean and 95th percentile cost per task, cost per successful task, median and 95th percentile latency, the per-task budget cap and cutoff behavior, and the loaded cost of a human minute so review and approval time appear explicitly.

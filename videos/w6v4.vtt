@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.331
+This video sets up your team's decision memo.
+
+2
+00:00:03.381 --> 00:00:09.249
+Decision-makers face three practical options: build the agent, buy a vendor solution, or wait.
+
+3
+00:00:09.299 --> 00:00:16.435
+This video outlines how to compare them rigorously and highlights two real-world platform risks to account for.
+
+4
+00:00:17.185 --> 00:00:19.986
+Weigh all three options with clear trade-offs.
+
+5
+00:00:20.036 --> 00:00:28.134
+Building gives you full control over tools, data, the dial, and evaluation, paid for in engineering time and ongoing maintenance.
+
+6
+00:00:28.184 --> 00:00:34.244
+Buying gets you started faster, though you inherit the vendor's data handling and evaluation criteria.
+
+7
+00:00:34.294 --> 00:00:39.947
+Always ask for pass rates on your own test cases, not their demo set.
+
+8
+00:00:39.997 --> 00:00:47.280
+Waiting is a legitimate choice while models improve rapidly, though it defers both business value and organizational learning.
+
+9
+00:00:47.330 --> 00:00:53.390
+A tightly scoped pilot with real measurement is often the most productive way to wait.
+
+10
+00:00:54.140 --> 00:00:57.591
+Two practical risks deserve space in your memo.
+
+11
+00:00:57.641 --> 00:01:16.408
+First, platform churn: OpenAI launched its visual Agent Builder inside AgentKit in October 2025, announced its retirement in June 2026, and shut it down on November 30, 2026, pointing users to its code-first SDK or to Workspace Agents in ChatGPT.
+
+12
+00:01:16.458 --> 00:01:20.346
+That is under fourteen months from launch to shutdown.
+
+13
+00:01:20.396 --> 00:01:28.660
+If you recommend buying or building on a managed platform, state your exit plan if the vendor changes direction.
+
+14
+00:01:29.410 --> 00:01:30.678
+Second, agent washing.
+
+15
+00:01:30.728 --> 00:01:48.244
+In the same June 2025 report predicting over 40 percent of agentic projects would be canceled by 2027, Gartner estimated that only a small fraction of vendors marketing agentic AI offered true agents rather than rebranded chatbots or scripted workflows.
+
+16
+00:01:48.294 --> 00:01:57.028
+You now know how to vet claims: ask to inspect the loop, tool schemas, live traces, and golden-set pass rates.
+
+17
+00:01:57.078 --> 00:02:04.933
+If a vendor cannot show real traces and evaluations, you cannot verify the dial position they are promising.
+
+18
+00:02:05.683 --> 00:02:08.228
+Back your recommendation with unit economics.
+
+19
+00:02:08.278 --> 00:02:19.043
+On the benefit side, calculate minutes saved per task times monthly volume times loaded hourly labor cost, plus measurable speed gains or avoided error costs.
+
+20
+00:02:19.093 --> 00:02:30.723
+On the cost side, include cost per successful task from your traces, human review and approval minutes, and build-and-run overhead covering staff, licenses, regression runs, and monitoring.
+
+21
+00:02:30.773 --> 00:02:40.672
+If your ROI assumes unattended operation but your pass^k only supports gated execution, price the gated model instead.
+
+22
+00:02:41.422 --> 00:02:43.738
+Structure your decision memo in two pages.
+
+23
+00:02:43.788 --> 00:02:54.893
+Page one covers the job, the agent, and the measured numbers: pass^k, cost per successful task, the attack success rate with and without your defense, and the recommended dial position.
+
+24
+00:02:54.943 --> 00:03:08.076
+Page two answers the problems other teams found in your agent, most serious first, names the owner and approvers, and gives a clear recommendation to deploy, extend the pilot, or stop, along with what evidence would change that call.

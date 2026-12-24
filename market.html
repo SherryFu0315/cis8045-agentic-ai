@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The model market · CIS 8045</title>
-<meta name="description" content="A running case for weeks 1 to 6, built on OpenRouter's public data: which models agents use, what they cost, and how to read that data.">
+<meta name="description" content="A running case across the term, built on OpenRouter's public data: which models agents use, what they cost, and how to read that data.">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/anchor.js" defer></script>
 </head>
@@ -12,9 +12,9 @@
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a class="here" href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
 <h1>The model market</h1>
-<p class="meta">A running case for weeks 1 to 6, built on OpenRouter's public data: which models agents use, what they cost, and how to read that data. Figures were read on December 16, 2026, and they change every week.</p>
+<p class="meta">A running case across the term, built on OpenRouter's public data: which models agents use, what they cost, and how to read that data. Figures were read on December 16, 2026, and they change every week.</p>
 
-<p>Every agent you build calls a model, and choosing that model is a procurement decision: it comes with token pricing, a context window, specific capabilities such as tool calling, and a company behind it that can change any of those terms. Most teams pick a model in week 1 and never revisit it. This page pairs each of the first six weeks with one practical question about the model market, grounded in that week's topic.</p>
+<p>Every agent you build calls a model, and choosing that model is a procurement decision: it comes with token pricing, a context window, specific capabilities such as tool calling, and a company behind it that can change any of those terms. Most teams pick a model in week 1 and never revisit it. This page gives weeks 1, 2, 4, 5 and 6 a practical question about the model market, tied to that week's experiment.</p>
 
 <h2 id="what">What OpenRouter is</h2>
 <p>OpenRouter is a model router sitting between applications and inference providers. Using one OpenAI-compatible endpoint and a single API key, an application specifies the model it wants. OpenRouter routes the request to an eligible provider, fails over to another provider if needed, and bills per token. Stripe agreed to acquire OpenRouter in August 2026.</p>
@@ -406,36 +406,38 @@
 
 <h2 id="w1">Week 1: who is buying what?</h2>
 <p>The 2026 report finds three shifts in one year. By November 2026, API keys that behave like agents sent 79 percent of tokens, up from 19 percent a year earlier. Open-weight models took 78 percent of tokens by late November, up from 31 percent, yet closed models still took nearly three quarters of the spend. The blended price of a paid token fell 84 percent from January to November, and the report credits caching, open-weight models and input-heavy traffic more than price cuts.</p>
-<p>For the route memo, the model is part of the route. It can be bought from its maker, through a cloud provider, through a router such as OpenRouter, or run locally. Look up the models your team is considering on the list, and write down each one's price, context window and whether it is open-weight.</p>
+<p>The model is part of what your team recommends to its organization. It can be bought from its maker, through a cloud provider, through a router such as OpenRouter, or run locally. In this course your team's key goes through the router, and experiments use open-weight models by default. Look up the models in tonight's experiment on the list, and write down each one's price, context window and whether it is open-weight.</p>
 <p>Ask the room: open-weight models carry most of the tokens and closed models most of the spend. What does that say about which jobs each is used for?</p>
 
-<h2 id="w2">Week 2: which models can use your tools?</h2>
+<h2 id="tools">Week 1: which models can use your tools?</h2>
 <p>While 85 percent of the models on the list advertise tool-calling support, accepting a schema does not guarantee reliable execution. OpenRouter validates relayed tool calls for well-formed JSON, valid tool names, and schema-compliant arguments. Since March 2026, it has ranked providers for tool requests partly by call error rate. That routing change alone cut tool-call errors on two GLM models from roughly 8 percent to 1 percent, so inference provider quality matters alongside model choice.</p>
-<p>In Lab 2, run the same task on three models, one open-weight, one mid-priced and one frontier, and count the invented arguments on each, with its price beside the count. On the code path, the starter loop takes <code>--openrouter --model vendor/model</code> and changes nothing else. On the no-code path, Fleet chooses the model inside each tier (Fast, Pro or Max), so compare two tiers instead. A higher tier draws more from the organization's monthly allowance, so keep that comparison to a few runs.</p>
-<p>Ask the room: if the cheapest of your three models invents one argument in ten, and the gate catches it, is that model good enough?</p>
+<p>Tonight's experiment runs the same tasks on more than one model. When you read the traces, count the invented arguments on each model and put its price beside the count. The model is one setting in the experiment notebook, and in the experiment form on the no-code path, and nothing else changes. Inside Fleet the model is chosen by tier (Fast, Pro or Max), so a Fleet agent can only be compared across tiers. A higher tier draws more from the organization's monthly allowance, so keep such a comparison to a few runs.</p>
+<p>Ask the room: if the cheapest model in the experiment invents one argument in ten, and the gate catches it, is that model good enough?</p>
 
-<h2 id="w3">Week 3: what does context cost?</h2>
-<p>Half the models on the list accept 400,000 tokens or more per request, making it technically possible to fit an entire corpus into the prompt, but you pay for those input tokens on every call. Sending a 200,000-token corpus with each of ten questions to a model priced at one dollar per million input tokens costs two dollars, whereas sending 3,000 tokens of retrieved passages per question costs three cents. Tool schemas add overhead as well: OpenRouter measured that the 46 default tools in GitHub's MCP server add 19,436 tokens to every request on Claude Sonnet 5.5. In Lab 3, price your ten test questions both ways using your model's list rates.</p>
+<h2 id="w2">Week 2: what does context cost?</h2>
+<p>Half the models on the list accept 400,000 tokens or more per request, making it technically possible to fit an entire corpus into the prompt, but you pay for those input tokens on every call. Sending a 200,000-token corpus with each of ten questions to a model priced at one dollar per million input tokens costs two dollars, whereas sending 3,000 tokens of retrieved passages per question costs three cents. Tool schemas add overhead as well: OpenRouter measured that the 46 default tools in GitHub's MCP server add 19,436 tokens to every request on Claude Sonnet 5.5. That overhead is what this week's paper calls prompt bloat, and tonight's experiment measures what it does to tool selection. In Lab 2, price your ten test questions both ways using your model's list rates.</p>
 <p>Caching changes the arithmetic. Most paid models list a cached-input price, at a median of 12 percent of the normal input price, and a prefix that repeats across calls can be billed at that rate. For agent traffic on OpenRouter, the share of input read from cache rose from 55 percent in December 2025 to 91 percent in November 2026.</p>
 
 <h2 id="w4">Week 4: is the bigger model worth it?</h2>
-<p>Session costs vary as sharply as quality. In OpenRouter's data from October 4 to November 2, 2026, a median Claude Code session of 10 to 49 turns cost 1.33 dollars on Claude Opus 5.5 versus roughly 2 cents on GPT-6 Luna. A cheaper model with a lower pass rate may still win on cost per successful task, or lose once retries are factored in. Run your golden set on a second model and compare pass^k alongside cost per successful task. For LLM-as-judge, select a different model family than your agent to avoid self-preference bias (video 4.3). Through a router, that is a single model-string change.</p>
+<p>Session costs vary as sharply as quality. In OpenRouter's data from October 4 to November 2, 2026, a median Claude Code session of 10 to 49 turns cost 1.33 dollars on Claude Opus 5.5 versus roughly 2 cents on GPT-6 Luna. A cheaper model with a lower pass rate may still win on cost per successful task, or lose once retries are factored in. Run your golden set on a second model and compare pass^k alongside cost per successful task. For LLM-as-judge, select a different model family than your agent to avoid self-preference bias (video 4.3). Video 4.4 works through the cost of a task step by step. Through a router, that is a single model-string change.</p>
 
 <h2 id="w5">Week 5: who sees the prompt?</h2>
 <p>Using a router introduces another vendor into your data path. According to OpenRouter's privacy documentation, prompts and responses are not stored by default unless an account opts into debug logging or a 1 percent data-sharing discount, or content is flagged as possible child sexual abuse material. Endpoints marked Safety Retention may retain prompts for abuse monitoring without training on them, and each underlying inference provider maintains its own retention policy.</p>
 <p>Two request settings narrow the choice. <code>data_collection</code> set to <code>"deny"</code> uses only providers that do not store data, and <code>zdr</code> set to <code>true</code> uses only endpoints with zero data retention. Both shrink the menu. Of the 14 free models on December 16, 2026, only 3 had an endpoint with strict zero data retention.</p>
 <p>Ask the room: if your agent went live with real customer records, which of these settings would your governance reviewer require, and which models would that remove from your shortlist?</p>
 
-<h2 id="w6">Week 6: route by task</h2>
-<p>The same model can cost very different amounts depending on who serves it. On December 16, 2026, DeepSeek V4.1 Flash 1017, the most used model of the week, was served by 43 providers through 63 endpoints, at input prices from 2 cents to 1.20 dollars per million tokens, and some providers ran it at 8-bit or 4-bit precision. Two patterns cut cost or protect the service level. Tiered routing sends routine steps such as classification or formatting to a cheaper model and keeps the stronger one for judgment (video 6.1). Fallback sends the request to another provider or model when the first fails, which helps uptime and can change the 95th percentile latency. When a request lists several models, OpenRouter tries them in order and bills the one that answered, so a fallback from a free model to a paid one is charged. In Lab 6, if the one thing you change is the model, the regression run tells you whether the cheaper route holds.</p>
+<h2 id="w6">Week 6: one model, or several?</h2>
+<p>The same model can cost very different amounts depending on who serves it. On December 16, 2026, DeepSeek V4.1 Flash 1017, the most used model of the week, was served by 43 providers through 63 endpoints, at input prices from 2 cents to 1.20 dollars per million tokens, and some providers ran it at 8-bit or 4-bit precision. Two patterns cut cost or protect the service level. Tiered routing sends routine steps such as classification or formatting to a cheaper model and keeps the stronger one for judgment (video 4.4). Fallback sends the request to another provider or model when the first fails, which helps uptime and can change the 95th percentile latency. When a request lists several models, OpenRouter tries them in order and bills the one that answered, so a fallback from a free model to a paid one is charged.</p>
+<p>Tonight's experiment compares one frontier model, one open-weight model and a team of open-weight models on the same tasks, and reports successes per dollar. Before you run it, look up each model on the list and note who serves it and at what precision, because a team of cheap models is only cheap if every member is served at the price you assumed.</p>
 
-<h2 id="labs">Using OpenRouter in the labs</h2>
-<p>OpenRouter is optional. Ollama, run on your own laptop, stays the option that needs no key and sends nothing out.</p>
+<h2 id="labs">Using OpenRouter in this course</h2>
+<p>Each team receives one OpenRouter key with a spending cap of $20 for the term. The <a href="logistics.html#tools">Logistics</a> page has the rules for the key. Ollama, run on your own laptop, stays the option that needs no key and sends nothing out.</p>
 <ul>
-<li>Key: create one at openrouter.ai, set a credit limit on it, export it as <code>OPENROUTER_API_KEY</code>, and never commit it. The starter loop in Lab 2 takes <code>--openrouter --model vendor/model</code>. In LangChain, the <code>ChatOpenRouter</code> class from the <code>langchain-openrouter</code> package does the same.</li>
-<li>Free models: model ids ending in <code>:free</code> cost nothing but allow 20 requests a minute and 50 a day, or 1,000 a day once the account has bought at least 10 dollars of credits. A golden set of 20 cases run three times is already 60 requests, so plan a free route around this limit.</li>
+<li>Key: keep it in an environment variable named <code>OPENROUTER_API_KEY</code>, and never commit it or paste it into a shared document. The starter code reads the model as a setting of the form <code>vendor/model</code>, so changing models changes one line.</li>
+<li>Budget: twenty dollars buys many runs on open-weight models and few on frontier ones. At the December 16 medians above, a million output tokens cost 68 cents on an open-weight model and 6 dollars on a closed one. Check what remains before each experiment, and plan the frontier runs on paper first. The endpoint <code>openrouter.ai/api/v1/key</code> reports what a key has spent and what remains under its cap.</li>
+<li>Free models: model ids ending in <code>:free</code> cost nothing but allow 20 requests a minute and 1,000 a day once an account has bought at least 10 dollars of credits, or 50 a day below that. OpenRouter says that making more keys does not raise a limit, so treat the free models as a resource the whole class shares. A golden set of 20 cases run three times is already 60 requests.</li>
 <li>Data: send only public or synthetic data through any router, the same rule as the briefs. Free models are served on their providers' own terms.</li>
-<li>Fleet chooses its own models, so OpenRouter does not apply on the no-code path.</li>
+<li>Fleet chooses its own models, so the key does not apply inside Fleet. Teams on the no-code path use the key in the experiment forms, and compare Fleet's tiers when an experiment runs on their own agent.</li>
 </ul>
 
 <h2 id="sources">Sources</h2>
@@ -447,12 +449,12 @@
 <li>OpenRouter, <a href="https://openrouter.ai/blog/insights/ai-coding-agents/">AI Coding Agents Ranked by Real Usage and Cost</a>, December 4, 2026.</li>
 <li>OpenRouter, <a href="https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/">MCP vs CLI vs Skills: What Each Costs in Context</a>, November 11, 2026.</li>
 <li>OpenRouter, <a href="https://openrouter.ai/blog/announcements/provider-variance-introducing-exacto/">Provider Variance: Introducing Exacto</a>, October 21, 2025, and <a href="https://openrouter.ai/blog/announcements/auto-exacto/">Auto Exacto</a>, March 12, 2026.</li>
-<li>OpenRouter documentation, read December 16, 2026: <a href="https://openrouter.ai/docs/guides/routing/provider-selection">provider routing</a>, <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">model fallbacks</a>, <a href="https://openrouter.ai/docs/api_reference/limits">limits</a>, <a href="https://openrouter.ai/docs/guides/privacy/data-collection">data collection</a> and <a href="https://openrouter.ai/docs/guides/features/zdr">zero data retention</a>.</li>
+<li>OpenRouter documentation, read December 16, 2026: <a href="https://openrouter.ai/docs/guides/routing/provider-selection">provider routing</a>, <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks">model fallbacks</a>, <a href="https://openrouter.ai/docs/api_reference/limits">limits</a> (read again December 24, 2026), <a href="https://openrouter.ai/docs/guides/privacy/data-collection">data collection</a> and <a href="https://openrouter.ai/docs/guides/features/zdr">zero data retention</a>.</li>
 <li>Stripe, <a href="https://stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter">Stripe agrees to acquire OpenRouter</a>, August 19, 2026.</li>
 <li>LangChain, <a href="https://docs.langchain.com/langsmith/fleet/essentials">Fleet essentials</a>, read December 16, 2026.</li>
 </ul>
 
-<div class="pager"><a href="index.html#schedule">← Schedule</a><a href="week1.html">Week 1: From Model Calls to Agent Loops →</a></div>
+<div class="pager"><a href="index.html#schedule">← Schedule</a><a href="week1.html">Week 1: Agents, harnesses, and tools →</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>

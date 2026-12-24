@@ -1,93 +1,81 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.610
-Welcome to Week 5.
+00:00:00.000 --> 00:00:10.077
+This video covers the primary security threat to agentic systems, prompt injection, and a fast diagnostic to check whether your design is exposed.
 
 2
-00:00:01.660 --> 00:00:08.668
-This week focuses on security, guardrails, and governance, and you will red-team your own service in class.
-
-3
-00:00:08.718 --> 00:00:18.632
-This first video covers the primary security threat to agentic systems, prompt injection, and a fast diagnostic to check whether your design is exposed.
-
-4
-00:00:19.382 --> 00:00:21.697
+00:00:10.827 --> 00:00:13.143
 Prompt injection takes two forms.
 
-5
-00:00:21.747 --> 00:00:32.104
+3
+00:00:13.193 --> 00:00:23.549
 Direct injection happens when a user types instructions attempting to override your system prompt, which is primarily a user-experience or reputational issue.
 
-6
-00:00:32.154 --> 00:00:43.930
+4
+00:00:23.599 --> 00:00:35.375
 Indirect injection is far more serious: malicious instructions arrive inside external data the agent reads, such as an email, web page, document, or tool result.
 
-7
-00:00:43.980 --> 00:00:53.390
+5
+00:00:35.425 --> 00:00:44.835
 Because current models cannot reliably separate instructions from data, any agent that combines untrusted inputs with active tools is exposed.
 
-8
-00:00:54.140 --> 00:01:01.680
+6
+00:00:45.585 --> 00:00:53.126
 A concrete example appeared in June 2025 with EchoLeak, a vulnerability disclosed in Microsoft 365 Copilot.
 
-9
-00:01:01.730 --> 00:01:06.899
+7
+00:00:53.176 --> 00:00:58.344
 A crafted email sitting in a user's inbox contained hidden instructions.
 
-10
-00:01:06.949 --> 00:01:24.451
+8
+00:00:58.394 --> 00:01:15.896
 When the user later asked Copilot a routine question, Copilot pulled the email into context, followed the embedded instructions, gathered sensitive details from files and mail, and exfiltrated them via a link, without the user clicking anything.
 
-11
-00:01:24.501 --> 00:01:31.092
+9
+00:01:15.946 --> 00:01:22.537
 Microsoft patched the issue prior to public disclosure, and the architectural lesson applies broadly.
 
-12
-00:01:31.842 --> 00:01:53.277
+10
+00:01:23.287 --> 00:01:44.723
 Simon Willison, who named prompt injection in 2022, described this risk pattern in June 2025 as the lethal trifecta, three capabilities combined in one agent: access to private data, exposure to untrusted content, and an external communication channel such as sending email, calling a URL, or writing to a shared workspace.
 
-13
-00:01:53.327 --> 00:02:06.758
+11
+00:01:44.773 --> 00:01:58.203
 An agent with all three can be manipulated into leaking private data, and prompt instructions alone will not reliably prevent it because the attack shares the same text channel as your rules.
 
-14
-00:02:06.808 --> 00:02:12.656
+12
+00:01:58.253 --> 00:02:04.101
 Removing or gating any one of the three legs drastically reduces the blast radius.
 
-15
-00:02:12.706 --> 00:02:16.026
+13
+00:02:04.151 --> 00:02:07.472
 Copilot in the EchoLeak case had all three.
 
-16
-00:02:16.776 --> 00:02:19.072
+14
+00:02:08.221 --> 00:02:10.517
 Why doesn't prompting solve this?
 
-17
-00:02:19.122 --> 00:02:25.641
+15
+00:02:10.567 --> 00:02:17.086
 Because attackers can iterate against fixed instructions, and input filters only catch known patterns.
 
-18
-00:02:25.691 --> 00:02:30.802
+16
+00:02:17.136 --> 00:02:22.247
 Architectural isolation holds up because it removes what the attack needs.
 
-19
-00:02:30.852 --> 00:02:46.754
+17
+00:02:22.297 --> 00:02:38.199
 A common pattern splits execution: one restricted context reads untrusted content and outputs only a structured extract or summary, while a separate context, never exposed to raw untrusted text, holds the tools that act.
 
-20
-00:02:46.804 --> 00:02:51.445
+18
+00:02:38.249 --> 00:02:42.891
 Google DeepMind's CaMeL architecture, published in 2025, formalizes this approach.
 
-21
-00:02:52.195 --> 00:03:05.634
-In the first part of Lab 5, you will map your own agent across all three legs: every untrusted input it reads, every external write or send tool it holds, and every source of private data it can reach.
+19
+00:02:43.641 --> 00:02:54.969
+In class, you will map your own agent across all three legs: every untrusted input it reads, every external write or send tool it holds, and every source of private data it can reach.
 
-22
-00:03:05.684 --> 00:03:13.243
-If all three lists are populated, your deliverable is to cut or gate one leg and verify the fix in a trace.
-
-23
-00:03:13.293 --> 00:03:17.394
-Next video: layered guardrails and designing approval gates people will actually use.
+20
+00:02:55.019 --> 00:03:00.993
+If all three lists are populated, cut or gate one leg and verify the fix in a trace.

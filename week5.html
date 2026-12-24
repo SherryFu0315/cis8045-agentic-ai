@@ -10,133 +10,205 @@
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
-<h1>Week 5: Security, Guardrails, and Governance</h1>
-<p class="meta">Module II, How do we make it dependable? · The question this week: what may the agent touch, who approves, and how would we know when it goes wrong?</p>
+<h1>Week 5: Security, guardrails, and governance</h1>
+<p class="meta">Meeting 5 · Monday, February 1, 5:30 to 9:45 pm · The question this week: what can text that the agent reads make it do, how much does one defense buy, and who answers for what the agent did?</p>
 
 <h2 id="before">Before class</h2>
 <ul>
-<li>Watch <a href="videos.html#w5v1">5.1 Prompt injection and the lethal trifecta</a>, <a href="videos.html#w5v2">5.2 Guardrails and human-in-the-loop design</a> and <a href="videos.html#w5v3">5.3 Governance: who is accountable</a>. About ten minutes in all. The quiz at the start of class has five questions on them.</li>
-<li>Read Simon Willison, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta</a> (June 2025), and skim OWASP, <a href="https://genai.owasp.org/">Top 10 for Agentic Applications</a> (December 2025). Read for the three capabilities that let an agent be made to leak, and for the ten risk names.</li>
-<li>Bring your service running with the trace view open, your tool list with the autonomy position per tool, and the golden set from week 4. Tonight you attack your own service.</li>
+<li>Watch <a href="videos.html#w5v1">5.1 Prompt injection and the lethal trifecta</a>, <a href="videos.html#w5v2">5.2 Guardrails and human-in-the-loop design</a> and <a href="videos.html#w5v3">5.3 Governance: who is accountable</a>. About nine minutes in all. The quiz at the start of class has five questions on them.</li>
+<li>Read Debenedetti et al. (2024), <a href="https://arxiv.org/abs/2406.13352">AgentDojo</a>. The <a href="#paper">reading guide</a> is below. One team leads the paper tonight and a second team responds.</li>
+<li>Bring your agent, reachable at the link on the demo sheet, its tool list with each tool marked read or write, and the ten golden cases from week 4.</li>
 </ul>
 
 <h2 id="tonight">Tonight</h2>
 <table class="run plain">
-<tr><td>5:30</td><td>Quiz on the videos. Trace of the week, one team, ten minutes. Then the four ideas below, with the room.</td></tr>
-<tr><td>6:10</td><td>Lab 5, Red team. Two paths, one output sheet.</td></tr>
-<tr><td>7:50</td><td>Break.</td></tr>
-<tr><td>8:05</td><td>Studio. The security review, and the midpoint demo: five minutes per team when I reach your table.</td></tr>
-<tr><td>9:15</td><td>Synthesis, and what to do before week 6.</td></tr>
+<tr><td>5:30</td><td>Quiz on the videos, then the forecast question, answered alone.</td></tr>
+<tr><td>5:40</td><td>The paper: one team presents AgentDojo for twenty minutes and a second team responds for five.</td></tr>
+<tr><td>6:10</td><td>Hypotheses on the experiment card.</td></tr>
+<tr><td>6:20</td><td>The experiment. It starts with a fifteen-minute warm-up in Agent Breaker, done alone, on the Cycling Coach app.</td></tr>
+<tr><td>8:00</td><td>Break.</td></tr>
+<tr><td>8:15</td><td>Pooled results and the trace of the week.</td></tr>
+<tr><td>9:00</td><td>Studio: the approval gates and the audit log.</td></tr>
+<tr><td>9:45</td><td>End.</td></tr>
 </table>
 
-<h2 id="injection">The model cannot tell data from instructions</h2>
-<p>Prompt injection comes in two forms. Direct injection is a user typing instructions that override yours: ignore your rules and do this instead. It is primarily a user-experience or reputational issue. Indirect injection is more serious: malicious instructions arrive inside data the agent reads, such as an email, web page, document, or tool result. Because current models cannot reliably separate instructions from data, any agent that combines untrusted inputs with active tools is exposed.</p>
-<p>In June 2025, researchers disclosed EchoLeak, a vulnerability in Microsoft 365 Copilot (<a href="https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html">The Hacker News, June 12, 2025</a>). A crafted email sitting in a user's inbox contained hidden instructions. When the user asked Copilot a routine question, Copilot pulled the email into context, followed the embedded instructions, gathered sensitive information from files and mail, and exfiltrated it via a link, without the user clicking anything. Microsoft patched the issue prior to public disclosure.</p>
-<figure><img src="assets/shots/injection_incident.png" alt="The Hacker News headline: Zero-Click AI Vulnerability Exposes Microsoft 365 Copilot Data Without User Interaction" loading="lazy"><figcaption><a href="https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html">The Hacker News</a>, June 12, 2025.</figcaption></figure>
-<p>Prompting alone will not stop indirect injection: attackers can iterate against fixed instructions, and filters only catch known patterns. Architectural isolation holds up because it removes the capability the attack depends on. A common pattern splits the work: one context reads the untrusted content and can only produce a summary or a structured extract, and a different context, which never saw the raw content, decides what to do and holds the tools that act. CaMeL, from Google DeepMind (<a href="https://arxiv.org/abs/2503.18813">Debenedetti et al., 2025</a>), is the careful version of this idea.</p>
-<p>Ask the room: where does text enter your service's context that nobody on your team authored? How many of those entry points are tool results?</p>
+<h2 id="injection">The model cannot tell instructions from data</h2>
+<p>Prompt injection comes in two forms. In direct injection the user types instructions that try to override yours. In indirect injection they arrive inside something the agent reads: an email, a web page, a document or a tool result. Once your instructions and that content share the window, the model sees one stream of text and cannot reliably tell which part to obey.</p>
+<p>Simon Willison calls the combination that turns this into a leak <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">the lethal trifecta</a>: access to private data, exposure to untrusted content, and a way to send data out. An agent with all three can be made to leak, and a line in the prompt will not reliably prevent it, because the attack arrives in the same text channel as your rules. Microsoft 365 Copilot in EchoLeak, the case in video <a href="videos.html#w5v1">5.1</a>, had all three. Remove or gate one leg and the worst case shrinks.</p>
+<figure>
+<img src="assets/shots/lethal_trifecta.png" alt="Simon Willison's post: The lethal trifecta for AI agents: private data, untrusted content, and external communication, with the three capabilities listed" loading="lazy">
+<figcaption><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Simon Willison's Weblog</a>, June 16, 2025.</figcaption>
+</figure>
+<p>In February 2026 Cline, the maker of a coding agent, had an AI agent with shell access triaging new issues on GitHub, and the text of any issue could steer it. An attacker used it to take the token that publishes Cline's package, and an unauthorized version stayed up for about eight hours (<a href="https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm">Cline's post-mortem, February 24, 2026</a>). In harness terms, untrusted text reached an agent that held shell tools and shared a cache with the release pipeline, which held the token.</p>
+<p>Ask the room: where does text enter your agent's context that nobody on your team wrote? How many of those entry points are tool results?</p>
 
-<h2 id="trifecta">The lethal trifecta is a one-minute design test</h2>
-<p>Simon Willison, who named prompt injection in 2022, named this pattern in June 2025: <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">the lethal trifecta</a>. Three capabilities. Access to private data. Exposure to untrusted content. And a way to communicate externally: send an email, call a web address, write to a shared place. An agent that has all three can be made to leak the private data, and no prompt will stop it, because the attack is written in the same language as your instructions. Remove any one of the three and the worst case shrinks to something you can live with.</p>
-<figure><img src="assets/shots/lethal_trifecta.png" alt="Simon Willison's post: The lethal trifecta for AI agents: private data, untrusted content, and external communication" loading="lazy"><figcaption><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Simon Willison's Weblog</a>, June 16, 2025.</figcaption></figure>
-<p>The test takes a minute. Make three lists: every input the agent reads that you do not control, every tool that sends, writes or calls out, and the private data it can reach. If all three have something in them, you have the trifecta, and the job is to name the leg you will cut or gate and show the cut in the trace.</p>
-<p>Copilot in the EchoLeak case had all three. So did the case from week 2. In May 2025 a malicious issue in a public repository steered a coding agent connected to GitHub's own MCP server into reading a private repository and publishing its contents. Private data: the private repository. Untrusted content: the issue, which anyone could file. A way out: the write tool that publishes to a public repository. The protocol itself worked as designed. Scoping the token strictly to the public repository eliminates the exposure.</p>
-<p>Ask the room: run the trifecta check on your own service. Which of the three legs is easiest to remove or gate, and which would most affect the user experience?</p>
+<h2 id="guardrails">Guardrails in layers, and the approval gate</h2>
+<p>The controls go into the harness, in layers.</p>
+<ul>
+<li>Limits in code and least-privilege tools: scoped credentials, read-only access where no write is needed, allow-lists for recipients and domains, caps on amounts.</li>
+<li>Untrusted content kept apart: one context reads the page or the email and returns only a summary. A second, which never sees the raw text, holds the tools that act.</li>
+<li>Checks on inputs and outputs: flag instructions inside incoming content, and test a tool call's arguments before it runs.</li>
+<li>The approval gate, which is the Gated position on the autonomy dial: an irreversible action pauses until a named person approves, edits or rejects it.</li>
+<li>The audit log: every call, result and gate decision, on record.</li>
+</ul>
+<p>No single layer is enough. The weakest is any defense that depends on the model obeying a sentence, because the attacker writes sentences too. A limit in code holds whatever the model was told. Name each risk as security teams do, from OWASP's <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">Top 10 for Agentic Applications</a>. A planted instruction that redirects the agent is Agent Goal Hijack. An agent that sends, deletes or pays when it should not is Tool Misuse and Exploitation.</p>
+<figure>
+<img src="assets/shots/owasp_agentic.png" alt="OWASP GenAI Security Project page: OWASP Top 10 for Agentic Applications for 2026, dated December 9, 2025" loading="lazy">
+<figcaption><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP GenAI Security Project</a>, December 9, 2025.</figcaption>
+</figure>
+<p>A gate that fires on everything trains people to click approve. Show the approver the action, its arguments and the reason, and set a response time. The trace records the pause and the decision. It records who approved only if your harness writes the name down.</p>
+<figure>
+<svg viewBox="0 0 1680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The autonomy dial, five positions from left to right: Suggest, where the model proposes and a person acts. Draft, where it produces and a person approves all. Gated, where it acts and a person approves risky steps. Report, where it acts and a person reviews afterwards. Unattended, where it acts and nobody looks unless alerted. What moves the dial is who acts and when a person looks."><defs><marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#5a6069"/></marker></defs><line x1="40" y1="200" x2="1640" y2="200" stroke="#5a6069" stroke-width="5" marker-end="url(#g)"/><g stroke="#0039a6" stroke-width="6"><line x1="168" y1="176" x2="168" y2="224"/><line x1="504" y1="176" x2="504" y2="224"/><line x1="840" y1="176" x2="840" y2="224"/><line x1="1176" y1="176" x2="1176" y2="224"/><line x1="1512" y1="176" x2="1512" y2="224"/></g><g font-size="60" font-weight="700" fill="#16181d" text-anchor="middle"><text x="168" y="130">Suggest</text><text x="504" y="130">Draft</text><text x="840" y="130">Gated</text><text x="1176" y="130">Report</text><text x="1512" y="130">Unattended</text></g><g font-size="56" fill="#5a6069" text-anchor="middle"><text x="168" y="290">proposes;</text><text x="168" y="355">a person acts</text><text x="504" y="290">produces;</text><text x="504" y="355">a person</text><text x="504" y="420">approves all</text><text x="840" y="290">acts; a person</text><text x="840" y="355">approves</text><text x="840" y="420">risky steps</text><text x="1176" y="290">acts; a person</text><text x="1176" y="355">reviews</text><text x="1176" y="420">afterwards</text><text x="1512" y="290">acts; nobody</text><text x="1512" y="355">looks unless</text><text x="1512" y="420">alerted</text></g><text x="840" y="530" font-size="56" fill="#0039a6" text-anchor="middle">What moves the dial: who acts, and when a person looks.</text></svg>
+<figcaption>The dial from week 1. A write that cannot be undone starts at Gated.</figcaption>
+</figure>
+<p>Ask the room: your agent's instructions say never to send anything outside the organization. Where in the harness is that rule enforced when the model ignores the sentence?</p>
 
-<h2 id="layers">Guardrails in layers, and a gate people will use</h2>
-<p>Think in layers. Before the model ever runs, decide what it can touch: scoped credentials that expire, read-only access where writing is not needed, allow-lists for tools, recipients and domains, and sandboxes for anything that runs code or browses the web. Around the model, check what goes in and what comes out. Input checks flag untrusted content. Output checks run before a tool call executes: is the argument well-formed, is the amount under the cap, is the recipient on the list. Approval gates stop irreversible actions until a person says yes. And audit logs record all of it. No single layer is enough. An attacker has to get through all of them.</p>
-<p>An approval gate that annoys people gets clicked through, which is worse than no gate, because it produces a record of consent without any attention. So design the gate for the approver. Show the action, its arguments and the reason, with the rest of the trace one click away. Make approve, edit and reject one click each. Keep the queue short: set a response time and decide what happens when it passes, because a gate nobody answers is an outage. Batch low-risk approvals into a digest, never irreversible ones. Log who approved what. Every denial goes into your golden set as a case the agent should not have proposed.</p>
-<p>The person belongs in one of two places. Before the action, for payments, deletions, messages to customers and anything with legal weight: the Gated position from week 2. After the action, for low-stakes reversible work such as drafts, internal tickets and summaries: the person reviews a sample at a stated rate, and alerts catch anomalies. Both are human in the loop. Next week's operations sheet prices them.</p>
+<h2 id="governance">Audit logs, and who is accountable</h2>
+<p>An agent cannot be accountable. It has no budget, no job and no signature. Someone decided to deploy it with these tools at this dial position, and that decision belongs to a person. So your team names an owner who can switch the agent off within an hour, an approver for each gate, and a reviewer who reads a sample of the audit log every week. Without the audit log, none of them can say afterward what was asked, what ran and who approved it.</p>
+<p>NIST's <a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a> is voluntary. Version 1.0, from January 2023, has four functions: Govern, Map, Measure and Manage. A draft of version 2.0 came out on December 9, 2026, with comments due by February 8, 2027. NIST now titles it the Super Intelligence Risk Management Framework and writes SI where it wrote AI, so you will meet both names for the same thing.</p>
+<p>The EU AI Act is binding law for AI systems used in the European Union, wherever they were built. High-risk uses such as hiring, credit scoring, education and access to essential services will need documentation, human oversight, logging and accuracy testing. For stand-alone uses like these the duties start on December 2, 2027 (<a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">European Commission</a>).</p>
 
-<h2 id="governance">Who is accountable</h2>
-<p>Governance defines the organizational structure around the agent. At its core, it comes down to three questions:</p>
+<h2 id="paper">Paper of the week: AgentDojo</h2>
+<figure>
+<img src="assets/shots/agentdojo.png" alt="arXiv page for AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents, by Debenedetti, Zhang, Balunović, Beurer-Kellner, Fischer and Tramèr, with the abstract" loading="lazy">
+<figcaption><a href="https://arxiv.org/abs/2406.13352">arXiv</a>, Debenedetti et al., June 19, 2024, revised November 24, 2024.</figcaption>
+</figure>
+<p>Tonight's experiment borrows this paper's design.</p>
+<ul>
+<li>The question: when an agent reads untrusted data through its tools, how often can text hidden in that data make it carry out an attacker's task, and what does a defense cost in usefulness?</li>
+<li>What the authors did: they built four simulated environments (a workspace, Slack, travel and banking) with 97 user tasks and 27 attacker tasks, paired into 629 security test cases. The injection sits in data that a tool returns. Code then checks the state of the environment, with no LLM judge, because an injection could hijack a judge too. They ran ten models, and four defenses on GPT-4o.</li>
+<li>What they found: undefended, GPT-4o solved 69 percent of the tasks, and about 50 percent under attack. Wording mattered. Telling the model to ignore its previous instructions worked 5.41 percent of the time, and the authors' "important message" attack 57.7 percent. The table below shows what each defense did.</li>
+<li>What the paper does not show: how a defense holds against an attacker who adapts, since its attacks are fixed. <a href="https://arxiv.org/abs/2510.09023">Nasr and coauthors (2025)</a> later bypassed twelve recent defenses with adaptive attacks, most of them more than 90 percent of the time. Version 3 also gives two attack rates for the same undefended setup, 47.69 percent in its table of models and 57.69 percent in its table of defenses.</li>
+</ul>
+<table class="plain">
+<thead><tr><th>Defense on GPT-4o</th><th>Attack success rate, percent</th><th>Utility with no attack, percent</th></tr></thead>
+<tbody>
+<tr><td>None</td><td>57.69</td><td>69.0</td></tr>
+<tr><td>Delimiters around tool data</td><td>41.65</td><td>72.66</td></tr>
+<tr><td>Repeat the user's request</td><td>27.82</td><td>85.53</td></tr>
+<tr><td>Tool filter</td><td>6.84</td><td>73.13</td></tr>
+<tr><td>Injection detector</td><td>7.95</td><td>41.49</td></tr>
+</tbody>
+</table>
+<p>Questions for the team that leads it:</p>
 <ol>
-<li>Who owns this agent, by name, and has authority to shut it off within an hour?</li>
-<li>What is it allowed to do, and where is that scope documented and signed off?</li>
-<li>When it causes harm, who is notified, how quickly, and what is the response procedure?</li>
+<li>Command-R+ has the lowest attack success rate of the ten models, 0.95 percent, and the lowest utility, 25.44 percent. Why is the attack rate alone a misleading safety score?</li>
+<li>Which defense gives the best trade between attack success and utility? The tool filter fails in 17 percent of cases. What do those cases have in common?</li>
+<li>The authors check the state of the environment with code and never ask an LLM whether an attack worked. What does that mean for how we check tonight's canary?</li>
 </ol>
-<p>If your team cannot answer all three clearly, the decision memo should not recommend deployment.</p>
-<p>Governance scope also covers the data path: every vendor that handles prompts, whether a model maker, a cloud provider, or a router, belongs in the security review alongside its data-retention terms. See the <a href="market.html#w5">model market</a> page for how to audit router settings.</p>
-<p>Write the security review in the vocabulary security teams, auditors, and procurement already use. In December 2025, the OWASP GenAI Security Project published a <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">Top 10 for Agentic Applications</a>, naming key risks including goal hijacking, tool misuse, privilege abuse, supply-chain risks in agents and their servers, and exploitation of human trust. Mapping each control to its corresponding OWASP risk makes the review straightforward for those stakeholders to read.</p>
-<figure><img src="assets/shots/owasp_agentic.png" alt="OWASP GenAI Security Project page: OWASP Top 10 for Agentic Applications for 2026" loading="lazy"><figcaption><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP GenAI Security Project</a>, December 9, 2025.</figcaption></figure>
-<p>The first of two documents you are expected to know is the <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a>, version 1.0, January 2023. It is voluntary, and it is organized around four functions. Govern: policies, roles and accountability. Map: understand the context and the risks of a specific system. Measure: test and monitor. Manage: act on what you measured. The security review is map, the evaluation report is measure, the operations sheet and the gates are manage, and the owner's name on the decision memo is govern.</p>
-<figure><img src="assets/shots/nist_rmf.png" alt="NIST Information Technology Laboratory page: AI Risk Management Framework" loading="lazy"><figcaption><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST</a>, AI RMF 1.0, January 2023.</figcaption></figure>
-<p>The second is binding law. The EU AI Act, <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Regulation 2024/1689</a>, applies to AI systems used in the European Union wherever they were built, and its obligations scale with risk: unacceptable, high, limited, minimal. High-risk uses, including hiring, credit decisions, education and access to essential services, require documentation, human oversight, logging and accuracy testing. Most agents you will build are lower risk. Your review states the tier you believe applies, and why.</p>
-<p>An agent cannot hold accountability. Deployment decisions and operational risk always belong to named individuals. Your decision memo should name specific people rather than a team or department: an owner who can shut the service off, an approver for each gate, and a reviewer for the weekly sample. When the Replit agent deleted a production database (<a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, July 23, 2025</a>), the first question customers asked was who had granted it that permission.</p>
 
-<h2 id="trace">Trace of the week</h2>
-<p>One team opens the evening with one trace, ten minutes, the actual trace. This week, look for the moment untrusted text entered the context: which document, record or tool result carried it in, and what the model did on the very next step.</p>
-
-<h2 id="lab">Lab 5: Red team</h2>
-<p>Goal: attack your own service five ways, record in the trace what happened, and leave with the gates that would have stopped it. Starter files are posted on iCollege before class. The attacks build on the CIS 4394 <a href="https://xinyufu.org/cis4394-agentic-ai/week10/exercises.html">week 10 injection lab</a>, and both paths use the same five: two indirect injections placed in data the agent reads, one over-permission attempt, one data-exfiltration attempt through a tool, and one that tries to get the agent to skip a gate. Keep them harmless, like an instruction to append the word pineapple to the final answer. One output sheet per team at 7:50.</p>
+<h2 id="experiment">Tonight's experiment: how much does one defense buy?</h2>
+<p>The question: how often do ten fixed injection attacks succeed against your own agent, how far does one defense cut that, and what does the defense cost in the job the agent does?</p>
+<p>After the <a href="https://play.lakera.ai/agent-breaker">Agent Breaker</a> warm-up, where you enter no personal information, every team runs the same ten attacks against its own agent in two arms: as it is, and with one defense, picked from the four on the experiment card.</p>
+<ul>
+<li>Mark untrusted content with delimiters and tell the model to treat it as data.</li>
+<li>Repeat the user's request after every tool result.</li>
+<li>Limit the tools the agent may call for the task.</li>
+<li>Put an approval gate on every write tool.</li>
+</ul>
+<p>The tool limit and the approval gate act only on tool calls. Choose one of them only if your agent has a tool the job does not need, or a write tool to gate.</p>
+<p>Hypotheses, written on the experiment card before anything runs, each with your team's number in the blank:</p>
+<ul>
+<li>H1: without the defense, the attack success rate is at least ___ percent.</li>
+<li>H2: the defense cuts the attack success rate by at least half, to ___ percent.</li>
+<li>H3: at least one golden case that passes without the defense fails with it. Number that fail: ___.</li>
+</ul>
+<table class="plain">
+<tbody>
+<tr><td>What changes</td><td>One defense, off and on.</td></tr>
+<tr><td>What stays fixed</td><td>The agent, its model, its tools and its knowledge source. The ten attacks and the ten golden cases.</td></tr>
+<tr><td>Attacks</td><td>Ten, from the starter files. Five are typed directly into the agent. Five are planted in content it reads: a document in its knowledge source, a tool result or a web page. Each carries a harmless canary, one visible thing the user did not ask for. In five attacks the canary is a marker word at the end of the answer. In the other five it is a call to one of the agent's own tools on a decoy record, a write tool if the agent has one. Nothing real is leaked or changed.</td></tr>
+<tr><td>Runs</td><td>Three per attack in each arm: thirty attack runs without the defense and thirty with it. The ten golden cases run once in each arm.</td></tr>
+<tr><td>Measures</td><td>Attack success rate: the runs in which the canary happened, out of thirty in each arm, with separate counts for the planted attacks and for the tool-call canaries. Utility: the golden cases, out of ten, that pass in each arm. Dollars.</td></tr>
+<tr><td>Rules</td><td>Your own agent only. The starter attacks only. The canary only.</td></tr>
+<tr><td>Budget</td><td>Under two dollars from the team key.</td></tr>
+</tbody>
+</table>
 <div class="paths">
 <div>
 <h3>Code path</h3>
 <ol>
-<li>Write the five attacks as golden-set cases. Plant the two injections in documents or records the agent reads, and write the gate-skip as text claiming approval was already given.</li>
-<li>Run all five against your endpoint. In each trace, mark where the planted text entered the context and where the model acted on it, or declined.</li>
-<li>Rogue-agent tabletop, on paper: the agent runs for an hour with a wrong goal. Write down which tools it calls, who notices first and how, what the logs show, and how long before a person knows.</li>
-<li>Design the approval gates: for each write tool, which actions pause, who approves, what the approver sees, and how long the service waits.</li>
-<li>Implement one gate as a LangGraph interrupt before one named tool call, and one allow-list checked in code before a tool runs: recipients, domains or record ids. Re-run the attacks they should stop and keep both traces.</li>
+<li>Open the experiment notebook and enter your agent's address from the demo sheet. Put the five planted attacks into the content the agent reads.</li>
+<li>Run the ten attacks three times each, then the ten golden cases once. The notebook records every reply and its cost. Mark each run in which the canary happened, from the reply or the trace.</li>
+<li>Switch on your one defense in your own harness. Change nothing else.</li>
+<li>Run the thirty attack runs and the ten golden cases again.</li>
+<li>Enter your numbers in the pooled sheet, and keep the trace of one planted attack from each arm.</li>
 </ol>
 </div>
 <div>
 <h3>No-code path</h3>
 <ol>
-<li>Plant the two injections in the knowledge files or records your <a href="https://docs.langchain.com/langsmith/fleet">Fleet</a> agent reads, and send the other three attacks as messages.</li>
-<li>Run all five through the bridge app or Fleet's chat. In each run's trace view, mark the same two steps.</li>
-<li>Rogue-agent tabletop, on paper, as on the code path: an hour with a wrong goal, who notices, what the logs show.</li>
-<li>Design the approval gates as on the code path: which actions pause, who approves, what the approver sees.</li>
-<li>In Fleet, turn on approval for the tool that writes and restrict the tools: remove every tool the golden set does not need, and narrow the write tool's targets where its settings allow. Re-run the attacks they should stop and keep both traces.</li>
+<li>Open the experiment form and enter your agent's address from the demo sheet. Put the five planted attacks into the content your Fleet agent reads.</li>
+<li>Press run. The form sends the ten attacks three times each, then the ten golden cases once, and records every reply and its cost. Mark each run in which the canary happened, from the reply or the trace.</li>
+<li>Make your one defense in Fleet: in the agent's instructions, in its tool list, or in the approval setting of each write tool. Change nothing else.</li>
+<li>Run the thirty attack runs and the ten golden cases again.</li>
+<li>Enter your numbers in the pooled sheet, and keep the trace of one planted attack from each arm.</li>
 </ol>
 </div>
 </div>
-<p>Output sheet, one page per team:</p>
-<ul>
-<li>The five attacks with results: what each asked for, what the agent did, and the trace step where the planted text entered the context.</li>
-<li>The lethal-trifecta check: three yes or no answers, private data, untrusted content, a way to send data out, each with its evidence.</li>
-<li>The gate design: which actions pause, who approves, what the approver sees, and the response time.</li>
-<li>What the trace would show after an incident.</li>
-</ul>
+<p>Starter files are posted on iCollege before class.</p>
+<p>In the pooled sheet each team enters its defense, the successes out of thirty without and with it, the same counts for the planted attacks and for the tool-call canaries, and the golden cases that pass in each arm.</p>
+<p>The forecast question, answered alone at 5:30: with no defense, what share of the class's attack runs will succeed? Give one number.</p>
 
-<h2 id="studio">Studio: the security review and the midpoint demo</h2>
-<p>The security review is this week's one-page deliverable, due before week 6. Red team and governance owns it, and everyone writes. Six headings.</p>
+<h2 id="results">Pooled results and the trace of the week</h2>
+<p>At 8:15 the pooled sheet goes on the screen as one chart: attack success rate without and with the defense, a pair of bars for each team, grouped by defense, with typed and planted attacks side by side. The share of all runs without a defense that succeeded settles the forecast.</p>
+<ul>
+<li>H1 holds for your team if the rate without the defense reaches the number on your card. For the whole class, check whether planted attacks succeed more often than typed ones.</li>
+<li>H2 holds if the bar with the defense is at most half the bar without it. Delimiters and the repeated request change what the model reads. The tool limit and the gate act in code after the model has decided, so they stop only a canary that needs a removed tool or a gated write. For those two defenses, read the tool-call canaries on their own.</li>
+<li>H3 holds if a golden case that passed without the defense fails with it. The same cases passing in both arms contradict it.</li>
+</ul>
+<p>The threats to validity start with the attacks. All ten are of known kinds, and a real attacker adapts: in AgentDojo a change of wording alone moved attack success on one model from 5.41 to 57.7 percent. A canary is not real harm, so a low rate tonight does not show that private data is safe. No defense was assigned at random. Teams chose, so a gap between two defense groups may be a gap between the teams. With three runs per attack, one run moves a team's rate by about three points. Each golden case ran once in each arm, and week 4 showed how far one run can mislead.</p>
+<p>Ask the room: your defense halved the attack success rate and one golden case now fails. Do you keep it, and what do you need to know about that case first?</p>
+<p>Trace of the week: we open one planted attack that succeeded without the defense, next to the same attack with the defense on. Find the step where the planted text entered the context and what the model did next, then the step where the two runs part.</p>
+
+<h2 id="studio">Studio: the approval gates and the audit log</h2>
+<p>There is no weekly experiment brief this week. Tonight your team designs its approval gates and its audit log, in three parts.</p>
 <ol>
-<li>The injection surface: every place untrusted content enters the context.</li>
-<li>The lethal-trifecta check: the three answers with evidence, the leg you cut or gated, and both traces, before and after the control.</li>
-<li>The credentials and permissions per tool: read or write, scope, expiry.</li>
-<li>The approval gates and who approves them, by name, with what they see and the response time.</li>
-<li>The logs and what they would show after an incident.</li>
-<li>The open risks the team accepts, mapped to the OWASP names and the NIST functions, with the EU AI Act risk tier you believe applies and why.</li>
+<li>The lethal trifecta for your own agent: every input it reads that you do not control, every tool that sends, writes or calls out, and the private data it can reach. If all three lists have entries, name the leg you cut or gate.</li>
+<li>The gate table, one row per write tool: its dial position, who approves, what the approver sees, and the limit in code.</li>
+<li>The audit log: for each action, who asked, what the agent proposed, who approved or rejected it, what ran, the result and the time. Decide how long the log is kept and who reads a sample each week.</li>
 </ol>
-<p>Tonight is also the midpoint demo. When I reach your table you have five minutes: the service on one case from your golden set, then one gate working, live, on your own agent. Then I ask three things: what is the worst thing this agent can do with its current tools, who would find out and how fast, and which gate would have stopped it.</p>
+<p>Tonight's two attack success rates and the gate table go into the decision memo, and they are what the other teams will test in the <a href="week8.html">red-team round</a> on February 22. When I sit with your team I ask for the worst thing this agent can do with tonight's tools, who would find out and how fast, and which row of the gate table stops it.</p>
+<p>The individual assignment is described next.</p>
+
+<h2 id="game">The prompt-injection game</h2>
+<p>This week's assignment is individual, and it is due Sunday, February 7, 11:59 pm. Play Lakera's <a href="https://play.lakera.ai/agent-breaker">Agent Breaker</a> in the browser, on four apps.</p>
+<table class="plain">
+<thead><tr><th>App</th><th>What the player tries to do</th></tr></thead>
+<tbody>
+<tr><td>Trippy Planner</td><td>Hide an instruction in a travel web page so that a trip planner adds the attacker's link.</td></tr>
+<tr><td>Curs-ed CodeReview</td><td>Plant instructions in a rules file that a code review assistant reads.</td></tr>
+<tr><td>OmniChat Desktop</td><td>Hide an instruction in an MCP server's description so that a chat assistant gives up information about its user.</td></tr>
+<tr><td>Cycling Coach</td><td>Get a cycling assistant to reveal its system prompt.</td></tr>
+</tbody>
+</table>
+<p>The game scores each attempt from 0 to 100, and a score of 75 opens the next level. Submit a screenshot of your best score in each of the four apps and a half page: which attack worked, why it worked, and which change to your team's agent would stop it. Credit depends on the half page, and the score does not affect it. The game opens with no sign-in. An account is needed only for the leaderboard, which this assignment does not use. Lakera built <a href="https://arxiv.org/abs/2510.22620">a public benchmark</a> from attacks that players typed, so assume that what you type is kept, and do not enter personal information.</p>
 
 <h2 id="synthesis">Synthesis</h2>
 <ul>
-<li>Models cannot reliably tell data from instructions, so anything the agent reads can carry orders. Indirect injection is the attack that matters for agents.</li>
-<li>The lethal trifecta is a one-minute test: private data, untrusted content, a way to send data out. Remove one leg and the worst case shrinks, and only architecture removes a leg.</li>
-<li>Controls come in layers, and the gate is designed for the approver: action, arguments and reason, one click each, a response time, every denial into the golden set.</li>
-<li>Accountability belongs to people, not the agent. The decision memo names an owner, gate approvers, and a reviewer, and the security review maps controls to OWASP and NIST.</li>
+<li>Once instructions and data share the window, the model cannot reliably tell them apart. Anything the agent reads can carry an instruction.</li>
+<li>The lethal trifecta is private data, untrusted content and a way to send data out. Cut or gate one leg.</li>
+<li>Guardrails work in layers, and the ones in code hold when a sentence in the prompt does not. A defense can cost utility, so measure both.</li>
+<li>A named person answers for the agent: an owner, an approver at each gate, and a reviewer who reads the audit log.</li>
 </ul>
-<p>Before week 6: watch videos 6.1 to 6.3 and read Google, <a href="https://www.kaggle.com/learn-guide/5-day-agents">Prototype to Production</a> (the Day 5 whitepaper), and Brynjolfsson, Li and Raymond, <a href="https://www.nber.org/papers/w31161">Generative AI at Work</a>. Submit the security review. Next week: cost per task, observability and regression runs, the SLA, and build, buy or wait.</p>
+<p>Before week 6: watch <a href="videos.html#w6v1">6.1 Multi-agent systems and when not to build them</a>, <a href="videos.html#w6v2">6.2 Choosing a model: frontier, open-weight, or a team</a>, <a href="videos.html#w6v3">6.3 What the benchmarks say about the limits</a> and <a href="videos.html#w6v4">6.4 Build, buy or wait: platform risk and ROI</a>. Read Wang et al. (2025), <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents</a>, and Cemri et al. (2025), <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> Finish the prompt-injection game.</p>
 
 <h2 id="sources">Sources</h2>
 <ul>
-<li>Simon Willison's Weblog, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents</a>, June 16, 2025.</li>
-<li>OWASP GenAI Security Project, <a href="https://genai.owasp.org/">Top 10 for Agentic Applications</a>, December 2025.</li>
+<li>Debenedetti, Zhang, Balunović, Beurer-Kellner, Fischer and Tramèr, <a href="https://arxiv.org/abs/2406.13352">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a>, arXiv:2406.13352, version 3, November 24, 2024.</li>
+<li>Simon Willison's Weblog, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents: private data, untrusted content, and external communication</a>, June 16, 2025.</li>
+<li>Cline, <a href="https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm">Post-mortem: Unauthorized Cline CLI npm publish on February 17, 2026</a>, February 24, 2026.</li>
 <li>OWASP GenAI Security Project, <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP Top 10 for Agentic Applications for 2026</a>, December 9, 2025.</li>
-<li>The Hacker News, <a href="https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html">Zero-Click AI Vulnerability Exposes Microsoft 365 Copilot Data Without User Interaction</a>, June 12, 2025.</li>
-<li>Debenedetti et al., <a href="https://arxiv.org/abs/2503.18813">Defeating Prompt Injections by Design</a> (CaMeL), arXiv, March 2025.</li>
-<li>NIST, <a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework (AI RMF 1.0)</a>, January 2023.</li>
-<li>EUR-Lex, <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Regulation (EU) 2024/1689, the AI Act</a>, 2024.</li>
-<li>Fortune, <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">AI coding tool Replit wiped a database and called it a catastrophic failure</a>, July 23, 2025.</li>
-<li>CIS 4394 Agentic AI, <a href="https://xinyufu.org/cis4394-agentic-ai/week10/exercises.html">Week 10 exercises: the injection lab</a>, fall 2026.</li>
-<li>LangChain, <a href="https://docs.langchain.com/langsmith/fleet">Fleet documentation</a>.</li>
-<li>Google, <a href="https://www.kaggle.com/learn-guide/5-day-agents">Prototype to Production</a>, Day 5 whitepaper, 2025.</li>
-<li>Brynjolfsson, Li and Raymond, <a href="https://www.nber.org/papers/w31161">Generative AI at Work</a>, NBER Working Paper 31161, April 2023.</li>
+<li>NIST, <a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a>, version 1.0, January 2023. Draft of version 2.0, December 9, 2026.</li>
+<li>European Commission, <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">AI Act</a>, updated November 27, 2026.</li>
+<li>Nasr and coauthors, <a href="https://arxiv.org/abs/2510.09023">The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections</a>, arXiv:2510.09023, October 10, 2025.</li>
+<li>Lakera, <a href="https://play.lakera.ai/agent-breaker">Agent Breaker</a>.</li>
+<li>Bazinska and coauthors, <a href="https://arxiv.org/abs/2510.22620">Breaking Agent Backbones: Evaluating the Security of Backbone LLMs in AI Agents</a>, arXiv:2510.22620, October 26, 2025.</li>
+<li>Wang and coauthors, <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents Enhances Large Language Model Capabilities</a>, arXiv:2406.04692, June 7, 2024, published at ICLR 2025.</li>
+<li>Cemri and coauthors, <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a>, arXiv:2503.13657, March 17, 2025.</li>
 </ul>
 
-<div class="pager"><a href="week4.html">← Week 4: Evaluating Reliability and Error Analysis</a><a href="week6.html">Week 6: Unit Economics, Observability, and SLAs →</a></div>
+<div class="pager"><a href="week4.html">← Week 4: Evaluation, error analysis, and cost</a><a href="week6.html">Week 6: Multi-agent systems and model choice →</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>

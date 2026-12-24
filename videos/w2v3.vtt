@@ -1,121 +1,169 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.733
-Final video for Week 2.
+00:00:00.000 --> 00:00:03.665
+This video covers MCP, the Model Context Protocol.
 
 2
-00:00:01.783 --> 00:00:06.369
-We have covered the loop, the harness, tool schemas, and MCP.
+00:00:03.715 --> 00:00:07.753
+Function calling is how one application exposes tools to a model.
 
 3
-00:00:06.419 --> 00:00:10.292
-Now we address how much decision-making authority to grant the model.
+00:00:07.803 --> 00:00:12.583
+MCP is the industry standard for sharing tool integrations across applications.
 
 4
-00:00:10.342 --> 00:00:19.208
-We treat autonomy as a dial with five positions rather than an on-off switch, and your team will specify its settings in the project proposal.
+00:00:12.633 --> 00:00:23.731
+You will connect an MCP server to your agent in the lab, so our goal here is to understand how it works, its boundaries, and its operational costs.
 
 5
-00:00:19.958 --> 00:00:23.003
-There are five positions, from left to right.
+00:00:24.481 --> 00:00:34.087
+MCP is an open standard for connecting AI applications to external systems: files, databases, search, ticketing queues, or any API.
 
 6
-00:00:23.053 --> 00:00:28.806
-Suggest, where the model proposes an action or draft and a person executes it manually.
+00:00:34.137 --> 00:00:44.620
+Anthropic released it in November 2024, OpenAI adopted it in March 2025, Google followed, and major agent frameworks and coding tools now support it.
 
 7
-00:00:28.856 --> 00:00:34.608
-Draft, where the model generates an artifact and a person reviews and approves every output.
+00:00:44.670 --> 00:00:52.959
+In December 2025, Anthropic donated it to a foundation under the Linux Foundation, so no single vendor owns it.
 
 8
-00:00:34.658 --> 00:00:42.732
-Gated, where the model handles routine steps on its own but pauses before any risky or irreversible action for human sign-off.
+00:00:53.009 --> 00:00:58.665
+The project uses the analogy of USB-C: one standard connector for many devices.
 
 9
-00:00:42.782 --> 00:00:48.148
-Report, where the model acts and logs outcomes for post-hoc sampling or exception review.
+00:00:58.715 --> 00:01:05.248
+Before MCP, every tool integration had to be written specifically for one framework.
 
 10
-00:00:48.198 --> 00:00:54.338
-And Unattended, where the service runs autonomously and notifies a person only when an alert fires.
+00:01:05.298 --> 00:01:10.954
+A Jira integration built for one agent could not be reused in another.
 
 11
-00:00:54.388 --> 00:00:59.367
-The same model and tools can operate at any position on this dial.
+00:01:11.004 --> 00:01:19.731
+MCP moves the integration to the server side so a single Jira server works across any compliant client.
 
 12
-00:00:59.417 --> 00:01:04.009
-Harness design (who executes and when a human reviews) sets the level.
+00:01:20.481 --> 00:01:22.342
+Three components define the architecture.
 
 13
-00:01:04.759 --> 00:01:18.596
-Recall the distinction from Week 1: workflows fix the steps in code, making cost and behavior predictable and easier to test, while agents let the model decide the path, handling novel cases at the expense of predictability.
+00:01:22.392 --> 00:01:26.926
+The host is your agent application, which owns the model and loop.
 
 14
-00:01:18.646 --> 00:01:23.851
-Workflows naturally sit toward the left of the dial and agents toward the right.
+00:01:26.976 --> 00:01:30.364
+Inside the host runs an MCP client.
 
 15
-00:01:23.901 --> 00:01:31.733
-Most practical production systems combine the two: a deterministic workflow with an agent embedded at the specific step that requires judgment.
+00:01:30.414 --> 00:01:34.566
+Each external system is exposed by an MCP server.
 
 16
-00:01:32.483 --> 00:01:36.605
-Let us be concrete about how an approval gate works in code.
+00:01:34.616 --> 00:01:45.645
+At startup, the client queries each server for what it offers: tools the model can call, resources the host can read such as files or records, and reusable prompts.
 
 17
-00:01:36.655 --> 00:01:44.254
-Before a sensitive tool call, such as sending an external email or issuing a refund, the loop pauses and persists its state.
+00:01:45.695 --> 00:01:54.813
+The client converts server tools into tool schemas, the model selects one as usual, and the client executes the call and returns the result.
 
 18
-00:01:44.304 --> 00:01:50.512
-A human reviewer sees the proposed action, its arguments, and the rationale, then approves, edits, or rejects it.
+00:01:54.863 --> 00:02:00.543
+From the model's perspective, nothing changes: it still reads tool schemas and emits tool calls.
 
 19
-00:01:50.561 --> 00:01:57.465
-The loop resumes from saved state with that decision, and the pause, decision, and approver are recorded in the trace.
+00:02:00.593 --> 00:02:04.746
+What changes is where those tools live and who maintains them.
 
 20
-00:01:57.515 --> 00:02:00.594
-In LangGraph, this is an interrupt on a node.
+00:02:05.496 --> 00:02:07.331
+Servers run in two modes.
 
 21
-00:02:00.644 --> 00:02:04.071
-In Fleet, it is an approval setting on a tool.
+00:02:07.381 --> 00:02:17.133
+A local server runs on the same machine as the host over standard input and output, which is how a laptop coding agent accesses local files.
 
 22
-00:02:04.121 --> 00:02:09.286
-In both cases, the gate sits in the harness where the model cannot bypass it.
+00:02:17.183 --> 00:02:31.082
+A remote server runs as an HTTP web service, with OAuth as the standard way to sign users in, allowing an organization to expose a system like its ticket queue to multiple agents under one access policy.
 
 23
-00:02:10.036 --> 00:02:12.521
-How do you choose the right position?
+00:02:31.132 --> 00:02:39.376
+For your project, think in terms of remote servers so your service does not depend on files stored on one teammate's laptop.
 
 24
-00:02:12.571 --> 00:02:21.216
-Move left when mistakes are costly or irreversible, when you lack empirical failure data, or when someone other than the operator absorbs the harm.
+00:02:40.126 --> 00:02:43.106
+MCP also has clear operational boundaries.
 
 25
-00:02:21.266 --> 00:02:32.084
-Move right when errors are cheap and visible, when you have measured an acceptable failure rate, and when reviewing the agent's work is genuinely faster than doing the task manually.
+00:02:43.156 --> 00:02:49.168
+It does not make tools safe: a server can expose destructive actions behind an innocuous name.
 
 26
-00:02:32.134 --> 00:02:39.692
-Notice that two of the three conditions for moving right require hard numbers, which is why Week 4 focuses on evaluation.
+00:02:49.218 --> 00:02:55.230
+It does not vet publishers: any third-party server you install runs code inside your trust boundary.
 
 27
-00:02:40.442 --> 00:02:48.221
-In your team proposal after this session, specify the dial position per tool rather than for the agent as a whole.
+00:02:55.280 --> 00:03:09.628
+It does not save context by itself: in a basic client, every connected server's tool schemas go into the window on every call, and twenty servers can add hundreds of schemas before the user even sends a message.
 
 28
-00:02:48.271 --> 00:02:53.067
-Reading a calendar can run unattended while sending an external invite stays gated.
+00:03:09.678 --> 00:03:16.068
+Newer clients ease this by searching for tools and loading a schema only when it is needed.
 
 29
-00:02:53.117 --> 00:03:04.998
-For each gate, name the paused action, the approver, and the expected response time (an unanswered gate stalls the service), and state what evidence would justify moving one step to the right.
+00:03:16.118 --> 00:03:22.130
+And the model still has to pick the right tool, so a cluttered server hurts accuracy.
 
 30
-00:03:05.048 --> 00:03:11.335
-Next week: context engineering, retrieval, and memory, which control what the model sees when it makes decisions.
+00:03:22.180 --> 00:03:37.664
+In May 2025, researchers demonstrated that an AI assistant connected to GitHub's official MCP server could be steered by a malicious issue in a public repository into reading private repositories and leaking their data in a public pull request.
+
+31
+00:03:37.714 --> 00:03:39.559
+The protocol worked as designed.
+
+32
+00:03:39.609 --> 00:03:43.726
+The exposure came from combining broad tool permissions with untrusted data.
+
+33
+00:03:43.776 --> 00:03:47.515
+We will examine that case closely when we study security.
+
+34
+00:03:48.265 --> 00:03:53.091
+Before you add an MCP server to your agent, walk through a quick checklist.
+
+35
+00:03:53.141 --> 00:03:54.005
+Who maintains it?
+
+36
+00:03:54.055 --> 00:03:57.357
+Is it an official vendor server or an unvetted community project?
+
+37
+00:03:57.407 --> 00:04:00.404
+Which subset of its tools does your agent actually need?
+
+38
+00:04:00.454 --> 00:04:03.451
+Does it read, write, or both, and are writes gated?
+
+39
+00:04:03.501 --> 00:04:07.108
+How many tokens do its schemas add per turn in the trace?
+
+40
+00:04:07.158 --> 00:04:10.460
+And can it run where your data is permitted to live?
+
+41
+00:04:11.210 --> 00:04:19.872
+To summarize, MCP has become the standard connector for external tools, and you can expect enterprise software vendors to ship servers for it.
+
+42
+00:04:19.922 --> 00:04:26.493
+Deciding which tools are safe, how many to expose, and how to govern them still sits in your harness.

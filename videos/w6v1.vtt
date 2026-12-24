@@ -1,93 +1,105 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.559
-Welcome to Week 6.
+00:00:00.000 --> 00:00:12.232
+This video is about multi-agent architectures: popular in industry right now, effective in specific settings, and often unnecessary complexity when a single agent would perform better.
 
 2
-00:00:01.609 --> 00:00:05.181
-This week covers unit economics, observability, and service-level agreements.
+00:00:12.982 --> 00:00:15.954
+Multi-agent designs generally follow two patterns.
 
 3
-00:00:05.231 --> 00:00:15.240
-We start with cost, because it is usually the first number an executive asks for and the one teams most often fail to measure accurately.
+00:00:16.004 --> 00:00:27.034
+In an orchestrator-and-workers setup, a lead agent decomposes the task, delegates sub-tasks to worker agents with separate contexts, and synthesizes the outputs.
 
 4
-00:00:15.990 --> 00:00:22.485
-Model providers bill per token, separately for input and output, typically priced per million tokens.
+00:00:27.084 --> 00:00:38.617
+In a handoff chain, the task passes sequentially across specialized agents (such as triage, specialist, and closer), each with distinct instructions and tools.
 
 5
-00:00:22.535 --> 00:00:29.902
-Output tokens cost several times more than input, while cached input costs a fraction of fresh input.
+00:00:38.667 --> 00:00:45.667
+Both patterns address context limits and prompt specialization, while multiplying coordination and failure points.
 
 6
-00:00:29.952 --> 00:00:34.701
-While list prices shift regularly, the underlying cost structure stays consistent.
+00:00:46.417 --> 00:00:48.869
+Here is when it pays off.
 
 7
-00:00:34.751 --> 00:00:52.153
-For agents, two consequences stand out: input tokens drive most of the bill because the full context is re-sent on every turn, and caching stable prefixes, such as system instructions and tool schemas, is usually the highest-return cost optimization available.
+00:00:48.919 --> 00:00:58.458
+In June 2025, Anthropic published details on its multi-agent research system, where a lead agent spawns parallel sub-agents to search with fresh contexts.
 
 8
-00:00:52.903 --> 00:00:54.898
-Watch how multi-turn cost compounds.
+00:00:58.508 --> 00:01:10.966
+On their internal research evaluation, it outperformed a single agent using the same frontier model by roughly 90 percent, while consuming about fifteen times the tokens of a standard chat.
 
 9
-00:00:54.948 --> 00:01:05.122
-Turn six re-sends everything from turns one through five along with instructions, tools, and the latest tool output, while each turn's output remains relatively small.
+00:01:11.016 --> 00:01:21.806
+In January 2026, Anthropic put the cost of a multi-agent setup at three to ten times the tokens of a single agent on the same task.
 
 10
-00:01:05.172 --> 00:01:12.893
-Summing across turns gives the cost of one run, and multiplying across retries and failures gives total service spend.
+00:01:21.856 --> 00:01:34.314
+Their conclusion was clear: the architecture makes sense when tasks are broad, naturally parallel, and high-value enough to justify the token cost, like open-ended research, rather than routine form processing.
 
 11
-00:01:12.943 --> 00:01:18.618
-As a result, a twelve-turn task costs substantially more than twice a six-turn task.
+00:01:35.063 --> 00:01:48.663
+One day earlier, Cognition, the team behind the Devin coding agent, published the counterpoint: avoid multi-agent setups for tasks that produce one cohesive artifact, such as a codebase or unified document.
 
 12
-00:01:19.368 --> 00:01:22.124
-Measure all of this directly from traces.
+00:01:48.713 --> 00:01:55.708
+Sub-agents operating on partial context make conflicting assumptions that look plausible individually and slip through review.
 
 13
-00:01:22.174 --> 00:01:31.744
-Per run, track input, output, and cached tokens per turn, the serving model, and wall-clock latency split between model inference and tool wait time.
+00:01:55.758 --> 00:02:05.395
+Their two guidelines are to share full decision context and recognize that every action encodes an implicit decision downstream steps depend on.
 
 14
-00:01:31.794 --> 00:01:47.375
-Across the service, report cost per task as both mean and 95th percentile, since tail runs often drive unexpected spend, alongside cost per successful task, calculated as total spend divided by passing runs, which gives your true unit cost.
+00:02:05.445 --> 00:02:15.082
+In April 2026, Cognition added that multi-agent setups do work when one agent does the writing and the others review or advise.
 
 15
-00:01:47.425 --> 00:01:58.198
-Finally, estimate the cost of failure: human time spent finding and fixing errors, which is often the largest expense and never shows up on a provider invoice.
+00:02:15.132 --> 00:02:22.127
+So the two views align: search parallelizes cleanly, whereas several agents writing one artifact does not.
 
 16
-00:01:58.948 --> 00:02:01.020
-Five levers bring costs down.
+00:02:22.877 --> 00:02:34.582
+In a March 2025 paper, Berkeley researchers hand-labeled 150 execution traces from five popular multi-agent frameworks and catalogued fourteen failure modes across three clusters.
 
 17
-00:02:01.070 --> 00:02:02.293
-Cache stable prefixes.
+00:02:34.632 --> 00:02:39.969
+Specification and design flaws, like unclear roles and missing stop conditions.
 
 18
-00:02:02.343 --> 00:02:09.083
-Route routine steps like classification or formatting to smaller, cheaper models while verifying pass rates hold.
+00:02:40.019 --> 00:02:44.867
+Inter-agent misalignment, where agents ignore or talk past each other.
 
 19
-00:02:09.133 --> 00:02:13.752
-Trim context and tool outputs as you did in Week 3.
+00:02:44.917 --> 00:02:49.764
+And verification failures, where agents declare tasks done without checking.
 
 20
-00:02:13.802 --> 00:02:16.723
-Enforce step caps to prevent runaway loops.
+00:02:49.814 --> 00:03:03.478
+The largest share of failures, a little over 40 percent, stemmed from system design: the same lesson error analysis teaches for a single agent, compounded across multiple loops.
 
 21
-00:02:16.773 --> 00:02:23.938
-And eliminate recurring failure categories through error analysis, which lowers retries and drops cost per successful task.
+00:03:04.227 --> 00:03:09.669
+Before adding a second agent, ask five questions: would a deterministic workflow step suffice?
 
 22
-00:02:24.688 --> 00:02:43.408
-On your operations sheet, report mean and 95th percentile cost per task, cost per successful task, median and 95th percentile latency, the per-task budget cap and cutoff behavior, and the loaded cost of a human minute so review and approval time appear explicitly.
+00:03:09.719 --> 00:03:13.592
+Is the work naturally parallel or a single cohesive artifact?
 
 23
-00:02:43.458 --> 00:02:47.774
-Next video: observability and catching regressions before your users do.
+00:03:13.642 --> 00:03:18.299
+What context does each agent see, and where is decision history stored?
+
+24
+00:03:18.349 --> 00:03:23.791
+How will you evaluate both individual agents and end-to-end behavior with your golden set?
+
+25
+00:03:23.841 --> 00:03:28.106
+And how does cost per task compare with a single agent?
+
+26
+00:03:28.156 --> 00:03:33.990
+For most team projects in this course, a single well-tooled agent is the stronger choice.

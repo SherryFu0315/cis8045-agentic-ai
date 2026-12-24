@@ -1,81 +1,73 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.936
-Final video for Week 4.
-
-2
-00:00:01.986 --> 00:00:15.839
+00:00:00.000 --> 00:00:14.059
 Running twenty golden cases three times generates sixty traces, and some criteria cannot be checked with deterministic rules, such as whether a summary is faithful, an email tone is appropriate, or a refusal is clear.
 
-3
-00:00:15.889 --> 00:00:22.195
+2
+00:00:14.109 --> 00:00:20.510
 For those checks, you can use an LLM as a judge, provided you calibrate it rigorously.
 
-4
-00:00:22.945 --> 00:00:35.037
+3
+00:00:21.260 --> 00:00:33.351
 A judge is a separate model call that inspects the task, the agent's output, and often the trace, then returns a binary pass or fail verdict with a brief rationale against a written rubric.
 
-5
-00:00:35.087 --> 00:00:39.679
+4
+00:00:33.401 --> 00:00:37.994
 Keep verdicts binary: ten-point scales drift across runs and rarely have consistent meaning.
 
-6
-00:00:39.729 --> 00:00:49.322
+5
+00:00:38.044 --> 00:00:47.636
 Always supply an explicit rubric, and treat the judge as a way to scale insights from your own trace reading rather than a substitute for reading traces.
 
-7
-00:00:50.072 --> 00:00:53.812
+6
+00:00:48.386 --> 00:00:52.126
 Model judges exhibit four biases documented since 2023.
 
-8
-00:00:53.862 --> 00:00:59.497
+7
+00:00:52.176 --> 00:00:57.812
 Position bias, favoring whichever answer appears first or last in a comparison.
 
-9
-00:00:59.547 --> 00:01:01.866
+8
+00:00:57.862 --> 00:01:00.181
 Length bias, favoring longer responses.
 
-10
-00:01:01.916 --> 00:01:05.656
+9
+00:01:00.231 --> 00:01:03.971
 Self-preference, favoring outputs from the same model family.
 
-11
-00:01:05.706 --> 00:01:09.447
+10
+00:01:04.021 --> 00:01:07.761
 And confidence bias, accepting fluent but incorrect answers.
 
-12
-00:01:09.497 --> 00:01:27.450
+11
+00:01:07.811 --> 00:01:25.765
 Each has a practical mitigation: grade single outputs against a rubric rather than pairwise comparisons, randomize ordering when comparing, use a different model family for the judge, and require the judge to cite evidence before giving its verdict.
 
-13
-00:01:28.200 --> 00:01:31.033
+12
+00:01:26.515 --> 00:01:29.348
 Calibration is what makes a judge usable.
 
-14
-00:01:31.083 --> 00:01:41.331
+13
+00:01:29.398 --> 00:01:39.646
 Label thirty to fifty traces by hand, ideally with two team members labeling independently and resolving disagreements, then run your judge on the same set.
 
-15
-00:01:41.381 --> 00:01:45.038
+14
+00:01:39.696 --> 00:01:43.353
 Inspect every case where the judge and humans disagree.
 
-16
-00:01:45.088 --> 00:01:49.981
+15
+00:01:43.403 --> 00:01:48.295
 Often the rubric was underspecified, and occasionally the human labels need alignment.
 
-17
-00:01:50.031 --> 00:01:57.807
+16
+00:01:48.345 --> 00:01:56.122
 Refine the rubric and re-run until agreement is high enough that you would make release decisions based on it.
 
-18
-00:01:57.857 --> 00:02:03.573
+17
+00:01:56.172 --> 00:02:01.888
 An uncalibrated judge adds API cost without giving you numbers you can rely on.
 
-19
-00:02:04.324 --> 00:02:19.038
-In your evaluation report, include the exact rubric, the measured human-judge agreement rate and sample size, the failure modes the judge still misses, and which model served as judge relative to the agent's model family.
-
-20
-00:02:19.088 --> 00:02:25.788
-Next week we shift to security and governance: red-teaming your own service and implementing architectural controls.
+18
+00:02:02.638 --> 00:02:17.345
+Whenever you report a judge's verdicts, include the exact rubric, the measured human-judge agreement rate and sample size, the failure modes the judge still misses, and which model served as judge relative to the agent's model family.

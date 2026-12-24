@@ -1,109 +1,101 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.353
-Welcome to Week 7, our final week of new material.
+00:00:00.000 --> 00:00:13.278
+This video examines three frontier agent categories you are already seeing in practice: long-running agents, coding agents, and computer-use agents, and how they map onto everything we have covered this term.
 
 2
-00:00:04.403 --> 00:00:10.077
-This week covers multi-agent systems, emerging agent frontiers, and where current limits sit.
+00:00:14.028 --> 00:00:15.804
+Start with long-running agents.
 
 3
-00:00:10.127 --> 00:00:21.085
-We start with multi-agent architectures: popular in industry right now, effective in specific settings, and often unnecessary complexity when a single agent would perform better.
+00:00:15.854 --> 00:00:26.306
+Work spanning hours or days can exceed a single context window, so in 2025 execution was split across sessions that each started fresh.
 
 4
-00:00:21.835 --> 00:00:24.807
-Multi-agent designs generally follow two patterns.
+00:00:26.356 --> 00:00:46.397
+Anthropic's November 2025 guide on long-running harnesses shows how continuity is engineered outside the model: a progress file read at startup and updated at shutdown, a structured task checklist, clean session checkpoints, and automated tests defining done so the agent cannot simply claim completion.
 
 5
-00:00:24.857 --> 00:00:35.887
-In an orchestrator-and-workers setup, a lead agent decomposes the task, delegates sub-tasks to worker agents with separate contexts, and synthesizes the outputs.
+00:00:46.447 --> 00:00:57.812
+By March 2026, Anthropic's follow-up ran a multi-hour build as one continuous session with automatic compaction, and added a separate agent to evaluate the work.
 
 6
-00:00:35.937 --> 00:00:47.470
-In a handoff chain, the task passes sequentially across specialized agents (such as triage, specialist, and closer), each with distinct instructions and tools.
+00:00:57.862 --> 00:01:05.117
+It is the same harness and evaluation discipline as for any agent, applied over longer horizons.
 
 7
-00:00:47.520 --> 00:00:54.521
-Both patterns address context limits and prompt specialization, while multiplying coordination and failure points.
+00:01:05.868 --> 00:01:10.320
+Coding agents operate with a file system, shell, and test runner.
 
 8
-00:00:55.271 --> 00:00:57.807
-Here is when it pays off.
+00:01:10.370 --> 00:01:19.326
+You are welcome to use them in this course, backed by the oral trace check so you can explain what they produced.
 
 9
-00:00:57.857 --> 00:01:07.723
-In June 2025, Anthropic published details on its multi-agent research system, where a lead agent spawns parallel sub-agents to search with fresh contexts.
+00:01:19.376 --> 00:01:29.151
+Coding agents perform unusually well because software has structural advantages: automated tests verify correctness, sandboxes make errors cheap, and version control provides instant undo.
 
 10
-00:01:07.773 --> 00:01:20.655
-On their internal research evaluation, it outperformed a single agent using the same frontier model by roughly 90 percent, while consuming about fifteen times the tokens of a standard chat.
+00:01:29.201 --> 00:01:38.566
+Most business domains lack those guardrails: there is no unit-test suite for a client email and no undo button for a wired payment.
 
 11
-00:01:20.705 --> 00:01:33.588
-Their conclusion was clear: the architecture makes sense when tasks are broad, naturally parallel, and high-value enough to justify the token cost, like open-ended research, rather than routine form processing.
+00:01:38.616 --> 00:01:45.934
+Whenever someone extrapolates coding-agent performance to another business domain, ask what replaces the test suite and the undo.
 
 12
-00:01:34.338 --> 00:01:48.914
-One day earlier, Cognition, the team behind the Devin coding agent, published the counterpoint: avoid multi-agent setups for tasks that produce one cohesive artifact, such as a codebase or unified document.
+00:01:46.684 --> 00:01:50.638
+Computer-use agents perceive the screen, move a cursor, and type.
 
 13
-00:01:48.964 --> 00:01:56.463
-Sub-agents operating on partial context make conflicting assumptions that look plausible individually and slip through review.
+00:01:50.688 --> 00:01:57.845
+They are important because much enterprise work still lives in legacy apps and vendor portals with no APIs.
 
 14
-00:01:56.513 --> 00:02:06.842
-Their two guidelines are to share full decision context and recognize that every action encodes an implicit decision downstream steps depend on.
+00:01:57.895 --> 00:02:07.854
+Today, however, they are slow and expensive (every step consumes screenshot tokens), and every screen is untrusted input, placing them squarely inside the lethal trifecta.
 
 15
-00:02:06.892 --> 00:02:12.975
-Both perspectives align: search parallelizes cleanly, whereas building one cohesive artifact does not.
+00:02:07.904 --> 00:02:19.065
+On the OSWorld benchmark's short desktop tasks, the best agents now beat the human baseline, but on its hour-long workflows they still finish fewer than half.
 
 16
-00:02:13.725 --> 00:02:25.808
-In a March 2025 paper, Berkeley researchers analyzed 150 execution traces across seven popular multi-agent frameworks and catalogued fourteen failure modes across three clusters.
+00:02:19.115 --> 00:02:25.471
+In your team's agent, any computer-use step belongs behind an approval gate, if used at all.
 
 17
-00:02:25.858 --> 00:02:31.369
-Specification and design flaws, like unclear roles and missing stop conditions.
+00:02:26.221 --> 00:02:29.288
+Notice what stays constant across all three frontiers.
 
 18
-00:02:31.419 --> 00:02:36.424
-Inter-agent misalignment, where agents ignore or talk past each other.
+00:02:29.338 --> 00:02:31.236
+The loop, harness, and trace.
 
 19
-00:02:36.474 --> 00:02:41.480
-And verification failures, where agents declare tasks done without checking.
+00:02:31.286 --> 00:02:35.132
+Golden sets and pass^k over longer tasks.
 
 20
-00:02:41.530 --> 00:02:49.568
-Most failures stemmed from system design: the same lesson from Week 4, compounded across multiple loops.
+00:02:35.182 --> 00:02:37.860
+The lethal trifecta with broader untrusted surfaces.
 
 21
-00:02:50.318 --> 00:02:55.650
-Before adding a second agent, ask five questions: would a deterministic workflow step suffice?
+00:02:37.910 --> 00:02:39.808
+Higher, more variable unit costs.
 
 22
-00:02:55.700 --> 00:02:59.494
-Is the work naturally parallel or a single cohesive artifact?
+00:02:39.858 --> 00:02:41.367
+And named human ownership.
 
 23
-00:02:59.544 --> 00:03:04.107
-What context does each agent see, and where is decision history stored?
+00:02:41.417 --> 00:02:47.211
+These newer agent types raise the stakes on every design question without changing the fundamentals.
 
 24
-00:03:04.157 --> 00:03:09.488
-How will you evaluate both individual agents and end-to-end behavior with your golden set?
+00:02:47.261 --> 00:02:53.056
+One more consequence: an agent that can operate a browser can also shop in it.
 
 25
-00:03:09.538 --> 00:03:13.717
-And how does cost per task compare with a single agent?
-
-26
-00:03:13.767 --> 00:03:18.329
-For most capstone services, a single well-tooled agent is the stronger choice.
-
-27
-00:03:18.379 --> 00:03:21.020
-Next video: long-running, coding, and computer-use agents.
+00:02:53.106 --> 00:03:00.848
+When the buyer is an agent, a seller's pages, prices and policies have to be readable by an agent too.

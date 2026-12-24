@@ -9,81 +9,77 @@ This video covers error analysis: systematically reading your agent's failed tra
 Although it looks manual, it is consistently the fastest way to improve an agent, and the habit transfers across almost all applied AI work.
 
 3
-00:00:20.257 --> 00:00:34.507
-In an October 2025 two-part letter, Andrew Ng highlighted a pattern practitioners see constantly: teams that improve agents quickly inspect their traces, while teams that stall guess at prompt tweaks from final outputs alone.
+00:00:20.257 --> 00:00:36.083
+In an October 2025 two-part letter, Andrew Ng wrote that the biggest predictor of how fast a team improves an agent is a disciplined habit of evals and error analysis: reading traces to find the root cause instead of guessing at fixes.
 
 4
-00:00:34.557 --> 00:00:37.871
+00:00:36.133 --> 00:00:39.107
 A final output tells you something went wrong.
 
 5
-00:00:37.921 --> 00:00:44.180
+00:00:39.157 --> 00:00:44.777
 The trace shows you exactly where: which tool call, argument, retrieved passage, or instruction failed.
 
 6
-00:00:44.930 --> 00:00:46.461
+00:00:45.527 --> 00:00:47.059
 The procedure is straightforward.
 
 7
-00:00:46.511 --> 00:00:50.809
+00:00:47.109 --> 00:00:51.406
 Pull twenty failed traces at random rather than cherry-picking interesting ones.
 
 8
-00:00:50.859 --> 00:01:02.271
+00:00:51.456 --> 00:01:02.869
 Read each trace from the top until you reach the first step that went wrong, and write a single sentence describing what happened and why, without fixing anything yet.
 
 9
-00:01:02.321 --> 00:01:05.829
+00:01:02.919 --> 00:01:06.426
 Once you have twenty notes, cluster them into categories.
 
 10
-00:01:05.879 --> 00:01:13.734
+00:01:06.476 --> 00:01:14.331
 Typically five to eight emerge, such as wrong tool, invented argument, poor retrieval, ignored instruction, early stop, or runaway loop.
 
 11
-00:01:13.784 --> 00:01:20.453
+00:01:14.381 --> 00:01:21.050
 Count the frequency of each category, fix the largest bucket first, re-run your golden set, and repeat.
 
 12
-00:01:21.203 --> 00:01:31.639
+00:01:21.800 --> 00:01:32.237
 Expect most of your early failures to be harness issues rather than model limitations: an ambiguous tool description, an over-trimmed tool output, or an early stop condition.
 
 13
-00:01:31.689 --> 00:01:40.572
+00:01:32.287 --> 00:01:41.170
 Genuine reasoning failures, where the context was clean and the model still got it wrong, are usually rarer once the harness is tightened.
 
 14
-00:01:40.622 --> 00:01:45.233
+00:01:41.220 --> 00:01:45.830
 That is encouraging, because harness problems are directly within your team's control.
 
 15
-00:01:45.983 --> 00:02:03.396
-In class, you will also practice error analysis on public traces from GDPx, a benchmark released by SemiAnalysis in November 2026 featuring 206 tasks written and graded by partner firms across eleven domains, run by frontier models with their own harnesses.
+00:01:46.580 --> 00:02:05.316
+You can also practice error analysis on public traces from GDPx, a benchmark released by SemiAnalysis in November 2026 featuring 206 tasks written by partner firms across eleven domains, graded against the partners' own rubrics, and run by frontier models with their own harnesses.
 
 16
-00:02:03.446 --> 00:02:11.334
-As of November 2026, the top score sat around 16 percent, showing how much room remains on complex real-world work.
+00:02:05.366 --> 00:02:15.708
+By late December 2026, the top score had climbed from 12 percent at launch to about 34 percent, which still leaves most complex real-world work unsolved.
 
 17
-00:02:11.384 --> 00:02:25.622
-When we reviewed those public transcripts while preparing this course, one pattern stood out: runs whose final message claimed the work had been verified were no more likely to score well than those that did not.
+00:02:15.758 --> 00:02:28.498
+When we reviewed those public transcripts while preparing this course, one pattern stood out: more than half of the runs whose final message said the work had been verified still scored zero.
 
 18
-00:02:25.672 --> 00:02:33.559
-Self-reported verification did not correlate with actual accuracy, and you will likely see the same behavior in your own agents.
+00:02:28.548 --> 00:02:36.092
+A claim of verification is not evidence, and you will likely see the same behavior in your own agents.
 
 19
-00:02:34.310 --> 00:02:38.003
-This is also the purpose of our weekly trace walkthrough.
+00:02:36.842 --> 00:02:40.316
+This is also the purpose of the trace of the week.
 
 20
-00:02:38.053 --> 00:02:47.736
-Each session, one team spends ten minutes walking through an actual trace, not summary slides, explaining what happened step by step and what it taught them.
+00:02:40.366 --> 00:02:49.285
+Each week, once the class results are in, we open one actual trace from that night's experiment and read it step by step, not summary slides about it.
 
 21
-00:02:47.786 --> 00:02:51.105
+00:02:49.335 --> 00:02:52.168
 Failed traces make the best lessons for the room.
-
-22
-00:02:51.155 --> 00:02:57.843
-Next video: scaling evaluation with LLM-as-judge, and how to calibrate a judge so you can trust its verdicts.

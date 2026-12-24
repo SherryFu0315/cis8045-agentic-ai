@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.744
+This video covers operating an agent after launch, focusing on observability (seeing what the service is actually doing) and regression testing, which catches quality drops before users encounter them.
+
+2
+00:00:13.494 --> 00:00:16.244
+Start with what needs to be visible.
+
+3
+00:00:16.294 --> 00:00:31.046
+For every run, capture the full trace (tool calls, arguments, results, tokens, and timing), the outcome (pass, fail, unknown, or escalated), and the exact versions of the model, prompt, tools, and skills involved, since each changes independently.
+
+4
+00:00:31.096 --> 00:00:40.247
+On a daily basis, track volume, pass rate, cost per task, latency, gate approvals and denials, and automated counts of your error-analysis categories.
+
+5
+00:00:40.297 --> 00:00:51.048
+LangSmith can show all of this on the same tracing setup you use in the labs, once your harness also logs the outcome and each gate decision.
+
+6
+00:00:51.098 --> 00:00:54.649
+Your job is deciding which views the owner monitors.
+
+7
+00:00:55.399 --> 00:00:59.698
+Agents frequently regress even when your own code has not changed.
+
+8
+00:00:59.748 --> 00:01:15.909
+A provider silently updates a model behind an alias, a prompt edit fixes one edge case while breaking three others, an external tool alters its response format, source documents shift so retrieval changes, or user queries drift beyond your golden set.
+
+9
+00:01:16.659 --> 00:01:19.475
+Your main defense is a repeatable regression run.
+
+10
+00:01:19.525 --> 00:01:30.225
+Before shipping any change (a new prompt, model, tool, or re-indexed corpus), run your golden set k times and compare pass rate and cost against your last known good baseline.
+
+11
+00:01:30.275 --> 00:01:34.167
+If metrics hold or improve, ship and record the new baseline.
+
+12
+00:01:34.217 --> 00:01:37.034
+If they drop, run error analysis before releasing.
+
+13
+00:01:37.084 --> 00:01:43.483
+Make the regression check a single command or button so running it becomes routine rather than a chore.
+
+14
+00:01:44.234 --> 00:01:49.800
+Because a golden set only covers known scenarios, pair it with two ongoing habits.
+
+15
+00:01:49.850 --> 00:01:59.027
+First, weekly sampling: the named reviewer inspects a fixed share of live traces, labels them, and promotes novel failures into the golden set.
+
+16
+00:01:59.077 --> 00:02:08.655
+Second, automated alerts: trigger notifications when pass rates dip, costs spike, a tool loops excessively in one run, or a gate is rejected repeatedly.
+
+17
+00:02:08.705 --> 00:02:11.464
+Without alerts, running unattended leaves failures invisible.
+
+18
+00:02:12.213 --> 00:02:28.457
+As an exercise, build an owner dashboard covering volume, pass rate, cost, latency, and gate activity, make one deliberate change such as a model swap, run a before-and-after regression check, and configure two alerts with one demonstrated firing.

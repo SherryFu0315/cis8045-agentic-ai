@@ -10,155 +10,192 @@
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
-<h1>Week 6: Unit Economics, Observability, and SLAs</h1>
-<p class="meta">Module III, How do we run it, and when do we stop? · The question this week: what does it take to run an agent as a service, is it worth it, and what changes for the people around it?</p>
+<h1>Week 6: Multi-agent systems and model choice</h1>
+<p class="meta">Meeting 6 · Monday, February 8, 5:30 to 9:45 pm · The question this week: on the same tasks, which gives the most successes per dollar, one frontier model, one open-weight model or a team of open-weight models, and how does the team fail?</p>
 
 <h2 id="before">Before class</h2>
 <ul>
-<li>Watch <a href="videos.html#w6v1">6.1 The cost of a task</a>, <a href="videos.html#w6v2">6.2 Observability and regression in production</a> and <a href="videos.html#w6v3">6.3 Build, buy or wait: platform risk and ROI</a>. About ten minutes in all. The quiz has five questions on them.</li>
-<li>Read Google, <a href="https://www.kaggle.com/learn-guide/5-day-agents">Prototype to Production</a> (the Day 5 whitepaper), and Brynjolfsson, Li and Raymond, <a href="https://www.nber.org/papers/w31161">Generative AI at Work</a>. Read the second one for who gained and who did not.</li>
-<li>Bring your team's LangSmith project and the failure categories from your error analysis.</li>
+<li>Watch <a href="videos.html#w6v1">6.1 Multi-agent systems and when not to build them</a>, <a href="videos.html#w6v2">6.2 Choosing a model: frontier, open-weight, or a team</a>, <a href="videos.html#w6v3">6.3 What the benchmarks say about the limits</a> and <a href="videos.html#w6v4">6.4 Build, buy or wait: platform risk and ROI</a>. About fourteen minutes in all. The quiz at the start of class has five questions on them.</li>
+<li>Read Wang et al. (2025), <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents</a>, and Cemri et al. (2025), <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> The <a href="#paper">reading guide</a> for both is below. The sign-up sheet says which team leads which paper tonight and which team responds.</li>
+<li>Bring the ten golden cases from week 4, and keep your agent reachable at the link on the demo sheet.</li>
 </ul>
 
 <h2 id="tonight">Tonight</h2>
 <table class="run plain">
-<tr><td>5:30</td><td>Quiz on the videos. Trace of the week, one team, ten minutes. Then the ideas below, with the room.</td></tr>
-<tr><td>6:10</td><td>Lab 6, Operate. One dashboard, one regression run, then the week 1 route with real numbers.</td></tr>
-<tr><td>7:50</td><td>Break.</td></tr>
-<tr><td>8:05</td><td>Studio. The operations sheet and the decision memo draft.</td></tr>
-<tr><td>9:15</td><td>Synthesis, and what to do before week 7.</td></tr>
+<tr><td>5:30</td><td>Quiz on the videos, then the forecast question, answered alone.</td></tr>
+<tr><td>5:40</td><td>The two papers: twenty minutes of presentation and five of response. The sign-up sheet says which team leads which paper.</td></tr>
+<tr><td>6:10</td><td>Hypotheses on the experiment card.</td></tr>
+<tr><td>6:20</td><td>The experiment: three arms, ten tasks, then the failure coding.</td></tr>
+<tr><td>8:00</td><td>Break.</td></tr>
+<tr><td>8:15</td><td>Pooled results and the trace of the week.</td></tr>
+<tr><td>9:00</td><td>Studio: your own agent on one other model.</td></tr>
+<tr><td>9:45</td><td>End.</td></tr>
 </table>
 
-<h2 id="cost">What one task costs</h2>
-<p>Cost is the number an executive will ask for first, and the one most teams cannot produce. Providers charge per token, separately for input and output, priced per million on the <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing page</a>. Output costs several times more than input, and cached input costs a fraction of fresh input. While token prices shift regularly, the underlying cost structure stays consistent. The <a href="market.html#w6">model market</a> page compares input and output prices across the 320 paid models on OpenRouter's list, letting you estimate cost savings before running a test.</p>
-<figure><img src="assets/shots/pricing.png" alt="Claude Platform Docs pricing page: a table of prices per million tokens for input, output and prompt caching, by model" loading="lazy"><figcaption><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Platform Docs</a>, pricing page, November 2026.</figcaption></figure>
-<p>For an agent, two things follow. Input is most of the bill, because the whole context is sent on every turn, so the input for turn six includes everything from turns one to five, and a task that takes twelve turns costs far more than twice a task that takes six. Multiply by the runs, including retries and failures, and you have the cost of the service. And caching the stable part of the context, the instructions and the tool schemas, is the single cheapest optimization there is.</p>
+<h2 id="second">A second agent pays off when the work splits into parts</h2>
+<p>Two shapes of multi-agent system are common: an orchestrator that splits the job among workers and combines what comes back, and a handoff chain.</p>
 <figure>
-<svg viewBox="0 0 1680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six turns drawn as stacked bars: the input tokens of each turn grow from turn one to turn six because the whole context is re-sent, and the output tokens of each turn stay small."><text x="0" y="60" font-size="56" fill="#16181d">Each turn re-sends the whole context, so input grows.</text><rect x="0" y="96" width="40" height="40" fill="#0039a6"/><text x="60" y="130" font-size="56" fill="#5a6069">input tokens</text><rect x="460" y="96" width="40" height="40" fill="#9aa0a6"/><text x="520" y="130" font-size="56" fill="#5a6069">output tokens</text><line x1="0" y1="500" x2="1680" y2="500" stroke="#5a6069" stroke-width="4"/><rect x="60" y="450" width="160" height="50" fill="#0039a6"/><rect x="60" y="415" width="160" height="35" fill="#9aa0a6"/><text x="140" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 1</text><rect x="330" y="415" width="160" height="85" fill="#0039a6"/><rect x="330" y="380" width="160" height="35" fill="#9aa0a6"/><text x="410" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 2</text><rect x="600" y="375" width="160" height="125" fill="#0039a6"/><rect x="600" y="340" width="160" height="35" fill="#9aa0a6"/><text x="680" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 3</text><rect x="870" y="330" width="160" height="170" fill="#0039a6"/><rect x="870" y="295" width="160" height="35" fill="#9aa0a6"/><text x="950" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 4</text><rect x="1140" y="280" width="160" height="220" fill="#0039a6"/><rect x="1140" y="245" width="160" height="35" fill="#9aa0a6"/><text x="1220" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 5</text><rect x="1410" y="220" width="160" height="280" fill="#0039a6"/><rect x="1410" y="185" width="160" height="35" fill="#9aa0a6"/><text x="1490" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 6</text></svg>
-<figcaption>Cost per task is the sum over turns.</figcaption>
+<svg viewBox="0 -20 1680 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two multi-agent shapes. Left, an orchestrator with workers: a lead agent sends pieces to three worker agents. Right, a handoff chain: the task passes from triage to expert to closer. Each box is its own loop, context and tools."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><text x="0" y="50" font-size="56" fill="#5a6069">Orchestrator and workers</text><text x="900" y="50" font-size="56" fill="#5a6069">Handoff chain</text><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="190" y="90" width="400" height="130" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="390" y="174" fill="#0039a6">Lead agent</text><rect x="0" y="330" width="240" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="120" y="414">Worker</text><rect x="270" y="330" width="240" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="390" y="414">Worker</text><rect x="540" y="330" width="240" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="660" y="414">Worker</text><rect x="900" y="210" width="250" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1025" y="294">Triage</text><rect x="1165" y="210" width="250" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1290" y="294">Expert</text><rect x="1430" y="210" width="250" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1555" y="294">Closer</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="390" y1="220" x2="130" y2="322"/><line x1="390" y1="220" x2="390" y2="322"/><line x1="390" y1="220" x2="650" y2="322"/><line x1="1150" y1="275" x2="1158" y2="275"/><line x1="1415" y1="275" x2="1423" y2="275"/></g><text x="0" y="540" font-size="56" fill="#5a6069">Each box is its own loop, context and tools.</text></svg>
+<figcaption>Two common shapes. Tonight's team of models is a third.</figcaption>
 </figure>
-<p>You measure it from traces. For each run: input, output and cached tokens per turn, which model served each call, and latency, split between the model and waiting on tools. For the service as a whole, track cost per task (mean and 95th percentile, since tail runs often drive unexpected spend), cost per successful task (total spend divided by passing runs, the true unit cost), and the cost of failure (human time spent catching and correcting errors, which is often the largest component and never appears on the API invoice).</p>
-<p>Five ways to cut it. Cache the stable prefix. Route: a small model for routine turns, a large one only where judgment is needed, and measure that the pass rate holds. Trim tool results and context, as in week 3. Cap the steps, because a loop that does not stop is the most expensive failure an agent can have. And count the retries: when error analysis removes a failure category, cost per successful task falls too.</p>
-<p>Ask the room: question four asks, "What does it cost, in money and in people's time, to find out?" Which of the three cost components above would you currently have to estimate for your service?</p>
-
-<h2 id="observe">Seeing what the service is doing</h2>
-<p>Observability is being able to see what the service is doing. Regression is finding out that a change made it worse before your users do. For every run you need the full trace, the outcome, which is pass, fail, unknown or escalated to a person, and the version of everything involved, because the model, the prompt, the tools and the skills all change independently. For every day: volume, pass rate, cost per task and latency, gate approvals and denials, and the failure categories from your error analysis, counted.</p>
-<p>Agents regress for reasons that have nothing to do with your code. The provider updates the model behind the same name. Someone improves the prompt for one case and breaks three others. A tool changes its output format. The documents change, so retrieval changes. Or users start asking for something your golden set never covered.</p>
+<p>In June 2025 two companies gave advice that looked opposite. Anthropic described <a href="https://www.anthropic.com/research/multi-agent-research-system">its research system</a>, a lead agent whose sub-agents search in parallel. On Anthropic's own evaluation it scored 90.2 percent higher than a single agent on the lead's model. One day earlier Cognition published <a href="https://cognition.ai/blog/dont-build-multi-agents">Don't Build Multi-Agents</a>: actions carry decisions the other agents cannot see, so sub-agents that write in parallel produce parts that do not fit. Both were right. A search splits into independent parts, and one shared artifact, such as a codebase or a report, does not.</p>
 <figure>
-<svg viewBox="0 0 1680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The regression run: a change to the prompt or model, then run the golden set k times, then compare with the last known good, then ship if the result is the same or better, or investigate if it is worse."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="0" y="120" width="460" height="180" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="230" y="192">A change:</text><text x="230" y="258" fill="#5a6069">prompt or model</text><rect x="520" y="120" width="500" height="180" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="770" y="192" fill="#0039a6">Run the golden set</text><text x="770" y="258" fill="#0039a6">k times</text><rect x="1100" y="120" width="580" height="180" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1390" y="192">Compare with last</text><text x="1390" y="258">known good</text><rect x="520" y="420" width="500" height="140" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="770" y="508">Worse: investigate</text><rect x="1100" y="420" width="580" height="140" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1390" y="508">Same or better: ship</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="460" y1="210" x2="510" y2="210"/><line x1="1020" y1="210" x2="1090" y2="210"/><line x1="1390" y1="300" x2="1390" y2="410"/><path d="M1250,300 L1250,360 L770,360 L770,410"/></g></svg>
-<figcaption>The regression run.</figcaption>
+<img src="assets/shots/cognition_multiagent.png" alt="Cognition blog post titled Don't Build Multi-Agents, by Walden Yan, listing two principles: share context, and actions carry implicit decisions" loading="lazy">
+<figcaption><a href="https://cognition.ai/blog/dont-build-multi-agents">Cognition</a>, June 12, 2025.</figcaption>
 </figure>
-<p>The defense is the regression run. Before any change goes live, run the golden set k times and compare the pass rate and the cost with the last known good. Same or better: ship it and record the new baseline. Worse: investigate with error analysis. The whole run should be a single command or a single button, or nobody will do it on a Friday afternoon.</p>
-<p>The golden set only covers what you thought of. Sampling: the reviewer named in your memo reads a fixed share of real traces every week, and the surprising ones become golden cases. Alerts: pass rate below a threshold, cost above a threshold, a tool called too many times in one run, or a gate denied twice in a row. Alerts are how an Unattended agent earns its position on the dial.</p>
-<p>Ask the room: which of these five regression causes has your team already encountered this term, and how did you catch it?</p>
+<p>Since April 2026 the working pattern has been one agent that writes and others that review or advise, as Cognition's <a href="https://cognition.com/blog/multi-agents-working">follow-up</a> of April 22, 2026, reports. A team costs more: Anthropic's <a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">guide</a> of January 23, 2026, puts it at 3 to 10 times the tokens of a single agent on an equivalent task. When teams fail, tonight's second paper sorts the failures into system design, misalignment between agents and verification.</p>
+<p>Ask the room: is your agent's job naturally parallel, like research, or centered on one output, like a report? What context would a second agent miss?</p>
 
-<h2 id="sla">The service-level agreement in plain terms</h2>
-<p>For your service, the SLA is four plain answers the owner can be held to.</p>
+<h2 id="choice">Price per token is not cost per task</h2>
+<p>A frontier model is the strongest closed model a model maker sells. An open-weight model has weights anyone can download, so many providers serve it and compete on price. A team of models is the third choice. On December 24, 2026, OpenRouter listed <a href="https://openrouter.ai/anthropic/claude-opus-5.6">Claude Opus 5.6</a> at 20 dollars per million output tokens and the open-weight <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214">DeepSeek V4.1 Flash 1214</a> at 10 cents.</p>
+<p>That is 200 times the price, and it still does not tell you what a task costs, because models differ in how many turns they take and how often they fail. The <a href="https://www.tbench.ai/">Terminal-Bench 4.1</a> leaderboard publishes successes and total cost for every entry, over 330 trials each. As read on December 24, 2026, Claude Opus 5.6 succeeded on 232 trials for 3,719 dollars, about 16 dollars per success. DeepSeek V4.1 Flash 1214, in the same agent program, succeeded on 188 for 69 dollars, about 37 cents per success. That is about 44 times less per success, at a success rate 13 points lower. Open-weight does not guarantee cheap, though. The open-weight GLM 5.4 came to 10.40 dollars per success, and the closed GPT-6.3 Astra to 7.35.</p>
+<p>Open-weight also does not mean open source. The license decides what a company may do with the weights. Of the flagship models of nine open-weight families listed that day, six carried a custom license. The <a href="market.html#w6">model market</a> page shows who serves each model and at what price.</p>
+
+<h2 id="spd">Successes per dollar, with the success rate next to it</h2>
+<p>Successes per dollar is successful runs divided by total dollars. It is cost per successful task from week 4 turned over, so larger is better. The total covers every run, failed ones and retries included, and for a team of models every call to every member. Take the dollars from the cost the API reports with each response, because the price depends on which provider served the call.</p>
+<p>Always report the success rate next to it, because the cheapest result per success can be one that fails most tasks. On the same leaderboard, read December 24, 2026, GPT-6 Luna came to 1.44 dollars per success and succeeded on 50 of 330 trials, about 15 percent.</p>
+<p>Ask the room: one arrangement gives twice the successes per dollar and fails four tasks in ten. Where in your agent's job would you accept that, and at which dial position?</p>
+
+<h2 id="paper">Papers of the week: Mixture-of-Agents and Why Do Multi-Agent LLM Systems Fail?</h2>
+<h3>Mixture-of-Agents</h3>
+<figure>
+<img src="assets/shots/moa.png" alt="arXiv page for Mixture-of-Agents Enhances Large Language Model Capabilities, by Wang, Wang, Athiwaratkun, Zhang and Zou, with the abstract" loading="lazy">
+<figcaption><a href="https://arxiv.org/abs/2406.04692">arXiv</a>, Wang et al., June 7, 2024.</figcaption>
+</figure>
+<ul>
+<li>The question: can several LLMs working together, with no training, beat the best single model, and can a group of open-source models match GPT-4 Omni?</li>
+<li>What the authors did: several models, the proposers, each answer the prompt. In each later layer every model reads all the answers from the layer before and writes a new one, and one aggregator writes the final answer. The default setup has six open-source models in three layers, 13 model calls per question. Read the <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/5434be94e82c54327bb9dcaf7fca52b6-Paper-Conference.pdf">ICLR 2025 text</a>, which adds a second benchmark and a cost table.</li>
+<li>What they found: on AlpacaEval 2.0 the open-source team won, with 65.1 percent against 57.5 for GPT-4 Omni. On Arena-Hard, only in the ICLR text, it lost, with 77.4 against GPT-4 Omni's 79.2. With two layers, six different proposers scored 61.3, one model sampled six times 56.7, and one answer 47.8. A second round of aggregation added 4.4 points at 3.7 times the cost per question.</li>
+<li>What the paper does not show: anything about agents that call tools or work over many steps. Quality is the preference of a GPT-4 judge, so there is no task success rate and no cost per successful task. In a 2025 follow-up, <a href="https://arxiv.org/abs/2502.00674">Self-MoA</a>, six samples from one strong model scored 65.7 on AlpacaEval 2.0 against 59.1 for a two-layer mixed team.</li>
+</ul>
+<p>Questions for the team that leads it:</p>
+<ol>
+<li>In Table 3, how much of the gain comes from having several answers, and how much from the models being different?</li>
+<li>Compare the AlpacaEval and Arena-Hard columns of Table 2. What does that say about choosing one benchmark to support a claim?</li>
+<li>From Table 5 and Figure 6, what does a second round of aggregation buy and cost? Would your team pay for it?</li>
+</ol>
+<h3>Why Do Multi-Agent LLM Systems Fail?</h3>
+<figure>
+<img src="assets/shots/mast.png" alt="arXiv page for Why Do Multi-Agent LLM Systems Fail?, by Cemri and twelve coauthors, with the abstract" loading="lazy">
+<figcaption><a href="https://arxiv.org/abs/2503.13657">arXiv</a>, Cemri et al., March 17, 2025, revised October 26, 2025.</figcaption>
+</figure>
+<ul>
+<li>The question: when a multi-agent system fails a task, what went wrong, and can the failures be named clearly enough that two readers give one trace the same label?</li>
+<li>What the authors did: six experts read more than 150 traces from five frameworks and coded failures until no new kind appeared. Three annotators refined the definitions until they agreed, with a kappa of 0.88, on 14 failure modes in three categories. An LLM annotator then labeled 1,642 traces from seven frameworks. People labeled the failure modes in 210 of them.</li>
+<li>What they found: the paper prints two sets of category shares. I quote Figure 1, from all 1,642 traces: system design issues 44.2 percent, inter-agent misalignment 32.3 and task verification 23.5. The 210 traces labeled by people give 41.8, 36.9 and 21.3. Frameworks failed on 41.0 to 86.7 percent of their own benchmark tasks, and two fixes raised one of them from 25.0 percent success to 34.4 and 40.6.</li>
+<li>What the paper does not show: how a single agent does on the same tasks. Most labels rest on the LLM annotator, whose recall against people was 0.77. The authors do not claim the 14 modes are complete, and failure modes also turn up in runs that succeed.</li>
+</ul>
+<p>Questions for the team that leads it:</p>
+<ol>
+<li>Pick two failure modes from different categories in Figure 1. What would you look for in a trace to label each, and would a teammate reach the same label?</li>
+<li>Table 1 separates traces evaluated by people, annotated by people and labeled only by the LLM annotator. Which of the paper's numbers rest only on the annotator?</li>
+<li>In Table 5, which fix helped which system, and by how much? Is a system at 40.6 percent success fixed?</li>
+</ol>
+
+<h2 id="experiment">Tonight's experiment: frontier, open-weight, or a team?</h2>
+<p>The question: on the same ten tasks, which gives the most successes per dollar, one frontier closed model (arm A), one open-weight model (arm B) or a team of open-weight models (arm C), and how does the team fail? Starter files are posted on iCollege before class.</p>
+<p>Hypotheses, written on the experiment card before anything runs, with your prediction in each blank:</p>
+<ul>
+<li>H1: arm B gives at least ____ times arm A's successes per dollar.</li>
+<li>H2: arm C has more successes than arm B, ____ more out of thirty, and still gives fewer successes per dollar.</li>
+<li>H3: in arm C's failed runs, the most common of the taxonomy's three categories is ____.</li>
+</ul>
 <table class="plain">
-<thead><tr><th>Term</th><th>In plain terms</th><th>What you write down</th></tr></thead>
 <tbody>
-<tr><td>Availability</td><td>How often it is there.</td><td>The share of the time it answers, and the hours it is promised for.</td></tr>
-<tr><td>Latency</td><td>How long a task takes.</td><td>Median and 95th percentile, and the step budget that caps the tail.</td></tr>
-<tr><td>Fallback</td><td>What happens when the pipeline is down.</td><td>Who does the task by hand, and how the user is told.</td></tr>
-<tr><td>Owner</td><td>Who answers for it.</td><td>One named person who is paged when an alert fires.</td></tr>
+<tr><td>What changes</td><td>The arm: A, B or C. Arm C uses the Mixture-of-Agents layout: three models each propose an answer and a fourth combines them into one, in one round.</td></tr>
+<tr><td>What stays fixed</td><td>The tasks and their checks, the instructions, the tools and the step limit. The provider that serves each open-weight model. The time of the runs: the notebook interleaves the arms.</td></tr>
+<tr><td>Tasks</td><td>The same ten for every team, from the starter files, each with a check.</td></tr>
+<tr><td>Models</td><td>Named on the experiment card, with their prices from the model market page.</td></tr>
+<tr><td>Runs</td><td>Three per task, thirty per arm. For a success rate near 50 percent, thirty runs give a 95 percent interval of about 18 points either way, so one team alone cannot separate arms ten points apart. Six teams pooled would have 180 runs per arm and about 7 points.</td></tr>
+<tr><td>Measures</td><td>Successes out of thirty and dollars for each arm, then the success rate and successes per dollar. Dollars are the cost the API reports for every call, and arm C counts every proposer call and the aggregator call.</td></tr>
+<tr><td>Budget</td><td>About two dollars from the team key, most of it in arm A.</td></tr>
 </tbody>
 </table>
-<p>The fallback is the row teams skip. A model provider, a tracing service, your tools or your documents can each be down on a Tuesday morning, and the person who did the task before needs to still be in the role and still have the time. The owner is one person with a name. If escalation falls to an unnamed team or an external vendor, flag that as an operational risk in the memo.</p>
-
-<h2 id="buy">Build, buy or wait</h2>
-<p>In week 1 your team picked a route for a client, write it, configure it or rent it, mostly on guesses. Tonight you have numbers. The executive reading your memo has three options. Build, which covers writing it and configuring it: you control the tools, the data and the dial, and you own the evaluation and the fixes, paid for in engineers and time. Buy, which is renting it: faster to start, and the vendor's evaluation is not yours, so ask for the pass rate on your own cases. Wait: capability keeps improving, but waiting forfeits the value and, more importantly, the learning. A small pilot that measures carefully is the good way to wait.</p>
-<p>Two practical risks to plan for. First, platform risk. OpenAI launched Agent Builder, a visual agent builder, in October 2025. In June 2026 it announced that the visual builder would be retired, with a final date of November 30, 2026, and pointed users to the code-first SDK. Thirteen months from launch to retirement. If your memo recommends buying, say what happens to the service when the platform changes its mind.</p>
-<figure><img src="assets/shots/agentkit_sunset.png" alt="OpenAI Developers deprecations page: Agent Builder listed as deprecated with a shutdown date of November 30, 2026, and the Agents SDK named as the replacement" loading="lazy"><figcaption><a href="https://developers.openai.com/api/docs/deprecations">OpenAI Developers</a>, deprecations page, 2026.</figcaption></figure>
-<p>Second, agent washing. When Gartner predicted in June 2025 that <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">more than 40 percent of agentic AI projects would be canceled by the end of 2027</a>, for rising cost, unclear business value and weak risk controls, it also estimated that only a small fraction of the vendors selling agentic AI had a genuine agent rather than a rebranded chatbot or a scripted automation. If a vendor cannot walk you through real traces and evaluation results, you have no way to verify the dial position they are promising.</p>
-<figure><img src="assets/shots/gartner_40pct.png" alt="IT Brief US headline: Over 40% of agentic AI projects set for cancellation by 2027, dated June 24, 2025" loading="lazy"><figcaption><a href="https://itbrief.news/story/over-40-of-agentic-ai-projects-set-for-cancellation-by-2027">IT Brief US</a>, reporting Gartner, June 24, 2025.</figcaption></figure>
-<p>Ask the room: suppose a vendor pitches a turnkey product for your team's job, priced per task, backed by pass rates on their own demo set. What do you ask to see first?</p>
-
-<h2 id="roi">Is it worth it, and for whom</h2>
-<p>The return on investment goes in the memo as unit economics, with measured numbers. Benefits: minutes saved per task, times tasks per month, times the loaded hourly cost of the person who does it today, plus faster cycle time if someone will pay for speed, plus errors avoided, priced at what an error costs today. Costs: cost per successful task from your traces, review and approval time priced in minutes, and the build and run costs, meaning people, licenses, the regression run and the dashboard. If the benefit depends on the agent being Unattended and your pass^k does not support Unattended, the memo says so and prices the Gated version instead.</p>
-<p>Then the people. Brynjolfsson, Li and Raymond followed more than five thousand customer-support agents after an AI assistant was introduced (<a href="https://www.nber.org/papers/w31161">NBER Working Paper 31161</a>). Issues resolved per hour rose about 14 percent on average and about 34 percent for the least experienced workers, and the most experienced gained little. The assistant carried the practices of the best workers to the newest ones.</p>
-<p>So the memo says what changes for three groups: the user, who becomes a reviewer, the experienced people, whose knowledge became the instructions and the golden set and who must keep them current, and the owner, the reviewer and the approver, which are new jobs with hours attached. If those hours are not in the cost column, the return is overstated.</p>
-<p>Ask the room: for your team's job, who represents the novice, who represents the experienced practitioner, and who should own output review?</p>
-
-<h2 id="trace">Trace of the week</h2>
-<p>One team opens the evening with one trace, in the actual trace view, ten minutes. While they present, count the tokens per turn and find the turn where the context grew most, which is usually a tool result that came back larger than anyone expected. Ask the team what they would trim.</p>
-
-<h2 id="lab">Lab 6: Operate</h2>
-<p>Goal: the owner's numbers from your own traces, one change, and a regression run. Starter files are posted on iCollege before class. One output sheet per team at 7:50. Sponsor teams take two more segments in the studio: the regression script as a release gate that runs on every push and reports p50 and p95, and traces a sponsor can read, with tags, a dashboard segmented by tag, alerts and redaction before logging.</p>
+<figure>
+<svg viewBox="0 0 1680 560" role="img" aria-label="Arm C. Three proposer models each answer the same task. Their three answers go to one aggregator model, which writes the one answer that the check sees."><defs><marker id="w6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="10" y="15" width="400" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="99">Proposer 1</text><rect x="10" y="215" width="400" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="299">Proposer 2</text><rect x="10" y="415" width="400" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="499">Proposer 3</text><rect x="660" y="15" width="420" height="530" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="870" y="299" fill="#0039a6">Aggregator</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#w6)"><line x1="410" y1="80" x2="652" y2="80"/><line x1="410" y1="280" x2="652" y2="280"/><line x1="410" y1="480" x2="652" y2="480"/><line x1="1080" y1="280" x2="1220" y2="280"/></g><text x="1300" y="299" font-size="56" fill="#16181d">One answer</text></svg>
+<figcaption>Arm C: three proposers, one aggregator, one round.</figcaption>
+</figure>
+<p>The second half of the question is how the team fails. Two teammates label arm C's failed runs, up to ten, and two successful ones with the failure modes of the taxonomy in the second paper. They work alone, then compare. A mode that does not apply is recorded as not applicable: several modes describe a conversation between agents, and arm C's proposers never exchange messages.</p>
 <div class="paths">
 <div>
 <h3>Code path</h3>
 <ol>
-<li>Open your team's LangSmith project. Build a small dashboard: volume, pass rate, cost per task, latency, gate approvals and denials, and the failure categories from your week 4 error analysis.</li>
-<li>With the starter script, price the tokens per turn in each trace at the list prices for the model that served the call. Report cost per task, mean and 95th percentile, cost per successful task, and the price basis.</li>
-<li>Record the last known good on the golden set: pass rate, pass^k and cost per task. Then change one thing in the harness: the prompt or the model.</li>
-<li>Run the golden set again k times as a regression run and compare with the last known good. Same or better: record the new baseline. Worse: investigate.</li>
+<li>Open the experiment notebook and enter the models from the experiment card: one each for arms A and B, three proposers and an aggregator for arm C.</li>
+<li>Run it. The notebook interleaves the arms, checks every run and records the cost of every call.</li>
+<li>Read the table: successes out of thirty, dollars, success rate and successes per dollar for each arm.</li>
+<li>Label arm C's failed runs and two successful ones, two of you, each alone. Each trace shows every proposer's answer and the aggregator's.</li>
+<li>Compare. Record on how many traces your labels match, settle the differences, and count the failed runs' labels in each category.</li>
+<li>Enter your row in the pooled sheet.</li>
 </ol>
 </div>
 <div>
 <h3>No-code path</h3>
 <ol>
-<li>Open the <a href="https://docs.langchain.com/langsmith/fleet">Fleet</a> agent's runs in LangSmith. Use the dashboard view for the same numbers, and tag the week 4 failure categories on the failed runs by hand.</li>
-<li>Open five traces, read the token counts per turn, price them from the pricing page, and compute cost per task, its 95th percentile and cost per successful task. Write down the price basis.</li>
-<li>Record the last known good from your week 4 experiment on the golden set dataset. Then change one thing: the agent's instructions, or its model.</li>
-<li>Run the dataset again k times from the evaluation view as a new experiment and compare it with the last known good. Same or better: record the new baseline. Worse: investigate.</li>
+<li>Open the experiment form, which is the same notebook with the code hidden, and choose the models from the experiment card for each arm.</li>
+<li>Press run. The form makes the same runs and records the same costs.</li>
+<li>Read the table: the same four numbers for each arm.</li>
+<li>Label arm C's failed runs and two successful ones, two of you, each alone.</li>
+<li>Compare, record the matches, settle the differences and count the failed runs' labels in each category.</li>
+<li>Enter your row in the pooled sheet.</li>
 </ol>
 </div>
 </div>
-<p>Then the route, for everyone. Take out the route half of your week 1 page and replace each guess you can with a number: tasks a month and cost per successful task from tonight's traces, upkeep from the hours your team has spent on fixes since week 2, and the cost of leaving from a list of what you would rebuild on another platform. Then argue in ten minutes whether the week 1 route still stands, with the two numbers that decided it.</p>
-<p>Output sheet, one page per team:</p>
-<ul>
-<li>The dashboard numbers.</li>
-<li>Cost per task and per successful task, with the price basis stated.</li>
-<li>The regression run result, before and after, and the call.</li>
-<li>The week 1 route, kept or changed, with the two numbers that decided it.</li>
-</ul>
+<p>In the pooled sheet each team enters the successes out of thirty and the dollars for each arm, and for arm C the number of labels in each of the three categories and how often the two labelers agreed. The sheet computes the rest.</p>
+<p>The forecast question, answered alone at 5:30: in the pooled class result, which arm will give the most successes per dollar: A, B or C?</p>
 
-<h2 id="studio">Studio: the operations sheet and the decision memo draft</h2>
-<p>Two deliverables before next week's session, both on the <a href="project.html">project page</a>: a one-page operations sheet for the person who will be paged, and a two-page decision memo for the executive who decides. Start with the sheet, because the memo quotes it.</p>
-<p>The operations sheet, one page, with these headings:</p>
+<h2 id="results">Pooled results and the trace of the week</h2>
+<p>At 8:15 the pooled sheet goes on the screen as two charts. The first shows the success rate and successes per dollar for each arm, with one dot per team. Each team is one replication, so a gap between arms smaller than the spread between teams is not a finding yet. The second shows arm C's failure labels by category.</p>
+<ul>
+<li>H1 holds if arm B's successes per dollar, divided by arm A's, reach the multiple on your card. Then read arm B's success rate. Could your organization live with it?</li>
+<li>H2 has two halves. Arm C needs more successes than arm B, by more than the teams differ from each other, and fewer successes per dollar. It fails if the extra calls bought no successes, or if arm C wins per dollar as well.</li>
+<li>H3 holds if the category on your card collects the most labels. In the paper that was system design issues, with 44.2 percent. Arm C's models never converse, so our order may differ.</li>
+</ul>
+<p>Five threats to validity apply tonight. Ten tasks are few, and a different ten could reorder the arms. Arm C is one layout, so its result says nothing about an orchestrator with workers or a reviewer. Sampling settings are unequal, because some closed models accept no temperature setting. Repeated runs are our only control. Providers and prices change, so tonight's order holds at tonight's prices. One control is missing: the best single open-weight model sampled three times and combined. Without it we cannot tell mixing models from having three answers.</p>
+<p>Ask the room: on your own sheet arm C beat arm B by two successes out of thirty, and a manager wants to switch tomorrow. What do you tell her?</p>
+<p>Trace of the week: we open one arm C run in which the proposers disagreed and the combined answer was wrong. Read what each proposer said, then what the aggregator kept. Was a correct answer on the table and dropped, or did none of the three have it? Label the run from the taxonomy.</p>
+
+<h2 id="studio">Studio: your own agent on one other model</h2>
+<p>Part two of the night runs on your own agent: the ten golden cases from week 4, three times each, on one other model. A team that built on a closed model tries an open-weight one, and the reverse. Change nothing else. Compare pass^3 and cost per successful task with your week 4 numbers. This is the model-choice evidence for the <a href="project.html#memo">decision memo</a>.</p>
+<p>When I sit with your team I ask two questions.</p>
 <ol>
-<li>Owner: one named person, with the reviewer and the approver behind them.</li>
-<li>Cost per task and per successful task, with the 95th percentile, the price basis, and the budget cap per task.</li>
-<li>Latency: median and 95th percentile.</li>
-<li>Availability and fallback: the hours promised, and who does the task by hand when the pipeline is down.</li>
-<li>What breaks and who is paged: the two alerts and their thresholds, and the price of a human minute.</li>
-<li>The regression procedure: the command or button, the k, and where the last known good is recorded.</li>
+<li>Which golden case changed its result with the model, and where in the trace do the two models part?</li>
+<li>Who at your organization would have to approve the license or the provider of the model you now prefer?</li>
 </ol>
-<p>The decision memo, two pages for an executive, with these headings:</p>
-<ol>
-<li>Recommendation: deploy, extend the pilot or stop, in the first line.</li>
-<li>The job and the user.</li>
-<li>The numbers: pass^k, cost per successful task, latency, the dial position.</li>
-<li>The risks and the gates, from the security review.</li>
-<li>The route: write, configure or rent, the week 1 answer next to tonight's, and what moved it.</li>
-<li>What it would take to go further, and what would change your mind.</li>
-<li>The named owner, approver and reviewer.</li>
-</ol>
-<p>When I sit with your team I will ask three things: what one task costs today by hand and with the agent, what the pass^k number would have to be before the executive says yes, and who the named owner is.</p>
+<p>The week 6 brief is due Sunday, February 14, 11:59 pm. Its six parts this week:</p>
+<ul>
+<li>Question: tonight's question in your own words, and the part of your organization's job where it matters most.</li>
+<li>Hypotheses: copied from the experiment card, with your predictions.</li>
+<li>Design: the three arms, the models and their providers, thirty runs per arm, and what the evening cost.</li>
+<li>Results: the four numbers for each arm next to the pooled class numbers, arm C's failure labels by category with your labelers' agreement, and your own agent's pass^3 and cost per successful task on both models.</li>
+<li>Threats to validity: at least three of tonight's five, and the one that matters most for your recommendation.</li>
+<li>So what: a recommendation for your organization. Which arrangement for which part of the job, the numbers that support it, and what would change the call.</li>
+</ul>
 
 <h2 id="synthesis">Synthesis</h2>
 <ul>
-<li>Cost per task is the sum over turns, input tokens drive most of the bill, and cost per successful task is the unit metric that matters.</li>
-<li>Observability is the trace, the outcome and the version of everything. The regression run compares the golden set with the last known good before a change ships.</li>
-<li>The SLA in plain terms is availability, latency, the fallback and a named owner.</li>
-<li>Build, buy or wait is decided with measured numbers, and the memo prices the platform changing its mind.</li>
+<li>A second agent pays off when the work splits into independent parts. On one shared artifact, one agent writes and the others review or advise.</li>
+<li>A team costs several times the tokens of one agent. It fails in system design, in alignment between agents, and in verification.</li>
+<li>Price per token is not cost per task, and open-weight is not open source.</li>
+<li>Report successes per dollar with the success rate next to it, counting every failed run and every call.</li>
 </ul>
-<p>Before week 7: watch videos 7.1 to 7.3 and read Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a>, and Cemri et al., <a href="https://arxiv.org/abs/2503.13657">Why do multi-agent LLM systems fail?</a> Submit the operations sheet and the decision memo draft. Next week: multi-agent systems and when not to build them, long-running agents, and what the benchmarks say about the limits.</p>
+<p>Before week 7: watch <a href="videos.html#w7v1">7.1 Long-running, coding and computer-use agents</a>, <a href="videos.html#w7v2">7.2 When the customer is an agent</a> and <a href="videos.html#w7v3">7.3 How buyer agents choose, and how they are manipulated</a>. Read Allouah et al. (2025), <a href="https://arxiv.org/abs/2508.02630">What Is Your AI Agent Buying?</a>, and Bansal et al. (2025), <a href="https://arxiv.org/abs/2510.25779">Magentic Marketplace</a>. Submit the week 6 brief, and bring one offer that your organization sells or provides, with its price and five facts from a public page.</p>
 
 <h2 id="sources">Sources</h2>
 <ul>
-<li>Google, <a href="https://www.kaggle.com/learn-guide/5-day-agents">Prototype to Production</a> (Day 5 whitepaper), 2025.</li>
-<li>Brynjolfsson, Li and Raymond, <a href="https://www.nber.org/papers/w31161">Generative AI at Work</a>, NBER Working Paper 31161.</li>
-<li>Claude Platform Docs, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Pricing</a>, November 2026.</li>
-<li>OpenAI Developers, <a href="https://developers.openai.com/api/docs/deprecations">Deprecations</a>, 2026.</li>
-<li>Gartner, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner predicts over 40% of agentic AI projects will be canceled by end of 2027</a>, June 25, 2025.</li>
-<li>IT Brief US, <a href="https://itbrief.news/story/over-40-of-agentic-ai-projects-set-for-cancellation-by-2027">Over 40% of agentic AI projects set for cancellation by 2027</a>, June 24, 2025.</li>
-<li>LangChain, <a href="https://docs.langchain.com/langsmith/fleet">LangSmith Fleet documentation</a>.</li>
-<li>Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a>, June 13, 2025.</li>
-<li>Cemri et al., <a href="https://arxiv.org/abs/2503.13657">Why do multi-agent LLM systems fail?</a>, arXiv, March 2025.</li>
+<li>Wang and four coauthors, <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents Enhances Large Language Model Capabilities</a>, arXiv:2406.04692, June 7, 2024, and the <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/5434be94e82c54327bb9dcaf7fca52b6-Paper-Conference.pdf">ICLR 2025 text</a>.</li>
+<li>Cemri and twelve coauthors, <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a>, arXiv:2503.13657, March 17, 2025, revised October 26, 2025.</li>
+<li>Li, Lin, Xia and Jin, <a href="https://arxiv.org/abs/2502.00674">Rethinking Mixture-of-Agents: Is Mixing Different Large Language Models Beneficial?</a>, arXiv:2502.00674, February 2, 2025.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a>, June 13, 2025.</li>
+<li>Cognition, <a href="https://cognition.ai/blog/dont-build-multi-agents">Don't Build Multi-Agents</a>, June 12, 2025.</li>
+<li>Cognition, <a href="https://cognition.com/blog/multi-agents-working">Multi-Agents: What's Actually Working</a>, April 22, 2026.</li>
+<li>Anthropic, <a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">Building multi-agent systems: when and how to use them</a>, January 23, 2026.</li>
+<li>Terminal-Bench, <a href="https://www.tbench.ai/">leaderboard for version 4.1</a>, read December 24, 2026.</li>
+<li>OpenRouter, model pages for <a href="https://openrouter.ai/anthropic/claude-opus-5.6">Claude Opus 5.6</a> and <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214">DeepSeek V4.1 Flash 1214</a>, read December 24, 2026.</li>
+<li>Allouah and coauthors, <a href="https://arxiv.org/abs/2508.02630">What Is Your AI Agent Buying?</a>, arXiv:2508.02630, August 4, 2025.</li>
+<li>Bansal and coauthors, <a href="https://arxiv.org/abs/2510.25779">Magentic Marketplace: An Open-Source Environment for Studying Agentic Markets</a>, arXiv:2510.25779, October 27, 2025.</li>
 </ul>
 
-<div class="pager"><a href="week5.html">← Week 5: Security, Guardrails, and Governance</a><a href="week7.html">Week 7: Multi-Agent Systems, Frontiers, and Limits →</a></div>
+<div class="pager"><a href="week5.html">← Week 5: Security, guardrails, and governance</a><a href="week7.html">Week 7: Selling to agents: agent-facing business and agent markets →</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>

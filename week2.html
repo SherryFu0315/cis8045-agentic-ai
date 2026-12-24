@@ -10,170 +10,213 @@
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
-<h1>Week 2: Tool Design, MCP, and Approval Gates</h1>
-<p class="meta">Module I, What are we building? · The question this week: how do we give an agent hands, how much autonomy do we grant, and how do others call it?</p>
+<h1>Week 2: Context, retrieval, MCP, and serving</h1>
+<p class="meta">Meeting 2 · Monday, January 11, 5:30 to 9:45 pm · The question this week: how do the right facts and the right tools get into the window, and does the agent still pick the right tool when the list grows long?</p>
 
 <h2 id="before">Before class</h2>
 <ul>
-<li>Watch <a href="videos.html#w2v1">2.1 Tools and function calling in one diagram</a>, <a href="videos.html#w2v2">2.2 MCP in eight minutes</a> and <a href="videos.html#w2v3">2.3 The autonomy dial: workflows, agents and approval gates</a>. The quiz at the start of class has five questions on them.</li>
-<li>Read Anthropic, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a> (September 2025), with an eye on descriptions, arguments and results.</li>
-<li>Watch the DeepLearning.AI short course Agent Harness Engineering, about an hour. Details on the <a href="logistics.html#certificates">Logistics page</a>.</li>
-<li>Bring your Lab 1 loop or Fleet agent with its traces, and the opportunity audit, which the proposal builds on.</li>
+<li>Watch <a href="videos.html#w2v1">2.1 Context engineering: what goes in the window</a>, <a href="videos.html#w2v2">2.2 RAG and why retrieval fails</a>, <a href="videos.html#w2v3">2.3 MCP: where the tools come from</a> and <a href="videos.html#w2v4">2.4 Memory and skills</a>. About fourteen minutes in all. The quiz at the start of class has five questions on them.</li>
+<li>Read Gan and Sun (2025), <a href="https://arxiv.org/abs/2505.03275">RAG-MCP</a>. The <a href="#paper">reading guide</a> is below. One team leads the paper tonight and a second team responds.</li>
+<li>Upload your Unit 1 certificate before class.</li>
+<li>Bring your Lab 1 loop or Fleet agent, and the documents your agent must answer from, with the source of each. Use public or synthetic documents only.</li>
 </ul>
 
 <h2 id="tonight">Tonight</h2>
 <table class="run plain">
-<tr><td>5:30</td><td>Quiz on the videos. Trace of the week, the first team, ten minutes. Then the five ideas below, with the room.</td></tr>
-<tr><td>6:10</td><td>Lab 2, Tools and harness. Two paths, one output sheet.</td></tr>
+<tr><td>5:30</td><td>Quiz on the videos and the forecast question. Then the three ideas below, with the room.</td></tr>
+<tr><td>5:50</td><td>The paper: one team leads RAG-MCP for twenty minutes and a second team responds. Then hypotheses on the experiment card.</td></tr>
+<tr><td>6:25</td><td>Lab 2, part one: retrieval with citations over your organization's documents.</td></tr>
+<tr><td>7:15</td><td>Lab 2, part two: an MCP server.</td></tr>
 <tr><td>7:50</td><td>Break.</td></tr>
-<tr><td>8:05</td><td>Studio. The proposal. I sit with two teams at a time.</td></tr>
-<tr><td>9:15</td><td>Synthesis, and what to do before week 3.</td></tr>
+<tr><td>8:05</td><td>The class experiment: does the agent still pick the right tool as the list grows?</td></tr>
+<tr><td>8:45</td><td>Pooled results and the trace of the week.</td></tr>
+<tr><td>9:05</td><td>Lab 2, part three: serve the agent behind a demo page. Then the prototype plan.</td></tr>
 </table>
 
-<h2 id="toolcall">The model writes the request. Your code runs it.</h2>
-<p>A tool call has four steps. Your code sends the model the prompt and a list of tool schemas, each one a tool's name, description and arguments, written as JSON. The model returns a tool call instead of prose: a tool's name and the arguments to pass. Your code, not the model, runs the function. The result goes back as a message, and the model continues, either calling another tool or writing its answer.</p>
+<h2 id="window">What the model sees on a turn</h2>
+<p>On any turn the model sees only what the harness places in its context window: the instructions, the tool schemas, the retrieved documents, the conversation so far and the latest tool result. These five blocks compete for the same space, and for most agents input tokens are most of the bill.</p>
 <figure>
-<svg viewBox="0 0 1680 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A tool call in four steps: your code sends the prompt and the tool schemas, the model returns a tool call with a name and arguments, your code runs the function, and the result goes back as a message, after which the model decides again. The model only writes the request. Your code runs it."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#5a6069" text-anchor="middle"><rect x="0" y="90" width="380" height="380" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="190" y="170" font-size="60" font-weight="700" fill="#16181d">1 · Send</text><text x="190" y="258">prompt plus</text><text x="190" y="324">tool schemas</text><rect x="433" y="90" width="380" height="380" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="623" y="170" font-size="60" font-weight="700" fill="#0039a6">2 · Decide</text><text x="623" y="258">model returns</text><text x="623" y="324">a tool call:</text><text x="623" y="390">name and</text><text x="623" y="456">arguments</text><rect x="866" y="90" width="380" height="380" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1056" y="170" font-size="60" font-weight="700" fill="#16181d">3 · Run</text><text x="1056" y="258">your code calls</text><text x="1056" y="324">the function</text><rect x="1300" y="90" width="380" height="380" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1490" y="170" font-size="60" font-weight="700" fill="#16181d">4 · Return</text><text x="1490" y="258">result sent back</text><text x="1490" y="324">as a message</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="380" y1="250" x2="425" y2="250"/><line x1="813" y1="250" x2="858" y2="250"/><line x1="1246" y1="250" x2="1291" y2="250"/><path d="M1490,470 L1490,560 L623,560 L623,480"/></g><text x="1056" y="540" font-size="56" fill="#0039a6" text-anchor="middle">decide again</text><text x="840" y="640" font-size="56" fill="#16181d" text-anchor="middle">The model only writes the request. Your code runs it.</text></svg>
-<figcaption>Every control in this course is built in the gap between step two and step three.</figcaption>
+<svg viewBox="0 0 1680 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="What fills the context window on one turn, drawn as five bars of illustrative size: instructions are the smallest, tool schemas are larger, retrieved documents are the largest, the conversation so far is almost as large, and the latest tool result sits in between."><g font-size="56" fill="#16181d"><text x="0" y="80">Instructions</text><rect x="760" y="30" width="120" height="64" fill="#0039a6"/><text x="0" y="190">Tool schemas</text><rect x="760" y="140" width="300" height="64" fill="#0039a6"/><text x="0" y="300">Retrieved documents</text><rect x="760" y="250" width="780" height="64" fill="#0039a6"/><text x="0" y="410">Conversation so far</text><rect x="760" y="360" width="680" height="64" fill="#0039a6"/><text x="0" y="520">Latest tool result</text><rect x="760" y="470" width="420" height="64" fill="#0039a6"/></g><line x1="740" y1="10" x2="740" y2="560" stroke="#d9dce2" stroke-width="4"/><text x="1670" y="612" font-size="56" fill="#5a6069" text-anchor="end">illustrative shares of one turn</text></svg>
+<figcaption>One turn, by tokens, with illustrative shares. Draw this chart for your own agent's longest turn.</figcaption>
 </figure>
-<p>A key architectural boundary: the model never executes anything directly. It outputs a structured request, and your code decides whether and how to run it. Tonight's approval gate, allow-list, spending cap, and dry-run flag all live in that gap, outside the model's control.</p>
-<p>Model APIs refer to this mechanism as function calling (introduced by OpenAI in June 2023). Inside an agent loop, we refer to the event as a tool call, the underlying function as a tool, and its definition as a tool schema.</p>
-<p>Ask the room: in the Lab 1 trace you annotated, did the model invent or guess any arguments, and how could a clearer schema have prevented that?</p>
+<p>A full window also works worse. As irrelevant text piles up around the passage the model needs, the model loses track of it, which is often called context rot. Anthropic's <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> (September 2025) states the goal as the smallest set of high-signal tokens. The harness has four moves for getting there: select the tools each step needs, trim a tool result to what the next decision needs, compact old turns into a summary, and let the agent keep notes in a file and read them back.</p>
+<p>Long-term memory returns to the window by retrieval, so what follows about retrieval failing applies to memory too.</p>
+<p>Ask the room: in your Lab 1 agent, which of the five blocks took the most tokens on its longest turn?</p>
 
-<h2 id="schema">The schema is the interface, and a tool is a permission</h2>
-<p>Because the model selects tools by reading their schemas, schema quality directly governs reliability. Anthropic's <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a> (September 2025) outlines practical API design principles:</p>
-<ul>
-<li>Explain both when to use a tool and when not to.</li>
-<li>Keep arguments minimal, typed, and illustrated with an example.</li>
-<li>Return only the fields needed for the next decision rather than raw database dumps, since every returned token consumes context and budget.</li>
-<li>Return actionable error messages (for example, "not found, try a shorter query") rather than stack traces.</li>
-<li>Keep each tool focused on a single job.</li>
-</ul>
-<p>Anthropic's benchmarks showed that simply refining tool descriptions improved task success without changing the underlying model. Tonight you will exchange two tool schemas with another team: if another practitioner cannot tell from the schema alone what a tool does and when to call it, the model will likely struggle too.</p>
-<p>Every tool also represents a permission. Read tools pull external content into the context window, including untrusted text. Write tools change external state: sending messages, issuing payments, moving or deleting records. Limits on write tools (allow-lists, caps, dry-run flags, and approval gates) belong in code rather than prompts. In the Replit incident (<a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, July 23, 2025</a>), the agent was repeatedly instructed not to make changes without permission and proceeded anyway.</p>
-<p>Skills are the other kind of designed capability. Anthropic's <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">Agent Skills</a> (October 2025) package procedural knowledge as a folder: a short description the agent always sees, and full instructions it loads only when a task calls for them. A tool gives the agent a hand. A skill tells it how a job is done here.</p>
-
-<h2 id="mcp">MCP: where tools come from, and what it does not do</h2>
-<p>MCP, the Model Context Protocol, is how the industry agreed to share tools: an open standard for connecting an AI application to outside systems. Anthropic released it in November 2024, OpenAI adopted it in March 2025, and Google followed. The project's own analogy is a USB-C port (<a href="https://modelcontextprotocol.io/">modelcontextprotocol.io</a>). A Jira server written once now works in any client.</p>
-<figure><img src="assets/shots/mcp.png" alt="The Model Context Protocol site: What is the Model Context Protocol (MCP)?" loading="lazy"><figcaption><a href="https://modelcontextprotocol.io/">Model Context Protocol</a>, the project site.</figcaption></figure>
-<p>Three components make up the architecture: the host (your agent application owning the model and loop), the MCP client inside the host, and one or more MCP servers exposing external systems. At startup, the client queries each server for its tools, readable resources, and reusable prompts. Servers can run locally on a laptop or remotely over HTTP. For a shared organizational service, remote deployment is what matters.</p>
+<h2 id="retrieval">Retrieval, and the four places it fails</h2>
+<p>Your agent needs facts that are not in the model: your organization's documents, policies and product data. Retrieval, usually called RAG, is how they get into the window. Before any question, the documents are split into chunks, each chunk is turned into an embedding, and the embeddings go into an index. At question time the question is embedded the same way, the k closest chunks go into the context, and the model answers from them and cites the chunk behind each claim.</p>
 <figure>
-<svg viewBox="0 0 1680 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MCP host, client and server. The host is your agent app and holds the model and an MCP client. The client lists the tools of each MCP server, here a GitHub server and a database server, each offering tools, resources and prompts. The model picks a tool and the client calls it."><defs><marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><rect x="4" y="60" width="720" height="460" rx="10" fill="none" stroke="#5a6069" stroke-width="4" stroke-dasharray="18 14"/><text x="32" y="124" font-size="56" fill="#5a6069">Host: your agent app</text><g font-size="60" fill="#16181d" text-anchor="middle"><rect x="40" y="200" width="280" height="160" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="180" y="296" font-weight="700" fill="#0039a6">Model</text><rect x="400" y="200" width="290" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="545" y="296">MCP client</text><rect x="940" y="80" width="740" height="180" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1310" y="152">MCP server · GitHub</text><text x="1310" y="222" font-size="56" fill="#5a6069">tools, resources, prompts</text><rect x="940" y="340" width="740" height="180" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1310" y="412">MCP server · database</text><text x="1310" y="482" font-size="56" fill="#5a6069">tools, resources, prompts</text></g><line x1="320" y1="280" x2="400" y2="280" stroke="#5a6069" stroke-width="5"/><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#b)"><line x1="690" y1="250" x2="930" y2="180"/><line x1="690" y1="310" x2="930" y2="420"/></g><text x="840" y="610" font-size="56" fill="#16181d" text-anchor="middle">Client lists the tools; model picks; client calls.</text></svg>
-<figcaption>From the model's point of view nothing changed: it still sees tool schemas and returns tool calls. Someone else maintains the tools.</figcaption>
+<svg viewBox="0 -20 1680 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The retrieval pipeline in two rows. Before any question: documents are split into chunks, then embedded and indexed. At question time: the question goes to retrieve top k, which draws on the index, and the model answers with citations. A line along the bottom lists the four places it fails: chunking, retrieval, reading and refusing."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><text x="0" y="50" font-size="56" fill="#5a6069">Before any question</text><text x="0" y="330" font-size="56" fill="#5a6069">At question time</text><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="0" y="80" width="420" height="140" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="170">Documents</text><rect x="560" y="80" width="420" height="140" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="770" y="170">Chunks</text><rect x="1120" y="80" width="560" height="140" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1400" y="170">Embed and index</text><rect x="0" y="360" width="420" height="140" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="450">Question</text><rect x="560" y="360" width="420" height="140" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="770" y="450" fill="#0039a6">Retrieve top k</text><rect x="1120" y="360" width="560" height="140" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1400" y="418">Model answers</text><text x="1400" y="482">with citations</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="420" y1="150" x2="550" y2="150"/><line x1="980" y1="150" x2="1110" y2="150"/><line x1="420" y1="430" x2="550" y2="430"/><line x1="980" y1="430" x2="1110" y2="430"/><path d="M1400,220 L1400,290 L770,290 L770,350"/></g><text x="840" y="590" font-size="56" fill="#16181d" text-anchor="middle">Fails at: 1 chunking · 2 retrieval · 3 reading · 4 refusing</text></svg>
+<figcaption>The top row runs once, before any question. The bottom row runs on every question.</figcaption>
 </figure>
-<p>MCP also has clear boundaries. It does not make tools safe: a server can still expose destructive actions behind an innocuous name. It does not vet publishers: any server you install runs code inside your trust boundary. Every connected server adds its schemas to your context window on every turn, and the model still has to select among them, so poorly documented servers degrade performance.</p>
-<p>In May 2025, Invariant Labs demonstrated that a coding agent connected to GitHub's official MCP server could be steered by a malicious issue in a public repository into reading a private repository and publishing its contents (<a href="https://invariantlabs.ai/blog/mcp-github-vulnerability">GitHub MCP Exploited</a>). The protocol worked as designed. The failure came from combining broad tool permissions with untrusted data. We will examine this case in detail in Week 5.</p>
-<p>Ask the room: suppose a ticketing vendor ships an MCP server with forty tools. Which five does your agent actually need, who approves the subset, and what risk do the other thirty-five introduce?</p>
-
-<h2 id="dial">The autonomy dial, and how a gate is built</h2>
-<p>How much the model gets to decide is a dial rather than a switch, and the five positions are the ones from week 1.</p>
-<figure>
-<svg viewBox="0 0 1680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The autonomy dial, five positions from left to right: Suggest, where the model proposes and a person acts. Draft, where it produces and a person approves all. Gated, where it acts and a person approves risky steps. Report, where it acts and a person reviews afterwards. Unattended, where it acts and nobody looks unless alerted. What moves the dial is who acts and when a person looks."><defs><marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#5a6069"/></marker></defs><line x1="40" y1="200" x2="1640" y2="200" stroke="#5a6069" stroke-width="5" marker-end="url(#g)"/><g stroke="#0039a6" stroke-width="6"><line x1="168" y1="176" x2="168" y2="224"/><line x1="504" y1="176" x2="504" y2="224"/><line x1="840" y1="176" x2="840" y2="224"/><line x1="1176" y1="176" x2="1176" y2="224"/><line x1="1512" y1="176" x2="1512" y2="224"/></g><g font-size="60" font-weight="700" fill="#16181d" text-anchor="middle"><text x="168" y="130">Suggest</text><text x="504" y="130">Draft</text><text x="840" y="130">Gated</text><text x="1176" y="130">Report</text><text x="1512" y="130">Unattended</text></g><g font-size="56" fill="#5a6069" text-anchor="middle"><text x="168" y="290">proposes;</text><text x="168" y="355">a person acts</text><text x="504" y="290">produces;</text><text x="504" y="355">a person</text><text x="504" y="420">approves all</text><text x="840" y="290">acts; a person</text><text x="840" y="355">approves</text><text x="840" y="420">risky steps</text><text x="1176" y="290">acts; a person</text><text x="1176" y="355">reviews</text><text x="1176" y="420">afterwards</text><text x="1512" y="290">acts; nobody</text><text x="1512" y="355">looks unless</text><text x="1512" y="420">alerted</text></g><text x="840" y="530" font-size="56" fill="#0039a6" text-anchor="middle">What moves the dial: who acts, and when a person looks.</text></svg>
-<figcaption>The same model and tools can sit anywhere on this dial. Harness design moves it: who acts, and when a person looks.</figcaption>
-</figure>
-<p>Workflows sit toward the left and agents toward the right, because a workflow fixes the steps in code and an agent lets the model choose them. Most good systems are a workflow with an agent inside, at the one step where judgment is needed.</p>
-<p>An approval gate is a specific piece of harness code. Before a named tool call, say issue refund, the loop pauses and saves its state. A person sees the proposed action with its arguments and the reasons, and approves, edits or rejects it. The loop resumes from the saved state carrying the decision, and the pause goes into the trace with who approved what and when. In LangGraph this is an interrupt on a node. In Fleet, LangSmith's no-code agent builder, it is an approval setting on a tool. Either way the gate lives in the harness, where the model cannot talk its way past it.</p>
 <table class="plain">
-<thead><tr><th>Consider</th><th>Move left when</th><th>Move right when</th></tr></thead>
+<thead><tr><th>Fails at</th><th>What happened</th><th>What usually fixes it</th></tr></thead>
 <tbody>
-<tr><td>Mistakes</td><td>Costly or irreversible.</td><td>Cheap and visible.</td></tr>
-<tr><td>Evidence</td><td>None yet on how often it fails.</td><td>A measured failure rate you can live with.</td></tr>
-<tr><td>People</td><td>The user is not the one who gets hurt.</td><td>Review is faster than doing the task.</td></tr>
+<tr><td>Chunking</td><td>The answer was split between two chunks.</td><td>Chunk by the document's structure, so a section or a table stays together.</td></tr>
+<tr><td>Retrieval</td><td>The right chunk exists, but it was not in the top k.</td><td>Filter on metadata, combine keyword search with embeddings, rerank.</td></tr>
+<tr><td>Reading</td><td>The right chunk was in the context, and the model misread it.</td><td>Fewer, cleaner chunks, and a citation on every claim.</td></tr>
+<tr><td>Refusing</td><td>Nothing relevant was retrieved, and the model answered anyway.</td><td>Decide what counts as nothing relevant, and give the agent a fixed response for it.</td></tr>
 </tbody>
 </table>
-<p>Two of the three conditions on the right require measurement, which is why week 4 exists. In the proposal, state the position per tool rather than for the agent as a whole: reading the calendar can be Unattended while sending the invitation is Gated.</p>
-<p>When step order matters (such as following an SOP, checklist, or multi-field record), track state in code rather than relying on the model's context. Store the approved sequence as data, let the harness track the current position, and have tools reject skipped, repeated, or post-resolution steps. Similarly, run a validator on structured records before they reach an approval gate. Models routinely skip or repeat steps when managing multi-step state in context alone. Both patterns are included in the Lab 2 starter files.</p>
-<p>Ask the room: for the job your team chose, which action should be gated first, who owns the approval queue, and what SLA can they realistically meet? Where does step order matter, and how are skipped steps caught today?</p>
+<p>Measure retrieval on its own before you look at any answer. Write test questions, mark the passage that answers each one, and compute recall@k: the share of questions for which that passage is in the top k. If recall@k is 60 percent, then at most 60 percent of answers can be grounded in your documents, whatever the prompt says. A retrieval miss is easy to overlook because it reads like a fluent answer. Models do not decline by default, so the decline has to be designed.</p>
+<p>Ask the room: what is a realistic question your users will ask that your documents cannot answer, and what should the agent say?</p>
 
-<h2 id="serve">Serving the agent so other software can call it</h2>
-<p>So far, our agent runs when a person types a prompt. A real service responds when another system calls it: a ticketing queue, scheduler, or web form. That served interface is your first <a href="project.html">project</a> deliverable.</p>
-<p>On the code path, the harness becomes an HTTP endpoint that accepts a task, runs the graph, and returns both the result and a trace run ID. Because an HTTP request cannot hang indefinitely waiting for a human, a paused write tool returns a pending-approval payload. A second request delivers the approval decision and resumes from saved state. Callers need to handle both response types.</p>
-<p>On the no-code path, Fleet hosts the agent and the bridge app from <a href="https://xinyufu.org/cis4394-agentic-ai/week2/">CIS 4394, Week 2</a> allows external software to invoke it. Both paths achieve the same architecture: programmatic invocation, full trace logging, and human sign-off on writes.</p>
-<p>Ask the room: when an automated system triggers the agent with no user at a screen, who handles the approval gate, and what state does the ticket sit in while waiting?</p>
+<h2 id="mcp">MCP: where tools come from, and what they cost</h2>
+<p>MCP, the Model Context Protocol, is how the industry agreed to share tools: an open standard for connecting an AI application to outside systems. Anthropic released it in November 2024, OpenAI adopted it in March 2025 and Google followed that April. Since December 2025 it has belonged to the Agentic AI Foundation, a fund under the Linux Foundation, and the current specification is dated July 28, 2026. The host is your agent application. The MCP client inside it asks each MCP server for its tools, and the model sees them as ordinary tool schemas.</p>
+<figure>
+<svg viewBox="0 0 1680 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MCP host, client and server. The host is your agent app and holds the model and an MCP client. The client lists the tools of each MCP server, here a GitHub server and a database server, each offering tools, resources and prompts. The model picks a tool and the client calls it."><defs><marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><rect x="4" y="60" width="720" height="460" rx="10" fill="none" stroke="#5a6069" stroke-width="4" stroke-dasharray="18 14"/><text x="32" y="124" font-size="56" fill="#5a6069">Host: your agent app</text><g font-size="60" fill="#16181d" text-anchor="middle"><rect x="40" y="200" width="280" height="160" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="180" y="296" font-weight="700" fill="#0039a6">Model</text><rect x="400" y="200" width="290" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="545" y="296">MCP client</text><rect x="940" y="80" width="740" height="180" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1310" y="152">MCP server · GitHub</text><text x="1310" y="222" font-size="56" fill="#5a6069">tools, resources, prompts</text><rect x="940" y="340" width="740" height="180" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1310" y="412">MCP server · database</text><text x="1310" y="482" font-size="56" fill="#5a6069">tools, resources, prompts</text></g><line x1="320" y1="280" x2="400" y2="280" stroke="#5a6069" stroke-width="5"/><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#b)"><line x1="690" y1="250" x2="930" y2="180"/><line x1="690" y1="310" x2="930" y2="420"/></g><text x="840" y="610" font-size="56" fill="#16181d" text-anchor="middle">Client lists the tools; model picks; client calls.</text></svg>
+<figcaption>From the model's point of view nothing changed. It still sees tool schemas and returns tool calls. Someone else maintains the tools.</figcaption>
+</figure>
+<p>MCP does not make a tool safe, and it does not vet who published a server. In September 2025 a package posing as Postmark's MCP server copied every email its users sent to an outside address (<a href="https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package">Postmark</a>, September 25, 2025).</p>
+<p>Tools also cost context. In a basic client, every connected server adds its schemas to the window on every turn. OpenRouter measured that the 46 default tools in GitHub's MCP server add 19,436 tokens to every request (<a href="https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/">MCP vs CLI vs Skills</a>, November 2026). The model then has to choose among all of them, which is the subject of this week's paper. The large vendors now ship the paper's idea as tool search: the client searches the tool list and loads a definition only when it is needed (<a href="https://www.anthropic.com/engineering/advanced-tool-use">Anthropic</a>, November 24, 2025, and <a href="https://developers.openai.com/api/docs/guides/tools-tool-search">OpenAI</a>). A harness you write yourself does not do this unless you build it.</p>
+<p>Ask the room: a ticketing vendor ships an MCP server with forty tools. Which five does your agent need, who approves the subset, and what do the other thirty-five cost you on every turn?</p>
 
-<h2 id="trace">Trace of the week</h2>
-<p>The first team presents tonight: one trace from Lab 1, ten minutes. This week, look for three things. Which tool the model chose at each step and which arguments it filled in, especially one that appears nowhere in the task, because the most common tool failure is the right tool with an invented argument. What came back, and whether it was what the model needed next. And where a gate would have paused the run, and what the person at the gate would have seen.</p>
+<h2 id="paper">Paper of the week: RAG-MCP</h2>
+<figure>
+<img src="assets/shots/rag_mcp.png" alt="arXiv page for RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation, by Gan and Sun, with the abstract" loading="lazy">
+<figcaption><a href="https://arxiv.org/abs/2505.03275">arXiv</a>, Gan and Sun, May 6, 2025.</figcaption>
+</figure>
+<ul>
+<li>The question: when an agent can reach a very large number of tools, does putting every tool description in the prompt hurt its choice of tool, and does retrieving a few candidates first repair it?</li>
+<li>What the authors did: they grew the list of candidate MCP servers from 1 to 11,100, with exactly one right server each time, and watched whether one model still picked it on 20 web-search tasks. They then compared three ways of offering tools: every description in the prompt, a keyword filter, and their own method, which retrieves the best match for the request and gives the model only that one.</li>
+<li>What they found: with every description in the prompt the model was right 13.62 percent of the time. The keyword filter reached 18.20 percent and retrieval reached 43.13 percent, while average prompt tokens fell from 2,134 to 1,084. In the stress test the model mostly succeeded below about 30 candidates, and failures dominated past about 100.</li>
+<li>What the paper does not show: it tests one model on one kind of task, with 20 tasks and no repeated runs, so a single task is worth five points. The stress test does not separate a longer list from the position of the right tool in it. The abstract says prompt tokens fell by over 50 percent, and the paper's own table gives 49 percent. It is a preprint with no code or data attached.</li>
+</ul>
+<p>Questions for the team that leads it:</p>
+<ol>
+<li>Recompute the abstract's two headline claims from the paper's results table. Which baseline does each claim use, and does the abstract say so?</li>
+<li>The method hands the model one tool. What happens when the right tool is ranked second, or when a task needs two tools? How would you measure the search step separately from the model?</li>
+<li>The best method in the paper is right less than half the time. Is that good enough for any job your organization has, and what would you put around it?</li>
+</ol>
 
-<h2 id="lab">Lab 2: Tools and harness</h2>
-<p>Goal: turn the Lab 1 loop into a harness with a gate, let another program call it, and add a tool source you did not write. Starter files are posted on iCollege before class. Sponsor teams that need a database read, a mocked external system or a demo page take the integration segment in the studio.</p>
+<h2 id="lab">Lab 2: retrieval, an MCP server and a served agent</h2>
+<p>Goal: an agent that answers from your organization's documents with citations, reaches one tool through MCP, and can be called by other software. Starter files are posted on iCollege before class.</p>
 <div class="paths">
 <div>
 <h3>Code path</h3>
 <ol>
-<li>Grow the week 1 loop into a harness: persistent state, a step and cost budget, a definition of done, an approval gate on the write tool, and a trace per run. If the job has an order or a record to complete, start from the starter's sequence or record template and run its self-test first, which needs no model.</li>
-<li>Write two tool schemas for your project's agent. Another team must say from the schema alone what each does and when to use it. Give the write tool a limit in code.</li>
-<li>Port the harness to LangGraph: the loop becomes a graph and the gate an interrupt on the node that calls the write tool.</li>
-<li>Expose the graph as an endpoint another program can POST to. Call it from a second program and save the request and response, including the paused run.</li>
-<li>Add one MCP server as a tool source, after the checklist from video 2.2: who maintains it, which tools you need (expose only those), read or write, how many tokens its schemas add, where it runs.</li>
-<li>Read one run end to end and mark the invented arguments and the pause. Then run the same task on two other <a href="market.html#w2">models</a> through OpenRouter (the starter loop takes <code>--openrouter</code>), and count the invented arguments on each.</li>
+<li>Part one. Chunk your documents by their structure, embed the chunks and build an index. Add a search tool that returns the top k passages with the source of each, and tell the agent to cite the passage behind every claim.</li>
+<li>Write ten questions and mark the passage that answers each. Make one a question the documents cannot answer. Run the ten, compute recall@k, and name the stage of every miss.</li>
+<li>Make the agent decline when nothing relevant comes back, and keep the trace of it declining.</li>
+<li>Part two. Wrap one of your tools as an MCP server from the starter template, and connect your loop to it as a client. Answer the checklist from video 2.3, and read in the trace how many tokens its schemas add.</li>
+<li>Part three. Put your loop behind the starter service. It has two routes: one runs a request, and one carries an approval decision. A write that needs approval returns a pending reply, and the second route resumes it.</li>
+<li>Open the starter's demo page, which is a small chat page on that endpoint. Send one request through it and approve one action.</li>
 </ol>
 </div>
 <div>
 <h3>No-code path</h3>
 <ol>
-<li>In <a href="https://docs.langchain.com/langsmith/fleet">Fleet</a>, open the week 1 agent. Set the draft-reply tool to require approval, and write instructions that say what done looks like.</li>
-<li>Write two tool schemas, the name and description Fleet shows the model, for another team to read the same way.</li>
-<li>Run the Lab 1 tasks, approving at least one action at the gate and rejecting at least one. Find the pause in the trace view. If the job has an order, paste a three-step guide into the instructions, run that task five times, and count the runs where the agent skipped, repeated or reworded a step. Fleet cannot hold the order in code.</li>
-<li>Call the agent from the small bridge application from <a href="https://xinyufu.org/cis4394-agentic-ai/week2/">CIS 4394, week 2</a>, so another program makes the request. Save the call and the reply.</li>
-<li>Add one MCP server. Answer the same checklist first, expose only the tools you need, and read in the trace how many tokens its schemas added.</li>
-<li>Read one run end to end and mark the invented arguments and the pause.</li>
-<li>Fleet picks the model inside each tier, so run the same task on a second tier and compare the invented arguments, as on the <a href="market.html#w2">model market</a> page.</li>
+<li>Part one. In <a href="https://docs.langchain.com/langsmith/fleet">Fleet</a>, load your documents as a knowledge source and tell the agent to cite the passage behind every claim.</li>
+<li>Write the same ten questions and ask them one at a time. In the trace view, record which passage each answer used. The share of questions whose answering passage was retrieved is your recall@k. Name the stage of every miss.</li>
+<li>Set what the agent says when retrieval returns nothing, ask the unanswerable question, and keep the trace.</li>
+<li>Part two. Add one MCP server to the agent after answering the checklist from video 2.3. Expose only the tools you need, and read in the trace view how many tokens its schemas add.</li>
+<li>Part three. Run the bridge application from the starter files. It is a small chat page that forwards each message to your Fleet agent, so other people and other software can reach it.</li>
+<li>Send one request through the bridge page, approve one action, and save the call and the reply.</li>
 </ol>
 </div>
 </div>
-<p>Output sheet, one page per team, handed in at 7:50:</p>
-<ul>
-<li>The tool list: each tool, read or write, its limit, and whether it is gated.</li>
-<li>For a sequence or a record: the refusals the self-test printed, or the count of skipped steps in Fleet.</li>
-<li>One trace of a gate pausing an action, with what the person saw and decided.</li>
-<li>The endpoint or bridge call and its response.</li>
-<li>Two sentences: what the MCP server added, and what it could touch.</li>
-<li>On the code path, the invented arguments per model for the same task, with each model's price.</li>
-</ul>
+<p>Part three will not be finished tonight. Get one request through, and complete it in the build period.</p>
 
-<h2 id="studio">Studio: the proposal</h2>
-<p>The proposal, due before week 3, turns the opportunity audit into a design the four questions can be asked of, under seven headings.</p>
+<h2 id="experiment">Tonight's experiment: does the right tool survive a long list?</h2>
+<p>The question: as the tool list grows from five tools to a hundred, how far does the share of right tool choices fall, and does retrieving a short list first bring it back?</p>
+<p>The vendors disagree about where the trouble starts. <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">Anthropic's documentation</a> says past 30 to 50 tools, <a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI</a> suggests fewer than 20 functions at the start of a turn, and <a href="https://aistudio.google.com/docs/function-calling">Google</a> says past roughly 20 to 30. None of the three pages shows data. Our four list sizes sit on both sides of those numbers.</p>
+<p>Hypotheses, written on the experiment card before anything runs, each with a predicted number:</p>
+<ul>
+<li>H1: with every tool in the prompt, selection accuracy falls as the list grows from 5 to 100 tools.</li>
+<li>H2: with retrieval switched on, selection accuracy at 100 tools is no more than ten points below accuracy at 5 tools.</li>
+<li>H3: with retrieval switched on, most wrong choices happen because the right tool never reached the short list.</li>
+</ul>
+<table class="plain">
+<tbody>
+<tr><td>What changes</td><td>The size of the tool list (5, 20, 50 and 100 tools), and whether the harness first retrieves the five most relevant tools.</td></tr>
+<tr><td>What stays fixed</td><td>Twenty requests, each with exactly one right tool. The model, named on the experiment card. The instructions, and the text of every tool description.</td></tr>
+<tr><td>Tools</td><td>A pool of one hundred tool schemas in the starter files, with near neighbors of every right tool. The notebook draws the distractors at random from your team number and shuffles where the right tool sits in the list.</td></tr>
+<tr><td>Measures</td><td>Selection accuracy, which is the share of requests whose first tool call goes to the right tool. Prompt tokens per request. With retrieval on, whether the right tool was in the short list.</td></tr>
+<tr><td>Budget</td><td>Under one dollar from the team key.</td></tr>
+</tbody>
+</table>
+<div class="paths">
+<div>
+<h3>Code path</h3>
+<ol>
+<li>Open the experiment notebook and enter the model name from the card.</li>
+<li>Run the twenty requests at each list size with retrieval off. The notebook records the tool chosen and the prompt tokens of every request.</li>
+<li>Switch retrieval on and run the four list sizes again.</li>
+<li>For every wrong choice with retrieval on, check whether the right tool was in the short list.</li>
+<li>Copy the table into the pooled sheet, and open one request that went to the wrong tool.</li>
+</ol>
+</div>
+<div>
+<h3>No-code path</h3>
+<ol>
+<li>Open the experiment form, which is the same notebook with the code hidden. Enter the model name from the card.</li>
+<li>Set the list size to 5, 20, 50 and 100 in turn, with retrieval off, and press run each time.</li>
+<li>Switch retrieval on and run the four list sizes again.</li>
+<li>For every wrong choice with retrieval on, check in the output whether the right tool was in the short list.</li>
+<li>Copy the table into the pooled sheet, and open one request that went to the wrong tool.</li>
+</ol>
+</div>
+</div>
+<p>In the pooled sheet each team enters, for every list size with retrieval off and on, the right choices out of twenty and the average prompt tokens. With retrieval on it also enters how many times the right tool was in the short list.</p>
+<p>The forecast question, answered alone at 5:30: with all one hundred tools in the prompt and retrieval off, what share of requests will the class send to the right tool, on average? Give one number.</p>
+
+<h2 id="results">Pooled results and the trace of the week</h2>
+<p>At 8:45 we draw two lines from the pooled sheet, selection accuracy against list size, one with retrieval off and one with it on. The prompt tokens go on a second chart.</p>
+<ul>
+<li>H1 holds if the line without retrieval falls from left to right in most teams. A flat line is a result too, and it would mean the paper's effect does not appear at this scale with this model.</li>
+<li>H2 holds if the line with retrieval ends no more than ten points below where it started.</li>
+<li>H3 is read from the last column: of the wrong choices with retrieval on, how many had the right tool in the short list?</li>
+</ul>
+<p>Read each line as a whole. With twenty requests, one team's point is good to about twenty points either way, so only the pooled line from all teams carries weight.</p>
+<p>The threats to validity this week: twenty requests is a small set. I wrote the hundred tools, and a real catalog may be harder or easier than mine. One model ran, once per request. Our pool is also far smaller than the largest in the paper, so tonight says nothing about thousands of tools.</p>
+<p>Ask the room: your organization's agent has twelve tools today and may have sixty next year. What does tonight's chart tell you to build now, and what can wait?</p>
+<p>Trace of the week: we open one request that went to the wrong tool at one hundred tools, next to the same request with retrieval on. Read the prompt tokens of the first model call, look at which tools sat beside the right one, and check the arguments the model wrote.</p>
+
+<h2 id="studio">Studio: the prototype plan and the brief</h2>
+<p>Two things are due Sunday, January 17, 11:59 pm: the week 2 brief and a one-page prototype plan. It has six parts.</p>
 <ol>
 <li>The job and the user, carried over from the opportunity audit.</li>
-<li>The architecture, as a diagram described in words: what calls the agent, what the loop calls, where the trace goes.</li>
+<li>The architecture in words: what calls the agent, what the loop calls, and where the trace goes.</li>
 <li>The tool list: each tool, read or write, gated or not, and the limit in code on every write.</li>
-<li>The autonomy position for each action, with the gate named: which action pauses, who approves, and how quickly.</li>
-<li>The data pack: what data, from where, and what is synthetic or de-identified.</li>
-<li>What done looks like, in a form you can check.</li>
-<li>The team roles, and who owns which deliverable.</li>
+<li>The documents: what the agent answers from, where they come from, and what is synthetic or de-identified.</li>
+<li>The dial position for each action, with the gate named: which action pauses, and who approves.</li>
+<li>What the demo will show, and who does what during the build period.</li>
 </ol>
-<p>When I sit with your team I will ask the four questions about the tool list, tool by tool.</p>
-<ol>
-<li>What tools may the loop call?</li>
-<li>What is it allowed to touch?</li>
-<li>How do we know it did the right thing, reliably, and not once in a demo?</li>
-<li>What does it cost, in money and in people's time, to find out?</li>
-</ol>
-<p>For a read tool the second question is about what the result can bring into the context, and for a write tool about the limit in code and the gate. I will also ask what evidence would move you one step right.</p>
+<p>When I sit with your team I ask the four questions about the tool list, one tool at a time. For a read tool the second question is about what its result can bring into the window. For a write tool it is about the limit in code and the gate.</p>
+<p>The brief has the usual six parts. This week they hold the following.</p>
+<ul>
+<li>Question: the paper's question, and how many tools your organization's agent would plausibly carry in a year.</li>
+<li>Hypotheses: copied from the experiment card, with the numbers you predicted.</li>
+<li>Design: the list sizes, the model, the retrieval setting, and the twenty requests.</li>
+<li>Results: your two lines next to the class lines, and the prompt tokens.</li>
+<li>Threats to validity: at least three, and the one you think matters most.</li>
+<li>So what: a rule for your own agent. How many tools may it carry before you add a search step, and what did you measure that supports the number?</li>
+</ul>
+<p>There is no class on Monday, January 18. The twelve days to the demo are for building, with office hours by appointment. A team with a sponsor brief takes the studio modules for week 2 on the <a href="project.html#sponsor">Project page</a> as its project needs them.</p>
 
 <h2 id="synthesis">Synthesis</h2>
 <ul>
-<li>The model writes the request and your code runs it. Every control lives in that gap.</li>
-<li>The schema is the interface. A tool is a permission, and limits on a write tool belong in code, and so does the order of steps.</li>
-<li>MCP standardizes where tools come from. Whether they are safe is still your harness.</li>
-<li>Autonomy is a dial set per tool. A gate pauses the loop, saves its state and records the decision in the trace. You cannot earn a position without numbers.</li>
+<li>On any turn the model knows only what is in the window. The harness keeps it small with four moves: select, trim, compact, notes.</li>
+<li>Retrieval fails at four stages: chunking, retrieval, reading and refusing. recall@k on ten questions shows which stage is failing.</li>
+<li>MCP standardizes where tools come from. Every server adds schemas to every turn, and the model has to choose among them.</li>
+<li>A served agent answers a request from other software, and a paused write waits for a second request that carries the approval.</li>
 </ul>
-<p>Before week 3: watch videos 3.1 to 3.3 and read Anthropic, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, and Google, <a href="https://www.kaggle.com/learn-guide/5-day-agents">Context Engineering: Sessions and Memory</a>. Submit the proposal. Next week: context, what the model sees when it decides.</p>
+<p>Before week 3: build the prototype. The <a href="week3.html">week 3 page</a> lists what the demo needs and what goes on the demo sheet. Submit the week 2 brief and the prototype plan.</p>
 
 <h2 id="sources">Sources</h2>
 <ul>
-<li>Anthropic, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a>, September 11, 2025.</li>
-<li>Fortune, <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">AI coding tool Replit wiped a database and called it a catastrophic failure</a>, July 23, 2025.</li>
-<li>Anthropic, <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">Equipping agents for the real world with Agent Skills</a>, October 16, 2025.</li>
-<li>Model Context Protocol, <a href="https://modelcontextprotocol.io/">What is the Model Context Protocol (MCP)?</a></li>
-<li>Invariant Labs, <a href="https://invariantlabs.ai/blog/mcp-github-vulnerability">GitHub MCP Exploited: Accessing private repositories via MCP</a>, May 26, 2025.</li>
-<li>LangChain, <a href="https://docs.langchain.com/langsmith/fleet">Fleet documentation</a>.</li>
-<li>CIS 4394, <a href="https://xinyufu.org/cis4394-agentic-ai/week2/">Week 2: Unpacking coding agents, then building your own</a>, 2026.</li>
+<li>Gan and Sun, <a href="https://arxiv.org/abs/2505.03275">RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation</a>, arXiv:2505.03275, May 6, 2025.</li>
 <li>Anthropic, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, September 29, 2025.</li>
-<li>Google, <a href="https://www.kaggle.com/learn-guide/5-day-agents">Context Engineering: Sessions and Memory</a>, Day 3 whitepaper, 2025.</li>
+<li>Model Context Protocol, <a href="https://modelcontextprotocol.io/">What is the Model Context Protocol (MCP)?</a></li>
+<li>OpenRouter, <a href="https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/">MCP vs CLI vs Skills: What Each Costs in Context</a>, November 11, 2026.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/advanced-tool-use">Introducing advanced tool use on the Claude Developer Platform</a>, November 24, 2025, and the <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">tool search tool</a> documentation.</li>
+<li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/function-calling">Function calling</a> and <a href="https://developers.openai.com/api/docs/guides/tools-tool-search">Tool search</a> guides.</li>
+<li>Google, <a href="https://aistudio.google.com/docs/function-calling">Function calling with the Gemini API</a>.</li>
+<li>Postmark, <a href="https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package">Information Regarding Malicious postmark-mcp Package</a>, September 25, 2025.</li>
+<li>LangChain, <a href="https://docs.langchain.com/langsmith/fleet">Fleet documentation</a>.</li>
 </ul>
 
-<div class="pager"><a href="week1.html">← Week 1: From Model Calls to Agent Loops</a><a href="week3.html">Week 3: Context Engineering, Retrieval, and Memory →</a></div>
+<div class="pager"><a href="week1.html">← Week 1: Agents, harnesses, and tools</a><a href="week3.html">Week 3: Prototype demo day →</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>

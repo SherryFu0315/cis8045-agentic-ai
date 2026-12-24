@@ -1,101 +1,105 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.032
-Final video for Week 6, which sets up your executive decision memo.
+00:00:00.000 --> 00:00:07.478
+This video takes up a practical question: how capable are agents right now, and how fast are they advancing?
 
 2
-00:00:05.082 --> 00:00:10.962
-Decision-makers face three practical options: build the agent, buy a vendor solution, or wait.
+00:00:07.528 --> 00:00:15.006
+Answering that requires reading benchmarks critically, a skill that will set you apart in vendor reviews and executive discussions.
 
 3
-00:00:11.012 --> 00:00:18.163
-This video outlines how to compare them rigorously and highlights two real-world platform risks to account for.
+00:00:15.756 --> 00:00:17.658
+Start with the overall trajectory.
 
 4
-00:00:18.913 --> 00:00:21.714
-Weigh all three options with clear trade-offs.
+00:00:17.708 --> 00:00:30.156
+In March 2025, METR introduced a practical capability metric: the length of a task, measured by how long it takes a skilled human, that an agent can complete at 50 percent reliability.
 
 5
-00:00:21.764 --> 00:00:29.862
-Building gives you full control over tools, data, the dial, and evaluation, paid for in engineering time and ongoing maintenance.
+00:00:30.206 --> 00:00:34.452
+They found that horizon doubling roughly every seven months since 2019.
 
 6
-00:00:29.912 --> 00:00:35.972
-Buying gets you started faster, though you inherit the vendor's data handling and evaluation criteria.
+00:00:34.502 --> 00:00:47.731
+In its November 2026 update, METR measured a doubling about every three and a half months, with the best models now at tens of hours, give or take a very wide margin of error.
 
 7
-00:00:36.022 --> 00:00:41.675
-Always ask for pass rates on your own test cases, not their demo set.
+00:00:47.781 --> 00:00:55.932
+Keep the caveats in mind: these are software-engineering tasks at 50 percent reliability, and extrapolating the trend is still a forecast.
 
 8
-00:00:41.725 --> 00:00:49.008
-Waiting is a legitimate choice while models improve rapidly, though it defers both business value and organizational learning.
+00:00:55.982 --> 00:01:03.353
+Even so, measuring task horizon at a stated reliability threshold matches the exact framing we have used all term.
 
 9
-00:00:49.058 --> 00:00:55.118
-A tightly scoped pilot with real measurement is often the most productive way to wait.
+00:01:04.103 --> 00:01:06.694
+Benchmarks generally fall into three categories.
 
 10
-00:00:55.868 --> 00:00:59.456
-Two practical risks deserve space in your memo.
+00:01:06.744 --> 00:01:14.617
+First, tasks with programmatic tests (software, math, and puzzles), where scores climb fastest and headline most product launches.
 
 11
-00:00:59.506 --> 00:01:14.462
-First, platform churn: OpenAI launched its visual Agent Builder inside AgentKit in October 2025, then announced in June 2026 that it would retire on November 30, 2026 in favor of the code-first SDK.
+00:01:14.667 --> 00:01:31.343
+Second, expert-graded work such as GDPval, where professionals evaluate real deliverables blind and, as of April 2026, the top model matches or beats the professional in about 85 percent of comparisons on fully specified briefs.
 
 12
-00:01:14.512 --> 00:01:18.100
-That is thirteen months from launch to sunset.
+00:01:31.393 --> 00:01:37.065
+Third, interactive benchmarks like τ-bench, featuring simulated users, real tools, and policy rules.
 
 13
-00:01:18.150 --> 00:01:26.740
-If you recommend buying or building on a managed platform, state your exit plan if the vendor changes direction.
+00:01:37.115 --> 00:01:48.949
+The best single-run scores were under 50 percent in 2024 and are above 85 percent on the current version, and these tasks most closely resemble enterprise services.
 
 14
-00:01:27.490 --> 00:01:28.758
-Second, agent washing.
+00:01:48.999 --> 00:01:53.791
+Whenever someone cites a benchmark, ask which category it belongs to.
 
 15
-00:01:28.808 --> 00:01:46.324
-In the same June 2025 report predicting over 40 percent of agentic projects would be canceled by 2027, Gartner estimated that only a small fraction of vendors marketing agentic AI offered true agents rather than rebranded chatbots or scripted workflows.
+00:01:54.541 --> 00:02:07.621
+Compare GDPval with GDPx, a benchmark where partner firms wrote 206 tasks and their grading rubrics from their own operations and models ran with their own harnesses.
 
 16
-00:01:46.374 --> 00:01:55.108
-You now know how to vet claims: ask to inspect the loop, tool schemas, live traces, and golden-set pass rates.
+00:02:07.671 --> 00:02:21.548
+While the top model matched or beat professionals on about 85 percent of GDPval's clean briefs, the leading score on GDPx in late December 2026 was roughly 34 percent.
 
 17
-00:01:55.158 --> 00:02:03.013
-If a vendor cannot show real traces and evaluations, you cannot verify the dial position they are promising.
+00:02:21.598 --> 00:02:27.516
+GDPx tasks reflect real jobs: messy inputs, judgment calls, and unstated context.
 
 18
-00:02:03.763 --> 00:02:06.308
-Back your recommendation with unit economics.
+00:02:27.566 --> 00:02:33.882
+The gap between those two numbers is precisely where harness design, evaluation, and human oversight live.
 
 19
-00:02:06.358 --> 00:02:17.123
-On the benefit side, calculate minutes saved per task times monthly volume times loaded hourly labor cost, plus measurable speed gains or avoided error costs.
+00:02:34.632 --> 00:02:39.388
+Use a five-question checklist for any benchmark claim: who authored and graded the tasks?
 
 20
-00:02:17.173 --> 00:02:28.803
-On the cost side, include cost per successful task from your traces, human review and approval minutes, and build-and-run overhead covering staff, licenses, regression runs, and monitoring.
+00:02:39.438 --> 00:02:43.165
+Is the metric a single run or pass^k?
 
 21
-00:02:28.853 --> 00:02:38.752
-If your ROI assumes unattended operation but your pass^k only supports gated execution, price the gated model instead.
+00:02:43.215 --> 00:02:48.314
+Was the task fully specified up front, or did the agent have to gather context?
 
 22
-00:02:39.502 --> 00:02:42.681
-Structure your decision memo in two crisp pages.
+00:02:48.364 --> 00:02:52.777
+Which harness was used, and could the test have appeared in training data?
 
 23
-00:02:42.731 --> 00:02:52.369
-Page one covers the job, the service, and the measured numbers: pass^k, cost per successful task, latency, and recommended dial position.
+00:02:52.827 --> 00:02:59.643
+And most importantly for a decision memo, how does that benchmark compare to your organization's actual data, systems, and users?
 
 24
-00:02:52.419 --> 00:03:04.076
-Page two covers risks and controls, named owners and approvers, and a clear recommendation to deploy, extend the pilot, or stop, along with what evidence would change that call.
+00:03:00.394 --> 00:03:03.500
+A benchmark reports what a model did on someone else's tasks.
 
 25
-00:03:04.126 --> 00:03:12.956
-Next week covers our final set of new topics: multi-agent systems, emerging agent frontiers, and what benchmarks actually show about current limits.
+00:03:03.550 --> 00:03:18.995
+The four questions of this course ask about your agent on your tasks: what tools may the loop call, what is it allowed to touch, how do we know it did the right thing reliably rather than once in a demo, and what does it cost, in money and people's time, to find out?
+
+26
+00:03:19.045 --> 00:03:25.021
+When your team can answer all four with its own numbers and traces, you can weigh any benchmark claim against them.

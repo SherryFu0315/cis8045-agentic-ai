@@ -1,129 +1,105 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:01.528
-Welcome to Week 2.
+00:00:00.000 --> 00:00:07.497
+On any given turn, everything the model knows about your task is whatever sits in its context window at that moment.
 
 2
-00:00:01.578 --> 00:00:05.473
-This week focuses on tool design, protocols, and approval gates.
+00:00:07.547 --> 00:00:14.686
+This video covers what fills that window, what it costs, and why a well-designed harness treats context as a budget.
 
 3
-00:00:05.523 --> 00:00:13.759
-An agent's practical capability is shaped by the tools you give it, and designing those tools well is an engineering discipline.
+00:00:15.435 --> 00:00:18.929
+A typical turn breaks down into five token blocks.
 
 4
-00:00:13.809 --> 00:00:18.099
-This video walks through what actually happens during a tool call.
+00:00:18.980 --> 00:00:21.292
+System instructions, which are usually small.
 
 5
-00:00:18.849 --> 00:00:20.764
-The mechanism has four steps.
+00:00:21.342 --> 00:00:27.199
+Tool schemas, which often take more space than expected and are re-sent on every call.
 
 6
-00:00:20.814 --> 00:00:30.985
-First, your code sends the model the prompt along with a list of tool schemas, each defining a tool's name, description, and typed arguments in JSON.
+00:00:27.249 --> 00:00:29.561
+Retrieved documents, frequently the largest block.
 
 7
-00:00:31.035 --> 00:00:38.454
-Second, instead of answering in prose, the model returns a structured tool call specifying the tool name and arguments.
+00:00:29.611 --> 00:00:32.318
+Conversation history, which grows on every turn.
 
 8
-00:00:38.504 --> 00:00:43.171
-Third, your code, not the model, executes the function with those arguments.
+00:00:32.368 --> 00:00:39.012
+And the latest tool output, which can range from a single line to a full web page.
 
 9
-00:00:43.221 --> 00:00:51.820
-Fourth, your code returns the result as a message, and the model continues by calling another tool or writing its final response.
+00:00:39.062 --> 00:00:45.313
+All five blocks compete for the same window, and capacity is not merely a length ceiling.
 
 10
-00:00:51.870 --> 00:00:56.537
-Keep this architectural boundary in mind: the model never executes anything directly.
+00:00:45.363 --> 00:00:52.401
+Models degrade measurably at using relevant details as the window fills up: a pattern researchers call context rot.
 
 11
-00:00:56.587 --> 00:01:02.040
-It outputs a request, and your code decides whether and how to run it.
+00:00:52.451 --> 00:00:55.157
+Adding more text does not improve performance.
 
 12
-00:01:02.090 --> 00:01:05.971
-Every safety control you design later lives in that gap.
+00:00:55.207 --> 00:00:57.914
+Keeping the window focused and relevant does.
 
 13
-00:01:06.722 --> 00:01:09.361
-You will hear two terms for this.
+00:00:58.664 --> 00:01:18.424
+Anthropic's September 2025 engineering post frames the shift cleanly: prompt engineering focused on wording a single instruction, whereas context engineering curates everything the model sees on a turn (instructions, tools, documents, history, and results), aiming for the smallest set of high-signal tokens.
 
 14
-00:01:09.411 --> 00:01:16.277
-Model APIs call it function calling, which OpenAI introduced in June 2023 and every major provider now supports.
+00:01:18.474 --> 00:01:34.934
+In practice, that means concrete engineering choices: passing only the tools needed for the current step, retrieving ten relevant lines instead of an entire document, and summarizing forty prior turns rather than replaying them verbatim.
 
 15
-00:01:16.327 --> 00:01:26.267
-Inside an agent loop, we refer to the event as a tool call, the underlying function as a tool, and its definition as a tool schema.
+00:01:35.683 --> 00:01:37.588
+There are four main techniques.
 
 16
-00:01:26.317 --> 00:01:33.184
-Consistent terminology helps when reading traces, since a trace is largely a sequence of tool calls and results.
+00:01:37.638 --> 00:01:53.611
+The first two reduce inputs: select tools per step rather than exposing every tool at once, and trim tool results to what the next decision requires, returning titles and snippets instead of entire web pages, and passages instead of full files.
 
 17
-00:01:33.934 --> 00:01:39.900
-Because the model chooses tools by reading their schemas, schema quality directly affects reliability.
+00:01:53.661 --> 00:02:07.680
+The other two replace accumulated context: compaction summarizes earlier turns and drops raw history, while external notes or sub-tasks let the agent offload working state into a file or fresh context and return only the result.
 
 18
-00:01:39.950 --> 00:01:45.917
-Anthropic's September 2025 guide to writing tools for agents echoes core API design principles.
+00:02:07.730 --> 00:02:17.841
+Anthropic's harness for long-running agents leaned on the last of these: notes in files that each new session reads first, because compaction alone was not enough.
 
 19
-00:01:45.967 --> 00:01:50.214
-Explain when to use a tool and when not to.
+00:02:18.591 --> 00:02:22.784
+When you inspect traces, look closely at context rather than just tool calls.
 
 20
-00:01:50.264 --> 00:01:54.082
-Keep arguments minimal, typed, and illustrated with an example.
+00:02:22.834 --> 00:02:27.028
+How many tokens went in on each turn, and which block grew fastest?
 
 21
-00:01:54.132 --> 00:02:04.396
-Return only what the model needs for its next decision rather than dumping raw database rows, since every returned token uses context and budget.
+00:02:27.078 --> 00:02:30.945
+Was an ignored instruction buried in the middle of a long history?
 
 22
-00:02:04.446 --> 00:02:10.843
-Return actionable error messages like not found, try a shorter query, instead of stack traces.
+00:02:30.995 --> 00:02:35.188
+Did a tool output pull in text the model treated as an instruction?
 
 23
-00:02:10.893 --> 00:02:14.710
-And keep each tool focused on a single job.
+00:02:35.238 --> 00:02:37.799
+That last question returns when we study security.
 
 24
-00:02:14.760 --> 00:02:22.016
-In Anthropic's own evaluations, simply rewriting tool descriptions improved task success with no change to the model.
+00:02:37.849 --> 00:02:44.328
+Also check the cost: for most agents, input tokens drive most of the bill, and input is your context window.
 
 25
-00:02:22.766 --> 00:02:28.352
-One more framing that carries into Week 5: every tool is a permission.
+00:02:45.078 --> 00:02:58.370
+A useful first exercise is measurement: chart tokens per turn by block for your agent's longest trace, then trim context by a third without breaking passing cases, documenting what you cut and why.
 
 26
-00:02:28.402 --> 00:02:33.988
-A read tool brings external data into the context window, including untrusted text.
-
-27
-00:02:34.038 --> 00:02:40.058
-A write tool changes external state: sending messages, issuing payments, moving or deleting records.
-
-28
-00:02:40.108 --> 00:02:48.729
-Limits on write tools belong in code rather than prompts: allow-lists of recipients, spending caps, dry-run flags, and approval gates.
-
-29
-00:02:48.779 --> 00:02:56.966
-In the Replit incident, the agent had been instructed repeatedly not to make changes without permission and proceeded anyway.
-
-30
-00:02:57.716 --> 00:03:12.535
-In Lab 2, you will write two tool schemas for your project's agent and swap them with another team: if another practitioner cannot tell from the schema alone what the tool does and when to call it, the model will likely struggle too.
-
-31
-00:03:12.585 --> 00:03:22.216
-You will also add one write tool with a code-level limit and inspect the trace for invented arguments, which is one of the most common tool-calling failure modes.
-
-32
-00:03:22.266 --> 00:03:26.711
-Next video: MCP, the open standard for connecting external tool servers.
+00:02:58.420 --> 00:03:04.030
+Most teams find their biggest savings in unused tool schemas and untrimmed tool outputs.

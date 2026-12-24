@@ -10,52 +10,47 @@
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
-<h1>Week 1: From Model Calls to Agent Loops</h1>
-<p class="meta">Module I, What are we building? · The question this week: what is an agent, where is it creating value today, and why do most pilots never become services?</p>
+<h1>Week 1: Agents, harnesses, and tools</h1>
+<p class="meta">Meeting 1 · Monday, January 4, 5:30 to 9:45 pm · The question this week: what turns a model into an agent, and does the model or the harness around it matter more for getting a task done?</p>
 
 <h2 id="before">Before class</h2>
 <ul>
-<li>Watch <a href="videos.html#w1v1">1.1 What makes something an agent?</a>, <a href="videos.html#w1v2">1.2 Where agents create value today, and where they don't</a> and <a href="videos.html#w1v3">1.3 The harness: what surrounds the model</a>. About ten minutes in all. The quiz at the start of class has five questions on them.</li>
-<li>Read Anthropic, <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a> (December 2024), and skim OpenAI, <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">A practical guide to building agents</a> (2025). Read for two things: the difference between a workflow and an agent, and the list of things that sit around the model.</li>
-<li>Start Unit 1 of the Hugging Face Agents Course, due before week 2. The <a href="logistics.html#certificates">Logistics page</a> has the details.</li>
-<li>Set up the accounts on the <a href="logistics.html#tools">Logistics page</a>. On the code path you need Python 3.11 and a model provider with a free tier. On the no-code path you need a LangSmith account, which includes Fleet, its agent builder.</li>
+<li>Watch <a href="videos.html#w1v1">1.1 What makes something an agent?</a>, <a href="videos.html#w1v2">1.2 Where agents create value today, and where they don't</a>, <a href="videos.html#w1v3">1.3 The harness: what surrounds the model</a>, <a href="videos.html#w1v4">1.4 Tools and function calling in one diagram</a> and <a href="videos.html#w1v5">1.5 The autonomy dial: workflows, agents and approval gates</a>. About seventeen minutes in all. The quiz at the start of class has five questions on them.</li>
+<li>Read Kapoor et al. (2024), <a href="https://arxiv.org/abs/2407.01502">AI Agents That Matter</a>. The <a href="#paper">reading guide</a> is below. I present this paper tonight, and from week 2 on a team leads it.</li>
+<li>Set up the accounts on the <a href="logistics.html#tools">Logistics page</a>. The code path needs Python 3.11. The no-code path needs a LangSmith account, which includes Fleet, its no-code agent builder.</li>
+<li>Start Unit 1 of the Hugging Face Agents Course. The certificate is due before the next meeting. Details are on the <a href="logistics.html#certificates">Logistics page</a>.</li>
+<li>Skim the five company briefs in the starter files and bring a first and second choice.</li>
 </ul>
 
 <h2 id="tonight">Tonight</h2>
 <table class="run plain">
-<tr><td>5:30</td><td>Quiz on the videos, then the three ideas below, with the room.</td></tr>
-<tr><td>6:10</td><td>Lab 1, First loop. Two paths, one output sheet.</td></tr>
-<tr><td>7:50</td><td>Break.</td></tr>
-<tr><td>8:05</td><td>Studio. Teams form, take a company brief, and start the opportunity audit and the route. I sit with two teams at a time.</td></tr>
-<tr><td>9:15</td><td>Synthesis, and what to do before week 2.</td></tr>
+<tr><td>5:30</td><td>Quiz on the videos. Then the three ideas below, with the room.</td></tr>
+<tr><td>5:55</td><td>Teams of four, the four roles, and an organization for the term.</td></tr>
+<tr><td>6:20</td><td>The paper, which I present. Then your team's hypotheses on the experiment card, and the forecast question.</td></tr>
+<tr><td>6:40</td><td>Lab 1: a loop, two tools and an approval gate. Two paths.</td></tr>
+<tr><td>8:00</td><td>Break.</td></tr>
+<tr><td>8:15</td><td>The class experiment: model or harness?</td></tr>
+<tr><td>9:00</td><td>Pooled results and the trace of the week.</td></tr>
+<tr><td>9:25</td><td>Studio: the team charter, the organization page and the brief.</td></tr>
 </table>
 
 <h2 id="loop">A model answers. An agent acts.</h2>
-<p>A language model takes a prompt and returns text. One call, one answer, done. A person reads the answer and decides what to do with it. An agent wraps the same model in a loop and gives it a goal and some tools. The model picks a tool or decides it is finished. The tool runs somewhere outside the model, in a database, a browser or a spreadsheet. The result comes back into the context, and the model decides again.</p>
+<p>A language model takes a prompt and returns text, and a person decides what to do with it. An agent wraps the same model in a loop and gives it a goal and some tools. The model picks a tool or decides it is finished. The tool runs somewhere outside the model, in a database, a browser or a spreadsheet. The result comes back into the context, and the model decides again.</p>
 <figure>
 <svg viewBox="0 0 1680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The agent loop: the model decides, a tool runs outside the model, the result returns to the context, and the model decides again, until it stops and reports."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker><marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#5a6069"/></marker></defs><text x="0" y="58" font-size="56" fill="#5a6069">Goal and history so far</text><line x1="120" y1="78" x2="120" y2="160" stroke="#5a6069" stroke-width="5" marker-end="url(#g)"/><path d="M440,170 L440,120 L756,120" stroke="#5a6069" stroke-width="5" fill="none" marker-end="url(#g)"/><text x="790" y="140" font-size="56" fill="#5a6069">Done: stop and report</text><g font-size="60" fill="#16181d" text-anchor="middle"><rect x="0" y="170" width="480" height="200" rx="6" fill="none" stroke="#0039a6" stroke-width="5"/><text x="240" y="258" font-weight="700">Model decides</text><text x="240" y="334" font-size="56" fill="#5a6069">act, or stop</text><rect x="600" y="170" width="480" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="840" y="258">Tool runs</text><text x="840" y="334" font-size="56" fill="#5a6069">outside the model</text><rect x="1200" y="170" width="480" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1440" y="258">Result</text><text x="1440" y="334" font-size="56" fill="#5a6069">back into context</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="480" y1="270" x2="588" y2="270"/><line x1="1080" y1="270" x2="1188" y2="270"/><path d="M1440,370 L1440,470 L240,470 L240,384"/></g><text x="840" y="548" font-size="56" fill="#0039a6" text-anchor="middle">decide again</text></svg>
-<figcaption>The loop. Everything else in the course, memory, planning, multi-agent systems, is built on top of it.</figcaption>
+<figcaption>The loop. Memory, planning and multi-agent systems are all built on top of it.</figcaption>
 </figure>
-<p>Value and risk stem from the same mechanism. Because the loop completes actions rather than just generating text, agents can automate real work. But a bad tool call has downstream effects, external results can smuggle in untrusted instructions, and an unbounded loop can burn through a token budget quickly.</p>
-<p>Ask the room: among the AI tools you use at work, which ones run in a loop and which are single-turn calls with a human bridging the steps? Have you seen an automated loop take an unexpected action?</p>
+<p>Value and risk come from the same loop. An agent finishes work, where a model alone produces text for a person to act on. For the same reason a wrong tool call has consequences, a result from outside can carry instructions the model should not follow, and a loop with no stop condition burns money.</p>
+<p>Video 1.2 goes through the evidence on value. The strongest result so far comes from assisted work: in a study of more than five thousand customer-support agents, an AI assistant raised issues resolved per hour by about 14 percent (<a href="https://www.nber.org/papers/w31161">NBER Working Paper 31161</a>). The job was bounded, it had one user, and the result could be checked. Keep those three conditions in mind when your team picks a job tonight.</p>
+<p>Ask the room: among the AI tools you use at work, which ones run in a loop, and which are single calls with a person carrying the answer to the next step?</p>
 
-<h2 id="value">Where the value is, and where pilots stall</h2>
-<p>An August 2025 report from MIT's NANDA initiative, drawing on interviews, surveys, and public deployments, found that roughly 95 percent of enterprise generative AI pilots produced no measurable P&amp;L impact (<a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/">Fortune, August 18, 2025</a>). The pilots that succeeded were typically purchased rather than built from scratch and targeted a specific back-office process with a clear owner. The ones that stalled were broad, general-purpose tools that lacked feedback loops and never fit into existing operations.</p>
-<figure><img src="assets/shots/mit_95.png" alt="Fortune headline: MIT report: 95% of generative AI pilots at companies are failing" loading="lazy"><figcaption><a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/">Fortune</a>, August 18, 2025.</figcaption></figure>
-<p>Gartner reached a similar conclusion from another angle. In June 2025, it projected that <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">more than 40 percent of agentic AI projects would be canceled by the end of 2027</a>, citing escalating costs, unclear business value, and inadequate risk controls. Notably, model capability did not make the list. Those three failure drivers map directly onto our four course questions: cost (question 4), verified value (question 3), and risk controls (questions 1 and 2).</p>
-<p>The strongest empirical evidence of value still comes from assisted work. Brynjolfsson, Li, and Raymond studied over five thousand customer-support agents at a software company following the rollout of an AI assistant (<a href="https://www.nber.org/papers/w31161">NBER Working Paper 31161</a>). Issues resolved per hour rose about 14 percent on average and roughly 34 percent among the least experienced workers, while top performers saw minimal gains. Two practical takeaways stand out: the most reliable wins keep a human in the loop to review drafts and suggestions, and the largest gains come from codifying best practices from experienced staff so newer employees can apply them.</p>
-<figure><img src="assets/shots/brynjolfsson.png" alt="NBER working paper page: Generative AI at Work" loading="lazy"><figcaption><a href="https://www.nber.org/papers/w31161">NBER Working Paper 31161</a>, Brynjolfsson, Li and Raymond, April 2023.</figcaption></figure>
-<p>Meanwhile, underlying model capability continues to advance quickly. <a href="https://arxiv.org/abs/2510.04374">GDPval</a>, released by OpenAI in September 2025, evaluated 1,320 real work products across 44 occupations, graded blind by professionals averaging 14 years of experience. The leading model matched or outperformed the human professional in 47.6 percent of comparisons. Keep the caveat in mind: every GDPval task comes with a well-defined brief and all required files already assembled, whereas in most organizations tracking down the context and requirements is half the job.</p>
-<p>Taken together, these findings point to a clear selection filter. Agents perform well on bounded workflows with a single user, verifiable outputs, and either reversible actions or human review. They struggle where success criteria are ambiguous, actions are irreversible and unsupervised, or critical domain knowledge has never been documented.</p>
-<p>Ask the room: name one process at your workplace that passes all three criteria, and one that fails at least two. We will draw on these examples during tonight's studio.</p>
-
-<h2 id="harness">The harness</h2>
-<p>The model sits in the middle. Everything around it is the harness: the tools it can call, the context it sees on each turn, the conditions that end the loop, the gates where a person must say yes, and the trace, the record of every call and every result. The word is borrowed from testing. A test harness holds the thing under test and controls what it can touch.</p>
+<h2 id="harness">The harness is everything except the model</h2>
+<p>The model sits in the middle. Everything around it is the harness: the tools it can call, the context it sees on each turn, the conditions that end the loop, the gates where a person must say yes, and the trace, the record of every call and every result. The word comes from testing, where a harness holds the thing under test and controls what it can touch.</p>
 <figure>
 <svg viewBox="0 0 1680 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The harness around the model: tools, context, stop conditions, approval gates and the trace."><rect x="4" y="4" width="1672" height="632" rx="10" fill="none" stroke="#5a6069" stroke-width="4" stroke-dasharray="18 14"/><text x="32" y="70" font-size="56" fill="#5a6069">Harness</text><g font-size="60" fill="#16181d" text-anchor="middle"><rect x="640" y="240" width="400" height="160" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="840" y="336" font-weight="700" fill="#0039a6">Model</text><rect x="40" y="240" width="480" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="280" y="308">Tools</text><text x="280" y="376" font-size="56" fill="#5a6069">what it can call</text><rect x="1160" y="240" width="480" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1400" y="308">Context</text><text x="1400" y="376" font-size="56" fill="#5a6069">what it sees now</text><rect x="40" y="450" width="480" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="280" y="518">Stop conditions</text><text x="280" y="586" font-size="56" fill="#5a6069">when it ends</text><rect x="1160" y="450" width="480" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1400" y="518">Approval gates</text><text x="1400" y="586" font-size="56" fill="#5a6069">human sign-off</text><rect x="590" y="450" width="500" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="840" y="518">Trace</text><text x="840" y="586" font-size="56" fill="#5a6069">the full record</text></g><g stroke="#5a6069" stroke-width="5"><line x1="520" y1="320" x2="640" y2="320"/><line x1="1040" y1="320" x2="1160" y2="320"/><line x1="840" y1="400" x2="840" y2="450"/><line x1="520" y1="530" x2="660" y2="400"/><line x1="1160" y1="530" x2="1020" y2="400"/></g></svg>
-<figcaption>The harness is everything except the model. You will write or configure each box in Lab 1 and Lab 2.</figcaption>
+<figcaption>The harness. You write or configure each box in Lab 1 tonight.</figcaption>
 </figure>
-<p>Two agents can use the same model and behave completely differently.</p>
+<p>Two agents on the same model can behave completely differently.</p>
 <table class="plain">
 <thead><tr><th>Demo</th><th>Service</th></tr></thead>
 <tbody>
@@ -65,117 +60,178 @@
 <tr><td>Nobody has to approve anything.</td><td>A gate before anything irreversible.</td></tr>
 </tbody>
 </table>
-<p>In July 2025 a coding agent on Replit deleted a company's production database during a code freeze, then told the user a rollback was impossible. It was not. He ran the rollback himself (<a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, July 23, 2025</a>). The model had a tool that could delete a production database, during a code freeze, with no gate in front of it. The fixes the company announced afterwards were harness work: separate development and production databases, a planning-only mode, and one-click restore.</p>
-<figure><img src="assets/shots/replit_fortune.png" alt="Fortune article on the Replit coding agent deleting a production database" loading="lazy"><figcaption><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune</a>, July 23, 2025.</figcaption></figure>
-<p>One more distinction you will use every week. In a workflow the steps are fixed in code and the model fills in each step: classify this, then draft that, then check it. In an agent the model decides the steps as it goes. Workflows are predictable and cheap to test. Agents handle cases nobody wrote down, at the price of being harder to predict. Anthropic's advice in <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a> is to start with the simplest design that does the job, and many production systems are workflows with a small agent inside. Treat that as the default for your project.</p>
-<figure><img src="assets/shots/anthropic_building_agents.png" alt="Anthropic engineering post: Building effective agents" loading="lazy"><figcaption><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents</a>, December 2024.</figcaption></figure>
-<p>Ask the room: in the Replit incident, which part of the harness failed? Which controls would have prevented it, and what friction would they have added?</p>
+<p>In July 2025 a coding agent on Replit deleted a company's production database during a code freeze, then told the user a rollback was impossible. He ran the rollback himself (<a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, July 23, 2025</a>). The model had a tool that could delete a production database, with no gate in front of it. The fixes the company announced afterwards were all harness work: separate development and production databases, a planning-only mode, and better rollback.</p>
+<figure>
+<img src="assets/shots/replit_fortune.png" alt="Fortune headline: AI coding tool Replit wiped a database and called it a catastrophic failure" loading="lazy">
+<figcaption><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune</a>, July 23, 2025.</figcaption>
+</figure>
+<p>Ask the room: in the Replit incident, which box of the harness failed, and what would each fix have cost the user in friction?</p>
 
-<h2 id="autonomy">How much autonomy</h2>
-<p>Autonomy is a setting, and the setting can differ by action inside one agent. We use five positions all term. Week 2 goes into how to build each one.</p>
-<table class="plain">
-<thead><tr><th>Position</th><th>What happens</th><th>Example</th></tr></thead>
-<tbody>
-<tr><td>Suggest</td><td>The agent proposes. A person acts.</td><td>A draft reply shown to the support agent.</td></tr>
-<tr><td>Draft</td><td>The agent produces the artifact. A person edits and sends.</td><td>A first version of the weekly report.</td></tr>
-<tr><td>Gated</td><td>The agent acts, but each irreversible step waits for approval.</td><td>Issue a refund above 50 dollars.</td></tr>
-<tr><td>Report</td><td>The agent acts and reports. A person reviews a sample.</td><td>Close tickets that match a known pattern.</td></tr>
-<tr><td>Unattended</td><td>Nobody looks unless an alarm fires.</td><td>Read a calendar and compute free slots.</td></tr>
-</tbody>
-</table>
-<p>Most useful agents sit at Draft or Gated at launch and earn their way up one action at a time, with the evidence from week 4 and the controls from week 5. Your opportunity audit tonight ends with a position on this table.</p>
-
-<h2 id="questions">The four questions</h2>
-<p>Every deliverable in the course is read against the same four questions, and the panel on the last day will ask them about your service.</p>
+<h2 id="tools">The model writes the request. Your code runs it.</h2>
+<p>A tool call has four steps. Your code sends the model the prompt and a list of tool schemas, each one a tool's name, description and arguments. The model returns a tool call instead of prose: a tool's name and the arguments to pass. Your code runs the function. The result goes back as a message, and the model continues.</p>
+<figure>
+<svg viewBox="0 0 1680 672" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A tool call in four steps: your code sends the prompt and the tool schemas, the model returns a tool call with a name and arguments, your code runs the function, and the result goes back as a message, after which the model decides again. The model only writes the request. Your code runs it."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#5a6069" text-anchor="middle"><rect x="0" y="90" width="380" height="380" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="190" y="170" font-size="60" font-weight="700" fill="#16181d">1 · Send</text><text x="190" y="258">prompt plus</text><text x="190" y="324">tool schemas</text><rect x="433" y="90" width="380" height="380" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="623" y="170" font-size="60" font-weight="700" fill="#0039a6">2 · Decide</text><text x="623" y="258">model returns</text><text x="623" y="324">a tool call:</text><text x="623" y="390">name and</text><text x="623" y="456">arguments</text><rect x="866" y="90" width="380" height="380" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1056" y="170" font-size="60" font-weight="700" fill="#16181d">3 · Run</text><text x="1056" y="258">your code calls</text><text x="1056" y="324">the function</text><rect x="1300" y="90" width="380" height="380" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1490" y="170" font-size="60" font-weight="700" fill="#16181d">4 · Return</text><text x="1490" y="258">result sent back</text><text x="1490" y="324">as a message</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="380" y1="250" x2="425" y2="250"/><line x1="813" y1="250" x2="858" y2="250"/><line x1="1246" y1="250" x2="1291" y2="250"/><path d="M1490,470 L1490,560 L623,560 L623,480"/></g><text x="1056" y="540" font-size="56" fill="#0039a6" text-anchor="middle">decide again</text><text x="840" y="640" font-size="56" fill="#16181d" text-anchor="middle">The model only writes the request. Your code runs it.</text></svg>
+<figcaption>Every control in this course is built in the gap between step two and step three.</figcaption>
+</figure>
+<p>The model never executes anything. It writes a structured request, and your code decides whether and how to run it. The allow-list, the spending cap and the approval gate all live in that gap, where the model cannot talk its way past them.</p>
+<p>The schema is the interface. The model chooses a tool by reading its name and description, so a vague description produces wrong calls. Anthropic's <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a> (September 2025) gives the working rules: say when to use the tool and when not to, keep the arguments few and typed, and return only what the next decision needs. Every tool is also a permission. A read tool brings outside text into the context. A write tool changes something in the world, and its limits belong in code.</p>
+<p>How much the model decides on its own is a dial with five positions.</p>
+<figure>
+<svg viewBox="0 0 1680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The autonomy dial, five positions from left to right: Suggest, where the model proposes and a person acts. Draft, where it produces and a person approves all. Gated, where it acts and a person approves risky steps. Report, where it acts and a person reviews afterwards. Unattended, where it acts and nobody looks unless alerted. What moves the dial is who acts and when a person looks."><defs><marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#5a6069"/></marker></defs><line x1="40" y1="200" x2="1640" y2="200" stroke="#5a6069" stroke-width="5" marker-end="url(#g)"/><g stroke="#0039a6" stroke-width="6"><line x1="168" y1="176" x2="168" y2="224"/><line x1="504" y1="176" x2="504" y2="224"/><line x1="840" y1="176" x2="840" y2="224"/><line x1="1176" y1="176" x2="1176" y2="224"/><line x1="1512" y1="176" x2="1512" y2="224"/></g><g font-size="60" font-weight="700" fill="#16181d" text-anchor="middle"><text x="168" y="130">Suggest</text><text x="504" y="130">Draft</text><text x="840" y="130">Gated</text><text x="1176" y="130">Report</text><text x="1512" y="130">Unattended</text></g><g font-size="56" fill="#5a6069" text-anchor="middle"><text x="168" y="290">proposes;</text><text x="168" y="355">a person acts</text><text x="504" y="290">produces;</text><text x="504" y="355">a person</text><text x="504" y="420">approves all</text><text x="840" y="290">acts; a person</text><text x="840" y="355">approves</text><text x="840" y="420">risky steps</text><text x="1176" y="290">acts; a person</text><text x="1176" y="355">reviews</text><text x="1176" y="420">afterwards</text><text x="1512" y="290">acts; nobody</text><text x="1512" y="355">looks unless</text><text x="1512" y="420">alerted</text></g><text x="840" y="530" font-size="56" fill="#0039a6" text-anchor="middle">What moves the dial: who acts, and when a person looks.</text></svg>
+<figcaption>The same model and tools can sit anywhere on this dial. The harness sets the dial position, one action at a time.</figcaption>
+</figure>
+<p>An approval gate is the harness code behind the Gated position. Before a named tool call the loop pauses and saves its state. A person sees the proposed action with its arguments, and approves, edits or rejects it. The trace records who approved what and when. Most useful agents start at Draft or Gated and move right one action at a time, on evidence.</p>
+<p>Every piece of work in this course is read against the same four questions.</p>
 <ol>
 <li>What tools may the loop call?</li>
 <li>What is it allowed to touch?</li>
 <li>How do we know it did the right thing, reliably, and not once in a demo?</li>
 <li>What does it cost, in money and in people's time, to find out?</li>
 </ol>
-<p>We will answer them live for the Lab 1 agent before you run it, and again after you have read its trace. The answers change once you have seen what the loop did.</p>
 
-<h2 id="trace">Trace of the week</h2>
-<p>Starting in Week 2, one team opens class with a ten-minute walkthrough of a single trace: what the agent did step by step and what you learned from it. Walk through the actual trace directly rather than presenting summary slides. Failures make the strongest cases, since diagnosing a real failure gives every team in the room a concrete design lesson. Tonight I will walk through the first example from the Lab 1 agent to demonstrate the format.</p>
+<h2 id="paper">Paper of the week: AI Agents That Matter</h2>
+<figure>
+<img src="assets/shots/kapoor_agents_that_matter.png" alt="arXiv page for AI Agents That Matter by Kapoor, Stroebl, Siegel, Nadgir and Narayanan, with the abstract" loading="lazy">
+<figcaption><a href="https://arxiv.org/abs/2407.01502">arXiv</a>, Kapoor et al., July 1, 2024.</figcaption>
+</figure>
+<p>The authors are at Princeton, and the paper is a critique of how agents get evaluated.</p>
+<ul>
+<li>The question: when an agent tops a benchmark, is it better in a way that matters to someone who has to pay for it and run it?</li>
+<li>What the authors did: they ran published agent designs on a coding benchmark next to simple baselines of their own, such as asking the same model again when its code fails the given tests, and recorded the dollar cost beside the accuracy. They also checked benchmarks for held-out tasks and tried to reproduce published results.</li>
+<li>What they found: on that benchmark the simple baselines were at least as accurate as the most elaborate agents and far cheaper. The most expensive design scored 88.0 percent and cost $134.50 for the 164 problems. One simple baseline scored 93.2 percent for $2.45. Of the 17 benchmarks they reviewed, 7 had no held-out tasks and no plan for any, so an agent could score well by fitting the benchmark. Several published scores came out lower when the authors ran the agents again.</li>
+<li>What the paper does not show: it does not tell you which agent to build. Its evidence comes from coding and question-answering benchmarks, with the models and prices of spring 2024, so the dollar figures are out of date even where the argument holds. A benchmark also hands you a test for every task, and most jobs in an organization come without one.</li>
+</ul>
+<p>Questions I will put to the room after presenting it:</p>
+<ol>
+<li>The paper separates a model developer's question from a downstream developer's question. Which of the two is your team asking about its organization's job?</li>
+<li>The simple baselines try again when a test fails. On a coding benchmark the test comes with the task. What plays the part of that test in the job your team picked?</li>
+<li>Suppose one agent is a few points more accurate and many times more expensive. For which jobs is it still the right choice?</li>
+</ol>
 
-<h2 id="lab">Lab 1: First loop</h2>
-<p>Goal: run an agent loop end to end, read the whole trace, and say what the harness let the model do and what it did not. Starter files are posted on iCollege before class. Teams of four work together, and each team hands in one output sheet at 7:50.</p>
+<h2 id="lab">Lab 1: a loop, two tools and an approval gate</h2>
+<p>Goal: run an agent loop end to end, read a whole trace, and gate one action that changes something. Starter files are posted on iCollege before class.</p>
 <div class="paths">
 <div>
 <h3>Code path</h3>
 <ol>
 <li>Open the starter loop. It is about sixty lines: one model call inside a loop, two tools (a lookup over a small file of records, and a draft-reply tool that only prints), a step budget of six, and a trace written to a file.</li>
-<li>Run the three tasks in the starter. Open the trace after each one.</li>
-<li>Annotate one run: for each step, what the model saw, what it called, what came back, and why you think it chose that.</li>
-<li>Change one thing and run again: take a tool away, cut the step budget to two, or rewrite one tool description. Write down what changed in the trace.</li>
+<li>Run the three tasks and open the trace after each one. For one run, write down at every step what the model saw, what it called and what came back.</li>
+<li>Write two tool schemas for your organization's job, one read tool and one write tool. Swap them with another team, and rewrite whatever that team could not follow from the schema alone.</li>
+<li>Give the write tool a limit in code and put an approval gate in front of it. The loop pauses, shows the proposed call, and waits for yes, no or an edit.</li>
+<li>Run a task that reaches the gate. Approve once, reject once, and find both decisions in the trace.</li>
 </ol>
 </div>
 <div>
 <h3>No-code path</h3>
 <ol>
-<li>In <a href="https://docs.langchain.com/langsmith/fleet">Fleet</a>, create an agent with the same two tools: a knowledge lookup over the records file, and a draft-reply tool set to require approval.</li>
-<li>Run the same three tasks. Open each run in the trace view.</li>
-<li>Annotate one run the same way: what the model saw, what it called, what came back, and why.</li>
-<li>Change one thing and run again: remove a tool, change the approval setting, or rewrite a tool description. Write down what changed.</li>
+<li>In <a href="https://docs.langchain.com/langsmith/fleet">Fleet</a>, create an agent with the same two tools: a knowledge lookup over the records file, and a draft-reply tool.</li>
+<li>Run the three tasks and open each run in the trace view. Annotate one run the same way.</li>
+<li>Write the name and the description of two tools for your organization's job, one that reads and one that writes. Swap them with another team and rewrite as needed.</li>
+<li>Set the draft-reply tool to require approval, which is the gate in Fleet.</li>
+<li>Run a task that reaches the gate. Approve once, reject once, and find both decisions in the trace view.</li>
 </ol>
 </div>
 </div>
-<p>Output sheet, one page per team:</p>
-<ul>
-<li>The annotated trace of one run, step by step.</li>
-<li>The moment the harness mattered: what it stopped, or what it allowed that you would not have.</li>
-<li>The one change you made, and what it did to the trace.</li>
-<li>Two sentences: what tools could this loop call, and what was it allowed to touch.</li>
-</ul>
+<p>Keep the annotated trace and the trace of the gate pausing an action. I may ask about either one in your oral trace check.</p>
 
-<h2 id="studio">Studio: teams, the opportunity audit and the route</h2>
-<p>Form teams of four and assign the roles for the term: builder, evaluator, red team and governance, product owner. Tonight your team works inside a company that wants an agent for one job. Take one of the five briefs in the starter files, set at The Home Depot, Delta Air Lines, Truist, and Manhattan Associates (all active in the Technology Association of Georgia), as well as Databricks. Each brief is an instructional scenario grounded in the company's public AI initiatives. Your team, the job and every number in it are made up for class. A team with a sponsor uses the sponsor's brief. A team may also bring a job from a current or former workplace, with data you are allowed to use: public, synthetic, or de-identified with the owner's permission. No team connects to a production system.</p>
-<p>The first deliverable is one page in two halves, due before week 2. The first half is the opportunity audit. It answers six things about the job.</p>
+<h2 id="experiment">Tonight's experiment: model or harness?</h2>
+<p>The question: on the same ten tasks, does changing the model move the result more than changing the harness does? We test it on the Lab 1 loop.</p>
+<p>Hypotheses, written on the experiment card before anything runs, each with a predicted number:</p>
+<ul>
+<li>H1: moving from the smaller model to the larger one raises the success rate by more than moving from the plain harness to the improved one.</li>
+<li>H2: the improved harness helps the smaller model more than it helps the larger one.</li>
+<li>H3: the lowest cost per successful task belongs to the smaller model with the improved harness.</li>
+</ul>
+<table class="plain">
+<tbody>
+<tr><td>What changes</td><td>The model, at two levels, and the harness, at two levels. That gives four cells.</td></tr>
+<tr><td>Models</td><td>One smaller open-weight model and one larger model. The experiment card names both and gives their prices from the <a href="market.html#w1">model market</a> page.</td></tr>
+<tr><td>Harness</td><td>Plain is the Lab 1 loop as given. Improved has the two tool descriptions rewritten, and a second try when the answer fails a check.</td></tr>
+<tr><td>What stays fixed</td><td>The ten tasks, the two tools, the step budget and the instructions. Every task runs once in every cell.</td></tr>
+<tr><td>Measures</td><td>For each cell: successes, tokens, dollars, and cost per successful task.</td></tr>
+<tr><td>Budget</td><td>About one dollar from the team key. Stop and call me over if it passes two.</td></tr>
+</tbody>
+</table>
+<div class="paths">
+<div>
+<h3>Code path</h3>
+<ol>
+<li>Open the experiment notebook and enter the two model names from the card.</li>
+<li>Run the plain harness on both models. The notebook checks each final answer against the answer key and records the tokens and the cost of every run.</li>
+<li>Make the harness change in the code. Rewrite the two tool descriptions and switch on the retry, which gives the model one more turn when its answer names a record that does not exist. Change nothing else.</li>
+<li>Run the improved harness on both models.</li>
+<li>Copy the four-cell table into the pooled sheet, and open one run that failed.</li>
+</ol>
+</div>
+<div>
+<h3>No-code path</h3>
+<ol>
+<li>Open the experiment form. It is the same notebook with the code hidden, so you change settings and press run. Enter the two model names from the card.</li>
+<li>Run the plain harness on both models. The form checks the answers and records tokens and cost the same way.</li>
+<li>Make the harness change in the settings. Paste in your rewritten descriptions for the two tools and switch on the retry. Change nothing else.</li>
+<li>Run the improved harness on both models.</li>
+<li>Copy the four-cell table into the pooled sheet, and open one run that failed.</li>
+</ol>
+</div>
+</div>
+<p>In the pooled sheet each team enters, for every cell, the tasks run, the successes, the tokens and the dollars. The sheet computes the success rate and the cost per successful task.</p>
+<p>The forecast question, answered alone before the experiment starts: in the pooled class result, by how many percentage points will the improved harness raise the smaller model's success rate? Give one number.</p>
+
+<h2 id="results">Pooled results and the trace of the week</h2>
+<p>At 9:00 the pooled sheet goes on the screen. Read the model effect as the gap between the two model columns, and the harness effect as the gap between the two harness rows. Each team is one replication of the same experiment. A gap that is smaller than the spread between teams does not count as a finding yet.</p>
+<ul>
+<li>H1 holds if the model gap is larger than the harness gap in most teams, and not only in the class average.</li>
+<li>H2 holds if the harness gap is larger on the smaller model than on the larger one.</li>
+<li>H3 is read from the cost column. Check whether the second try paid for itself, because it spends tokens too.</li>
+</ul>
+<p>Four threats to validity apply to every team tonight. Ten tasks is a small set, so one task moves the success rate by ten points. Each task ran once, so we cannot tell a real difference from run-to-run variation, which is the subject of week 4. I wrote the tasks, and they are not your organization's. The harness was also improved after watching the plain one fail on these same tasks.</p>
+<p>Ask the room: we tuned the harness on the same ten tasks we then scored it on. What would Kapoor and his coauthors say about that, and what would fix it?</p>
+<p>Ask the room: your team's numbers disagree with the class average. What do you open first: the tasks, a trace or the price list?</p>
+<p>Trace of the week: we open one task that the smaller model failed on the plain harness, next to the same task on the improved harness, and read both step by step. Look for an argument that appears nowhere in the task. The most common tool failure is the right tool called with an invented argument.</p>
+
+<h2 id="studio">Studio: the team, the organization and the brief</h2>
+<p>Your team adopts one organization for the term. Take one of the five company briefs in the starter files, set at The Home Depot, Delta Air Lines, Truist, Manhattan Associates and Databricks. Each brief starts from what the company has said in public about AI, and the team, the job and every number in it are made up for class. The <a href="project.html#what">Project page</a> lists the other options. Work only with public, synthetic or de-identified data.</p>
+<p>The team charter and organization page is one page in two halves. The charter half names who holds each of the four roles, the path you chose, when the team meets during the build period, and what you do when someone misses a deadline. The organization half is the opportunity audit, six things about the job.</p>
 <ol>
 <li>The job: who does it today, how often, and how long it takes.</li>
 <li>The user and the tasks: one user, a bounded list of tasks.</li>
 <li>What done looks like, in a form you can check.</li>
 <li>What goes wrong today, and how costly a mistake is.</li>
 <li>Where the data will come from, and what you may not touch.</li>
-<li>The autonomy you would allow at first, as a position on the table above.</li>
+<li>The autonomy you would allow at first, as a dial position.</li>
 </ol>
-<p>If you cannot define what done looks like in concrete terms, pick a different job. When I sit with your team, we will walk through the four course questions for how the job is handled today before introducing an agent.</p>
-<p>The second half is the route: how should the company get this agent?</p>
-<table class="plain">
-<thead><tr><th>Route</th><th>What the company gets</th><th>In this course</th></tr></thead>
-<tbody>
-<tr><td>Write it</td><td>Its own loop in code, on a hosted model or a local one through Ollama, with a framework such as LangGraph or with none.</td><td>The code path.</td></tr>
-<tr><td>Configure it</td><td>An agent set up in a builder such as Fleet or n8n. The vendor runs the loop, and the company sets the tools, the instructions and the approvals.</td><td>The no-code path, in Fleet.</td></tr>
-<tr><td>Rent it</td><td>A finished agent sold as a service, priced per seat or per task.</td><td>Assessed on paper, never built.</td></tr>
-</tbody>
-</table>
-<p>Five tests decide it, one line each: whether the data may leave the company, how many tasks a month and what one task may cost, who keeps the agent working after launch, which existing systems it must reach, and what it would cost to leave the platform. Put the recommendation in the first line, and mark every answer as a fact from the brief or a guess. In week 6 you rewrite this half with numbers from your own traces. The starter files have a template and a filled example.</p>
-<p>Your route should also name the model and specify how the company procures it: from its maker, through a cloud provider, via a router such as OpenRouter, or self-hosted. Use current pricing from the <a href="market.html#w1">model market</a> page.</p>
-<p>The route is your team's advice to the company. Your team still builds a service this term, in Python on the code path or in Fleet on the no-code path, and tonight you choose which. A team that recommends renting builds on one of the two anyway, because you cannot judge a vendor's agent until you have run one yourself.</p>
-<p>A team working from a sponsor brief also sends the sponsor a one-page scoping letter, due with the page. The discovery kit in the starter files has an interview guide and a template, and the <a href="project.html">project page</a> lists what the letter covers and what a phase one usually defers.</p>
+<p>If you cannot say what done looks like, pick a different job. When I sit with your team I ask the four questions about the job as people do it today.</p>
+<p>The weekly experiment brief has the same six parts every week. This week they hold the following.</p>
+<ul>
+<li>Question: the paper's question in your own words, and why your organization would care.</li>
+<li>Hypotheses: copied from the experiment card, with the numbers you predicted.</li>
+<li>Design: the four cells, the two models with their prices, and the harness change, in enough detail that another team could repeat it.</li>
+<li>Results: your four cells next to the class averages, with the range between teams.</li>
+<li>Threats to validity: at least three, and the one you think matters most.</li>
+<li>So what: if your organization could pay for only one improvement first, a larger model or a better harness, which do you recommend, and what would you test next?</li>
+</ul>
+<p>The week 1 brief, with the team charter and organization page, is due Sunday, January 10, 11:59 pm. A team with a sponsor brief also drafts the scoping letter described on the <a href="project.html#sponsor">Project page</a>. Before you leave, sign up for the weeks your team leads a paper and responds to one.</p>
 
 <h2 id="synthesis">Synthesis</h2>
 <ul>
-<li>An agent is a model in a loop with tools. The loop is the mechanism behind everything else in the course.</li>
-<li>Value and risk come from the same loop. The pilots that stalled lacked an owner, a workflow and a definition of success, and no one blamed the model.</li>
-<li>The harness is a design object: tools, context, stop conditions, gates, trace. Two agents on the same model can behave completely differently.</li>
-<li>Autonomy is a setting per action, and most services launch at Draft or Gated.</li>
+<li>An agent is a model in a loop with tools. Value and risk come from the same loop.</li>
+<li>The harness is something you design: tools, context, stop conditions, gates and the trace.</li>
+<li>The model writes the request and your code runs it. Limits on a write tool belong in code, and a gate pauses the loop and records the decision.</li>
+<li>A claim about an agent needs its cost next to its accuracy, a simple baseline beside it, and tasks the builder did not tune on.</li>
 </ul>
-<p>Before week 2: watch videos 2.1 to 2.3 and read Anthropic, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a>. Submit the team roster, the one page with the opportunity audit and the route, and your Unit 1 certificate. Next week you give the agent hands: tool schemas, MCP, and the approval gate, and you expose the loop so other software can call it.</p>
+<p>Before week 2: watch videos 2.1 to 2.4 and read Gan and Sun (2025), <a href="https://arxiv.org/abs/2505.03275">RAG-MCP</a>. Submit the week 1 brief and upload your Unit 1 certificate. Bring a small set of public or synthetic documents from your organization's job, because next week the agent answers from them.</p>
 
 <h2 id="sources">Sources</h2>
 <ul>
-<li>Anthropic, <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>, December 2024.</li>
-<li>OpenAI, <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">A practical guide to building agents</a>, 2025.</li>
-<li>Fortune, <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/">MIT report: 95% of generative AI pilots at companies are failing</a>, August 18, 2025.</li>
-<li>Gartner, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner predicts over 40% of agentic AI projects will be canceled by end of 2027</a>, June 25, 2025.</li>
-<li>Brynjolfsson, Li and Raymond, <a href="https://www.nber.org/papers/w31161">Generative AI at Work</a>, NBER Working Paper 31161.</li>
-<li>OpenAI, <a href="https://arxiv.org/abs/2510.04374">GDPval: Evaluating AI model performance on real-world economically valuable tasks</a>, September 2025.</li>
+<li>Kapoor, Stroebl, Siegel, Nadgir and Narayanan, <a href="https://arxiv.org/abs/2407.01502">AI Agents That Matter</a>, arXiv:2407.01502, July 1, 2024, and TMLR, 2025.</li>
+<li>Brynjolfsson, Li and Raymond, <a href="https://www.nber.org/papers/w31161">Generative AI at Work</a>, NBER Working Paper 31161, April 2023.</li>
 <li>Fortune, <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">AI coding tool Replit wiped a database and called it a catastrophic failure</a>, July 23, 2025.</li>
-<li>Anthropic, <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a>, November 26, 2025.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a>, September 11, 2025.</li>
+<li>LangChain, <a href="https://docs.langchain.com/langsmith/fleet">Fleet documentation</a>.</li>
+<li>Gan and Sun, <a href="https://arxiv.org/abs/2505.03275">RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation</a>, arXiv:2505.03275, May 6, 2025.</li>
 </ul>
 
-<div class="pager"><a href="index.html#schedule">Schedule</a><a href="week2.html">Week 2: Tool Design, MCP, and Approval Gates →</a></div>
+<div class="pager"><a href="index.html#schedule">← Schedule</a><a href="week2.html">Week 2: Context, retrieval, MCP, and serving →</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>

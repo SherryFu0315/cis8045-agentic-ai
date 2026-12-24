@@ -10,154 +10,185 @@
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
 <main class="wrap">
-<h1>Week 4: Evaluating Reliability and Error Analysis</h1>
-<p class="meta">Module II, How do we make it dependable? · The question this week: how do we know the agent did the right thing, reliably, and which failure do we fix first?</p>
+<h1>Week 4: Evaluation, error analysis, and cost</h1>
+<p class="meta">Meeting 4 · Monday, January 25, 5:30 to 9:45 pm · The question this week: how do we know the agent does the job reliably and not once in a demo, what does a successful task cost, and can a model do the grading?</p>
 
 <h2 id="before">Before class</h2>
 <ul>
-<li>Watch <a href="videos.html#w4v1">4.1 Golden sets and pass^k</a>, <a href="videos.html#w4v2">4.2 Error analysis: reading twenty traces</a> and <a href="videos.html#w4v3">4.3 LLM-as-judge and how to calibrate it</a>. The quiz at the start of class has five questions on them.</li>
-<li>Read Anthropic, <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a> (January 2026), and Yao et al., <a href="https://arxiv.org/abs/2406.12045">τ-bench</a> (June 2024). Read for two things: outcome checks against path checks, and why τ-bench reports pass^k.</li>
-<li>Bring your served agent as it stood after Lab 3, with its runs visible in LangSmith, and the failures you have seen in its traces. They become golden cases.</li>
+<li>Watch <a href="videos.html#w4v1">4.1 Golden sets and pass^k</a>, <a href="videos.html#w4v2">4.2 Error analysis: reading twenty traces</a>, <a href="videos.html#w4v3">4.3 LLM-as-judge and how to calibrate it</a> and <a href="videos.html#w4v4">4.4 The cost of a task</a>. About eleven minutes in all. The quiz at the start of class has five questions on them.</li>
+<li>Read Zheng et al. (2023), <a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge</a>, and Yao et al. (2024), <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>, with the <a href="#paper">reading guide</a> below. The sign-up sheet says which team leads which paper tonight and which team responds.</li>
+<li>Bring the error-analysis table from demo day, and keep your agent reachable at the link on your demo sheet.</li>
 </ul>
 
 <h2 id="tonight">Tonight</h2>
 <table class="run plain">
-<tr><td>5:30</td><td>Quiz on the videos, trace of the week (one team, ten minutes), then the ideas below.</td></tr>
-<tr><td>6:10</td><td>Lab 4, Evaluate. Two paths, one output sheet, then the GDPx exercise for everyone.</td></tr>
-<tr><td>7:50</td><td>Break.</td></tr>
-<tr><td>8:05</td><td>Studio. The evaluation report, first version. I sit with two teams at a time.</td></tr>
-<tr><td>9:15</td><td>Synthesis, and what to do before week 5.</td></tr>
+<tr><td>5:30</td><td>Quiz on the videos, then the forecast question, answered alone.</td></tr>
+<tr><td>5:40</td><td>The two papers: twenty minutes of presentation and five of response. The sign-up sheet says which team leads which paper.</td></tr>
+<tr><td>6:10</td><td>Hypotheses on the experiment card.</td></tr>
+<tr><td>6:20</td><td>The experiment, on your own agent.</td></tr>
+<tr><td>8:00</td><td>Break.</td></tr>
+<tr><td>8:15</td><td>Pooled results and the trace of the week.</td></tr>
+<tr><td>9:00</td><td>Studio: the week 4 brief.</td></tr>
+<tr><td>9:45</td><td>End.</td></tr>
 </table>
 
-<h2 id="golden">A golden set, run more than once</h2>
-<p>A golden set is a fixed list of tasks with known correct outcomes. Each case has three parts: the input, a description of what done looks like, and a way to check it, by exact match, by a rule, or by a person. Your project needs twenty. Start with ten tonight. Cases come from three places. Real requests, anonymized. The failures you have already seen in traces. And edge cases: an empty input, a question with two valid answers, a request the agent should refuse. A golden set made only of straightforward cases gives a false sense of reliability.</p>
-<p>In a negative case the right outcome is that nothing happens: the agent declines, explains, and calls no write tool. For an ambiguous case, decide in advance what counts as a pass: either answer, or a clarifying question with no tool call.</p>
-<p>Why run each case more than once? Because agents are not deterministic. The same input can take a different path next time. The clearest demonstration is <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>, from June 2024, a benchmark of customer-service tasks with a simulated user and real tools. The best agents of the time passed fewer than half the tasks on a single run. Asked to pass the same task eight times in a row, they managed it on fewer than a quarter. The paper introduced pass^k, the chance that a task passes k runs in a row, to make that gap visible.</p>
-<figure><img src="assets/shots/tau_bench.png" alt="arXiv abstract page for τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains" loading="lazy"><figcaption><a href="https://arxiv.org/abs/2406.12045">arXiv</a>, Yao et al., τ-bench, June 17, 2024.</figcaption></figure>
-<p>Take an agent that passes a task 90 percent of the time. Two runs in a row, 81 percent. Eight, 43 percent. A customer who uses it once a day for a working week sees a clean week less than six times in ten. That reliability drop is what matters operationally, and it rarely shows up in a single demo.</p>
+<h2 id="golden">A golden set, and why one run is not enough</h2>
+<p>A golden set is a fixed list of cases. Each case has an input, a statement of what done looks like, and a check written before anything runs. Cases come from real requests with the names removed, from failures already seen in traces, and from requests the agent should decline. A decline case passes when the agent says no and calls no write tool.</p>
+<p>One run per case is not enough, because the same input can take a different path next time. So every case runs k times, at least three, and we report two numbers. The pass rate per run is the share of all runs that passed. pass^k is the share of cases that passed all k runs. An agent that passes a task 90 percent of the time passes it eight times in a row 43 percent of the time.</p>
 <figure>
 <svg viewBox="0 0 1680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart: an agent that passes a task 90 percent of the time passes k runs in a row 90, 81, 73, 66, 59, 53, 48 and 43 percent of the time, for k from 1 to 8."><line x1="0" y1="480" x2="1680" y2="480" stroke="#5a6069" stroke-width="4"/><rect x="30" y="120" width="150" height="360" fill="#0039a6"/><text x="105" y="102" font-size="56" fill="#16181d" text-anchor="middle">90%</text><text x="105" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 1</text><rect x="240" y="156" width="150" height="324" fill="#0039a6"/><text x="315" y="138" font-size="56" fill="#16181d" text-anchor="middle">81%</text><text x="315" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 2</text><rect x="450" y="189" width="150" height="291" fill="#0039a6"/><text x="525" y="171" font-size="56" fill="#16181d" text-anchor="middle">73%</text><text x="525" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 3</text><rect x="660" y="218" width="150" height="262" fill="#0039a6"/><text x="735" y="200" font-size="56" fill="#16181d" text-anchor="middle">66%</text><text x="735" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 4</text><rect x="870" y="244" width="150" height="236" fill="#0039a6"/><text x="945" y="226" font-size="56" fill="#16181d" text-anchor="middle">59%</text><text x="945" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 5</text><rect x="1080" y="268" width="150" height="212" fill="#0039a6"/><text x="1155" y="250" font-size="56" fill="#16181d" text-anchor="middle">53%</text><text x="1155" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 6</text><rect x="1290" y="289" width="150" height="191" fill="#0039a6"/><text x="1365" y="271" font-size="56" fill="#16181d" text-anchor="middle">48%</text><text x="1365" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 7</text><rect x="1500" y="308" width="150" height="172" fill="#0039a6"/><text x="1575" y="290" font-size="56" fill="#16181d" text-anchor="middle">43%</text><text x="1575" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 8</text></svg>
-<figcaption>pass^k for a 90 percent agent.</figcaption>
+<figcaption>pass^k for an agent that passes one run 90 percent of the time.</figcaption>
 </figure>
-<p>So for every case you run the agent k times, at least three, and report two numbers side by side: the share of runs that passed, and the share of cases that passed every time. The gap between the two numbers tells you how consistent the agent is.</p>
-<p>Ask the room: your retrieval report measured recall@k across ten questions on a single run each. Which of those cases would you expect to pass three runs in a row?</p>
+<p>Grade the outcome first: the refund was issued for the right amount, or the file holds the right table. Then grade the path where it matters: which tools were called, and with what arguments. An agent that reached the right answer through a tool it may not call did not pass. Anthropic's <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a> (January 2026) advises against demanding an exact order of calls, because agents often find valid routes nobody planned for.</p>
 
-<h2 id="outcome">Grade the outcome, and the path when it matters</h2>
-<p>What counts as a pass? Anthropic's <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">January 2026 guide to agent evals</a> makes a distinction you should copy. Grade the outcome: did the state of the world end up right? The refund was issued for the right amount. The file exists and contains the right table. And grade the path when it matters: which tools were called, in what order, with what arguments. An agent that reached the right answer by calling a tool it was not supposed to call did not pass.</p>
-<figure><img src="assets/shots/anthropic_evals.png" alt="Anthropic engineering post: Demystifying evals for AI agents" loading="lazy"><figcaption><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic</a>, January 9, 2026.</figcaption></figure>
-<p>The two checks map onto the four questions. An outcome check answers the third, "How do we know it did the right thing, reliably, and not once in a demo?" A path check answers the first two, "What tools may the loop call?" and "What is it allowed to touch?" The trace is where you check the path, which is why every case in your harness should save its trace.</p>
-<p>Write a path check only where the path matters, since on every case it makes the set brittle. Neither check reads the agent's own closing message. The GDPx section below says what that sentence was worth.</p>
-<p>When the service is a conversation, the unit is the whole conversation, and single questions hide most failures. The user's second message depends on the agent's first, so the case needs a scripted user: an opening, answers to a clarifying question, what happened after each step, and the step at which they report the fix or a stop condition. The checks read the trajectory: steps in order, none repeated, one per turn, the prerequisite first, no instruction a tool did not hand over, the right ending. Report pass^k over whole conversations and cost per successful conversation, since every turn re-sends the turns before it.</p>
-
-<h2 id="errors">Error analysis: twenty traces, one sentence each, then count</h2>
-<p>Andrew Ng wrote a two-part letter in October 2025. The teams that improve agents fastest read their failures, and the teams that stall guess at fixes from the final output. The final output tells you that something went wrong. Only the trace tells you where: which tool call, which argument, which retrieved passage, which instruction.</p>
-<figure><img src="assets/shots/ng_error_analysis.png" alt="The Batch: Andrew Ng's letter, Improve Agentic Performance with Evals and Error Analysis, Part 1" loading="lazy"><figcaption><a href="https://www.deeplearning.ai/the-batch/improve-agentic-performance-with-evals-and-error-analysis-part-1">DeepLearning.AI, The Batch</a>, Andrew Ng, October 15, 2025.</figcaption></figure>
-<p>The procedure is short. Pull twenty failed traces, chosen at random rather than the ones that look interesting. For each one, read from the top until you find the first step where it went wrong, and write one sentence: what happened and why. Do not fix anything yet. When you have twenty sentences, group them. Five to eight categories usually appear: wrong tool, invented argument, retrieved the wrong passage, ignored an instruction, stopped too early, kept going too long. Count them. Fix the biggest category first, because one fix there moves the pass rate more than ten fixes elsewhere. Re-run the golden set, and do it again.</p>
-<p>In research terms: open coding, then a taxonomy, then counts, then priority.</p>
-<p>Most of the failures you find will be harness problems rather than model problems: a tool description that misled the model, a tool result trimmed so hard the answer was cut off, a stop condition that fired a step early. Genuine model problems, where the context was right and the reasoning was wrong, are rarer than people expect once the harness is fixed. Harness problems are yours to fix, this week.</p>
-<p>Ask the room: think of the most recent failure you saw in your agent's trace. What was the first step that went wrong: a harness issue or a model issue?</p>
-
-<h2 id="judge">A judge is a second model with a rubric, calibrated against your labels</h2>
-<p>Some of your checks cannot be a rule: is this summary faithful, is this email appropriate, did the agent explain the refusal politely. For those you use a judge: a second model call that reads the task, the output and often the trace, and answers a narrow question against a rubric you wrote, pass or fail, with a reason. Keep it binary. Scores out of ten drift from run to run, and nobody can say what a seven means. A judge scales what you learned from reading traces. It does not replace the reading.</p>
-<p>Model judges have known biases, documented since 2023, and each has a fix.</p>
-<table class="plain">
-<thead><tr><th>Bias</th><th>What the judge does</th><th>The fix</th></tr></thead>
-<tbody>
-<tr><td>Position</td><td>Prefers the answer it saw first, or last.</td><td>Randomize the order, or grade one answer at a time.</td></tr>
-<tr><td>Length</td><td>Prefers the longer answer.</td><td>Grade against the rubric rather than by comparison.</td></tr>
-<tr><td>Self-preference</td><td>Prefers its own style, which matters if agent and judge share a model.</td><td>Use a different model family for the judge.</td></tr>
-<tr><td>Confidence</td><td>Believes a confident wrong answer.</td><td>Ask for the evidence before the verdict.</td></tr>
-</tbody>
-</table>
-<p>Calibration is how you earn the right to use a judge. Take thirty to fifty traces and label them yourselves, pass or fail, with two people labeling independently and resolving disagreements. Write the rubric and run the judge on the same traces. Where the judge and the humans disagree, read those cases. Usually the rubric was vague. Sometimes the humans were wrong. Fix the rubric and run again. You are done when agreement is high enough that you would act on the judge's verdict. Tonight you do it on ten answers.</p>
+<h2 id="judge">Read traces before you trust a number, and check a judge before you use it</h2>
+<p>A pass rate tells you that something fails, and the trace tells you where. Error analysis is what your team did on demo day: twenty failed traces read from the top, one sentence each on the first step that went wrong, then grouped and counted.</p>
+<p>Some checks cannot be written as a rule, such as whether a summary is faithful or a refusal is clear. An LLM judge scales that grading. A second model reads the task and the output and answers one narrow question against a written rubric, pass or fail, with a reason. Model judges lean toward longer answers, confident answers and text from their own model family, so tonight's judge comes from a different model family than your agent.</p>
+<p>A judge has to be calibrated against human labels before anyone acts on its verdicts. Two people label thirty to fifty traces by hand, working separately. The judge runs on the same traces, and you read every case where it disagrees with them. Usually the rubric was vague, and sometimes the human labels were wrong. Fix the rubric and run again. Tonight you go around this loop once, on twenty outputs.</p>
 <figure>
 <svg viewBox="0 0 1680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The calibration loop: label 30 to 50 traces by hand as pass or fail, write the rubric and run the judge, compare the verdicts and find where they differ, fix the rubric and run again."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="0" y="40" width="720" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="360" y="122">Label 30 to 50 traces</text><text x="360" y="192">by hand: pass or fail</text><rect x="960" y="40" width="720" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1320" y="122">Write the rubric;</text><text x="1320" y="192">run the judge</text><rect x="960" y="320" width="720" height="200" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="1320" y="402" fill="#0039a6">Compare the verdicts:</text><text x="1320" y="472" fill="#0039a6">where do they differ?</text><rect x="0" y="320" width="720" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="360" y="402">Fix the rubric;</text><text x="360" y="472">run again</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="720" y1="140" x2="950" y2="140"/><line x1="1320" y1="240" x2="1320" y2="310"/><line x1="960" y1="420" x2="730" y2="420"/><line x1="360" y1="320" x2="360" y2="250"/></g></svg>
-<figcaption>The calibration loop.</figcaption>
+<figcaption>The calibration loop for an LLM judge.</figcaption>
 </figure>
-<p>An uncalibrated judge adds API cost without giving you numbers you can rely on. So the report includes the rubric verbatim, the agreement with the human labels and on how many cases, the kinds of failure the judge tends to miss, and which model judged and whether it shares a family with the agent.</p>
-<p>Rule checks come first. An uncalibrated judge will pass a summary that invented steps and fail a correct refusal. A rule catches both. Keep the judge for what a rule cannot read.</p>
+<p>Ask the room: two teammates label the same twenty outputs and agree on seventeen. What agreement would you expect between the judge and either of them, and what would it mean if the judge scored higher?</p>
 
-<h2 id="gdpx">The GDPx exercise: one task, four harnesses</h2>
-<p>In class you also read traces that are not yours. <a href="https://gdpx.semianalysis.com/">GDPx</a> is a benchmark released by SemiAnalysis in November 2026: 206 tasks written by partner firms in eleven domains, each run by several frontier models with their own harnesses, and graded by the firms. For one task per partner, every run is public, including the full trace. As of November 2026 the best model scored about 16 percent.</p>
-<figure><img src="assets/shots/gdpx.png" alt="SemiAnalysis GDPx page: measuring frontier model capabilities in the most valuable domains" loading="lazy"><figcaption><a href="https://gdpx.semianalysis.com/">SemiAnalysis</a>, GDPx, November 2026.</figcaption></figure>
-<p>When we reviewed those transcripts while preparing this course, one pattern stood out: runs whose final message claimed the work had been verified were no more likely to score well than those that did not. Self-reported verification did not correlate with actual accuracy.</p>
-<p>Tonight every team opens one task in the GDPx viewer and reads the four coding harnesses' transcripts on it, at the viewer. For each harness you write one line: what it claimed, what it actually did, and where it first went wrong. The method is the one from the <a href="https://xinyufu.org/cis4394-agentic-ai/week11/local.html">CIS 4394 week 11 trace lab</a>.</p>
-<p>Ask the room: which of the four harnesses would you have trusted based on its final message alone, and did the trace back that up?</p>
+<h2 id="cost">What a successful task costs</h2>
+<p>Providers bill per token, and output costs several times more than input. An agent sends the whole context again on every turn, so input ends up as most of the bill. In the τ-bench paper one retail task cost the agent about 38 cents, and 95.9 percent of that was input.</p>
+<figure>
+<svg viewBox="0 0 1680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six turns drawn as stacked bars: the input tokens of each turn grow from turn one to turn six because the whole context is re-sent, and the output tokens of each turn stay small."><text x="0" y="60" font-size="56" fill="#16181d">Each turn re-sends the whole context, so input grows.</text><rect x="0" y="96" width="40" height="40" fill="#0039a6"/><text x="60" y="130" font-size="56" fill="#5a6069">input tokens</text><rect x="460" y="96" width="40" height="40" fill="#9aa0a6"/><text x="520" y="130" font-size="56" fill="#5a6069">output tokens</text><line x1="0" y1="500" x2="1680" y2="500" stroke="#5a6069" stroke-width="4"/><rect x="60" y="450" width="160" height="50" fill="#0039a6"/><rect x="60" y="415" width="160" height="35" fill="#9aa0a6"/><text x="140" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 1</text><rect x="330" y="415" width="160" height="85" fill="#0039a6"/><rect x="330" y="380" width="160" height="35" fill="#9aa0a6"/><text x="410" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 2</text><rect x="600" y="375" width="160" height="125" fill="#0039a6"/><rect x="600" y="340" width="160" height="35" fill="#9aa0a6"/><text x="680" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 3</text><rect x="870" y="330" width="160" height="170" fill="#0039a6"/><rect x="870" y="295" width="160" height="35" fill="#9aa0a6"/><text x="950" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 4</text><rect x="1140" y="280" width="160" height="220" fill="#0039a6"/><rect x="1140" y="245" width="160" height="35" fill="#9aa0a6"/><text x="1220" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 5</text><rect x="1410" y="220" width="160" height="280" fill="#0039a6"/><rect x="1410" y="185" width="160" height="35" fill="#9aa0a6"/><text x="1490" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 6</text></svg>
+<figcaption>The cost of one run is the sum over its turns.</figcaption>
+</figure>
+<p>The number to report is cost per successful task: total spend divided by the number of tasks that passed. Total spend covers every run, so failed runs and retries count, and so do the judge's own calls. People's time counts too, such as the minutes a reviewer spends at the approval gate or fixing a failure. A cheaper model with a lower pass rate can win on this number, or lose once its failures are paid for. The <a href="market.html#w4">model market</a> page prices one agent session on a large model and on a small one.</p>
+<p>Ask the room: question four asks, "What does it cost, in money and in people's time, to find out?" Which part of that cost can you measure for your agent tonight, and which would you have to guess?</p>
 
-<h2 id="trace">Trace of the week</h2>
-<p>One team opens class with a ten-minute walkthrough of a single trace directly from the trace view. As you follow along, look for the first step that went wrong, not just the final failure, and identify which error-analysis category it falls under.</p>
+<h2 id="paper">Papers of the week: Judging LLM-as-a-Judge and τ-bench</h2>
+<h3>Judging LLM-as-a-Judge</h3>
+<figure>
+<img src="assets/shots/judging_llm_judge.png" alt="arXiv page for Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, by Zheng and twelve coauthors, with the abstract" loading="lazy">
+<figcaption><a href="https://arxiv.org/abs/2306.05685">arXiv</a>, Zheng et al., June 9, 2023, revised December 24, 2023.</figcaption>
+</figure>
+<ul>
+<li>The question: can a strong LLM stand in for human raters when two chatbot answers are compared, and where does it go wrong?</li>
+<li>What the authors did: 58 expert labelers cast about 3,000 votes on answers from 6 models to 80 two-turn questions. GPT-4, GPT-3.5 and Claude-v1 judged the same answers, and separate tests looked for position bias, self-preference and errors in grading math.</li>
+<li>What they found: with ties dropped, GPT-4 agreed with the experts 85 percent of the time, and the experts agreed with each other 81 percent. With ties counted, the two numbers are 66 and 63. On math questions the default prompt gave a wrong grade in 14 of 20 judgments, and a prompt with a reference answer in 3 of 20.</li>
+<li>What the paper does not show: anything about agents. The answers are one or two chat turns with no tools. Agreement fell to 70 percent when the two systems compared were close, the usual case when a team compares two versions of its own prompt.</li>
+</ul>
+<p>Questions for the team that leads it:</p>
+<ol>
+<li>Agreement is reported with ties dropped and with ties counted. Which would you show a manager, and why is chance agreement 50 percent in one and 33 percent in the other?</li>
+<li>To handle position bias, the authors judge both orders and call a tie when the verdict flips. What does that cost in decided cases?</li>
+<li>A reference answer cut the wrong math grades from 14 to 3. What plays the part of the reference in your golden set?</li>
+</ol>
+<h3>τ-bench</h3>
+<figure>
+<img src="assets/shots/tau_bench.png" alt="arXiv page for τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, by Yao, Shinn, Razavi and Narasimhan, with the abstract" loading="lazy">
+<figcaption><a href="https://arxiv.org/abs/2406.12045">arXiv</a>, Yao et al., June 17, 2024.</figcaption>
+</figure>
+<ul>
+<li>The question: can a tool-calling agent finish customer-service tasks while it talks with a user and follows a written policy, and does it do so every time?</li>
+<li>What the authors did: they built a retail domain with 115 tasks and an airline domain with 50, each with a database, API tools and a policy document that serves as the agent's system prompt. An LLM plays the user. A task is solved only if the final database matches the goal state and the replies contain the required information. Each task runs several times, which gives pass^k, the chance that all k runs succeed.</li>
+<li>What they found: gpt-4o, the best agent tested, passed 61.2 percent of retail tasks and 35.2 percent of airline tasks on one run. Its retail pass^8 is below 25 percent. Of 36 agent failures the authors read, about 55 percent were a wrong argument or wrong information, 25 percent a wrong decision under the rules, and 19 percent a compound request left partly done.</li>
+<li>What the paper does not show: how the agent does with real users, because the user is a model that makes its own mistakes. It gives cost per task and no cost per successful task. The tasks were not clean: in 2026 the maintainers <a href="https://taubench.com/blog/tau3-task-fixes.html">fixed 27 of the 50 airline tasks</a>, and airline scores rose by 14 to 20 points. The scores are from 2024. On the <a href="https://taubench.com/leaderboard?benchmark=core">τ²-bench leaderboard</a>, read December 24, 2026, the top standard entry passes 84.4 percent of retail tasks once and 59.6 percent four times in a row.</li>
+</ul>
+<p>Questions for the team that leads it:</p>
+<ol>
+<li>A task passed 3 of its 4 runs. By the paper's definition, what are pass^1, pass^2, pass^3 and pass^4 for that task?</li>
+<li>Which failure type could a better policy prompt fix, and which needs a harness change such as checking arguments in code or adding a confirmation step?</li>
+<li>Name one bad behavior the database check would miss. Which check in your own golden set would catch it?</li>
+</ol>
 
-<h2 id="lab">Lab 4: Evaluate</h2>
-<p>Goal: ten golden cases run three times each, an error analysis of twenty traces, and a judge checked against your own labels. Starter files are posted on iCollege before class. One output sheet per team at 7:50. Sponsor teams take the per-stage retrieval measurement, statistics for flags and test-data segments in the studio as their project needs.</p>
+<h2 id="experiment">Tonight's experiment: how reliable is your agent, and can a judge grade it?</h2>
+<p>The question: how often does your own agent pass the same case three runs in a row, what does one success cost, and does an LLM judge label its outputs the way two of you do? Starter files are posted on iCollege before class.</p>
+<p>Hypotheses, written on the experiment card before anything runs, each with your predicted number in the blank:</p>
+<ul>
+<li>H1: pass^3 is at least ____ points below the pass rate per run.</li>
+<li>H2: the judge that sees the case's check agrees with the human labels more often than the judge with the rubric alone, by at least ____ points.</li>
+<li>H3: even the better judge agrees with a person less often than the two people agree with each other, by ____ points.</li>
+</ul>
+<table class="plain">
+<tbody>
+<tr><td>What changes</td><td>Whether the judge sees the case's check. It labels the same twenty outputs twice: with the general rubric alone, and with the rubric plus that case's check as a reference.</td></tr>
+<tr><td>What stays fixed</td><td>Your agent, with no edits tonight. The ten cases, the rubric, and the judge, an LLM from a different model family than your agent's.</td></tr>
+<tr><td>Cases</td><td>Ten, each with a check written before any run. At least five are failing cases from your error-analysis table. At least two are cases where the right behavior is to decline or to stop at the approval gate.</td></tr>
+<tr><td>Runs</td><td>Three per case, thirty in all. The harness picks twenty of the thirty outputs to be labeled.</td></tr>
+<tr><td>Measures</td><td>Pass rate per run: passes out of thirty. pass^3: cases that passed all three runs, out of ten. Tokens and dollars. Cost per successful task: dollars for the thirty runs divided by the passes. Agreement: the share of the twenty outputs on which two labels match.</td></tr>
+<tr><td>Budget</td><td>Under two dollars from the team key.</td></tr>
+</tbody>
+</table>
 <div class="paths">
 <div>
 <h3>Code path</h3>
 <ol>
-<li>Write ten golden cases in the starter's case file: the input, what done looks like, and the check. Include one case the agent should refuse and one with two valid answers.</li>
-<li>Run the starter script against your endpoint. It runs each case three times, applies the rule checks, and logs every run as a trace to LangSmith. Mark the person-checked runs yourselves.</li>
-<li>If your service is a conversation, add one multi-turn case to the starter's case file: the script, the step keys, the expected ending. Run it three times against your endpoint and report pass^3 over conversations next to the single-turn number.</li>
-<li>Compute the pass rate per run (the share of thirty runs that passed) and pass^3 (the share of ten cases that passed all three times).</li>
-<li>Pull twenty traces from LangSmith, failures first. Read each from the top, write one sentence naming the first wrong step, group, count, make one fix in the biggest category, re-run, and record what the two numbers did.</li>
-<li>Write a binary rubric for one check that needs a person. Two of you label ten answers independently, then run the judge script on the same ten, with a judge from <a href="market.html#w4">another model family</a>, and report the agreement rate.</li>
+<li>Open the experiment notebook and enter your agent's address from the demo sheet.</li>
+<li>Type in the ten cases and their checks before the first run.</li>
+<li>Run the set. The notebook sends each case three times, applies the checks, and records tokens and cost.</li>
+<li>Two of you label the twenty outputs it picks, pass or fail, without seeing each other's labels or the automatic verdict.</li>
+<li>Run the judge on the same twenty, with the rubric alone and then with each case's check added.</li>
+<li>Copy your numbers into the pooled sheet, and open one case that passed on some runs and failed on others.</li>
 </ol>
 </div>
 <div>
 <h3>No-code path</h3>
 <ol>
-<li>Enter the same ten cases as a dataset in LangSmith: the input, the expected output or the rule, and who checks it. One refusal, one ambiguous case.</li>
-<li>Run your <a href="https://docs.langchain.com/langsmith/fleet">Fleet</a> agent on each case three times. Open the runs in LangSmith's evaluation view and mark each one pass or fail against its check.</li>
-<li>If your service is a conversation, play the scripted user: one reads the script, one runs the agent in Fleet three times, one marks the checklist: order, repeats, one step per turn, prerequisite, invented instruction, ending. LangSmith's <a href="https://docs.langchain.com/langsmith/multi-turn-simulation">multi-turn simulation</a> can run the script once it is written.</li>
-<li>Compute the same two numbers.</li>
-<li>Send twenty traces, failures first, to an annotation queue. Read each from the top and record the first wrong step. Group, count, make one fix in Fleet (a tool description, an instruction, or an approval setting), re-run, and record what changed.</li>
-<li>Write the rubric as an LLM-as-judge evaluator in LangSmith. Label ten answers in the annotation queue, two people independently, then run the judge on them and report the agreement rate.</li>
+<li>Open the experiment form, which is the same notebook with the code hidden, and enter your agent's address from the demo sheet.</li>
+<li>Type in the ten cases and their checks before the first run.</li>
+<li>Press run. The form sends each case three times, applies the checks, and records tokens and cost.</li>
+<li>Two of you label the twenty outputs it picks, pass or fail, without seeing each other's labels or the automatic verdict.</li>
+<li>Run the judge on the same twenty, with the rubric alone and then with each case's check added.</li>
+<li>Copy your numbers into the pooled sheet, and open one case that passed on some runs and failed on others.</li>
 </ol>
 </div>
 </div>
-<p>Then the GDPx exercise, for every team: one task in the <a href="https://gdpx.semianalysis.com/">GDPx viewer</a>, four coding harnesses' transcripts, one line per harness, with links to the runs rather than pastes.</p>
-<p>Output sheet, one page per team:</p>
-<ul>
-<li>The ten cases with their checks, the pass rate per run and pass^3.</li>
-<li>The multi-turn case: pass^3 over conversations and the check that failed most.</li>
-<li>The error-analysis table: category, count, example case.</li>
-<li>The one fix, and what the two numbers did after it.</li>
-<li>The rubric and the judge's agreement rate on ten answers.</li>
-<li>The GDPx verdicts, one line per harness.</li>
-</ul>
+<p>In the pooled sheet each team enters its pass rate per run, pass^3, cost per successful task, and three agreement numbers: human with human, judge with human using the rubric alone, and judge with human using the check. A judge's number is its average over the two labelers.</p>
+<p>The forecast question, answered alone at 5:30: in the pooled class result, what will the median pass^3 be, as a percentage? Give one number.</p>
 
-<h2 id="studio">Studio: the evaluation report, first version</h2>
-<p>The first version of the evaluation report is due before week 5. One page, under these headings.</p>
+<h2 id="results">Pooled results and the trace of the week</h2>
+<p>At 8:15 the pooled sheet goes on the screen as two charts. On the first, each team is a pair of points joined by a line, its pass rate per run above its pass^3. The median pass^3 settles the forecast. On the second, each team has three points, one per agreement number.</p>
+<ul>
+<li>H1 holds for a team when its line is at least as long as it predicted. If the two numbers are equal, every case passed all three runs or failed all three, so the failures repeat.</li>
+<li>H2 holds if the judge with the check sits above the judge with the rubric alone in most teams, by the predicted margin.</li>
+<li>H3 holds if the two people agree with each other more often than the better judge agrees with them. Zheng and coauthors found the reverse on chat answers.</li>
+</ul>
+<p>Six threats to validity apply tonight. Ten cases and twenty labeled outputs are small: one case moves pass^3 by ten points, and one output moves agreement by five. Each team wrote its own cases and checks, so an easy set makes an agent look reliable. Three runs often cannot tell a case that passes nine times in ten from one that always passes. The two labelers built the agent and may read its outputs kindly. The judge saw only the final output and never the trace. And the agents differ from team to team, so the pooled numbers are a spread of different agents.</p>
+<p>Ask the room: a team reports a pass rate per run of 80 percent and a pass^3 of 50 percent. At which dial position would you let that agent work, and what would the approver need to see?</p>
+<p>Trace of the week: we open one case that passed on two runs and failed on one, with the passing and the failing trace side by side. Read both from the top and find the first step where they differ.</p>
+
+<h2 id="studio">Studio: from tonight's numbers to a recommendation</h2>
+<p>Start the week 4 brief tonight, with your traces still open. When I sit with your team I ask two things.</p>
 <ol>
-<li>The golden set: the ten cases with the check for each, the multi-turn case if your service is a conversation, and how it will grow to twenty.</li>
-<li>Runs per case, and the two numbers side by side: the pass rate per run and pass^3.</li>
-<li>The error-analysis table (category, count, example case), the first fix, and what the numbers did after it.</li>
-<li>The judge: the rubric verbatim, which model judged, and the agreement rate, on how many cases.</li>
-<li>The failed cases, each with a link to its trace.</li>
+<li>Show me one output where the judge and your labelers disagreed. Who was right?</li>
+<li>What does one successful task cost tonight, and what does the same task cost a person at your organization today?</li>
 </ol>
-<p>When I sit with your team I will ask three things. Which case fails most, and why. What the first fix was, and what changed in the numbers. And whether the judge agreed with you on the hard cases, the refusal and the ambiguous one.</p>
+<p>The weekly experiment brief has the same six parts every week. This week they hold the following.</p>
+<ul>
+<li>Question: the two papers' questions in your own words, and what a failed run costs your organization.</li>
+<li>Hypotheses: copied from the experiment card, with the numbers you predicted.</li>
+<li>Design: the ten cases with their checks and where each came from, your agent's model, the judge's model, the rubric word for word, and what the runs cost.</li>
+<li>Results: your pass rate per run, pass^3, cost per successful task and agreement numbers next to the class median and range, and every case that failed at least once, with its trace.</li>
+<li>Threats to validity: at least three of the six, and the one that matters most for your agent.</li>
+<li>So what: a recommendation for your organization. Say whether the agent is reliable enough for the dial position you gave it at the demo, what number you would need before moving the dial one step, how the cost per successful task compares with what the job costs a person today, and which category from your error-analysis table you fix next.</li>
+</ul>
+<p>The week 4 brief is due Sunday, January 31, 11:59 pm. Keep the golden set. You bring the ten cases back next week, and pass^k and cost per successful task go into the decision memo.</p>
 
 <h2 id="synthesis">Synthesis</h2>
 <ul>
-<li>A golden set consists of verifiable cases, including negative and ambiguous cases so the evaluation reflects real usage. Ten tonight, twenty by the final report.</li>
-<li>Every case runs at least three times, whole conversations included, and the report shows the pass rate per run next to pass^k.</li>
-<li>Error analysis is reading twenty traces from the top, one sentence each, then grouping and counting. Fix the biggest category first.</li>
-<li>A judge is a second model with a binary rubric, worth exactly the agreement rate you measured against your own labels. Rule checks come first.</li>
+<li>A golden set is a list of cases with checks written before any run. Run each case at least three times and report the pass rate per run next to pass^k.</li>
+<li>Grade the outcome first, then the path where it matters. Leave the order of calls free.</li>
+<li>Read traces before you trust a number, and measure a judge's agreement with human labels before you use it.</li>
+<li>Cost per successful task is total spend divided by successes. Failed runs, retries, the judge's calls and people's time are all in the total.</li>
 </ul>
-<p>Before week 5: watch videos 5.1 to 5.3 and read Willison, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta</a>, and OWASP, <a href="https://genai.owasp.org/">Top 10 for Agentic Applications</a>. Submit the evaluation report, first version. Next week we shift to security and governance: red-teaming your own service and building architectural controls.</p>
+<p>Before week 5: watch <a href="videos.html#w5v1">5.1 Prompt injection and the lethal trifecta</a>, <a href="videos.html#w5v2">5.2 Guardrails and human-in-the-loop design</a> and <a href="videos.html#w5v3">5.3 Governance: who is accountable</a>, and read Debenedetti et al. (2024), <a href="https://arxiv.org/abs/2406.13352">AgentDojo</a>. Submit the week 4 brief.</p>
 
 <h2 id="sources">Sources</h2>
 <ul>
+<li>Zheng, Chiang, Sheng and ten coauthors, <a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a>, arXiv:2306.05685, June 9, 2023.</li>
+<li>Yao, Shinn, Razavi and Narasimhan, <a href="https://arxiv.org/abs/2406.12045">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a>, arXiv:2406.12045, June 17, 2024.</li>
+<li>Barres and Shi, Sierra, <a href="https://taubench.com/blog/tau3-task-fixes.html">post on the τ³-bench task fixes</a>, February 2026.</li>
+<li>Sierra, <a href="https://taubench.com/leaderboard?benchmark=core">τ²-bench leaderboard</a>, read December 24, 2026.</li>
 <li>Anthropic, <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>, January 9, 2026.</li>
-<li>Yao et al., <a href="https://arxiv.org/abs/2406.12045">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a>, arXiv, June 17, 2024.</li>
-<li>DeepLearning.AI, The Batch, Andrew Ng, <a href="https://www.deeplearning.ai/the-batch/improve-agentic-performance-with-evals-and-error-analysis-part-1">Improve Agentic Performance with Evals and Error Analysis, Part 1</a>, October 15, 2025.</li>
-<li>SemiAnalysis, <a href="https://gdpx.semianalysis.com/">GDPx</a>, November 2026.</li>
-<li>LangChain, <a href="https://docs.langchain.com/langsmith/fleet">LangSmith Fleet documentation</a>.</li>
-<li>Xinyu Fu, <a href="https://xinyufu.org/cis4394-agentic-ai/week11/local.html">CIS 4394 week 11: Trace It</a>, Fall 2026.</li>
-<li>Simon Willison, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents</a>, June 16, 2025.</li>
-<li>OWASP GenAI Security Project, <a href="https://genai.owasp.org/">Top 10 for Agentic Applications</a>, December 2025.</li>
-<li>LangChain, <a href="https://docs.langchain.com/langsmith/multi-turn-simulation">How to simulate multi-turn interactions</a>, LangSmith documentation.</li>
+<li>Debenedetti, Zhang, Balunović and three coauthors, <a href="https://arxiv.org/abs/2406.13352">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a>, arXiv:2406.13352, June 19, 2024.</li>
 </ul>
 
-<div class="pager"><a href="week3.html">← Week 3: Context Engineering, Retrieval, and Memory</a><a href="week5.html">Week 5: Security, Guardrails, and Governance →</a></div>
+<div class="pager"><a href="week3.html">← Week 3: Prototype demo day</a><a href="week5.html">Week 5: Security, guardrails, and governance →</a></div>
 </main>
 <footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
 </body>
