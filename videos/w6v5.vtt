@@ -1,0 +1,221 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.214
+Every agent you have built this term calls a model, and some computer has to run that model.
+
+2
+00:00:05.264 --> 00:00:10.772
+This video follows one request through that computer, and shows what fills the memory of a GPU.
+
+3
+00:00:10.822 --> 00:00:20.424
+It ends with the question you will work on in class: how many GPU chips does a service need, and when does renting them cost less than an API?
+
+4
+00:00:21.174 --> 00:00:23.410
+A request may first wait in line.
+
+5
+00:00:23.460 --> 00:00:26.675
+Then the model reads the whole input in one pass.
+
+6
+00:00:26.725 --> 00:00:27.981
+Engineers call this prefill.
+
+7
+00:00:28.031 --> 00:00:31.246
+Then it writes the answer one token at a time.
+
+8
+00:00:31.296 --> 00:00:32.552
+That is called decode.
+
+9
+00:00:32.602 --> 00:00:34.185
+Two numbers follow from this.
+
+10
+00:00:34.235 --> 00:00:37.777
+Time to first token is the wait before the answer starts.
+
+11
+00:00:37.827 --> 00:00:42.348
+It covers the line and the reading, so a long input makes it longer.
+
+12
+00:00:42.398 --> 00:00:45.287
+Tokens per second is the speed of the writing.
+
+13
+00:00:45.337 --> 00:00:50.511
+The whole request takes the time to first token, plus the time to write the rest.
+
+14
+00:00:51.261 --> 00:00:55.417
+While it reads, the model stores a few numbers for every token.
+
+15
+00:00:55.467 --> 00:00:58.923
+This is the key value cache, or KV cache.
+
+16
+00:00:58.973 --> 00:01:03.830
+Every step of the writing reuses it, so the input is never read twice.
+
+17
+00:01:03.880 --> 00:01:06.635
+A server can also keep it between requests.
+
+18
+00:01:06.685 --> 00:01:15.398
+That is why a provider can charge less for cached input, and why week 4 told you to keep the opening of your prompt stable.
+
+19
+00:01:15.448 --> 00:01:16.801
+The cache costs memory.
+
+20
+00:01:16.851 --> 00:01:23.812
+For Llama 3.3 70B, an open-weight model, it comes to about a third of a megabyte for every token.
+
+21
+00:01:23.862 --> 00:01:29.771
+A request with 5,000 tokens of input and 500 of output holds 1.8 gigabytes while it runs.
+
+22
+00:01:30.521 --> 00:01:34.037
+A GPU has a fixed amount of memory.
+
+23
+00:01:34.087 --> 00:01:36.533
+An NVIDIA H100 has 80 gigabytes.
+
+24
+00:01:36.583 --> 00:01:37.959
+Two things fill it.
+
+25
+00:01:38.009 --> 00:01:40.812
+The first is the weights of the model.
+
+26
+00:01:40.862 --> 00:01:44.021
+Llama 3.3 70B has about 70 billion parameters.
+
+27
+00:01:44.071 --> 00:01:47.230
+At 16 bits each, the weights take 141 gigabytes.
+
+28
+00:01:47.280 --> 00:01:51.866
+At 8 bits they take 71, and at 4 bits they take 35.
+
+29
+00:01:51.916 --> 00:01:54.719
+Storing weights in fewer bits is called quantization.
+
+30
+00:01:54.769 --> 00:01:58.641
+The second is the cache, one for every request in progress.
+
+31
+00:01:58.691 --> 00:02:04.703
+On two of these chips, 16-bit weights leave room for about 10 of our requests at once.
+
+32
+00:02:04.753 --> 00:02:06.842
+8-bit weights leave room for 49.
+
+33
+00:02:06.892 --> 00:02:11.122
+Fewer bits buy room for more requests, and they can cost quality.
+
+34
+00:02:11.872 --> 00:02:15.584
+Serving one request at a time wastes a GPU.
+
+35
+00:02:15.634 --> 00:02:22.768
+So a serving engine runs many requests together, in a batch, and lets a new request join at the next step.
+
+36
+00:02:22.818 --> 00:02:24.479
+This is called continuous batching.
+
+37
+00:02:24.529 --> 00:02:28.241
+The limit on the batch is memory for all those caches.
+
+38
+00:02:28.291 --> 00:02:35.425
+The authors of this paper found that earlier systems used only 20 to 38 percent of that memory for actual tokens.
+
+39
+00:02:35.475 --> 00:02:42.609
+Their engine, vLLM, hands out cache memory in small blocks, the way an operating system hands out pages.
+
+40
+00:02:42.659 --> 00:02:46.714
+It served 2 to 4 times the requests at the same latency.
+
+41
+00:02:46.764 --> 00:02:53.213
+A laptop tool such as Ollama usually takes one request at a time, and the rest wait in line.
+
+42
+00:02:53.963 --> 00:03:02.628
+Here is the question for class, and a common interview question: how many GPU chips does it take to serve this model at this load?
+
+43
+00:03:02.678 --> 00:03:04.242
+Answer it in four steps.
+
+44
+00:03:04.292 --> 00:03:10.052
+First, does one copy of the model fit in memory, with a cache for every request in progress?
+
+45
+00:03:10.102 --> 00:03:13.280
+Second, how many requests does one copy finish per second?
+
+46
+00:03:13.330 --> 00:03:14.894
+That number cannot be computed.
+
+47
+00:03:14.944 --> 00:03:19.413
+It has to be measured, by a load test or from a published table.
+
+48
+00:03:19.463 --> 00:03:22.318
+Third, how many copies does the busiest minute take?
+
+49
+00:03:22.368 --> 00:03:28.450
+Fourth, what does that cost a month, and what would an API charge for the same requests?
+
+50
+00:03:28.500 --> 00:03:33.615
+In our worked example, the answer is four rented chips for about 8,400 dollars a month.
+
+51
+00:03:33.665 --> 00:03:37.811
+The cheapest API for the same model would cost about 1,200.
+
+52
+00:03:37.861 --> 00:03:41.684
+Change the price of the API, and the answer changes.
+
+53
+00:03:42.434 --> 00:03:48.870
+In class you will measure one model yourself, on your laptop or from a public table of providers.
+
+54
+00:03:48.920 --> 00:03:54.996
+Then you size a service for your own organization, and practice five interview questions with your team.
+
+55
+00:03:55.046 --> 00:03:56.437
+See you in class.

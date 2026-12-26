@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a model is served · CIS 8045</title>
+<meta name="description" content="A forty-minute segment of week 6: what happens between a request and its answer, how to size and price a model service, and five interview questions.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/anchor.js" defer></script>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
+<main class="wrap">
+<h1>How a model is served</h1>
+<p class="meta">A forty-minute segment of <a href="week6.html">week 6</a>. What happens between a request and its answer, the two numbers that describe it, what fills a GPU, and how to size and price a service. It ends with five interview questions. Figures were read on December 26, 2026.</p>
+
+<p>Every agent you built this term calls a model, and some computer has to run that model. In week 6 you choose between a frontier model, an open-weight model and a team. An open-weight model adds a second choice: who serves it. You can pay a provider by the token, rent GPUs and serve it yourself, or do neither yet. This page gives you enough to make that call with numbers. It is also the ground that interviews for AI roles cover under the name AI infrastructure: how a model is served, how to size the service and what it costs. Training is the other half of that field, and we touch it once, in the second interview question.</p>
+
+<h2 id="before">Before the segment</h2>
+<ul>
+<li>Watch <a href="videos.html#w6v5">6.5 How a model is served</a>, about four minutes.</li>
+<li>Code path: have your team key at hand, or Ollama running with a small local model.</li>
+<li>No-code path: nothing to install. You need a browser and a calculator, or the sizing sheet from the starter files.</li>
+</ul>
+
+<h2 id="request">One request, two phases</h2>
+<p>A request may first wait in line. Then the model reads the whole input in one pass. Engineers call this prefill. Then it writes the answer one token at a time, and every new token depends on all the tokens before it. This is called decode.</p>
+<figure>
+<svg viewBox="0 0 1680 500" role="img" aria-label="One request on a timeline. It waits in line, then the model reads the whole input, which is called prefill, then it writes the answer one token at a time, which is called decode. Time to first token covers the wait and the reading. Tokens per second describes the writing."><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="10" y="40" width="250" height="140" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="135" y="129">Wait</text><rect x="280" y="40" width="520" height="140" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="540" y="129">Read the input</text><rect x="820" y="40" width="850" height="140" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1245" y="129">Write the answer</text><text x="135" y="262" fill="#5a6069">queue</text><text x="540" y="262" fill="#5a6069">prefill</text><text x="1245" y="262" fill="#5a6069">decode, one token at a time</text></g><g stroke="#0039a6" stroke-width="5" fill="none"><path d="M12,330 V370 M12,350 H798 M798,330 V370"/><path d="M822,330 V370 M822,350 H1668 M1668,330 V370"/></g><g font-size="56" fill="#0039a6" text-anchor="middle"><text x="405" y="450">Time to first token</text><text x="1245" y="450">Tokens per second</text></g></svg>
+<figcaption>One request. The first number covers the wait and the reading. The second describes the writing.</figcaption>
+</figure>
+<p>Two numbers follow from this. Time to first token is the wait from sending the request to the first piece of the answer. NVIDIA's <a href="https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html">benchmarking guide</a> counts three things in it: time in the queue, prefill and the network. It grows with the length of the input. Time per output token describes decode, and its inverse is the tokens per second printed on a provider's page. The whole request takes the time to first token plus the time to write the rest.</p>
+<p>The two phases load the hardware differently. Prefill is limited by how fast the GPU computes. Decode is limited by how fast it moves numbers in and out of memory, as NVIDIA's <a href="https://www.nvidia.com/en-us/glossary/disaggregated-serving/">glossary</a> puts it.</p>
+<p>Here is one run on a Mac on December 26, 2026, with a 3-billion-parameter model on Ollama, timed by tonight's starter script.</p>
+<table class="plain">
+<thead><tr><th>Request</th><th>Input tokens</th><th>Output tokens</th><th>First token</th><th>Tokens per second</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Short input, short answer</td><td>66</td><td>100</td><td>0.01 s</td><td>134</td><td>0.76 s</td></tr>
+<tr><td>Long input, short answer</td><td>3,584</td><td>100</td><td>2.15 s</td><td>116</td><td>3.01 s</td></tr>
+<tr><td>Short input, long answer</td><td>66</td><td>400</td><td>0.04 s</td><td>130</td><td>3.11 s</td></tr>
+<tr><td>The same long input again</td><td>3,584</td><td>100</td><td>0.03 s</td><td>113</td><td>0.92 s</td></tr>
+</tbody>
+</table>
+<p>About 3,500 more input tokens moved the first token by 2.1 seconds. Three hundred more output tokens moved the last token by 2.3 seconds, at about the same speed. The last row belongs to the next section.</p>
+<p>Ask the room: your agent re-sends its whole context on every turn, as we saw in week 4. Which of the two numbers grows from turn to turn, and which stays put?</p>
+
+<h2 id="cache">The cache makes the second read cheap</h2>
+<p>While it reads, the model stores a few numbers for every token: the keys and values that later tokens look up. This is the key-value cache, or KV cache. Decode reuses it at every step, so the input is never read twice during one request. A server can also keep it between requests. In the run above, the same long input reached its first token in 0.03 seconds the second time, against 2.15 the first time.</p>
+<p>You have met this on the bill. Video <a href="videos.html#w4v4">4.4</a> said that cached input costs a fraction of fresh input, and told you to cache the stable opening of your prompt. The cache is the reason. On OpenRouter's models list of December 16, 2026, 232 of the 320 paid models listed a price for cached input, at a median of 12 percent of the normal input price, as the <a href="market.html#glance">model market</a> page shows.</p>
+<p>The cache costs memory. For every token it holds two sets of numbers, keys and values, in every layer. Take Llama 3.3 70B, an open-weight model from December 2024 whose design is plain enough for the sum to fit on one line. A public copy of its <a href="https://huggingface.co/unsloth/Llama-3.3-70B-Instruct/blob/main/config.json">configuration file</a> lists 80 layers and 8 key-value heads of 128 numbers each. At 2 bytes a number that is 2 × 80 × 8 × 128 × 2 = 327,680 bytes, about a third of a megabyte per token. A request of 5,000 input tokens and 500 output tokens holds 1.8 GB while it runs. The paper behind the vLLM serving engine, <a href="https://arxiv.org/abs/2309.06180">Kwon et al. (2023)</a>, does the same sum for a 13-billion-parameter model and gets 800 KB per token.</p>
+<p>Newer models change this sum. The <a href="https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json">configuration file</a> of Qwen3.8 27B marks 16 of its 64 layers as full attention and the other 48 as linear attention, so the one-line formula does not apply to it as written. Read the file before you multiply.</p>
+
+<h2 id="memory">What fills a GPU</h2>
+<p>A GPU has a fixed amount of memory. NVIDIA's <a href="https://www.nvidia.com/en-us/data-center/h100/">H100</a> has 80 GB and its <a href="https://www.nvidia.com/en-us/data-center/h200/">H200</a> has 141. Two things fill it. The first is the weights: the number of parameters times the bytes each one takes. Llama 3.3 70B has <a href="https://ollama.com/library/llama3.3">70.6 billion parameters</a>, so its weights take 141 GB at 16 bits each, 71 GB at 8 bits and 35 GB at 4 bits. Storing weights in fewer bits is called quantization. The second is the cache, one for every request in progress.</p>
+<figure>
+<svg viewBox="0 0 1680 480" role="img" aria-label="Three bars, each standing for the 160 GB of memory on two 80 GB GPUs. With 16-bit weights, 141 GB go to the weights and the rest holds 10 requests. With 8-bit weights, 71 GB go to the weights and the rest holds 49 requests. With 4-bit weights, 35 GB go to the weights and the rest holds 69 requests."><g font-size="56" fill="#16181d"><text x="10" y="95">16 bits</text><rect x="250" y="20" width="882" height="110" fill="#0039a6"/><rect x="250" y="20" width="1000" height="110" fill="none" stroke="#16181d" stroke-width="4"/><text x="1290" y="95">10 requests</text><text x="10" y="255">8 bits</text><rect x="250" y="180" width="441" height="110" fill="#0039a6"/><rect x="250" y="180" width="1000" height="110" fill="none" stroke="#16181d" stroke-width="4"/><text x="1290" y="255">49 requests</text><text x="10" y="415">4 bits</text><rect x="250" y="340" width="221" height="110" fill="#0039a6"/><rect x="250" y="340" width="1000" height="110" fill="none" stroke="#16181d" stroke-width="4"/><text x="1290" y="415">69 requests</text></g></svg>
+<figcaption>Two 80 GB GPUs, 160 GB in all. Blue is the weights of Llama 3.3 70B at each precision. White is the room left for requests of 5,500 tokens, by the formula above.</figcaption>
+</figure>
+<p>Quantization buys room for more requests. It can also cost quality, so the precision belongs in your evaluation. Providers choose differently. On December 26, 2026, OpenRouter's public endpoint list for this model named seven providers: four with 8-bit weights, one with 16-bit weights and two with no precision given.</p>
+<p>Ask the room: you ran your golden set through one provider. Tomorrow your router sends the traffic to another that serves the same model at 4 bits. What would you check, and where would you fix the precision?</p>
+
+<h2 id="batch">Many requests at once: a queue or a batch</h2>
+<p>Serving one request at a time wastes a GPU, because decode leaves much of its computing power idle. A serving engine runs many requests together, in a batch, and lets a new request join at the next step without waiting for the others to finish. This is continuous batching, and <a href="https://www.usenix.org/conference/osdi22/presentation/yu">Yu et al. (2022)</a> introduced it under the name iteration-level scheduling.</p>
+<p>The limit on the batch is memory for all those caches. <a href="https://arxiv.org/abs/2309.06180">Kwon et al. (2023)</a> found that the systems of the time used only 20.4 to 38.2 percent of their cache memory for actual tokens. Their engine, vLLM, hands out cache memory in small blocks, the way an operating system hands out pages, and it served 2 to 4 times the requests at the same latency.</p>
+<figure>
+<img src="assets/shots/vllm_paper.png" alt="arXiv page for Efficient Memory Management for Large Language Model Serving with PagedAttention, by Kwon and eight coauthors, with the abstract and the comment SOSP 2023" loading="lazy">
+<figcaption><a href="https://arxiv.org/abs/2309.06180">arXiv</a>, Kwon et al., September 12, 2023.</figcaption>
+</figure>
+<p>The source code of vLLM is public. Its <a href="https://docs.vllm.ai/en/latest/getting_started/installation/gpu/">installation guide</a> says the full engine runs only on Linux, and a community plugin, <a href="https://docs.vllm.ai/projects/vllm-metal/en/latest/">vLLM-Metal</a>, runs it on Apple silicon Macs. A laptop tool does not batch unless told to. Ollama's <a href="https://docs.ollama.com/faq">FAQ</a> gives a default of one request per model at a time on most setups, and the rest wait in line. In the run above, four requests sent together got their first tokens after 0.08, 0.88, 1.65 and 2.42 seconds. Each one then wrote at full speed. The wait in line is part of the time to first token.</p>
+
+<h2 id="measure">Measure it</h2>
+<p>Fifteen minutes, on either path. Starter files are posted on iCollege before class.</p>
+<div class="paths">
+<div>
+<h3>Code path</h3>
+<ol>
+<li>Run the measuring script from the starter files, through your team key or against a local model on Ollama. It sends nine small requests and prints a table. Through the key that costs a few cents at most.</li>
+<li>Read requests 2 and 3. How many seconds did the extra input add before the first token?</li>
+<li>Read requests 2 and 4. How many seconds did the extra output add, and did the tokens per second change?</li>
+<li>Read request 5. What did the cache save?</li>
+<li>Read the four requests sent together. Did your server take them as a queue or as a batch?</li>
+<li>Write down the time to first token and the tokens per second of request 2, and the time a 500-token answer would take.</li>
+</ol>
+</div>
+<div>
+<h3>No-code path</h3>
+<ol>
+<li>Open OpenRouter's page for the open-weight model on your experiment card and find the table of providers.</li>
+<li>For each provider read the price, the latency and the throughput. Open the provider's row to read the precision.</li>
+<li>Read the latency as the wait before the answer starts and the throughput as output tokens per second. For each provider compute the time a 500-token answer takes: latency plus 500 divided by throughput.</li>
+<li>Mark the cheapest provider and the fastest. How far apart are they in price, and in seconds?</li>
+<li>Where a price for cached input is listed, what share of the input price is it?</li>
+<li>Write down the latency and the throughput of the provider you would choose, and its time for a 500-token answer.</li>
+</ol>
+</div>
+</div>
+<p>Both paths end with the same three numbers: seconds to the first token, tokens per second, and seconds for a 500-token answer. For comparison, on December 26, 2026, OpenRouter's <a href="https://openrouter.ai/meta-llama/llama-3.3-70b-instruct">table for Llama 3.3 70B</a> showed Groq at 0.39 seconds and 241 tokens per second, for 59 cents per million input tokens and 79 per million output tokens. DeepInfra, the cheapest at 10 and 32 cents, stood at 0.71 seconds and 32 tokens per second. A 500-token answer takes about 2.5 seconds at the first and about 16 at the second. These figures move from minute to minute.</p>
+
+<h2 id="size">Size it</h2>
+<p>The interview version of the question is: how many GPUs does it take to serve this model at this load? Nobody expects one right number. A good answer is a chain of steps, each with a number that someone can challenge.</p>
+<p>One number in the chain cannot be computed. It is how many output tokens per second one copy of the model produces for all its requests together, and it has to be measured. NVIDIA publishes such a <a href="https://docs.nvidia.com/nim/benchmarking/llm/1.0.0/performance">table</a> for Llama 3.3 70B with 8-bit weights on two H100s. These are its rows for requests of 5,000 input tokens and 500 output tokens.</p>
+<table class="plain">
+<thead><tr><th>Requests at once</th><th>First token</th><th>Tokens per second for each request</th><th>Output tokens per second, all requests together</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0.41 s</td><td>54</td><td>52</td></tr>
+<tr><td>5</td><td>0.55 s</td><td>46</td><td>218</td></tr>
+<tr><td>25</td><td>0.69 s</td><td>26</td><td>623</td></tr>
+<tr><td>50</td><td>0.83 s</td><td>17</td><td>814</td></tr>
+<tr><td>100</td><td>8.00 s</td><td>11</td><td>917</td></tr>
+<tr><td>150</td><td>34.79 s</td><td>11</td><td>921</td></tr>
+</tbody>
+</table>
+<p>The third column is my arithmetic from the table's time between tokens. Up to 50 requests at once, the pair of GPUs does more work with each request it takes on, and the first token still comes in under a second. Past that the output stops growing and the wait explodes, because the new requests stand in line. The same table for two H200s, with 141 GB each, levels off at 972 tokens per second, so more memory did not help with this request. Here the limit is compute.</p>
+<p>Take the row for 50 as the operating point, and size a service for a peak of 3 requests per second and 60,000 requests a day.</p>
+<table class="plain">
+<thead><tr><th>Step</th><th>Arithmetic</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>1. Weights</td><td>70.6 billion parameters × 8 bits ÷ 8</td><td>70.6 GB</td></tr>
+<tr><td>2. Cache</td><td>0.33 MB per token × 5,500 tokens</td><td>1.8 GB per request</td></tr>
+<tr><td>3. Memory</td><td>70.6 GB + 50 requests × 1.8 GB, against 2 × 80 GB</td><td>160.7 GB needed and 160 there</td></tr>
+<tr><td>4. Speed</td><td>814 tokens per second ÷ 500 tokens</td><td>1.63 requests finished per second, each taking about 31 seconds</td></tr>
+<tr><td>5. Copies</td><td>3 requests per second ÷ 1.63, rounded up</td><td>2 copies, 4 GPUs</td></tr>
+<tr><td>6. Money</td><td>4 GPUs × 2.89 dollars × 730 hours</td><td>8,439 dollars a month</td></tr>
+</tbody>
+</table>
+<p>Step 3 is a check, and it comes out right at the edge: our formula says the pair is full at that load, and NVIDIA's server ran it. A first estimate may be off by that much. It should not be off by ten times. Then say what the estimate leaves out: the server's own working memory, a spare copy for when one fails, room for bursts above the peak, and the difference between a published table and your own traffic. Before anyone rents anything, run a load test.</p>
+<p>Ask the room: at 50 at once each user gets about 17 tokens per second, and at 25 at once about 26. Which row would you run at, and what does that do to the number of GPUs?</p>
+
+<h2 id="money">An API or your own GPUs</h2>
+<p>A rented GPU costs the same every hour, busy or idle. An API charges by the token. On December 26, 2026, one H100 rented on demand for 2.89 dollars an hour at <a href="https://www.runpod.io/pricing">RunPod</a> and for 6.88 at <a href="https://aws.amazon.com/ec2/pricing/on-demand/">AWS</a>. The cheapest provider of Llama 3.3 70B on <a href="https://openrouter.ai/meta-llama/llama-3.3-70b-instruct">OpenRouter</a> charged 10 cents per million input tokens and 32 cents per million output tokens.</p>
+<p>At those prices a request of 5,000 and 500 tokens costs 0.066 cents through the API. Sixty thousand requests a day cost 1,188 dollars a month, against 8,439 for the four GPUs at the lower rent. The GPUs would break even at 426,000 requests a day, and they can finish at most 281,000. Against the cheapest provider, renting never pays in this example.</p>
+<p>Change one number and the answer changes. Amazon Bedrock listed the same model at 72 cents per million tokens, in and out. Against that price the break-even falls to 71,000 requests a day, a quarter of what the GPUs can do.</p>
+<p>Price is one reason among several. Teams also serve a model themselves because their data may not leave the building, because the model is one they fine-tuned, or because they need capacity that nobody else can take away. The monthly rent also leaves out the people who keep the service running and the hours the GPUs sit idle at night.</p>
+<p>Now do it for your organization. On the code path use the sizing script, and on the no-code path the sizing sheet. Both hold the six steps with every input open to change. Enter your agent's input and output tokens per request from your week 4 traces, a peak rate you can defend, and the API price of the model on your experiment card. Bring three numbers to the studio: the GPUs, the dollars a month each way, and the break-even.</p>
+<p>Ask the room: which of those reasons applies to your organization's job? If none does, what do you tell a manager who wants to buy GPUs?</p>
+
+<h2 id="interview">Five interview questions</h2>
+<p>One question for each part of this page, in the form an interviewer might ask it. The outline under each is one way to organize an answer. Practice aloud with a teammate, two minutes an answer, and use your own numbers from tonight where the outline uses the worked example. A good answer to any of them says the steps before the numbers, names the one number that has to be measured, and says what was left out.</p>
+<h3>1. What happens between the moment a request arrives and the last token of the answer?</h3>
+<details>
+<summary>An outline of an answer</summary>
+<ul>
+<li>The request may wait in a queue. Then the model works in two phases.</li>
+<li>Prefill: the model reads the whole input in one pass and stores the key-value cache. The work grows with the length of the input, and the limit is how fast the GPU computes.</li>
+<li>Decode: one token per step, each step reusing the cache. The limit is how fast the GPU moves numbers in and out of memory.</li>
+<li>Two numbers: time to first token covers the queue, prefill and the network. Time per output token covers decode, and its inverse is tokens per second.</li>
+<li>What moves each: a shorter input or a cached opening moves the first. A smaller model, fewer bits per weight or faster hardware moves the second. A crowded server moves both.</li>
+</ul>
+</details>
+<h3>2. How much memory does a 70-billion-parameter model need, and what does quantization buy?</h3>
+<details>
+<summary>An outline of an answer</summary>
+<ul>
+<li>The weights: parameters times bytes each. For 70.6 billion parameters that is 141 GB at 16 bits, 71 GB at 8 bits and 35 GB at 4 bits.</li>
+<li>Then one cache for every request in progress: 2 × layers × key-value heads × numbers per head × bytes per number, for every token. For Llama 3.3 70B that is 1.8 GB for a request of 5,500 tokens.</li>
+<li>On two 80 GB GPUs that leaves room for about 10 requests at 16 bits, 49 at 8 bits and 69 at 4 bits.</li>
+<li>Quantization buys room for more requests and a smaller bill. It can cost quality, so rerun the golden set at the precision you will serve.</li>
+<li>If the interviewer turns to training: with the usual optimizer in mixed precision, training takes about 16 bytes per parameter for weights, gradients and optimizer states, as <a href="https://arxiv.org/abs/1910.02054">Rajbhandari et al. (2019)</a> count it, against 2 bytes to serve at 16 bits. That is why training a model needs many more GPUs than serving it.</li>
+</ul>
+</details>
+<h3>3. How many GPUs does it take to serve this model at a given load?</h3>
+<details>
+<summary>An outline of an answer</summary>
+<ul>
+<li>Ask first: how long are the input and the output, what is the peak rate, and how long may a user wait for the first token?</li>
+<li>Memory: does one copy of the model fit on its GPUs, with a cache for every request in progress?</li>
+<li>Speed: how many requests does one copy finish per second while the first token still comes on time? This number has to be measured, by a load test or from a published table. In tonight's example it is 1.63 per second.</li>
+<li>Copies: the peak rate divided by that number, rounded up. Three requests per second take 2 copies, 4 GPUs. A hundred per second take 62 copies, 124 GPUs.</li>
+<li>Then say what you left out, and that you would run a load test before renting anything.</li>
+</ul>
+</details>
+<h3>4. When does it pay to run the model yourself, and when to call an API?</h3>
+<details>
+<summary>An outline of an answer</summary>
+<ul>
+<li>A rented GPU costs the same every hour. An API charges by the token. So the answer is a break-even volume.</li>
+<li>Tonight's example: four GPUs for 8,439 dollars a month. Against the cheapest provider they never pay. Against an API at 72 cents per million tokens they pay above 71,000 requests a day.</li>
+<li>So the answer depends on which API you would otherwise use, and on how busy the GPUs are.</li>
+<li>Reasons other than price: data that may not leave the building, a model you fine-tuned, capacity nobody can take away, a model that does not change under you.</li>
+<li>Costs people forget: the engineers who keep it running, idle nights and weekends, a spare copy, the next model.</li>
+</ul>
+</details>
+<h3>5. Design a model service for a company's internal agents.</h3>
+<figure>
+<svg viewBox="0 0 1680 420" role="img" aria-label="The path of a request through a model service, in four boxes joined by arrows. A gateway checks keys and limits. A router picks the model and has a fallback. A queue batches and orders the requests. The engine runs the model on GPUs and keeps the cache."><defs><marker id="inf5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="10" y="70" width="320" height="150" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="170" y="164">Gateway</text><rect x="455" y="70" width="320" height="150" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="615" y="164">Router</text><rect x="900" y="70" width="320" height="150" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1060" y="164">Queue</text><rect x="1345" y="70" width="320" height="150" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="1505" y="164" fill="#0039a6">Engine</text><text x="170" y="340" fill="#5a6069">keys, limits</text><text x="615" y="340" fill="#5a6069">model, fallback</text><text x="1060" y="340" fill="#5a6069">batch, order</text><text x="1505" y="340" fill="#5a6069">GPUs, cache</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#inf5)"><line x1="330" y1="145" x2="447" y2="145"/><line x1="775" y1="145" x2="892" y2="145"/><line x1="1220" y1="145" x2="1337" y2="145"/></g></svg>
+<figcaption>The path of one request. The answer streams back the same way.</figcaption>
+</figure>
+<details>
+<summary>An outline of an answer</summary>
+<ul>
+<li>Walk the request path. A gateway checks the key and applies rate limits and a budget for each team. A router picks the model and the provider and has a fallback. A queue and a scheduler batch the requests. The engine runs the model on GPUs and keeps the cache.</li>
+<li>Name the targets: time to first token and tokens per second at the 95th percentile, the error rate, and cost per successful task.</li>
+<li>Plan for overload: a queue with a limit and a clear error past it, shorter answers, a smaller model for routine steps, low-priority traffic turned away first.</li>
+<li>Reuse work: keep the opening of every prompt stable so the cache can be reused.</li>
+<li>Release like any other change: the golden set and a regression run before the switch, a gradual rollout after, and traces that show which model and provider served each call.</li>
+<li>If the question is a retrieval system instead, you have the parts from weeks 2 and 4: how documents are chunked, how they are found, who may see what, and how the system is evaluated.</li>
+</ul>
+</details>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Kwon and eight coauthors, <a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for Large Language Model Serving with PagedAttention</a>, arXiv:2309.06180, SOSP 2023, September 12, 2023.</li>
+<li>Yu and four coauthors, <a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca: A Distributed Serving System for Transformer-Based Generative Models</a>, OSDI 2022.</li>
+<li>Rajbhandari, Rasley, Ruwase and He, <a href="https://arxiv.org/abs/1910.02054">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models</a>, arXiv:1910.02054, October 4, 2019.</li>
+<li>NVIDIA, NIM for LLMs benchmarking guide: <a href="https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html">Metrics</a>, version 2.0.0, and <a href="https://docs.nvidia.com/nim/benchmarking/llm/1.0.0/performance">Performance</a>, version 1.0.0, read December 26, 2026.</li>
+<li>NVIDIA, <a href="https://www.nvidia.com/en-us/glossary/disaggregated-serving/">What Is Disaggregated Serving?</a>, read December 26, 2026.</li>
+<li>NVIDIA, product pages for the <a href="https://www.nvidia.com/en-us/data-center/h100/">H100</a> and the <a href="https://www.nvidia.com/en-us/data-center/h200/">H200</a>, read December 26, 2026.</li>
+<li>vLLM, <a href="https://docs.vllm.ai/en/latest/getting_started/installation/gpu/">installation guide</a> and <a href="https://docs.vllm.ai/projects/vllm-metal/en/latest/">vLLM-Metal</a>, read December 26, 2026.</li>
+<li>Ollama, <a href="https://docs.ollama.com/faq">FAQ</a> and the library page for <a href="https://ollama.com/library/llama3.3">Llama 3.3</a>, read December 26, 2026.</li>
+<li>Hugging Face, public configuration files of <a href="https://huggingface.co/unsloth/Llama-3.3-70B-Instruct/blob/main/config.json">Llama 3.3 70B Instruct</a> and <a href="https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json">Qwen3.8 27B</a>, read December 26, 2026.</li>
+<li>OpenRouter, <a href="https://openrouter.ai/meta-llama/llama-3.3-70b-instruct">Llama 3.3 70B Instruct</a>, providers table, read December 26, 2026.</li>
+<li>RunPod, <a href="https://www.runpod.io/pricing">pricing</a>, updated December 15, 2026, and AWS, <a href="https://aws.amazon.com/ec2/pricing/on-demand/">EC2 on-demand pricing</a>, US East, read December 26, 2026.</li>
+</ul>
+
+<div class="pager"><a href="week6.html">← Week 6: Multi-agent systems and model choice</a><a href="market.html">The model market →</a></div>
+</main>
+<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
+</body>
+</html>

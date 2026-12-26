@@ -15,7 +15,7 @@
 
 <h2 id="before">Before class</h2>
 <ul>
-<li>Watch <a href="videos.html#w6v1">6.1 Multi-agent systems and when not to build them</a>, <a href="videos.html#w6v2">6.2 Choosing a model: frontier, open-weight, or a team</a>, <a href="videos.html#w6v3">6.3 What the benchmarks say about the limits</a> and <a href="videos.html#w6v4">6.4 Build, buy or wait: platform risk and ROI</a>. About fourteen minutes in all. The quiz at the start of class has five questions on them.</li>
+<li>Watch <a href="videos.html#w6v1">6.1 Multi-agent systems and when not to build them</a>, <a href="videos.html#w6v2">6.2 Choosing a model: frontier, open-weight, or a team</a>, <a href="videos.html#w6v3">6.3 What the benchmarks say about the limits</a> and <a href="videos.html#w6v4">6.4 Build, buy or wait: platform risk and ROI</a>. About fourteen minutes in all. The quiz at the start of class has five questions on them. Also watch <a href="videos.html#w6v5">6.5 How a model is served</a>, about four minutes, before tonight's segment on serving.</li>
 <li>Read Wang et al. (2025), <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents</a>, and Cemri et al. (2025), <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> The <a href="#paper">reading guide</a> for both is below. The sign-up sheet says which team leads which paper tonight and which team responds.</li>
 <li>Bring the ten golden cases from week 4, and keep your agent reachable at the link on the demo sheet.</li>
 </ul>
@@ -25,7 +25,9 @@
 <tr><td>5:30</td><td>Quiz on the videos, then the forecast question, answered alone.</td></tr>
 <tr><td>5:40</td><td>The two papers: twenty minutes of presentation and five of response. The sign-up sheet says which team leads which paper.</td></tr>
 <tr><td>6:10</td><td>Hypotheses on the experiment card.</td></tr>
-<tr><td>6:20</td><td>The experiment: three arms, ten tasks, then the failure coding.</td></tr>
+<tr><td>6:20</td><td>The experiment: three arms, ten tasks. Enter the models and start the runs.</td></tr>
+<tr><td>6:30</td><td><a href="infra.html">How a model is served</a>, while the runs finish: one measurement and one sizing exercise.</td></tr>
+<tr><td>7:10</td><td>Back to the experiment: the table, then the failure coding.</td></tr>
 <tr><td>8:00</td><td>Break.</td></tr>
 <tr><td>8:15</td><td>Pooled results and the trace of the week.</td></tr>
 <tr><td>9:00</td><td>Studio: your own agent on one other model.</td></tr>
@@ -55,6 +57,9 @@
 <p>Successes per dollar is successful runs divided by total dollars. It is cost per successful task from week 4 turned over, so larger is better. The total covers every run, failed ones and retries included, and for a team of models every call to every member. Take the dollars from the cost the API reports with each response, because the price depends on which provider served the call.</p>
 <p>Always report the success rate next to it, because the cheapest result per success can be one that fails most tasks. On the same leaderboard, read December 24, 2026, GPT-6 Luna came to 1.44 dollars per success and succeeded on 50 of 330 trials, about 15 percent.</p>
 <p>Ask the room: one arrangement gives twice the successes per dollar and fails four tasks in ten. Where in your agent's job would you accept that, and at which dial position?</p>
+
+<h2 id="serving">Someone has to serve the model</h2>
+<p>An open-weight model adds a second choice: who serves it. A provider charges by the token. A rented GPU costs the same every hour, busy or idle. Tonight's forty-minute segment, <a href="infra.html">How a model is served</a>, follows one request through a server, measures the time to first token and the tokens per second, and sizes a service for your organization. It ends with five interview questions.</p>
 
 <h2 id="paper">Papers of the week: Mixture-of-Agents and Why Do Multi-Agent LLM Systems Fail?</h2>
 <h3>Mixture-of-Agents</h3>
@@ -177,6 +182,7 @@
 <li>A team costs several times the tokens of one agent. It fails in system design, in alignment between agents, and in verification.</li>
 <li>Price per token is not cost per task, and open-weight is not open source.</li>
 <li>Report successes per dollar with the success rate next to it, counting every failed run and every call.</li>
+<li>Who serves an open-weight model sets its price, its speed and its precision. Size a service from a measured number.</li>
 </ul>
 <p>Before week 7: watch <a href="videos.html#w7v1">7.1 Long-running, coding and computer-use agents</a>, <a href="videos.html#w7v2">7.2 When the customer is an agent</a> and <a href="videos.html#w7v3">7.3 How buyer agents choose, and how they are manipulated</a>. Read Allouah et al. (2025), <a href="https://arxiv.org/abs/2508.02630">What Is Your AI Agent Buying?</a>, and Bansal et al. (2025), <a href="https://arxiv.org/abs/2510.25779">Magentic Marketplace</a>. Submit the week 6 brief, and bring one offer that your organization sells or provides, with its price and five facts from a public page.</p>
 
