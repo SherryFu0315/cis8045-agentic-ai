@@ -1,10 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
 @import url('studio.css');
 /* CIS 8045 site. Four text sizes: 14 (notes), 16 (tables, nav), 18 (body), headings. 14px is the floor. One 1160px column, the same width as the CIS 4394 site; text, tables and figures all run the full column. */
-:root{--ink:#16181d;--muted:#5d6069;--line:#e3e1da;--blue:#0039a6;--fs-xs:14px;--fs-s:16px;--fs-m:18px;--max:1160px}
+:root{--ink:#16181d;--muted:#5d6069;--line:#e3e1da;--blue:#0039a6;--red:#c8102e;--paper:#faf9f6;--fs-xs:14px;--fs-s:16px;--fs-m:18px;--max:1160px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 h2[id],h3[id]{scroll-margin-top:16px}
-body{margin:0;background:#fff;color:var(--ink);font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:var(--fs-m);line-height:1.6}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:var(--fs-m);line-height:1.6}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 nav.top{border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 26px;min-height:54px;padding-top:10px;padding-bottom:10px}
@@ -84,3 +85,18 @@ table.run td{font-size:var(--fs-m)}
   [data-calendar-hint]{display:block;font-size:16px;color:#395272;line-height:1.45}
 }
 @media print{[data-calendar-hint]{display:none}}
+
+/* University band, the same device as the CIS 4394 site: who runs the course, and which term. */
+.uniband{background:#fff;border-top:4px solid var(--blue);border-bottom:1px solid var(--line);font-size:var(--fs-xs)}
+.uniband .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px;color:var(--muted)}
+
+/* Instructor. The portrait is the one from her own site, shown small and once. */
+.who{display:flex;gap:22px;align-items:flex-start;margin:0 0 14px}
+.who img{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}
+.who p{margin:0 0 10px}
+.who .also{color:var(--muted);font-size:var(--fs-s)}
+@media (max-width:620px){
+  .who{display:block}
+  .who img{width:84px;height:84px;margin-bottom:12px}
+  .uniband .wrap{font-size:13px}
+}
