@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00.000 --> 00:05.793
+Fleet is the no-code agent builder inside LangSmith, and it's the tool for the no-code path in this course.
+
+00:05.843 --> 00:09.483
+In this video, we build one small agent from start to finish.
+
+00:09.533 --> 00:17.786
+You'll create it, write its instructions, give it a tool, put an approval gate on that tool, run it, and then read the trace of that run.
+
+00:17.836 --> 00:22.707
+You can follow the same six steps for any agent you build in Fleet this term.
+
+00:23.457 --> 00:25.340
+First, you need a LangSmith account.
+
+00:25.390 --> 00:27.919
+The free plan is enough to get started.
+
+00:27.969 --> 00:33.075
+You don't need a key from a model company, because Fleet runs the model for you.
+
+00:33.125 --> 00:35.975
+It offers three tiers, called Fast, Pro and Max.
+
+00:36.025 --> 00:37.586
+Use Fast for class work.
+
+00:37.636 --> 00:41.776
+It's the low-cost tier, and higher tiers typically cost more and take longer.
+
+00:41.826 --> 00:46.610
+You also need a job for the agent that you can describe in one sentence.
+
+00:46.660 --> 00:48.221
+Ours is a news scout.
+
+00:48.271 --> 00:55.311
+It finds one news item about AI agents from the past week and sums it up in three lines, with the link.
+
+00:56.061 --> 01:00.970
+Sign in to LangSmith, then click Switch to Fleet at the top of the left-hand menu.
+
+01:01.020 --> 01:03.450
+Think of the Fleet screen in three parts.
+
+01:03.500 --> 01:06.240
+On the left is the list of your agents.
+
+01:06.290 --> 01:08.410
+In the middle is the agent chat.
+
+01:08.460 --> 01:13.059
+That's where you give the agent a task and read what it comes back with.
+
+01:13.109 --> 01:16.779
+On the right is the sidebar, which opens when you click Configure.
+
+01:16.829 --> 01:21.739
+It has six drawers, and today we need three of them: Connections, Knowledge, and Advanced settings.
+
+01:21.789 --> 01:23.599
+One note before we go on.
+
+01:23.649 --> 01:29.798
+The pictures in this video are sketches of the screen, not screenshots, so your screen will look a little different.
+
+01:29.848 --> 01:34.138
+The button names come from LangChain's documentation, so they should match what you see.
+
+01:34.188 --> 01:37.237
+If a name has changed, look for the closest one.
+
+01:37.987 --> 01:38.617
+Step one.
+
+01:38.667 --> 01:43.032
+Click the plus sign next to My Agents and start a new agent.
+
+01:43.082 --> 01:46.767
+The documentation calls this choice New agent or Build with AI.
+
+01:46.817 --> 01:49.145
+Fleet asks what the agent should do.
+
+01:49.195 --> 01:52.880
+Describe the job in a sentence or two, in plain words.
+
+01:52.930 --> 01:57.635
+The agent then sets itself up, and it may pause to ask you questions.
+
+01:57.685 --> 02:01.710
+If it asks you to connect a channel, click Skip for now.
+
+02:01.760 --> 02:06.805
+A channel decides when the agent starts running, for example when a new email arrives.
+
+02:06.855 --> 02:09.521
+For this exercise, we start ours by hand.
+
+02:10.271 --> 02:10.888
+Step two.
+
+02:10.938 --> 02:13.886
+Click Configure, open the Knowledge drawer, and find Instructions.
+
+02:13.936 --> 02:16.218
+Think of the instructions as standing orders.
+
+02:16.268 --> 02:18.883
+The agent works from them on every run.
+
+02:18.933 --> 02:22.548
+Fleet may have already drafted a first version from your description.
+
+02:22.598 --> 02:24.880
+Read through it and make it yours.
+
+02:24.930 --> 02:34.875
+Good instructions cover four things: what the job is, which tool to use and when, what the answer should look like, and what to do if the agent gets stuck.
+
+02:34.925 --> 02:35.874
+Keep them short.
+
+02:35.924 --> 02:40.538
+Then click Save at the top of the sidebar, and don't skip that click.
+
+02:40.588 --> 02:44.536
+A change in the sidebar doesn't take effect until you save it.
+
+02:45.286 --> 02:45.883
+Step three.
+
+02:45.933 --> 02:49.767
+Open the Connections drawer and click Add connection, then pick one tool.
+
+02:49.817 --> 02:53.650
+For our news scout, that's a web search tool, such as Tavily.
+
+02:53.700 --> 02:57.210
+A connection is how the agent gets access to a tool.
+
+02:57.260 --> 03:00.770
+Some connections ask you to sign in to the service first.
+
+03:00.820 --> 03:02.064
+Here's why this matters.
+
+03:02.114 --> 03:05.948
+Without a search tool, the agent can still give you an answer.
+
+03:05.998 --> 03:10.802
+It answers from what the model remembers, and that can be months out of date.
+
+03:10.852 --> 03:15.980
+So check that the tool is connected before you trust an answer about this week's news.
+
+03:16.030 --> 03:18.569
+And add only the tools the job needs.
+
+03:18.619 --> 03:22.452
+Every extra tool is one more thing the agent can get wrong.
+
+03:23.202 --> 03:23.817
+Step four.
+
+03:23.867 --> 03:27.808
+Still in the Connections drawer, click the tool to open its settings.
+
+03:27.858 --> 03:30.800
+Each tool is set to Auto or to Ask.
+
+03:30.850 --> 03:34.126
+Auto means the tool runs right away, without your approval.
+
+03:34.176 --> 03:38.781
+Ask means the agent pauses and waits for your go-ahead before the tool runs.
+
+03:38.831 --> 03:43.437
+The documentation gives Auto as the default, so check the setting on each tool.
+
+03:43.487 --> 03:46.097
+Switch the tool to Ask, and click Save.
+
+03:46.147 --> 03:50.087
+This is the approval gate from the video on the autonomy dial.
+
+03:50.137 --> 03:52.748
+Ask puts this tool at the Gated position.
+
+03:52.798 --> 03:57.403
+In your own project, any tool that sends, writes or deletes belongs on Ask.
+
+03:57.453 --> 04:03.056
+Here, we put the search tool on Ask only so you can see the gate at work.
+
+04:03.806 --> 04:04.438
+Step five.
+
+04:04.488 --> 04:07.845
+Type the task into the agent chat and send it.
+
+04:07.895 --> 04:09.549
+The agent reads the task.
+
+04:09.599 --> 04:15.000
+When it decides to search, it stops and shows you the action it wants to take.
+
+04:15.050 --> 04:16.363
+You have two choices.
+
+04:16.413 --> 04:18.407
+Accept lets the agent go on.
+
+04:18.457 --> 04:22.496
+Reject stops the action, and you tell the agent what to change.
+
+04:22.546 --> 04:23.859
+Run the task twice.
+
+04:23.909 --> 04:28.629
+Click Accept the first time and Reject the second time, so you see both.
+
+04:28.679 --> 04:33.740
+Fleet calls each conversation a thread, and your threads are listed in the agent's inbox.
+
+04:34.490 --> 04:35.190
+Step six.
+
+04:35.240 --> 04:37.438
+Fleet records your runs as traces.
+
+04:37.488 --> 04:43.808
+A trace is a step-by-step record of how the agent got from your task to its answer.
+
+04:43.858 --> 04:46.431
+There are two ways to open one.
+
+04:46.481 --> 04:51.677
+For a single conversation, right-click the thread in the inbox and choose View trace.
+
+04:51.727 --> 04:58.421
+For all of the agent's runs, click Configure, open Advanced settings, and under Diagnostics click View agent traces.
+
+04:58.471 --> 05:00.669
+Both open the trace in LangSmith.
+
+05:01.420 --> 05:03.381
+Read a trace from the top down.
+
+05:03.431 --> 05:07.693
+The first line is the whole run, and under it are the steps, in order.
+
+05:07.743 --> 05:12.004
+A model step shows what the model was given and what it decided to do.
+
+05:12.054 --> 05:16.315
+A tool step shows what the agent sent to the tool and what came back.
+
+05:16.365 --> 05:21.489
+Look for the point where the agent paused for you, and see what it did after you answered.
+
+05:21.539 --> 05:24.363
+For each step, look at the input and the output.
+
+05:24.413 --> 05:29.536
+Where the trace lists them, look also at the time the step took and the tokens it used.
+
+05:29.586 --> 05:33.560
+When an answer is wrong, the trace helps you find where it went wrong.
+
+05:33.610 --> 05:35.859
+Maybe the search brought back the wrong page.
+
+05:35.909 --> 05:38.159
+Or maybe the model misread a good one.
+
+05:38.909 --> 05:40.240
+Plan around two limits.
+
+05:40.290 --> 05:44.038
+Both numbers come from the documentation as of late December 2026.
+
+05:44.088 --> 05:48.181
+They can change, so check them again before you count on them.
+
+05:48.231 --> 05:52.670
+First, on LangSmith Cloud, trace data is kept for fourteen days by default.
+
+05:52.720 --> 05:58.885
+If you need a trace for an assignment or for your trace check, save it that same week.
+
+05:58.935 --> 06:03.373
+Copy the link, and keep a screenshot or a copy of the steps.
+
+06:03.423 --> 06:07.862
+Second, the free plan gives each organization seven LangChain Standard Units a month.
+
+06:07.912 --> 06:09.934
+Everyone in the organization shares them.
+
+06:09.984 --> 06:13.732
+Think of a unit as what pays for the model's work.
+
+06:13.782 --> 06:20.292
+Runs vary in cost, and higher tiers typically cost more, so test with short tasks on the Fast tier.
+
+06:20.342 --> 06:24.781
+When the units run out, Fleet pauses new runs until the allowance resets.
+
+06:24.831 --> 06:27.888
+And don't leave an agent running on a schedule.
+
+06:28.638 --> 06:30.184
+Three things can go wrong.
+
+06:30.234 --> 06:32.099
+One, the agent answers without searching.
+
+06:32.149 --> 06:36.887
+Check that the tool is connected, and say in the instructions when to use it.
+
+06:36.937 --> 06:39.121
+Two, the agent never stops to ask.
+
+06:39.171 --> 06:44.228
+Check whether the tool is still on Auto, or whether you changed it and didn't save.
+
+06:44.278 --> 06:46.143
+Three, a new run won't start.
+
+06:46.193 --> 06:49.335
+Check whether your units for the month are used up.
+
+06:49.385 --> 06:52.846
+For the first two, open the trace before you change anything.
+
+06:52.896 --> 06:57.633
+It shows what the agent did, which isn't always what you told it to do.
+
+06:58.384 --> 07:01.397
+So here are the six steps one more time.
+
+07:01.447 --> 07:02.418
+Create the agent.
+
+07:02.468 --> 07:03.439
+Write the instructions.
+
+07:03.489 --> 07:04.460
+Add one tool.
+
+07:04.510 --> 07:05.821
+Set it to Ask.
+
+07:05.871 --> 07:08.544
+Run it, and accept once and reject once.
+
+07:08.594 --> 07:10.927
+Then open the trace and save it.
+
+07:10.977 --> 07:15.011
+In week 1, your team uses these same steps in Lab 1.

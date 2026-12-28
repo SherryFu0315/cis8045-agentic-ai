@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Before our first class on January 4 | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"></head>
+<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
+<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a href="radar.html">Agent Radar</a><a href="project.html">Project</a><a href="videos.html">Videos</a><a href="labs.html">Labs</a><a class="here" aria-current="page" href="resources.html">Resources</a><a href="logistics.html">Logistics</a></div></nav>
+<main id="main" class="wrap"><p class="label">CIS 8045 · Spring 2027</p>
+<h1>Before our first class on January 4</h1>
+<p class="lead">We meet Monday, January 4, 2027, from 5:30 to 9:45 pm at Buckhead Center, room 1215. Bring your laptop and charger. We’ll build a desk that can check a $42 lamp return and stop before anything gets recorded.</p>
+<h2>What to prepare</h2>
+<p><a href="Jan4_Prep.zip" download>Download the January 4 prep folder (ZIP, 44 MB)</a>. Extract the whole archive and open <code>site/prep.html</code>. Keep the folder together so you can watch the videos and use the captions offline.</p>
+<p>Read the <a href="Syllabus.pdf">syllabus</a>. Open the <a href="videos.html#w1">January 4 videos and opening notes</a>. The five recordings take about 16½ minutes in total. Read the corrections alongside them. Captions and scripts are available with the recordings.</p>
+<ul>
+  <li><a href="videos.html#w1v1">1.1 What makes something an agent?</a></li>
+  <li><a href="videos.html#w1v2">1.2 Where agents create value today, and where they don’t</a></li>
+  <li><a href="videos.html#w1v3">1.3 The harness: what surrounds the model</a></li>
+  <li><a href="videos.html#w1v4">1.4 Tools and function calling in one diagram</a></li>
+  <li><a href="videos.html#w1v5">1.5 The autonomy dial: workflows, agents and approval gates</a></li>
+</ul>
+<p><strong>The individual iCollege quiz starts at 5:45 pm.</strong> It covers videos 1.1–1.5. Close your notes and work without AI. The opening script, paper, Fleet tutorial and optional listening are outside the video quiz.</p>
+<p>Read <a href="https://arxiv.org/html/2407.01502"><em>AI Agents That Matter</em></a>, sections 1.1 and 2.2–2.3. In Figure 1, find two ways to get similar accuracy at different costs. What else would you ask before buying either system? Open the paper while you have internet access.</p>
+<p>Choose a potential employer, an Atlanta organization or a startup. Bring one decision a person there makes repeatedly. If you’re assigned to <a href="radar.html">Agent Radar</a> on January 4, bring one slide with a dated primary source, a technical claim and a question. Radar starts at 5:30 pm.</p>
+<p>Curious about the no-code path? <a href="videos.html#fleet">Fleet, step by step</a> is an optional seven-minute tour with sketches of the interface. You can watch without signing in. Leave account setup for an approved classroom demo.</p>
+<h2>Choose a setup path</h2>
+<p>Give setup ten minutes. This check carries no points and requires no upload. You don’t need an API key, a new service account, paid software or a model download. Use only the invented classroom orders.</p>
+<h3>Without installing anything</h3>
+<p>Keep the fully extracted prep folder on your laptop. Open the <a href="week1.html#loop-calls">first lecture</a> in a browser. For an offline rehearsal, imagine a customer asks for the status of N1001. The order lookup says “Reading lamp, delivered.” Would you need the return policy? Now suppose the customer asks to return it. Which fact would you look up next?</p>
+<p>In class, take the controls on a prepared computer with a partner. The <a href="build.html">offline classroom desk instructions</a> show how to change the return method and preview permission without writing code. If your device blocks installations, leave its settings alone.</p>
+<h3>With Python 3.11 on your computer</h3>
+<p>If you already have Python 3.11, go straight to the check. If you’re allowed to install software and want the code path, use the official Python downloads for <a href="https://www.python.org/downloads/macos/">macOS</a> or <a href="https://www.python.org/downloads/windows/">Windows</a>. If a suitable installer is unavailable, use the classroom option.</p>
+<ol>
+  <li>Extract the entire prep archive first. Keep the files and folders together. On Windows choose <strong>Extract All</strong>. On a Mac, double-click the ZIP file in Finder.</li>
+  <li>Open <a href="Studio.zip">Studio.zip</a> from that folder and extract it into a new working folder. Keep <code>starter</code> and <code>experiments</code> side by side. Work in <code>starter</code>, where you can see <code>first_agent.py</code>.</li>
+  <li>Open a terminal in <code>starter</code>. On Windows, open that folder in File Explorer, type <code>powershell</code> in the address bar and press Enter. On a Mac, type <code>cd</code> followed by a space in Terminal, drag the <code>starter</code> folder into the window and press Return.</li>
+</ol>
+<p><strong>Mac · Terminal</strong></p>
+<pre><code>python3.11 -B -S first_agent.py --trained --request "Status N1001"</code></pre>
+<p><strong>Windows · PowerShell</strong></p>
+<pre><code>py -3.11 -B -S first_agent.py --trained --request "Status N1001"</code></pre>
+<p>Look for <code>LOCAL CLASSIFIER</code>, <code>completed</code> and one <code>lookup_order</code> entry. The reading lamp is <strong>Delivered</strong>. Check that the ledger shows zero writes. This small classifier runs offline. If the file can’t be found, check that you opened the extracted <code>starter</code> folder. If Python is missing, use the no-install path.</p>
+<h3>Optional · A prepared Ollama computer</h3>
+<p>If an approved local model is already installed, follow the <a href="build.html">terminal walkthrough</a> to check the installed tag and full digest together. If the service is unavailable or the digest differs, stay with the classifier. The <a href="access.html">access guide</a> covers other options for later. You can stop here for January 4.</p>
+<p>Use the native Ollama client first. It sets a 4,096-token context. In one Mac test, a 3B model used about 2.5 GB loaded this way. The compatible endpoint used a much larger server default and loaded about 17.8 GB. A 2 GB model file can still exceed available memory. If your laptop struggles, use the classifier or the no-install path. There is no need to download a larger model.</p></main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a><a href="Syllabus.pdf">Syllabus</a><a href="resources.html">Resources</a><a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>

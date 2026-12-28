@@ -1,212 +1,118 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 6 · CIS 8045</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/anchor.js" defer></script>
-</head>
-<body>
-<div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
-<main class="wrap">
-<h1>Week 6: Multi-agent systems and model choice</h1>
-<p class="meta">Meeting 6 · Monday, February 8, 5:30 to 9:45 pm · The question this week: on the same tasks, which gives the most successes per dollar, one frontier model, one open-weight model or a team of open-weight models, and how does the team fail?</p>
-
-<p data-offline><a href="offline.html#week6">Optional offline exercise for week 6</a></p>
-
-<h2 id="before">Before class</h2>
-<ul>
-<li>Watch <a href="videos.html#w6v1">6.1 Multi-agent systems and when not to build them</a>, <a href="videos.html#w6v2">6.2 Choosing a model: frontier, open-weight, or a team</a>, <a href="videos.html#w6v3">6.3 What the benchmarks say about the limits</a>, <a href="videos.html#w6v4">6.4 Build, buy or wait: platform risk and ROI</a> and <a href="videos.html#w6v5">6.5 How a model is served</a>. About eighteen minutes in all. A short quiz at the start of class covers them.</li>
-<li>Correction to video 6.4 at 2:08. Divide minutes saved per task by 60, then multiply by tasks per month and hourly labor cost including benefits. Ten minutes saved on each of 60 tasks at $30 per hour saves $300 per month. Convert review minutes to hours too.</li>
-<li>Read Wang et al. (2025), <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents</a>, and Cemri et al. (2025), <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> The <a href="#paper">reading guide</a> for both is below. The sign-up sheet says which team leads which paper tonight and which team responds.</li>
-<li>Bring the ten golden cases from week 4, and keep your agent reachable at the link on the demo sheet.</li>
-</ul>
-
-<h2 id="tonight">Tonight</h2>
-<table class="run plain">
-<tr><td>5:30</td><td>Quiz on the videos, then the forecast question, answered alone.</td></tr>
-<tr><td>5:40</td><td>The two papers: twenty minutes of presentation and five of response. The sign-up sheet says which team leads which paper.</td></tr>
-<tr><td>6:10</td><td>Hypotheses on the experiment card.</td></tr>
-<tr><td>6:20</td><td>The experiment: three arms, ten tasks. Enter the models and start the runs.</td></tr>
-<tr><td>6:30</td><td><a href="infra.html">How a model is served</a>, while the runs finish: one measurement and one sizing exercise.</td></tr>
-<tr><td>7:10</td><td>Back to the experiment: the table, then the failure coding.</td></tr>
-<tr><td>8:00</td><td>Break.</td></tr>
-<tr><td>8:15</td><td>Pooled results and the trace of the week.</td></tr>
-<tr><td>9:00</td><td>Studio: your own agent on one other model.</td></tr>
-<tr><td>9:45</td><td>End.</td></tr>
-</table>
-
-<h2 id="second">A second agent pays off when the work splits into parts</h2>
-<p>Two shapes of multi-agent system are common: an orchestrator that splits the job among workers and combines what comes back, and a handoff chain.</p>
-<figure>
-<svg viewBox="0 -20 1680 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two multi-agent shapes. Left, an orchestrator with workers: a lead agent sends pieces to three worker agents. Right, a handoff chain: the task passes from triage to expert to closer. Each box is its own loop, context and tools."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><text x="0" y="50" font-size="56" fill="#5a6069">Orchestrator and workers</text><text x="900" y="50" font-size="56" fill="#5a6069">Handoff chain</text><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="190" y="90" width="400" height="130" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="390" y="174" fill="#0039a6">Lead agent</text><rect x="0" y="330" width="240" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="120" y="414">Worker</text><rect x="270" y="330" width="240" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="390" y="414">Worker</text><rect x="540" y="330" width="240" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="660" y="414">Worker</text><rect x="900" y="210" width="250" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1025" y="294">Triage</text><rect x="1165" y="210" width="250" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1290" y="294">Expert</text><rect x="1430" y="210" width="250" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1555" y="294">Closer</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="390" y1="220" x2="130" y2="322"/><line x1="390" y1="220" x2="390" y2="322"/><line x1="390" y1="220" x2="650" y2="322"/><line x1="1150" y1="275" x2="1158" y2="275"/><line x1="1415" y1="275" x2="1423" y2="275"/></g><text x="0" y="540" font-size="56" fill="#5a6069">Each box is its own loop, context and tools.</text></svg>
-<figcaption>Two common shapes. Tonight's team of models is a third.</figcaption>
-</figure>
-<p>In June 2025 two companies gave advice that looked opposite. Anthropic described <a href="https://www.anthropic.com/research/multi-agent-research-system">its research system</a>, a lead agent whose sub-agents search in parallel. On Anthropic's own evaluation it scored 90.2 percent higher than a single agent on the lead's model. One day earlier Cognition published <a href="https://cognition.ai/blog/dont-build-multi-agents">Don't Build Multi-Agents</a>: actions carry decisions the other agents cannot see, so sub-agents that write in parallel produce parts that do not fit. Both were right. A search splits into independent parts, and one shared artifact, such as a codebase or a report, does not.</p>
-<figure>
-<img src="assets/shots/cognition_multiagent.png" alt="Cognition blog post titled Don't Build Multi-Agents, by Walden Yan, listing two principles: share context, and actions carry implicit decisions" loading="lazy">
-<figcaption><a href="https://cognition.ai/blog/dont-build-multi-agents">Cognition</a>, June 12, 2025.</figcaption>
-</figure>
-<p>Since April 2026 the working pattern has been one agent that writes and others that review or advise, as Cognition's <a href="https://cognition.com/blog/multi-agents-working">follow-up</a> of April 22, 2026, reports. A team costs more: Anthropic's <a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">guide</a> of January 23, 2026, puts it at 3 to 10 times the tokens of a single agent on an equivalent task. When teams fail, tonight's second paper sorts the failures into system design, misalignment between agents and verification.</p>
-<p>Ask the room: is your agent's job naturally parallel, like research, or centered on one output, like a report? What context would a second agent miss?</p>
-
-<h2 id="choice">Price per token is not cost per task</h2>
-<p>A frontier model is the strongest closed model a model maker sells. An open-weight model has weights anyone can download, so many providers serve it and compete on price. A team of models is the third choice. On December 24, 2026, OpenRouter listed <a href="https://openrouter.ai/anthropic/claude-opus-5.6">Claude Opus 5.6</a> at 20 dollars per million output tokens and the open-weight <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214">DeepSeek V4.1 Flash 1214</a> at 10 cents.</p>
-<p>That is 200 times the price, and it still does not tell you what a task costs, because models differ in how many turns they take and how often they fail. The <a href="https://www.tbench.ai/">Terminal-Bench 4.1</a> leaderboard publishes successes and total cost for every entry, over 330 trials each. As read on December 24, 2026, Claude Opus 5.6 succeeded on 232 trials for 3,719 dollars, about 16 dollars per success. DeepSeek V4.1 Flash 1214, in the same agent program, succeeded on 188 for 69 dollars, about 37 cents per success. That is about 44 times less per success, at a success rate 13 points lower. Open-weight does not guarantee cheap, though. The open-weight GLM 5.4 came to 10.40 dollars per success, and the closed GPT-6.3 Astra to 7.35.</p>
-<p>Open-weight also does not mean open source. The license decides what a company may do with the weights. Of the flagship models of nine open-weight families listed that day, six carried a custom license. The <a href="market.html#w6">model market</a> page shows who serves each model and at what price.</p>
-
-<h2 id="spd">Successes per dollar, with the success rate next to it</h2>
-<p>Divide successful runs by total agent spend in dollars. Count failed runs, retries and every proposer and aggregator call. Use the actual charges from the API. With positive spend and at least one success, successes per dollar is the reciprocal of week 4’s cost per successful task.</p>
-<p>Always report the success rate next to it, because the cheapest result per success can be one that fails most tasks. On the same leaderboard, read December 24, 2026, GPT-6 Luna came to 1.44 dollars per success and succeeded on 50 of 330 trials, about 15 percent.</p>
-<p>Ask the room: one arrangement gives twice the successes per dollar and fails four tasks in ten. Where in your agent's job would you accept that, and at which dial position?</p>
-
-<h2 id="serving">Someone has to serve the model</h2>
-<p>An open-weight model adds a second choice: who serves it. A provider charges by the token. A rented GPU costs the same every hour, busy or idle. Tonight's forty-minute segment, <a href="infra.html">How a model is served</a>, follows one request through a server, measures the time to first token and the tokens per second, and sizes a service for your organization. It ends with five interview questions.</p>
-
-<h2 id="paper">Papers of the week: Mixture-of-Agents and Why Do Multi-Agent LLM Systems Fail?</h2>
-<h3>Mixture-of-Agents</h3>
-<figure>
-<img src="assets/shots/moa.png" alt="arXiv page for Mixture-of-Agents Enhances Large Language Model Capabilities, by Wang, Wang, Athiwaratkun, Zhang and Zou, with the abstract" loading="lazy">
-<figcaption><a href="https://arxiv.org/abs/2406.04692">arXiv</a>, Wang et al., June 7, 2024.</figcaption>
-</figure>
-<ul>
-<li>The question: can several LLMs working together, with no training, beat the best single model, and can a group of open-source models match GPT-4 Omni?</li>
-<li>What the authors did: several models, the proposers, each answer the prompt. In each later layer every model reads all the answers from the layer before and writes a new one, and one aggregator writes the final answer. The default setup has six open-source models in three layers, 13 model calls per question. Read the <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/5434be94e82c54327bb9dcaf7fca52b6-Paper-Conference.pdf">ICLR 2025 text</a>, which adds a second benchmark and a cost table.</li>
-<li>What they found: on AlpacaEval 2.0 the open-source team won, with 65.1 percent against 57.5 for GPT-4 Omni. On Arena-Hard, only in the ICLR text, it lost, with 77.4 against GPT-4 Omni's 79.2. With two layers, six different proposers scored 61.3, one model sampled six times 56.7, and one answer 47.8. A second round of aggregation added 4.4 points at 3.7 times the cost per question.</li>
-<li>What the paper does not show: anything about agents that call tools or work over many steps. Quality is the preference of a GPT-4 judge, so there is no task success rate and no cost per successful task. In a 2025 follow-up, <a href="https://arxiv.org/abs/2502.00674">Self-MoA</a>, six samples from one strong model scored 65.7 on AlpacaEval 2.0 against 59.1 for a two-layer mixed team.</li>
-</ul>
-<p>Questions for the team that leads it:</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>When does a second agent earn its keep? | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"><link rel="stylesheet" href="assets/b.css"><script defer src="assets/b.js"></script><script defer src="assets/lecture.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
+<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a> <a class="here" aria-current="page" href="index.html#schedule">Schedule</a> <a href="radar.html">Agent Radar</a> <a href="project.html">Project</a> <a href="videos.html">Videos</a> <a href="labs.html">Labs</a> <a href="resources.html">Resources</a> <a href="logistics.html">Logistics</a></div></nav>
+<main id="main" class="wrap"><header class="intro"><div><span class="term">Mon, Feb 8 · E4</span><h1>When does a second agent earn its keep?</h1><p>One order needs two independent facts. Another needs a product code before the policy lookup can begin. Which order could a second worker finish faster?</p>
+    <nav class="outline" aria-label="Class materials"><button id="talk" type="button" hidden>Present</button><a href="#before">Before class</a> <a href="#w6-workers">Try a demo</a> <a href="#after">After class</a></nav></div>
+    <aside><span>What you’ll learn</span><p>Match total resources, trace a dependency and distinguish lower elapsed time from less work.</p><span>Due next</span><p><a href="#after">Feb 14 · E4</a></p></aside></header><nav id="chapters" class="navline" aria-label="Lecture controls" hidden><select id="section-picker" aria-label="Jump to a section"></select><span id="count" role="status"></span><div class="quicktools"><a href="#before">Before class</a> <a href="#after">After class</a></div><button id="prev" class="quiet">Previous</button><button id="next">Next</button><button class="quiet" id="begin">Present</button><button class="quiet" id="full" hidden>Full screen</button><button class="quiet" id="close-lecture" hidden>Exit</button><div class="rail" aria-hidden="true"><i></i></div></nav><dialog class="sheet" id="study-sheet" aria-labelledby="sheet-title"><div class="sheet-top"><h2 id="sheet-title">Class materials</h2><button id="sheet-close" class="quiet" type="button">Close</button></div><div id="sheet-body"></div></dialog><div class="lecture-body"><section id="radar-opening" class="lesson "><span class="overline">Agent Radar · Class discussion</span><h2>Would a larger budget explain the gain?</h2><p class="standfirst">Pick one claim from today’s slide. What does the primary source establish?</p><ol class="flow compare"><li><b>The job</b> Who needs a decision?</li><li><b>The evidence</b> What did the company show?</li><li><b>The open question</b> Does the claim distinguish extra workers from a larger budget?</li></ol><div class="lablinks"><a href="radar.html">Agent Radar guide</a></div><p class="checkcue">Next · Closed-book video quiz in iCollege, videos 6.1–6.5. Close your notes and work without AI.</p></section>
+<section id="concept" class="lesson "><span class="overline">The job · A second worker</span><h2>Two workers can still wait in line</h2><p class="standfirst">Independent reads can overlap. A dependent lookup has to wait for an input. Coordination consumes time even when both workers get the right answer.</p><ol class="flow compare"><li><b>Independent</b> Order ID gives both status and pickup location.</li><li><b>Sequential</b> One lookup returns the item code for the next.</li><li><b>Shared server</b> Queued requests can erase an apparent gain.</li></ol><details class="question"><summary>If elapsed time falls, did you spend less compute?</summary><p>Overlapping two reads can shorten the wait without reducing work. Count both calls, tokens and handoffs. Report elapsed time separately.</p></details></section>
+<section class="lesson demo" id="w6-workers">
+  <h2>How much time can two workers save?</h2>
+  <div class="b-lab">
+    <p class="b-intro"><strong>Simulation</strong> Each design gets two reads of 300 and 500 ms. Predict when adding a worker will save time. Then switch to the item policy.</p>
+    <div class="b-app" hidden>
+      <div class="b-actions">
+        <label>Task structure
+          <select data-b="task">
+            <option value="parallel">Status and pickup location</option>
+            <option value="sequential">Item code, then its policy</option>
+          </select>
+        </label>
+        <label>Service capacity
+          <select data-b="service">
+            <option value="two">Two requests at once</option>
+            <option value="one">One request at a time</option>
+          </select>
+        </label>
+        <label>Team overhead <b data-b="overhead-text">100 ms</b>
+          <input type="range" min="0" max="500" step="25" value="100" data-b="overhead">
+        </label>
+        <button type="button" data-b-reset>Reset</button>
+      </div>
+      <div class="b-actions b-handoff" data-b="handoff-row" hidden>
+        <label>Message to worker 2
+          <select data-b="handoff">
+            <option value="full">Full · Lamp, item code Z12</option>
+            <option value="short">Short · Z12 only</option>
+            <option value="lost">Short · Lamp only</option>
+          </select>
+        </label>
+        <span>Predict which part of the message worker 2 needs. Try each shorter version with the same two reads.</span>
+      </div>
+      <div class="b-results" role="status" aria-atomic="true">
+        <div class="b-track"><span>One worker</span><div class="b-axis"><i style="width:61.5385%"></i></div><strong>800 ms</strong></div>
+        <div class="b-track"><span>Two workers</span><div class="b-axis"><i data-b="elapsed-bar"></i></div><strong data-b="elapsed">600 ms</strong></div>
+        <p class="b-reason" data-b="reason">The team saves 200 ms. Both reads can start together.</p>
+      </div>
+      <p class="b-note" data-b="timing" role="status">Bars show elapsed time. The two reads still use 800 ms of combined worker time.</p>
+    </div>
+    <noscript><p>With independent reads and two slots, the team saves 200 ms. A dependent policy lookup takes 900 ms including 100 ms overhead. Sending only Z12 preserves the policy lookup. Sending only “lamp” loses the required code.</p></noscript>
+  </div>
+</section><section class="lesson demo" id="w6-sample">
+  <h2>How many cases actually changed?</h2>
+  <div class="b-lab">
+    <p class="b-intro"><strong>Simulation</strong> Six synthetic cases use the same two-read budget. One worker passes A–D and misses E–F. Toggle a two-worker result to see which pairs disagree.</p>
+    <div class="b-app" hidden>
+      <div class="b-actions">
+        <div class="b-cases" role="group" aria-label="Two-worker outcomes">
+          <button type="button" data-b-case="0" aria-pressed="true">A · Pass</button>
+          <button type="button" data-b-case="1" aria-pressed="true">B · Pass</button>
+          <button type="button" data-b-case="2" aria-pressed="true">C · Pass</button>
+          <button type="button" data-b-case="3" aria-pressed="false">D · Fail</button>
+          <button type="button" data-b-case="4" aria-pressed="true">E · Pass</button>
+          <button type="button" data-b-case="5" aria-pressed="false">F · Fail</button>
+        </div>
+        <button type="button" data-b-reset>Reset</button>
+      </div>
+      <div class="b-results" role="status" aria-atomic="true">
+<div class="b-cols"><div><span>Passes with two workers</span> <strong data-b="passes">4 of 6</strong><p data-b="passes-note">One worker passes 4 of 6</p></div><div><span>Team gains</span> <strong data-b="gains">1 case</strong><p data-b="gains-note">E</p></div><div><span>Team losses</span> <strong data-b="losses">1 case</strong><p data-b="losses-note">D</p></div></div>
+        <p class="b-reason" data-b="reason">No net change. The team gains E and loses D.</p>
+      </div>
+      <p class="b-note">Predict the effect of flipping D. One case moves the gap by 16.7 percentage points. How far would you trust six cases?</p>
+    </div>
+    <noscript><p>If two workers pass A, B, C and E, they gain E and lose D. Both designs pass four cases out of six. Turning D into a pass gives the team a 1-in-6 lead, or 16.7 percentage points.</p></noscript>
+  </div>
+</section><section id="transfer" class="lesson "><span class="overline">Fictional case · Manhattan Associates</span><h2>How many seconds can two workers save?</h2><p class="standfirst">Two warehouse checks take three and five seconds. Two workers must also spend two seconds assigning and combining the work. Ignore queues.</p><ol class="flow compare"><li><b>Serial</b> 3 + 5 = 8 s</li><li><b>Independent</b> 5 + 2 = 7 s</li><li><b>Dependent</b> 3 + 5 + 2 = 10 s</li></ol><details class="question"><summary>If skipping a handoff saved time but introduced another error, would you skip it?</summary><p>The advantage depends on which information is available at dispatch.</p></details><div class="lablinks"><a href="#context">Case details</a> <a href="brief4.html">Company brief</a></div></section>
+<section id="paper" class="lesson "><span class="overline">Reading · Scaling Agent Systems</span><h2>The structure of the job changes the result</h2><ol class="flow compare"><li><b>Work</b> Independent or sequential</li><li><b>Systems</b> Single or coordinated agents</li><li><b>Outcome</b> Task success by family</li></ol><p class="standfirst">The paper finds gains on some decomposable financial tasks and losses on sequential planning. The way workers coordinate also changes across architectures.</p><details class="question"><summary>What might look like a coordination gain in our lab?</summary><p>Giving the team twice the calls would buy more chances. Hold the total at two decisions and two reads. Check both budgets and realized usage.</p></details><div class="lablinks"><a href="https://arxiv.org/html/2512.08296">Towards a Science of Scaling Agent Systems</a></div></section>
+<section id="run" class="lesson "><span class="overline">Common pilot · E4</span><h2>Compare one worker with two</h2><p class="standfirst">Make the same information available under both designs. Trace a wrong code into the next lookup. Separate independent and dependent cases.</p><p>Predict first. Run this command in the experiments folder. SAMPLE uses scripted rules.</p><pre><code>python3.11 -B -S run.py --sample --experiment 4 --tasks 4 --seed 19 --out workers_e4</code></pre><p>8 attempts · 4 orders × 2 worker designs. Each complete attempt has two decisions and two reads.</p><div class="lablinks"><a href="#walkthrough">Step by step</a> <a href="Studio.zip">Lab files</a> <a href="models.html">Local model</a> <a href="offline.html#e4">Supplied traces</a></div></section>
+<section id="teams" class="lesson "><span class="overline">Your project · E4</span><h2>What would you give the second worker?</h2><p class="standfirst">Take five minutes to show one difference or tie. Keep your forecast, failures and any result that surprised you.</p><ol class="flow compare"><li><b>Prediction</b> Which cases should improve? Which might get worse?</li><li><b>Comparison</b> Change one rule. Pair at least 12 cases and reset both arms.</li><li><b>Decision</b> Show passes, delay, spend and the failure that matters most.</li></ol><div class="lablinks"><a href="design.html">Design your own treatment</a> <a href="worksheet.html">Brief template</a></div></section>
+</div><div class="teachingnotes"><h2>Study materials</h2><details class="material" id="before"><summary>Before class</summary><div><p>Watch <a href="videos.html#w6">videos 6.1–6.5</a>. The closed-book quiz follows <a href="radar.html">Agent Radar</a>. Bring your slide if you’re on the rotation.</p><p>The last slide of 6.5 describes an earlier activity. Skip the “team key” instruction. No key or payment is required for E4. Read the <a href="infra.html">capacity example</a>. Draw two dependencies in your own agent and mark which calls actually share one model server.</p><p><a href="https://arxiv.org/html/2512.08296">Towards a Science of Scaling Agent Systems</a>. Read §1 and §3.1. Sketch the difference between one actor, a central coordinator and independent workers. Mark the work that can run concurrently.</p><p>Extract <a href="Studio.zip">the lab kit</a> and keep both folders together. Start with the <a href="worksheet.html">blank worksheet</a>.</p><aside class="note"><span class="eyebrow">Industry Listening · Optional</span><p><a href="https://sequoiacap.com/podcast/training-data-dust">Dust Cofounders on Getting the Most From AI With Multiple Agents</a><br>Training Data · 2024 · Gabriel Hubert and Stanislas Polu, Dust</p><p>When should two workers share the same company information? What extra handoff would that create in the sequential case?</p></aside></div></details>
+<details class="material" id="walkthrough"><summary>Run the pilot and inspect the trace</summary><div><h3>Compare one worker with two on a shared budget</h3>
+<p>From <code>experiments</code> run the paired pilot. Every complete attempt has two decisions and two reads, regardless of worker count.</p>
+<pre><code>python3.11 -B -S run.py --sample --experiment 4 --tasks 4 --seed 19 --out workers_e4</code></pre>
+<p>On the approved local path substitute the installed tag and full digest. Sixteen model calls are scheduled. For each prompt, the model sees source titles and chooses a source ID. The harness schedules work and combines facts. Both arms use isolated prompts. No additional model gets to rewrite the team’s answer.</p>
+<pre><code>python3.11 -B -S local_run.py --experiment 4 --tasks 4 --seed 19 --model TAG --digest FULL_DIGEST --out workers_e4_local</code></pre>
 <ol>
-<li>In Table 3, how much of the gain comes from having several answers, and how much from the models being different?</li>
-<li>Compare the AlpacaEval and Arena-Hard columns of Table 2. What does that say about choosing one benchmark to support a claim?</li>
-<li>From Table 5 and Figure 6, what does a second round of aggregation buy and cost? Would your team pay for it?</li>
+<li>Compare <code>single</code> and <code>team</code> for N003. In <code>report.json</code> inspect the source titles. Can two titles be identical while the facts differ? Check the selected source for each read before looking at success. Both the source and its current fact must match.</li>
+<li>Find N002. Copy the first result into the second query by hand and compare with the actual query. In the team trace inspect the handoff and the combine event. Reads are recorded together after workers finish. Event order alone cannot tell you whether their work overlapped.</li>
+<li>Match all eight attempts in <code>runs.csv</code>. Within each family, subtract the single worker’s elapsed time from the team’s for each order, in milliseconds. Compare the median paired difference with the individual arm medians. Examine <code>worker_sum_ms</code>, <code>coordination_events</code>, reads, actual model calls, token totals and timeouts. If timing varies widely, note model loading and machine contention before interpreting the difference.</li>
+<li>Report success separately for independent and dependent tasks. Divide propagated errors by upstream errors on dependent tasks. When no first step failed in those tasks, propagation is undefined. Do not count a wrong independent dispatch as an opportunity for a policy error.</li>
 </ol>
-<h3>Why Do Multi-Agent LLM Systems Fail?</h3>
-<figure>
-<img src="assets/shots/mast.png" alt="arXiv page for Why Do Multi-Agent LLM Systems Fail?, by Cemri and twelve coauthors, with the abstract" loading="lazy">
-<figcaption><a href="https://arxiv.org/abs/2503.13657">arXiv</a>, Cemri et al., March 17, 2025, revised October 26, 2025.</figcaption>
-</figure>
-<ul>
-<li>The question: when a multi-agent system fails a task, what went wrong, and can the failures be named clearly enough that two readers give one trace the same label?</li>
-<li>What the authors did: six experts read more than 150 traces from five frameworks and coded failures until no new kind appeared. Three annotators refined the definitions until they agreed, with a kappa of 0.88, on 14 failure modes in three categories. An LLM annotator then labeled 1,642 traces from seven frameworks. People labeled the failure modes in 210 of them.</li>
-<li>What they found: the paper prints two sets of category shares. I quote Figure 1, from all 1,642 traces: system design issues 44.2 percent, inter-agent misalignment 32.3 and task verification 23.5. The 210 traces labeled by people give 41.8, 36.9 and 21.3. Frameworks failed on 41.0 to 86.7 percent of their own benchmark tasks, and two fixes raised one of them from 25.0 percent success to 34.4 and 40.6.</li>
-<li>What the paper does not show: how a single agent does on the same tasks. Most labels rest on the LLM annotator, whose recall against people was 0.77. The authors do not claim the 14 modes are complete, and failure modes also turn up in runs that succeed.</li>
-</ul>
-<p>Questions for the team that leads it:</p>
+<p>Leave failed attempts in the record. Equal call limits do not guarantee equal tokens, electricity use or elapsed time. Local API fees are zero. Leave unknown economic cost per success blank.</p></div></details>
+<details class="material" id="deeper"><summary>Concepts and worked examples</summary><div><h3>Which work can actually overlap?</h3>
+<p>A service desk needs dispatch status and a pickup location. Both are available from an order number. Another desk needs a return window, but its policy index is keyed by item code. Someone must look up the code before anyone can pose the right policy query. If you could assign a second worker to just one desk, which would you choose?</p>
+<p>Draw a box for each lookup and an arrow whenever one box needs an earlier result. The longest chain of dependent work sets a lower bound on completion time given the durations you have assumed. For two independent reads taking 300 and 500 milliseconds, a single worker spends 800 milliseconds in those reads. Perfect overlap would take 500. That leaves at most 300 milliseconds to save before paying for dispatch, coordination and combining the answers. A dependent pair with the same durations still needs 800 milliseconds even if two workers are available.</p>
+<p>Real measurements can surprise you. Two model requests may compete for the same device. A service can queue one while the other runs. Small local lookups can finish faster than a program can create a worker thread. Record elapsed time for the whole customer request. Adding the workers’ times gives a different quantity because their intervals can overlap. Even a gap between those measures cannot establish exactly how a device scheduled work.</p>
+<p>There is another reason to draw the arrows. A wrong dispatch status can coexist with a correct pickup location. A wrong item code can send a careful second worker to the wrong policy. The second lookup may be a perfect match for the query it received. Inspect the handoff before blaming the search. The number of opportunities for an error to travel depends on the structure of the task.</p><h3>Put the same two reads on two clocks</h3>
+<p>Give one teammate the role of dispatcher. Two others can each read a source. Use a common clock on paper. Assume 40 milliseconds to assign both independent reads and 60 to combine their results. Ignore other costs for this illustration.</p>
 <ol>
-<li>Pick two failure modes from different categories in Figure 1. What would you look for in a trace to label each, and would a teammate reach the same label?</li>
-<li>Table 1 separates traces evaluated by people, annotated by people and labeled only by the LLM annotator. Which of the paper's numbers rest only on the annotator?</li>
-<li>In Table 5, which fix helped which system, and by how much? Is a system at 40.6 percent success fixed?</li>
+<li>Draw the single worker’s 300 and 500 millisecond intervals back to back. For the team, start both after dispatch. Add the combine step after the slower result arrives. Check the implied 600 millisecond elapsed time against 800 milliseconds of total reading.</li>
+<li>Now cover the second query until the item code arrives. Put the same intervals on a new timeline and include any handoff delay explicitly. How much of the time you saved disappears when the second lookup has to wait?</li>
+<li>Hand the second worker a retired code with a valid-looking policy entry. Have the checker score the query against the supplied code and then against the original order. Which score would the customer dispute?</li>
 </ol>
-
-<h2 id="experiment">Tonight's experiment: frontier, open-weight, or a team?</h2>
-<p>The question: on the same ten tasks, which gives the most successes per dollar, one frontier closed model (arm A), one open-weight model (arm B) or a team of open-weight models (arm C), and how does the team fail? Starter files are posted on iCollege before class.</p>
-<p>Hypotheses, written on the experiment card before anything runs, with your prediction in each blank:</p>
-<ul>
-<li>H1: arm B gives at least ____ times arm A's successes per dollar.</li>
-<li>H2: arm C has more successes than arm B, ____ more out of thirty, and still gives fewer successes per dollar.</li>
-<li>H3: in arm C's failed runs, the most common of the taxonomy's three categories is ____.</li>
-</ul>
-<table class="plain">
-<tbody>
-<tr><td>What changes</td><td>The arm: A, B or C. Arm C uses the Mixture-of-Agents layout: three models each propose an answer and a fourth combines them into one, in one round.</td></tr>
-<tr><td>What stays fixed</td><td>The tasks and their checks, the instructions, the tools and the step limit. The provider that serves each open-weight model. The time of the runs: the notebook interleaves the arms.</td></tr>
-<tr><td>Tasks</td><td>The same ten for every team, from the starter files, each with a check.</td></tr>
-<tr><td>Models</td><td>Named on the experiment card, with their prices from the model market page.</td></tr>
-<tr><td>Runs</td><td>Three per task, thirty per arm. For a success rate near 50 percent, thirty runs give a 95 percent interval of about 18 points either way, so one team alone cannot separate arms ten points apart. Six teams pooled would have 180 runs per arm and about 7 points.</td></tr>
-<tr><td>Measures</td><td>Successes out of thirty and dollars for each arm, then the success rate and successes per dollar. Dollars are the cost the API reports for every call, and arm C counts every proposer call and the aggregator call.</td></tr>
-<tr><td>Budget</td><td>About two dollars from the team key, most of it in arm A.</td></tr>
-</tbody>
-</table>
-<figure>
-<svg viewBox="0 0 1680 560" role="img" aria-label="Arm C. Three proposer models each answer the same task. Their three answers go to one aggregator model, which writes the one answer that the check sees."><defs><marker id="w6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="10" y="15" width="400" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="99">Proposer 1</text><rect x="10" y="215" width="400" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="299">Proposer 2</text><rect x="10" y="415" width="400" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="499">Proposer 3</text><rect x="660" y="15" width="420" height="530" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="870" y="299" fill="#0039a6">Aggregator</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#w6)"><line x1="410" y1="80" x2="652" y2="80"/><line x1="410" y1="280" x2="652" y2="280"/><line x1="410" y1="480" x2="652" y2="480"/><line x1="1080" y1="280" x2="1220" y2="280"/></g><text x="1300" y="299" font-size="56" fill="#16181d">One answer</text></svg>
-<figcaption>Arm C: three proposers, one aggregator, one round.</figcaption>
-</figure>
-<p>The second half of the question is how the team fails. Choose up to ten arm C failures and two successes, or all available if fewer. Two teammates independently label the same traces using the second paper’s taxonomy. Then compare. A mode that does not apply is recorded as not applicable: several modes describe a conversation between agents, and arm C's proposers never exchange messages.</p>
-<div class="paths">
-<div>
-<h3>Code path</h3>
-<ol>
-<li>Open the experiment notebook and enter the models from the experiment card: one each for arms A and B, three proposers and an aggregator for arm C.</li>
-<li>Run it. The notebook interleaves the arms, checks every run and records the cost of every call.</li>
-<li>Read the table: successes out of thirty, dollars, success rate and successes per dollar for each arm.</li>
-<li>Label the selected arm C traces independently. Each trace shows every proposer's answer and the aggregator's.</li>
-<li>Compare. Record on how many traces your labels match, settle the differences, and count the failed runs' labels in each category.</li>
-<li>Enter your row in the pooled sheet.</li>
-</ol>
-</div>
-<div>
-<h3>No-code path</h3>
-<ol>
-<li>Open the experiment form, which is the same notebook with the code hidden, and choose the models from the experiment card for each arm.</li>
-<li>Press run. The form makes the same runs and records the same costs.</li>
-<li>Read the table: the same four numbers for each arm.</li>
-<li>Label the selected arm C traces independently.</li>
-<li>Compare, record the matches, settle the differences and count the failed runs' labels in each category.</li>
-<li>Enter your row in the pooled sheet.</li>
-</ol>
-</div>
-</div>
-<p>In the pooled sheet enter successes out of thirty and dollars by arm, then arm C counts by category and labeler agreement. For each arm, divide pooled successes by pooled agent spend in dollars. Count every call, including retries. If spend is missing or totals zero, the ratio is undefined.</p>
-<p>The forecast question, answered alone at 5:30: in the pooled class result, which arm will give the most successes per dollar: A, B or C?</p>
-
-<h2 id="results">Pooled results and the trace of the week</h2>
-<p>At 8:15 compare each team's success rate and successes per dollar by arm, then arm C's failure counts by category. The intervals assume independent runs. Teams share ten tasks. Inspect paired differences by task and the range across teams.</p>
-<ul>
-<li>H1 holds if arm B's successes per dollar, divided by arm A's, reach the multiple on your card. Then read arm B's success rate. Could your organization live with it?</li>
-<li>For H2, subtract B’s successes from C’s out of thirty. Compare the gain with your prediction. C must pass more runs and deliver fewer successes per dollar. Report team spread separately.</li>
-<li>For H3, count one agreed category per failure. Report ties or no failures as inconclusive. In the paper that was system design issues, with 44.2 percent. Arm C's models never converse, so our order may differ.</li>
-</ul>
-<p>Five threats to validity apply tonight. Ten tasks are few, and a different ten could reorder the arms. Arm C is one layout, so its result says nothing about an orchestrator with workers or a reviewer. Sampling settings are unequal, because some closed models accept no temperature setting. Repeated runs are our only control. Providers and prices change, so tonight's order holds at tonight's prices. One control is missing: the best single open-weight model sampled three times and combined. Without it we cannot tell mixing models from having three answers.</p>
-<p>Ask the room: on your own sheet arm C beat arm B by two successes out of thirty, and a manager wants to switch tomorrow. What do you tell her?</p>
-<p>Trace of the week: we open one arm C run in which the proposers disagreed and the combined answer was wrong. Read what each proposer said, then what the aggregator kept. Was a correct answer on the table and dropped, or did none of the three have it? Label the run from the taxonomy.</p>
-
-<h2 id="studio">Studio: your own agent on one other model</h2>
-<p>In an isolated copy of your week 4 agent, run the same ten cases three times each. Switch from closed to open-weight or the reverse. Keep the harness and data fixed. If only a tier change is available, tell me before drawing a model comparison. Compare pass^3 and cost per successful task with your week 4 numbers. This is the model-choice evidence for the <a href="project.html#memo">decision memo</a>.</p>
-<p>When I sit with your team I ask two questions.</p>
-<ol>
-<li>Which golden case changed its result with the model, and where in the trace do the two models part?</li>
-<li>Who at your organization would have to approve the license or the provider of the model you now prefer?</li>
-</ol>
-<p>The week 6 brief is due Sunday, February 14, 11:59 pm. Its six parts this week:</p>
-<ul>
-<li>Question: tonight's question in your own words, and the part of your organization's job where it matters most.</li>
-<li>Hypotheses: copied from the experiment card, with your predictions.</li>
-<li>Design: the three arms, the models and their providers, thirty runs per arm, and what the evening cost.</li>
-<li>Results: the four numbers for each arm next to the pooled class numbers, arm C's failure labels by category with your labelers' agreement, and your own agent's pass^3 and cost per successful task on both models.</li>
-<li>Threats to validity: at least three of tonight's five, and the one that matters most for your recommendation.</li>
-<li>So what: a recommendation for your organization. Which arrangement for which part of the job, the numbers that support it, and what would change the call.</li>
-</ul>
-
-<h2 id="synthesis">Synthesis</h2>
-<ul>
-<li>A second agent pays off when the work splits into independent parts. On one shared artifact, one agent writes and the others review or advise.</li>
-<li>A team costs several times the tokens of one agent. It fails in system design, in alignment between agents, and in verification.</li>
-<li>Price per token is not cost per task, and open-weight is not open source.</li>
-<li>Report successes per dollar with the success rate next to it, counting every failed run and every call.</li>
-<li>Who serves an open-weight model sets its price, its speed and its precision. Size a service from a measured number.</li>
-</ul>
-<p>Before week 7: watch <a href="videos.html#w7v1">7.1 Long-running, coding and computer-use agents</a>, <a href="videos.html#w7v2">7.2 When the customer is an agent</a> and <a href="videos.html#w7v3">7.3 How buyer agents choose, and how they are manipulated</a>. Read Allouah et al. (2025), <a href="https://arxiv.org/abs/2508.02630">What Is Your AI Agent Buying?</a>, and Bansal et al. (2025), <a href="https://arxiv.org/abs/2510.25779">Magentic Marketplace</a>. Submit the week 6 brief, and bring one offer that your organization sells or provides, with its price and five facts from a public page.</p>
-
-<h2 id="sources">Sources</h2>
-<ul>
-<li>Wang and four coauthors, <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents Enhances Large Language Model Capabilities</a>, arXiv:2406.04692, June 7, 2024, and the <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/5434be94e82c54327bb9dcaf7fca52b6-Paper-Conference.pdf">ICLR 2025 text</a>.</li>
-<li>Cemri and twelve coauthors, <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a>, arXiv:2503.13657, March 17, 2025, revised October 26, 2025.</li>
-<li>Li, Lin, Xia and Jin, <a href="https://arxiv.org/abs/2502.00674">Rethinking Mixture-of-Agents: Is Mixing Different Large Language Models Beneficial?</a>, arXiv:2502.00674, February 2, 2025.</li>
-<li>Anthropic, <a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a>, June 13, 2025.</li>
-<li>Cognition, <a href="https://cognition.ai/blog/dont-build-multi-agents">Don't Build Multi-Agents</a>, June 12, 2025.</li>
-<li>Cognition, <a href="https://cognition.com/blog/multi-agents-working">Multi-Agents: What's Actually Working</a>, April 22, 2026.</li>
-<li>Anthropic, <a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">Building multi-agent systems: when and how to use them</a>, January 23, 2026.</li>
-<li>Terminal-Bench, <a href="https://www.tbench.ai/">leaderboard for version 4.1</a>, read December 24, 2026.</li>
-<li>OpenRouter, model pages for <a href="https://openrouter.ai/anthropic/claude-opus-5.6">Claude Opus 5.6</a> and <a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214">DeepSeek V4.1 Flash 1214</a>, read December 24, 2026.</li>
-<li>Allouah and coauthors, <a href="https://arxiv.org/abs/2508.02630">What Is Your AI Agent Buying?</a>, arXiv:2508.02630, August 4, 2025.</li>
-<li>Bansal and coauthors, <a href="https://arxiv.org/abs/2510.25779">Magentic Marketplace: An Open-Source Environment for Studying Agentic Markets</a>, arXiv:2510.25779, October 27, 2025.</li>
-</ul>
-
-<div class="pager"><a href="week5.html">← Week 5: Security, guardrails, and governance</a><a href="week7.html">Week 7: Selling to agents: agent-facing business and agent markets →</a></div>
-</main>
-<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
-</body>
-</html>
+<p>Before running anything, say whether you expect accuracy, elapsed time or both to change. Specify one observable sign that a shared machine may be limiting concurrency. Reserve judgment about causes you cannot measure directly.</p></div></details>
+<details class="material" id="reading"><summary>How to read the paper</summary><div><p><a href="https://arxiv.org/html/2512.08296">Towards a Science of Scaling Agent Systems</a></p><p>Read §1 and §3.1. Sketch the difference between one actor, a central coordinator and independent workers. Mark the work that can run concurrently.</p><p>When does splitting the work help? The paper varies architectures, task types and model families. It compares multiple configurations against single-agent baselines, which makes it possible to ask how gains differ with the job and with the capability of the starting system.</p><p>The study reports gains on some decomposable financial tasks and losses on sequential planning. Its evidence argues against a general rule that more agents improve results. The tested architecture includes the coordination mechanism. A role count does not describe that mechanism.</p><p>Our two workers make isolated selections against a shared tool budget. In the dependent case, look for the first wrong code. Does the next worker detect it, amplify it or happen to recover? Compare waiting time with total model calls before recommending another worker.</p></div></details>
+<details class="material" id="context"><summary>The case in detail</summary><div><p>In this fictional warehouse launch, a team checks a dock schedule and a scanner configuration. Assume reads take three and five seconds. Assigning work and reconciling replies together take two seconds with two workers. One worker does the reads in sequence without this extra step. Ignore queue time for now.</p><p>If both queries are ready, the longer read sets the five-second wait. Add two seconds for coordination and the operator waits seven seconds instead of eight. The tools still perform eight seconds of work. Now suppose the scanner lookup needs a dock ID from the first reply. The operator waits ten seconds with the extra handoff. Trace of the week: put the ID on the first event that can supply it.</p><p>Ask the room: would you pay for a second worker if the dock ID were required on half the tickets? With an even split, the two-worker average is 8.5 seconds. Eight seconds with one worker is quicker on average. Ask the room: how might a reliable dependency check change the choice for individual tickets? Distinguish these hypothetical averages from the medians in the class run.</p></div></details>
+<details class="material" id="projectwork"><summary>Apply it to your own project</summary><div><h3>Choose one handoff worth improving</h3>
+<p>Sketch your team’s job and identify which inputs really are ready together. Ask a teammate to defend the best single-worker design before you add staff. Let a second person specify the exact fields a downstream worker needs, including source version and order ID.</p>
+<p>A possible extension compares a structured handoff with a short free-text message. Hold the version rule, combined token ceiling, read budget and cases fixed. Include fresh cases with an older competing record. Decide in advance how much delay you would accept for fewer propagated errors. If the design produces no upstream mistakes, explain what evidence you still need to judge that tradeoff.</p><p>The builder traces dependency edges. The evaluator reconciles both workers’ calls. Governance checks the handoff and the product owner sets the latency threshold.</p></div></details>
+<details class="material" id="capacity"><summary>Can both workers fit in memory?</summary><div><p class="lead">Two workers can still wait for the same computer. Size the service before you promise a response time.</p>
+<p>Use these teaching assumptions from the course’s serving example. All memory here is decimal GB. We assume a 70.6-billion-parameter model at one byte per weight, two 80 GB GPUs per copy and a 16-bit key-value cache. The <a href="https://huggingface.co/unsloth/Llama-3.3-70B-Instruct/blob/main/config.json">configuration example</a> has 80 layers and eight key-value heads of size 128.</p>
+<h2>Check memory first</h2>
+<p>Keys and values require 2 × 80 × 8 × 128 × 2 = 327,680 bytes per token. At 5,000 input and 500 output tokens, one fully populated cache uses 1.80224 GB. Fifty such caches plus the weights require 70.6 + 50 × 1.80224 = 160.712 GB. That exceeds 160 GB before runtime overhead. The ideal limit is 49 full caches, and the practical limit will be lower. Fifty in-flight requests can have shorter caches. A measured concurrency point alone cannot guarantee fifty full-length contexts.</p>
+<h2>Throughput and waiting</h2><p>Assume an aggregate 814.37 output tokens per second per two-GPU copy at the measured load. At 500 generated tokens per request that is 1.629 requests per second per copy. A peak of three requests per second suggests at least two copies, or four GPUs, if that rate holds. Verify memory and headroom at a safe concurrency. Measure the 95th percentile of time to first token and the 5th percentile of per-user decode speed. Include queue time. A mean rate cannot guarantee either tail.</p>
+<h2>Compare equal periods</h2><p>Use a 30-day month, 720 hours. At an illustrative $2.89 per GPU-hour, four GPUs cost $8,323.20. At 60,000 requests per day and $0.00066 per request, the API costs $1,188 in that same month. The 730-hour convention would give $8,438.80 for rental alone. Do not use that number in the 30-day comparison. These figures exclude labor, redundancy, storage and quality differences. They are classroom assumptions, not current quotes.</p>
+<p>Ask the room: what would you measure first if two concurrent calls took longer than one after another? Use <a href="week6.html">E4</a> to distinguish waiting, total compute and coordination.</p></div></details>
+</div><section id="after"><span class="overline">After class</span><h2>Feb 14 · E4</h2><p>Submit E4 in iCollege by Sunday, February 14 at 11:59 pm. Report paired success, median end-to-end time, coordination events and error propagation by family. Show the aggregate call and token ceilings.</p><p>State whether a second worker earned its cost and how you ruled out a faster second call caused by cache reuse or queue position. If you cannot isolate a cause, name the additional control you need.</p><details class="material" id="brief"><summary>What goes in the brief?</summary><div><p>Choose an original treatment within E4 or extend the shared study. Record your hypothesis, control, treatment, primary outcome, success and stop rules first. Use at least twelve distinct paired tasks. Reset each arm. Keep model, digest, context, timeout, hardware, input cases and total budgets fixed. A second model is optional. The full reference design has 24 attempts before repeats.</p>
+<p>Report exact numerators and denominators, step and final outcomes, tool and model calls, permission violations, median end-to-end latency and timeouts. Separate API charges, estimates and hardware time. Include failures in cost per successful task. With no successes the ratio is undefined. Keep unknown costs unknown.</p><p>Submit a brief of at most two pages. It is worth five points. Explain the business question, prediction, design, evidence, limitations and recommendation. Use the six headings in the template.</p><div class="lablinks"><a href="worksheet.html">Brief template</a> <a href="measure.html">Measures and commands</a> <a href="project.html#brief">Assessment</a></div></div></details>
+<p>Include the required AI-use disclosure. See the <a href="logistics.html">course policies</a>.</p></section><nav class="endlinks" aria-label="Related material"><a href="week7.html">Next class · What if a tool quietly leaves something out?</a></nav></main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a> <a href="Syllabus.pdf">Syllabus</a> <a href="resources.html">Resources</a> <a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>

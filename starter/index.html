@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline Desk · CIS 8045</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102846;--muted:#445b71;--blue:#0648a7;--green:#00675a;--line:#ced8e2}
+body{margin:0;background:#f4f7fa;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+header{background:#102846;color:white;padding:22px 0}
+.wrap,main{width:min(1100px,92%);margin:auto}
+header .wrap,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header p{margin:0;color:#d5e2ef}
+h1,h2,p{margin:0 0 .5em}
+h1{font-size:clamp(1.45rem,4vw,2rem);font-weight:650;letter-spacing:-.03em;margin:0}
+h2{font-size:1.18rem}
+main{padding:22px 0 32px}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:18px;margin:16px 0}
+section{padding:20px;background:white;border:1px solid var(--line);border-radius:10px}
+small,.note{color:var(--muted);font-size:.93rem}
+label{display:block;font-weight:600;margin:12px 0 4px}
+select,button{font:inherit;border-radius:6px;border:1px solid #93a6ba;padding:9px 12px;color:var(--ink);background:white}
+select{width:100%;text-overflow:ellipsis}
+button{cursor:pointer;font-weight:600}
+button:enabled:hover{background:#e6effd;color:#032753}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #b25107;outline-offset:3px}
+input{width:18px;height:18px;vertical-align:middle;accent-color:var(--blue)}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+#run{width:100%;margin-top:12px}
+#approve{background:var(--green);color:white}
+#approve:enabled:hover{background:#00473b}
+#reject{color:#942d17}
+#status{padding:4px 11px;border-radius:22px;background:#e4f5ef;color:#005745;font-weight:bold}
+#status[data-pending="true"]{background:#fff1ce;color:#784100}
+#answer{margin:12px 0}
+#proposal{background:#f3f7fb;border-left:4px solid #165ec1;margin:14px 0;padding:14px;overflow-wrap:anywhere}
+#proposal b{font-size:1.3rem;display:block}
+#ledger{padding-left:20px}
+#failure{color:#8a2207;font-weight:600;margin-top:9px}
+#failure:empty{display:none}
+#trace{padding-left:1.65em;margin-bottom:0}
+#trace li{border-top:1px solid var(--line);padding:.55em 0}
+summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7fb;padding:12px;font-size:.92rem;line-height:1.5}
+[hidden]{display:none!important}
+footer{margin-top:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}section{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div><h1>Northline Desk</h1><p>CIS 8045 · Retail returns lab</p></div>
+<div><strong id="planner">Local sample</strong><p id="mode">Local simulation</p></div>
+</div></header>
+<main>
+<div class="row"><strong id="lesson">Configure a return request</strong><button id="reset">Reset session</button></div>
+<p class="note">Use synthetic orders only. The desk never sends messages or issues refunds. Reset clears this browser session’s ledger.</p>
+<div role="alert" id="failure"></div>
+<div class="grid">
+<section>
+<h2>Request and permissions</h2>
+<label for="request">Customer request</label>
+<select id="request">
+<option value="Return N1001">Return N1001 · Lamp, day 14</option>
+<option value="Status N1001">Status N1001 · Lamp</option>
+<option value="Return N1002">Return N1002 · Lamp, day 45</option>
+<option value="Return N1003">Return N1003 · Clearance shelf, day 8</option>
+<option value="Return N1004">Return N1004 · Mat, day 30</option>
+<option value="Return N1005">Return N1005 · Tray in transit</option>
+<option value="Return N9999">Return N9999 · Unlisted order</option>
+</select>
+<label for="method">Requested method</label>
+<select id="method"><option value="original_payment">Original payment</option><option value="store_credit">Store credit</option></select>
+<label><input id="preview" type="checkbox" checked> Allow eligibility preview</label>
+<small>Turn this off to stop at the policy passage. A preview alone changes no records.</small>
+<button id="run" class="primary">Run request</button>
+</section>
+<section>
+<div class="row"><h2>Decision</h2><span id="status" role="status">ready</span></div>
+<div aria-live="polite"><p id="answer"></p><div id="proposal" hidden></div><p id="evidence" class="note"></p></div>
+<div id="gate" hidden>
+<p>Act as the reviewer. Editing switches the payment method and requires another review.</p>
+<div class="row"><button id="approve">Approve</button><button id="edit">Edit</button><button id="reject">Reject</button></div>
+</div>
+<h2 style="margin-top:22px">Session ledger · <span id="writes">0</span> recorded</h2>
+<ul id="ledger"></ul>
+</section>
+</div>
+<section>
+<div class="row"><h2>Current trace</h2><button id="export" disabled>Save trace JSON</button></div>
+<p class="note" id="metrics"></p>
+<ol id="trace"></ol>
+<details><summary>Tool contracts</summary><pre id="tools"></pre></details>
+</section>
+<footer class="note">Classroom role-play on this machine. Tabs in one browser profile share a desk. Save the trace before you start a new request.</footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const money = cents => "$" + (cents/100).toFixed(2);
+const methodName = key => key==="store_credit" ? "Store credit" : "Original payment";
+const describe = p => [p.order_id, money(p.amount_cents), methodName(p.method), p.source].join(" · ");
+const node = (tag,text) => {const e=document.createElement(tag);e.textContent=text;return e};
+let current=null, busy=false;
+function controls(){
+  const pending=current?.status==="pending";
+  for(const key of ["request","method","preview","run"]) byId(key).disabled=busy||!current||pending;
+  for(const key of ["approve","edit","reject"]) byId(key).disabled=busy||!pending;
+  byId("reset").disabled=busy;
+  byId("export").disabled=busy||!current?.trace.length;
+}
+function render(s){
+  current=s;
+  if(s.input.request){
+    byId("request").value=s.input.request;
+    byId("method").value=s.input.method;
+    byId("preview").checked=s.input.preview;
+  }
+  byId("planner").textContent=s.planner==="scripted"?"Scripted sample · No model":s.planner;
+  byId("mode").textContent=(s.day===1?"Jan 4 · Draft only":"Jan 11 · Human review")+" · "+(s.transport==="mcp"?"MCP over stdio":"Direct tools");
+  byId("lesson").textContent=s.day===1?"Which observation changes the next call?":"What changed between the preview and the ledger?";
+  byId("status").textContent=s.status;
+  byId("status").dataset.pending=String(s.status==="pending");
+  byId("answer").textContent=s.answer;
+  byId("evidence").textContent=s.evidence.length?"Sources · "+s.evidence.join(", "):"";
+  const card=byId("proposal");
+  card.hidden=!s.proposal;
+  if(s.proposal){
+    const p=s.proposal;
+    card.replaceChildren(node("b",p.order_id+" · "+money(p.amount_cents)),node("span",methodName(p.method)+" · "+p.source));
+    byId("edit").textContent="Edit to "+(p.method==="original_payment"?"store credit":"original payment");
+  }
+  byId("gate").hidden=s.status!=="pending";
+  byId("writes").textContent=s.writes;
+  byId("ledger").replaceChildren(...s.ledger.map(p=>node("li",describe(p))));
+  byId("metrics").textContent=s.planner_turns+" planner turns · "+s.tool_calls+" tool calls · "+s.planning_wall_ms+" ms to first decision · $0 billed";
+  byId("trace").replaceChildren(...s.trace.map(t=>{
+    const line=node("li",""), details=node("details","");
+    const hint=t.result.source||t.result.decision||t.result.status||t.result.reason||t.result.error||"";
+    details.append(node("summary",t.name+(hint?" · "+hint:"")),node("pre",JSON.stringify(t,null,2)));
+    line.append(details);return line;
+  }));
+  byId("tools").textContent=JSON.stringify(s.tools,null,2);
+}
+async function send(route,body){
+  if(busy)return;
+  busy=true;controls();byId("failure").textContent="";
+  try{
+    const opts=body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{};
+    const response=await fetch("/api/"+route,opts);
+    const result=await response.json();
+    if(!response.ok)throw Error(result.error||"Reload the local page.");
+    render(result);
+  }catch(e){byId("failure").textContent=e.message+" Check the ledger before retrying."}
+  finally{busy=false;controls()}
+}
+byId("run").onclick=()=>send("ask",{request:byId("request").value,method:byId("method").value,preview:byId("preview").checked});
+for(const decision of ["approve","edit","reject"]){
+  byId(decision).onclick=()=>{
+    const data={decision,proposal_id:current.proposal_id};
+    if(decision==="edit")data.method=current.proposal.method==="original_payment"?"store_credit":"original_payment";
+    send("review",data);
+  };
+}
+byId("reset").onclick=()=>send("reset",{});
+byId("export").onclick=()=>{
+  const {proposal_id,tools,...record}=current;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="northline-day"+current.day+"-"+current.status+".json";
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+send("state");
+</script>
+</body>
+</html>

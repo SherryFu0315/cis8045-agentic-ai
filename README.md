@@ -4,34 +4,13 @@
 
 This is the graduate course on agentic AI in the Master of Science in Information Systems at Georgia State University's J. Mack Robinson College of Business, taught by **Dr. Xinyu Fu** ([faculty profile](https://robinson.gsu.edu/profile/xinyu-fu/) · [personal site](https://xinyufu.org)). It runs for eight meetings in Spring 2027, Mini-Mester 1.
 
-The undergraduate course, [CIS 4394](https://xinyufu.org/cis4394-agentic-ai/), focuses on building agents from first principles. This graduate course runs as a research studio. Each content week starts from a question raised by a published paper. Teams write hypotheses, run a small experiment on a shared harness, pool the numbers across the class, and turn the result into a recommendation for an Atlanta-area organization. Four questions anchor every week: what tools the loop may call, what it is allowed to touch, how we know it did the right thing reliably and not once in a demo, and what it costs, in money and in people's time, to find out.
+Start with the [January 4 checklist](https://xinyufu.org/cis8045-agentic-ai/prep.html) and the [course syllabus](https://xinyufu.org/cis8045-agentic-ai/Syllabus.pdf). The [schedule](https://xinyufu.org/cis8045-agentic-ai/#schedule) links to all eight meetings.
 
-## What is in this repository
+Teams build a returns agent in the first two meetings. After the prototype demo they run five experiments on tool selection, retrieval, changing instructions, coordination and silent failures. They use peer testing and their own results to recommend what an organization should let its agent do.
 
-The course site, as static HTML.
+The site uses static HTML, CSS and JavaScript. The [first-class archive](https://xinyufu.org/cis8045-agentic-ai/Jan4_Prep.zip) includes the January 4 videos and captions for offline use. For the labs, extract [Studio.zip](https://xinyufu.org/cis8045-agentic-ai/Studio.zip) and keep the starter and experiments folders together.
 
-- `index.html`: the schedule of the eight meetings, what each one covers, and how a week works.
-- `project.html`: the team work. Each team builds one agent for an organization, writes a weekly experiment brief, demonstrates a prototype, defends the agent in a red-team round on the last evening, and hands in a decision memo.
-- `logistics.html`: grading, the two paths (Python, or LangSmith's no-code builder Fleet), model access, and course policies.
-- `week1.html` to `week8.html`: the page for each meeting, which we work from directly in class instead of slides. A content week has the videos and paper to do before class, the run of the evening, the week's ideas with figures and questions for the room, a reading guide for the paper, the experiment on two paths, how we read the pooled results, the studio work and the synthesis. Week 3 is the prototype demo day and week 8 is the red-team final. Screenshots used as figures are in `assets/shots/`, each captioned with publisher and date.
-- `market.html`: a running model-market case built on OpenRouter's public models list, rankings, and State of AI reports.
-- `origins.html`: where the word "agentic" comes from.
-- `videos.html` and `videos/`: the short pre-class videos, three to five for each content week, with captions and the full script under each one. The slides are HTML rendered to video and the narration is a synthetic voice.
-
-## The eight meetings
-
-1. Agents, harnesses, and tools
-2. Context, retrieval, MCP, and serving
-3. Prototype demo day
-4. Evaluation, error analysis, and cost
-5. Security, guardrails, and governance
-6. Multi-agent systems and model choice
-7. Selling to agents: agent-facing business and agent markets
-8. Red-team final
-
-## Tech
-
-Dependency-free HTML and CSS, no build step. The video pipeline (slide specs, rendering, narration, captions) is kept outside this repository.
+For the undergraduate course, see [CIS 4394](https://xinyufu.org/cis4394-agentic-ai/).
 
 ## License and reuse
 

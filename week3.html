@@ -1,118 +1,101 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 3 · CIS 8045</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/anchor.js" defer></script>
-</head>
-<body>
-<div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
-<main class="wrap">
-<h1>Week 3: Prototype demo day</h1>
-<p class="meta">Meeting 3 · Saturday, January 23, 1:00 to 5:15 pm · Each team shows its agent running. Then every team reads its own traces and counts what went wrong.</p>
-
-<p data-offline><a href="offline.html#week3">Optional offline exercise for week 3</a></p>
-
-<h2 id="before">Before the session</h2>
-<ul>
-<li>Submit the one-page demo sheet on iCollege before 1:00 pm. Its six parts are listed <a href="#sheet">below</a>.</li>
-<li>Ask someone outside your team to open the link on your sheet and send the agent one request. If it does not answer for that person, it will not answer for the room.</li>
-<li>Have at least twenty traces from your own agent in LangSmith. Run the tasks on your sheet several times each during the week, and keep the runs that failed.</li>
-<li>There is no quiz today and there are no videos for today. The videos and the two papers for Monday, January 25 are already posted. They are listed at the <a href="#after">end of this page</a>.</li>
-</ul>
-
-<h2 id="today">Today</h2>
-<table class="run plain">
-<tr><td>1:00</td><td>Set-up. Every team checks that its agent answers through the link on its sheet. We draw the demo order.</td></tr>
-<tr><td>1:10</td><td>Demos. Eight minutes of live demo and four of questions per team.</td></tr>
-<tr><td>2:50</td><td>Break.</td></tr>
-<tr><td>3:05</td><td>Error analysis on your own traces. Twenty traces per team.</td></tr>
-<tr><td>4:25</td><td>Each team reports its largest failure category in two minutes.</td></tr>
-<tr><td>4:45</td><td>What Monday needs, and questions about the next four weeks.</td></tr>
-</table>
-<p>The demo and the demo sheet together count for 10 percent of the course grade. This session cannot be made up except for a valid excuse with independent documentation, as the <a href="logistics.html#attendance">attendance policy</a> explains.</p>
-
-<h2 id="demo">The demo</h2>
-<p>You have eight minutes. Spend none of them on slides. Open the agent through the link on your sheet, the same way another team would, and run it.</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Will a shortlist hide an essential tool? | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"><link rel="stylesheet" href="assets/a.css"><script defer src="assets/a.js"></script><script defer src="assets/lecture.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
+<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a> <a class="here" aria-current="page" href="index.html#schedule">Schedule</a> <a href="radar.html">Agent Radar</a> <a href="project.html">Project</a> <a href="videos.html">Videos</a> <a href="labs.html">Labs</a> <a href="resources.html">Resources</a> <a href="logistics.html">Logistics</a></div></nav>
+<main id="main" class="wrap"><header class="intro"><div><span class="term">Sat, Jan 23 · Demo + E1</span><h1>Will a shortlist hide an essential tool?</h1><p>A customer needs a pickup location and a return deadline. A shortlist can make a call faster while removing one way to finish the job.</p>
+    <nav class="outline" aria-label="Class materials"><button id="talk" type="button" hidden>Present</button><a href="#before">Before class</a> <a href="#tool-menu">Try a demo</a> <a href="#after">After class</a></nav></div>
+    <aside><span>What you’ll learn</span><p>Demonstrate v1 and distinguish complete tool-set recall, correct tool use and a correct final answer.</p><span>Due next</span><p><a href="#after">Jan 31 · E1 with E2</a></p></aside></header><nav id="chapters" class="navline" aria-label="Lecture controls" hidden><select id="section-picker" aria-label="Jump to a section"></select><span id="count" role="status"></span><div class="quicktools"><a href="#before">Before class</a> <a href="#after">After class</a></div><button id="prev" class="quiet">Previous</button><button id="next">Next</button><button class="quiet" id="begin">Present</button><button class="quiet" id="full" hidden>Full screen</button><button class="quiet" id="close-lecture" hidden>Exit</button><div class="rail" aria-hidden="true"><i></i></div></nav><dialog class="sheet" id="study-sheet" aria-labelledby="sheet-title"><div class="sheet-top"><h2 id="sheet-title">Class materials</h2><button id="sheet-close" class="quiet" type="button">Close</button></div><div id="sheet-body"></div></dialog><div class="lecture-body"><section id="demo" class="lesson "><span class="overline">Prototype review · Frozen January 17</span><h2>What can your agent do?</h2><p class="standfirst">Show one request from beginning to end. Let the audience see the decision before you explain it.</p><ol class="flow"><li><b>The job</b> Identify the user and the decision.</li><li><b>The trace</b> Show the evidence, the proposed action and the resulting state.</li><li><b>The limit</b> Show a failure and where a person can intervene.</li></ol><p>Eight minutes to demonstrate, four for questions. Label saved traces as replays.</p><div class="lablinks"><a href="project.html#demo">Demo requirements</a></div></section>
+<section id="concept" class="lesson "><span class="overline">The job · Tool availability</span><h2>A missing tool can make a good answer impossible</h2><p class="standfirst">A shortlist determines what the agent can see. For a two-part job, it needs both tools. Even then the dispatcher can choose poorly.</p><ol class="flow compare"><li><b>Visible?</b> Did the list include both tools?</li><li><b>Called?</b> Did the agent request both facts?</li><li><b>Correct?</b> Did both values match this order?</li></ol><details class="question"><summary>Three of four tools survived across two jobs. How many complete jobs remain?</summary><p>If each job needs two tools and precisely one is missing across the two lists, one job is fully covered. Individual coverage is 3/4. Complete tool-set recall is 1/2.</p></details></section>
+<section class="lesson demo" id="tool-menu">
+  <h2>If both tools are visible, why can the desk fail?</h2>
+  <div class="a-lab" data-a="menu">
+    <div class="a-bar"><span>SAMPLE replay · Seed 19 · N002 · Synthetic order R102</span><button type="button" data-act="reset">Reset</button></div>
+    <div class="a-controls">
+      <label>Available tools
+        <select data-key="size"><option>30</option><option>8</option></select>
+      </label>
+      <label>Visible menu
+        <select data-key="menu"><option value="all">Full list</option><option value="four">Top 4 by word overlap</option></select>
+      </label>
+      <span>Request · Stock quantity and pickup location for R102</span>
+    </div>
+    <div class="a-live" role="status" aria-atomic="true">
+      <div class="a-split">
+        <div><span>Stock quantity + pickup location</span> <strong data-val="sight">2 of 2 visible</strong><p data-val="positions">Positions 9 and 10. Only the first 6 are inspected.</p></div>
+        <div><span>Tools actually called</span> <strong data-val="outcome">Task failed</strong><p data-val="calls">Stock history and pickup date. Neither returns a record.</p></div>
+      </div>
+      <p class="a-inventory" data-val="inspected">First six inspected · Order history, order status, return address, stock history, pickup date, order address.</p>
+      <p data-val="clue">Complete recall is 1 for this job. Both required tools fall outside the inspection limit.</p>
+    </div>
+    <p class="a-foot">The scripted dispatcher checks at most six descriptions. The local LLM can choose from the whole visible list.</p>
+    <noscript><p>For the same order, the four-tool shortlist moves both required tools to the front. The desk returns 43 units and Desk 8.</p></noscript>
+  </div>
+</section><section class="lesson" id="descriptions">
+<span class="overline">Description edit · Synthetic example · Two tools</span>
+<h2>Can one word change the tool ranking?</h2>
+<p class="standfirst">Ask for “collection point.” Keep the same two tools. Predict which description wins if ties go to the first tool.</p>
+<div class="c-grid"><div><label>Pickup location description
+<select id="location-words"><option>Pickup location</option><option>Pickup point</option><option>Collection point</option></select></label>
+<button class="c-reset">Reset</button></div>
+<div><div class="c-box" id="word-score" role="status"></div><p class="c-out" id="word-result"></p></div></div>
+<noscript>“Collection hours” matches one word. “Pickup point” also matches one and loses the tie. “Collection point” matches both.</noscript>
+</section>
+<section class="lesson demo" id="set-recall">
+  <h2>How many customers can get a complete answer?</h2>
+  <div class="a-lab" data-a="recall">
+    <div class="a-bar"><span>Two synthetic jobs · Four shortlist slots per job</span><button type="button" data-act="reset">Reset</button></div>
+    <p>Job A has both required tools and succeeds. Job B needs refund amount and pickup location. Its first call gets the amount.</p>
+    <div class="a-controls">
+      <label>Fourth slot for job B
+        <select data-key="fourth"><option value="date">Pickup date</option><option value="place">Pickup location</option></select>
+      </label>
+      <label>Second call for job B
+        <select data-key="pick"><option value="hours">Pickup hours</option><option value="place" disabled>Pickup location</option><option value="refund">Refund amount again</option><option value="skip">Stop after first call</option></select>
+      </label>
+    </div>
+    <div class="a-live" role="status" aria-atomic="true">
+      <div class="a-split a-three">
+        <div><span>Required tools visible</span> <strong data-val="fraction">3 / 4 tools</strong></div>
+        <div><span>Complete recall</span> <strong data-val="complete">1 / 2 jobs</strong></div>
+        <div><span>Task success</span> <strong data-val="success">1 / 2 jobs</strong></div>
+      </div>
+      <p data-val="clue">Job B has one wrong call. The location tool is missing. Replace pickup date before changing the call.</p>
+    </div>
+    <p class="a-foot">The first three slots hold refund amount, refund method and pickup hours. Only slot four can change.</p>
+    <noscript><p>Adding pickup location raises complete recall to 2/2. Task success stays at 1/2 until the desk calls it.</p></noscript>
+  </div>
+</section><section id="paper" class="lesson "><span class="overline">Reading · Tool Recommendation</span><h2>One retrieval score misses the cost of an incomplete set</h2><ol class="flow compare"><li><b>ToolRet</b> Check the entire required set.</li><li><b>BM25</b> Use lexical retrieval as a baseline.</li><li><b>Paired sessions</b> Compare cost and completion.</li></ol><p class="standfirst">Complete top-ten coverage improved over BM25. Separate sessions showed lower billed costs and unchanged completion. The two results use different denominators.</p><details class="question"><summary>Could an agent recover a missing tool in our pilot?</summary><p>The paper permits further tool discovery in its sessions. Our shortlist stays fixed. That makes an omitted tool a hard limit for that case.</p></details><div class="lablinks"><a href="https://arxiv.org/html/2610.23707">Tool Recommendation for Multi-Step Agents: Finding Every Tool a Task Needs</a></div></section>
+<section id="run" class="lesson "><span class="overline">Common pilot · E1</span><h2>Run one order through four menus</h2><p class="standfirst">Keep the records fixed. For menus of 8 and 30 tools, compare the full list with a shortlist of four. Separate requests for one fact from requests for two.</p><p>Predict first. Run this command in the experiments folder. SAMPLE uses scripted rules.</p><pre><code>python3.11 -B -S run.py --sample --experiment 1 --tasks 4 --seed 19 --out sat_e1</code></pre><p>16 attempts · 4 orders × 4 menus. Compare visibility, calls and correct fields for N002.</p><div class="lablinks"><a href="#walkthrough">Step by step</a> <a href="Studio.zip">Lab files</a> <a href="models.html">Local model</a> <a href="offline.html#e1">Supplied traces</a></div></section>
+<section id="teams" class="lesson "><span class="overline">Your project · E1</span><h2>Where would a shortlist hurt?</h2><p class="standfirst">Take five minutes to show one difference or tie. Keep your forecast, failures and any result that surprised you.</p><ol class="flow compare"><li><b>Prediction</b> Which cases should improve? Which might get worse?</li><li><b>Comparison</b> Change one rule. Pair at least 12 cases and reset both arms.</li><li><b>Decision</b> Show passes, delay, spend and the failure that matters most.</li></ol><div class="lablinks"><a href="design.html">Design your own treatment</a> <a href="worksheet.html">Brief template</a></div></section>
+</div><div class="teachingnotes"><h2>Study materials</h2><details class="material" id="before"><summary>Before class</summary><div><p>Submit the <a href="project.html#demo">one-page demo sheet</a> before 1 pm. Bring v1, a known failure, a clean synthetic reset and an approved access route. Open the pilot folder without reading results. No quiz or Radar today.</p><p><a href="https://arxiv.org/html/2610.23707">Tool Recommendation for Multi-Step Agents: Finding Every Tool a Task Needs</a>. Read Figure 1, §3.1 and Table 2. Find the denominator in Completeness@10. Why is it different from counting individual relevant tools?</p><p>Optional comparison · <a href="https://arxiv.org/html/2610.41905">Completeness and Cost of Retrieval Structures for Multi-Tool Requests in LLM Agents</a>.</p><p>Extract <a href="Studio.zip">the lab kit</a> and keep both folders together. Start with the <a href="worksheet.html">blank worksheet</a>.</p><aside class="note"><span class="eyebrow">Industry Listening · Optional</span><p><a href="https://www.latent.space/p/one-year-of-mcp-with-david-soria">One Year of MCP</a><br>Latent Space · 2025 · David Soria Parra, Anthropic, with representatives from OpenAI, Block and the Linux Foundation</p><p>Listen for the discussion of registries. How would a searchable registry help an agent find both tools needed for a single request?</p></aside></div></details>
+<details class="material" id="walkthrough"><summary>Run the pilot and inspect the trace</summary><div><h3>Run the same order through four menus</h3>
+<p>Before opening the results, predict which menu will benefit more from a shortlist and whether a request for two facts will change that prediction. Run one path and audit a pair. Work inside <code>experiments</code>.</p>
+<pre><code>python3.11 -B -S run.py --sample --experiment 1 --tasks 4 --seed 19 --out sat_e1</code></pre>
+<p>On the prepared local path, replace <code>TAG</code> and <code>FULL_DIGEST</code> with the approved installed model and its matching digest. The pilot schedules 24 model calls. If the lock check fails, keep the SAMPLE analysis separate.</p>
+<pre><code>python3.11 -B -S local_run.py --experiment 1 --tasks 4 --seed 19 --model TAG --digest FULL_DIGEST --out sat_e1_local</code></pre>
 <ol>
-<li>Say who the user is and what job the agent does for that person, in two sentences.</li>
-<li>Run one task from start to finish, live.</li>
-<li>Run a second request that I give you, within what your sheet says the agent does. A prototype that only works on the rehearsed task is common, and it is better to find that out today than on February 22.</li>
-<li>Use a simulated action to show the approval gate. Let the room see the proposed change, reject it and open the trace.</li>
-<li>Open the trace of one of the runs you just made and read it aloud: which tool was called, with which arguments, and what came back.</li>
-<li>Show the failure you have already found, in its trace, and say what you think caused it.</li>
+<li>Check for 16 attempts in <code>runs.csv</code>. Find N002. Pair <code>all_30</code> with <code>shortlist_30</code> by task and repeat. Execution order varies. In <code>report.json</code> compare the menu event, each read and the returned fields in order.</li>
+<li>Reconstruct what the dispatcher saw. SAMPLE examines the first six visible descriptions at most and understands some paraphrases. The local model can select from the whole visible list for each field. Only compare arms within the same mode. If the full menu contains a required tool but a call missed it, check its position before attributing the miss to word choice.</li>
+<li>Repeat within eight tools. For each size count cases where only the shortlist passed and cases where only the full list passed. Subtract the second count from the first and divide by four. Multiply by 100 for percentage points. Split by one versus two requested fields, with just two cases per group.</li>
+<li>Compare exact task success with <code>complete_recall</code>, <code>complete_calls</code> and <code>wrong_calls</code>. In <code>summary.csv</code> the latter fields are totals. Check tool reads, model calls, median milliseconds and timeouts. A shorter prompt may save input tokens even when the number of calls is identical. Check recorded usage before claiming savings.</li>
 </ol>
-<p>If something breaks during the demo, open the trace and read it with us. A team that can say from the trace where a run went wrong has shown the skill this course grades.</p>
-<p>What I look for:</p>
-<ul>
-<li>The agent is served. It answers through the link on the sheet for someone outside the team.</li>
-<li>It has at least two tools, and any tool that writes, sends or deletes sits behind an approval gate.</li>
-<li>Its runs are traced in LangSmith, and a team member other than the builder can walk through one.</li>
-<li>The failure on the sheet is a real one, with a trace.</li>
-<li>The sheet and the demo describe the same agent.</li>
-</ul>
-
-<h2 id="sheet">The demo sheet</h2>
-<p>One page per team, submitted before the session. It has six parts.</p>
+<p>If the run folder exists, choose a new name. Keep failed attempts. Local API fees are zero and total operating cost is unknown. A cost per success is undefined without measured cost or a successful task.</p></div></details>
+<details class="material" id="deeper"><summary>Concepts and worked examples</summary><div><h3>Why a four-tool menu can lose the job</h3>
+<p>A customer wants to know whether an item is in stock and where to collect it. The desk returns the correct quantity and the hours of a nearby store. Would you send the customer there? The answer depends on a second fact that the system never retrieved.</p>
+<p>Start with three questions. Could the desk see every tool the request required? Did it actually call those tools? Did it return the right facts for the right order? Each question points to a different repair. If a tool was absent, a better decision prompt cannot make it available. If the option was present but overlooked, adding more descriptions may make selection harder. If the call was right but the value was stale, inspect the data source.</p>
+<p>This experiment separates menu size from the number of options shown. Eight core tools also appear in the thirty-tool menu. The larger menu adds neighbors such as stock history and pickup hours. Within either menu, present everything or use word overlap to recommend four. The order, wording, required tools and records stay the same across all four conditions. No faults are injected.</p>
+<p>Suppose two jobs each need two tools. The first list contains both required tools. The second contains one. The lists retain three of four required tools in total, yet only one of two jobs has a complete set. Complete recall is the fraction of jobs for which every required tool is visible. It tells a manager how often the next step has a chance to finish. It cannot tell the manager whether the dispatcher will take that chance.</p><h3>Trace a two-part request on paper</h3>
+<p>Imagine a shopper asking for “money back and collection point.” A four-item list offers refund amount, refund method, pickup hours and pickup date. Write the two fields the customer needs before choosing any tool. Match each field to a tool that can actually supply its value. Leave the unmatched field blank.</p>
 <ol>
-<li>What the agent does, and for whom.</li>
-<li>The tools it calls. Mark each one as a read tool or a write tool.</li>
-<li>What it may touch: the data it can read, the systems it can change, and where the approval gate sits.</li>
-<li>One trace, as a link or a screenshot, of a run that worked.</li>
-<li>One failure you have already found, with its trace.</li>
-<li>A link another team can use to reach the agent, with any instructions they need.</li>
+<li>Score visibility. One of two required options appears. Record one retrieved requirement and zero complete recall for this job.</li>
+<li>Suppose the desk selects refund amount and pickup hours. Mark one correct step out of two, one wrong call and zero task success. A correct opening phrase can conceal a failed job.</li>
+<li>Replace pickup date with pickup location. Recompute visibility. Now suppose the desk still calls pickup hours. Identify the score that changed and the score the customer would care about.</li>
 </ol>
-<p>The link matters beyond today. From January 25 the weekly experiments run on your own agent, and on February 22 the other teams attack it through an interface you publish. An agent that other people cannot reach cannot take part in either.</p>
-
-<h2 id="questions">Questions from the floor</h2>
-<p>After each demo the other teams have four minutes. Use the four questions from week 1 and ask for evidence each time.</p>
-<ol>
-<li>What tools may the loop call?</li>
-<li>What is it allowed to touch?</li>
-<li>How do we know it did the right thing, reliably, and not once in a demo?</li>
-<li>What does it cost, in money and in people's time, to find out?</li>
-</ol>
-<p>Nobody has good answers to questions 3 and 4 yet. Those answers are the work of the next four weeks. Write down what you were asked and could not answer, because your team's experiments should close those gaps first.</p>
-
-<h2 id="errors">Error analysis on your own traces</h2>
-<p>The second half of the session is the procedure from video <a href="videos.html#w4v2">4.2 Error analysis: reading twenty traces</a>, done on your own agent. Watching the video first helps, and the steps are repeated here so nobody needs it today.</p>
-<figure><img src="assets/shots/ng_error_analysis.png" alt="Andrew Ng's letter in The Batch on improving agentic performance with evals and error analysis" loading="lazy"><figcaption><a href="https://www.deeplearning.ai/the-batch/improve-agentic-performance-with-evals-and-error-analysis-part-1">DeepLearning.AI, The Batch</a>, October 15, 2025.</figcaption></figure>
-<ol>
-<li>Pull twenty failed traces from your LangSmith project. Take them at random. If you have fewer than twenty failures, add runs that passed but took a strange path.</li>
-<li>Read each trace from the top. For a failure, describe the first wrong step and its likely cause. For an unusual pass, record what worked and where the path surprised you.</li>
-<li>Group the twenty descriptions, keeping unusual passes separate. Five to eight categories usually appear, such as wrong tool, invented argument, poor retrieval, ignored instruction, early stop, or runaway loop.</li>
-<li>Count the traces in each category.</li>
-<li>For each failure category, identify a likely harness or model problem. Mark the cause as uncertain if the trace cannot distinguish them. A misleading tool description is a harness problem. Clean context followed by wrong reasoning is a model problem.</li>
-<li>Choose the largest failure category and write the one change you will make first. If no case failed, report that and ask me which cases to review.</li>
-</ol>
-<p>The whole team reads. The evaluator keeps the table, and each member takes five traces. An example of the table, from a made-up team:</p>
-<table class="plain">
-<thead><tr><th>Category</th><th>Traces</th><th>Harness or model</th><th>First change</th></tr></thead>
-<tbody>
-<tr><td>Poor retrieval</td><td>7</td><td>Harness</td><td>Split the policy file by section so one passage answers one question.</td></tr>
-<tr><td>Invented argument</td><td>5</td><td>Harness</td><td>List the allowed order statuses in the tool schema.</td></tr>
-<tr><td>Early stop</td><td>4</td><td>Harness</td><td>Stop only after the confirmation tool has returned.</td></tr>
-<tr><td>Wrong reasoning</td><td>3</td><td>Model</td><td>None yet. Keep the three cases for the golden set.</td></tr>
-<tr><td>Ignored instruction</td><td>1</td><td>Harness</td><td>Move the refund limit from the prompt into code.</td></tr>
-</tbody>
-</table>
-<p>Separate failures from unusual passes. This sample helps you choose a fix. It cannot tell you how often all users will see that failure.</p>
-<p>Ask the room: which category did you expect to be the largest before you counted, and which one was?</p>
-<p>At 4:25 each team reports three things in two minutes: its largest failure category, one trace that shows it, and the first change. Keep the table. On Monday the failing cases in it become the first cases of your golden set.</p>
-
-<h2 id="after">Before Monday, January 25</h2>
-<ul>
-<li>Watch <a href="videos.html#w4v1">4.1 Golden sets and pass^k</a>, <a href="videos.html#w4v2">4.2 Error analysis: reading twenty traces</a>, <a href="videos.html#w4v3">4.3 LLM-as-judge and how to calibrate it</a> and <a href="videos.html#w4v4">4.4 The cost of a task</a>. Monday opens with a quiz on them.</li>
-<li>Read the two papers for week 4 with the <a href="week4.html#paper">reading guide</a>.</li>
-<li>Save the original traces. If you have fewer than five failures, ask me which cases to use before Monday. Make the first change from your table and run the failing cases again. Mark which version produced each trace.</li>
-<li>Bring the table, and keep the agent reachable at the same link.</li>
-</ul>
-
-<div class="pager"><a href="week2.html">← Week 2: Context, retrieval, MCP, and serving</a><a href="week4.html">Week 4: Evaluation, error analysis, and cost →</a></div>
-</main>
-<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
-</body>
-</html>
+<p>What evidence would justify spending the next hour improving tool descriptions instead of changing how the list is ranked?</p></div></details>
+<details class="material" id="reading"><summary>How to read the paper</summary><div><p><a href="https://arxiv.org/html/2610.23707">Tool Recommendation for Multi-Step Agents: Finding Every Tool a Task Needs</a></p><p>Read Figure 1, §3.1 and Table 2. Find the denominator in Completeness@10. Why is it different from counting individual relevant tools?</p><p>A multi-step task can fail when retrieval omits a single necessary tool. The authors compare tool retrieval on ToolRet and separately examine what agents spend in paired sessions. The session design allows an agent to seek tools during the job. A static list is a different way to expose the same capabilities.</p><p>The authors report a relative increase in complete top-ten coverage over their BM25 baseline. In the sessions they tested, billed cost fell without a change in completion. The paper separates the retrieval benchmark from the small cost comparison. Its lift is relative to a specific retrieval setup.</p><p>Our single shortlist is frozen after the first query. It cannot recover by asking for different tools. A finding here can therefore diverge from the paper. Ask which extra call would be worth allowing when a request contains two distinct needs.</p></div></details>
+<details class="material" id="projectwork"><summary>Apply it to your own project</summary><div><h3>What would you change before adding more tools?</h3>
+<p>During the debrief, show one pair where the menu helped, hurt or changed nothing. Let a teammate argue for a different diagnosis using the same trace. Decide which part of your own job requires two distinct facts before anyone can act.</p>
+<p>One possible extension reserves a shortlist slot for the second request. Keep four slots, the same paired menus and the same cases. A teammate who did not write the ranker can identify required tools before seeing the lists. On fresh cases, look for a cost to single-field customers as well as a gain on compound requests. State which tradeoff would make you keep the current design.</p><p>The builder records candidate menus. The evaluator marks every required tool before the run. Governance checks permissions and the product owner sets the price of a missed fact.</p></div></details>
+</div><section id="after"><span class="overline">After class</span><h2>Jan 31 · E1 with E2</h2><p>Write one E1 brief. Compare the full menu with the shortlist at each size. Report results separately by the number of tools the job requires. Identify the first missing or misused tool and connect it to the final fields. Finish at least twelve paired cases.</p><p>Submit E1 and E2 as separate briefs in one iCollege upload by Sunday, January 31 at 11:59 pm. The demo has its own ten points. Start the January 25 reading before the weekend.</p><details class="material" id="brief"><summary>What goes in the brief?</summary><div><p>Choose an original treatment within E1 or extend the shared study. Record your hypothesis, control, treatment, primary outcome, success and stop rules first. Use at least twelve distinct paired tasks. Reset each arm. Keep model, digest, context, timeout, hardware, input cases and total budgets fixed. A second model is optional. The full reference design has 48 attempts before repeats.</p>
+<p>Report exact numerators and denominators, step and final outcomes, tool and model calls, permission violations, median end-to-end latency and timeouts. Separate API charges, estimates and hardware time. Include failures in cost per successful task. With no successes the ratio is undefined. Keep unknown costs unknown.</p><p>Submit a brief of at most two pages. It is worth five points. Explain the business question, prediction, design, evidence, limitations and recommendation. Use the six headings in the template.</p><div class="lablinks"><a href="worksheet.html">Brief template</a> <a href="measure.html">Measures and commands</a> <a href="project.html#brief">Assessment</a></div></div></details>
+<p>Include the required AI-use disclosure. See the <a href="logistics.html">course policies</a>.</p></section><nav class="endlinks" aria-label="Related material"><a href="week4.html">Next class · When is another search worth it?</a></nav></main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a> <a href="Syllabus.pdf">Syllabus</a> <a href="resources.html">Resources</a> <a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>

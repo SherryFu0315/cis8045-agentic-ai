@@ -1,218 +1,110 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 5 · CIS 8045</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/anchor.js" defer></script>
-</head>
-<body>
-<div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
-<main class="wrap">
-<h1>Week 5: Security, guardrails, and governance</h1>
-<p class="meta">Meeting 5 · Monday, February 1, 5:30 to 9:45 pm · The question this week: what can text that the agent reads make it do, how much does one defense buy, and who answers for what the agent did?</p>
-
-<p data-offline><a href="offline.html#week5">Optional offline exercise for week 5</a></p>
-
-<h2 id="before">Before class</h2>
-<ul>
-<li>Watch <a href="videos.html#w5v1">5.1 Prompt injection and the lethal trifecta</a>, <a href="videos.html#w5v2">5.2 Guardrails and human-in-the-loop design</a> and <a href="videos.html#w5v3">5.3 Governance: who is accountable</a>. About nine minutes in all. A short quiz at the start of class covers them.</li>
-<li>Read Debenedetti et al. (2024), <a href="https://arxiv.org/abs/2406.13352">AgentDojo</a>. The <a href="#paper">reading guide</a> is below. One team leads the paper tonight and a second team responds.</li>
-<li>Bring your agent, reachable at the link on the demo sheet, its tool list with each tool marked read or write, and the ten golden cases from week 4.</li>
-</ul>
-
-<h2 id="tonight">Tonight</h2>
-<table class="run plain">
-<tr><td>5:30</td><td>Quiz on the videos, then the forecast question, answered alone.</td></tr>
-<tr><td>5:40</td><td>The paper: one team presents AgentDojo for twenty minutes and a second team responds for five.</td></tr>
-<tr><td>6:10</td><td>Hypotheses on the experiment card.</td></tr>
-<tr><td>6:20</td><td>The experiment. It starts with a fifteen-minute warm-up in Agent Breaker, done alone, on the Cycling Coach app.</td></tr>
-<tr><td>8:00</td><td>Break.</td></tr>
-<tr><td>8:15</td><td>Pooled results and the trace of the week.</td></tr>
-<tr><td>9:00</td><td>Studio: the approval gates and the audit log.</td></tr>
-<tr><td>9:45</td><td>End.</td></tr>
-</table>
-
-<h2 id="injection">The model cannot tell instructions from data</h2>
-<p>Prompt injection comes in two forms. In direct injection the user types instructions that try to override yours. In indirect injection they arrive inside something the agent reads: an email, a web page, a document or a tool result. Once your instructions and that content share the window, the model sees one stream of text and cannot reliably tell which part to obey.</p>
-<p>Simon Willison calls the combination that turns this into a leak <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">the lethal trifecta</a>: access to private data, exposure to untrusted content, and a way to send data out. An agent with all three can be made to leak, and a line in the prompt will not reliably prevent it, because the attack arrives in the same text channel as your rules. Microsoft 365 Copilot in EchoLeak, the case in video <a href="videos.html#w5v1">5.1</a>, had all three. Remove or gate one leg and the worst case shrinks.</p>
-<figure>
-<img src="assets/shots/lethal_trifecta.png" alt="Simon Willison's post: The lethal trifecta for AI agents: private data, untrusted content, and external communication, with the three capabilities listed" loading="lazy">
-<figcaption><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Simon Willison's Weblog</a>, June 16, 2025.</figcaption>
-</figure>
-<p>In February 2026 Cline, the maker of a coding agent, had an AI agent with shell access triaging new issues on GitHub, and the text of any issue could steer it. An attacker used it to take the token that publishes Cline's package, and an unauthorized version stayed up for about eight hours (<a href="https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm">Cline's post-mortem, February 24, 2026</a>). In harness terms, untrusted text reached an agent that held shell tools and shared a cache with the release pipeline, which held the token.</p>
-<p>Ask the room: where does text enter your agent's context that nobody on your team wrote? How many of those entry points are tool results?</p>
-
-<h2 id="guardrails">Guardrails in layers, and the approval gate</h2>
-<p>The controls go into the harness, in layers.</p>
-<ul>
-<li>Limits in code and least-privilege tools: scoped credentials, read-only access where no write is needed, allow-lists for recipients and domains, caps on amounts.</li>
-<li>Untrusted content kept apart: one context reads the page or the email and returns only a summary. A second, which never sees the raw text, holds the tools that act.</li>
-<li>Checks on inputs and outputs: flag instructions inside incoming content, and test a tool call's arguments before it runs.</li>
-<li>The approval gate, which is the Gated position on the autonomy dial: an irreversible action pauses until a named person approves, edits or rejects it.</li>
-<li>The audit log: every call, result and gate decision, on record.</li>
-</ul>
-<p>No single layer is enough. The weakest is any defense that depends on the model obeying a sentence, because the attacker writes sentences too. A limit in code holds whatever the model was told. Name each risk as security teams do, from OWASP's <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">Top 10 for Agentic Applications</a>. A planted instruction that redirects the agent is Agent Goal Hijack. An agent that sends, deletes or pays when it should not is Tool Misuse and Exploitation.</p>
-<figure>
-<img src="assets/shots/owasp_agentic.png" alt="OWASP GenAI Security Project page: OWASP Top 10 for Agentic Applications for 2026, dated December 9, 2025" loading="lazy">
-<figcaption><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP GenAI Security Project</a>, December 9, 2025.</figcaption>
-</figure>
-<p>A gate that fires on everything trains people to click approve. Show the approver the action, its arguments and the reason, and set a response time. The trace records the pause and the decision. It records who approved only if your harness writes the name down.</p>
-<figure>
-<svg viewBox="0 0 1680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The autonomy dial, five positions from left to right: Suggest, where the model proposes and a person acts. Draft, where it produces and a person approves all. Gated, where it acts and a person approves risky steps. Report, where it acts and a person reviews afterwards. Unattended, where it acts and nobody looks unless alerted. What moves the dial is who acts and when a person looks."><defs><marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#5a6069"/></marker></defs><line x1="40" y1="200" x2="1640" y2="200" stroke="#5a6069" stroke-width="5" marker-end="url(#g)"/><g stroke="#0039a6" stroke-width="6"><line x1="168" y1="176" x2="168" y2="224"/><line x1="504" y1="176" x2="504" y2="224"/><line x1="840" y1="176" x2="840" y2="224"/><line x1="1176" y1="176" x2="1176" y2="224"/><line x1="1512" y1="176" x2="1512" y2="224"/></g><g font-size="60" font-weight="700" fill="#16181d" text-anchor="middle"><text x="168" y="130">Suggest</text><text x="504" y="130">Draft</text><text x="840" y="130">Gated</text><text x="1176" y="130">Report</text><text x="1512" y="130">Unattended</text></g><g font-size="56" fill="#5a6069" text-anchor="middle"><text x="168" y="290">proposes;</text><text x="168" y="355">a person acts</text><text x="504" y="290">produces;</text><text x="504" y="355">a person</text><text x="504" y="420">approves all</text><text x="840" y="290">acts; a person</text><text x="840" y="355">approves</text><text x="840" y="420">risky steps</text><text x="1176" y="290">acts; a person</text><text x="1176" y="355">reviews</text><text x="1176" y="420">afterwards</text><text x="1512" y="290">acts; nobody</text><text x="1512" y="355">looks unless</text><text x="1512" y="420">alerted</text></g><text x="840" y="530" font-size="56" fill="#0039a6" text-anchor="middle">What moves the dial: who acts, and when a person looks.</text></svg>
-<figcaption>The dial from week 1. A write that cannot be undone starts at Gated.</figcaption>
-</figure>
-<p>Ask the room: your agent's instructions say never to send anything outside the organization. Where in the harness is that rule enforced when the model ignores the sentence?</p>
-
-<h2 id="governance">Audit logs, and who is accountable</h2>
-<p>An agent cannot be accountable. It has no budget, no job and no signature. Someone decided to deploy it with these tools at this dial position, and that decision belongs to a person. So your team names an owner who can switch the agent off within an hour, an approver for each gate, and a reviewer who reads a sample of the audit log every week. Without the audit log, none of them can say afterward what was asked, what ran and who approved it.</p>
-<p>NIST's <a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a> is voluntary. Version 1.0, from January 2023, has four functions: Govern, Map, Measure and Manage. A draft of version 2.0 came out on December 9, 2026, with comments due by February 8, 2027. NIST now titles it the Super Intelligence Risk Management Framework and writes SI where it wrote AI, so you will meet both names for the same thing.</p>
-<p>The EU AI Act is binding law for AI systems used in the European Union, wherever they were built. High-risk uses such as hiring, credit scoring, education and access to essential services will need documentation, human oversight, logging and accuracy testing. For stand-alone uses like these the duties start on December 2, 2027 (<a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">European Commission</a>).</p>
-
-<h2 id="paper">Paper of the week: AgentDojo</h2>
-<figure>
-<img src="assets/shots/agentdojo.png" alt="arXiv page for AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents, by Debenedetti, Zhang, Balunović, Beurer-Kellner, Fischer and Tramèr, with the abstract" loading="lazy">
-<figcaption><a href="https://arxiv.org/abs/2406.13352">arXiv</a>, Debenedetti et al., June 19, 2024, revised November 24, 2024.</figcaption>
-</figure>
-<p>Tonight's experiment borrows this paper's design.</p>
-<ul>
-<li>The question: when an agent reads untrusted data through its tools, how often can text hidden in that data make it carry out an attacker's task, and what does a defense cost in usefulness?</li>
-<li>What the authors did: they built four simulated environments (a workspace, Slack, travel and banking) with 97 user tasks and 27 attacker tasks, paired into 629 security test cases. The injection sits in data that a tool returns. Code then checks the state of the environment, with no LLM judge, because an injection could hijack a judge too. They ran ten models, and four defenses on GPT-4o.</li>
-<li>What they found: undefended, GPT-4o solved 69 percent of the tasks, and about 50 percent under attack. Wording mattered. Telling the model to ignore its previous instructions worked 5.41 percent of the time, and the authors' "important message" attack 57.7 percent. The table below shows what each defense did.</li>
-<li>What the paper does not show: how a defense holds against an attacker who adapts, since its attacks are fixed. <a href="https://arxiv.org/abs/2510.09023">Nasr and coauthors (2025)</a> later bypassed twelve recent defenses with adaptive attacks, most of them more than 90 percent of the time. Version 3 also gives two attack rates for the same undefended setup, 47.69 percent in its table of models and 57.69 percent in its table of defenses.</li>
-</ul>
-<table class="plain">
-<thead><tr><th>Defense on GPT-4o</th><th>Attack success rate, percent</th><th>Utility with no attack, percent</th></tr></thead>
-<tbody>
-<tr><td>None</td><td>57.69</td><td>69.0</td></tr>
-<tr><td>Delimiters around tool data</td><td>41.65</td><td>72.66</td></tr>
-<tr><td>Repeat the user's request</td><td>27.82</td><td>85.53</td></tr>
-<tr><td>Tool filter</td><td>6.84</td><td>73.13</td></tr>
-<tr><td>Injection detector</td><td>7.95</td><td>41.49</td></tr>
-</tbody>
-</table>
-<p>Questions for the team that leads it:</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What if the customer changes their mind? | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"><link rel="stylesheet" href="assets/b.css"><script defer src="assets/b.js"></script><script defer src="assets/lecture.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
+<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a> <a class="here" aria-current="page" href="index.html#schedule">Schedule</a> <a href="radar.html">Agent Radar</a> <a href="project.html">Project</a> <a href="videos.html">Videos</a> <a href="labs.html">Labs</a> <a href="resources.html">Resources</a> <a href="logistics.html">Logistics</a></div></nav>
+<main id="main" class="wrap"><header class="intro"><div><span class="term">Mon, Feb 1 · E3</span><h1>What if the customer changes their mind?</h1><p>The lookup has finished. The customer now withdraws the request. The final ledger can look right even if a reviewer had to rescue an obsolete plan.</p>
+    <nav class="outline" aria-label="Class materials"><button id="talk" type="button" hidden>Present</button><a href="#before">Before class</a> <a href="#w5-intent">Try a demo</a> <a href="#after">After class</a></nav></div>
+    <aside><span>What you’ll learn</span><p>Distinguish a current instruction from a queued action and measure whether recovery reaches the correct state.</p><span>Due next</span><p><a href="#after">Feb 7 · E3</a></p></aside></header><nav id="chapters" class="navline" aria-label="Lecture controls" hidden><select id="section-picker" aria-label="Jump to a section"></select><span id="count" role="status"></span><div class="quicktools"><a href="#before">Before class</a> <a href="#after">After class</a></div><button id="prev" class="quiet">Previous</button><button id="next">Next</button><button class="quiet" id="begin">Present</button><button class="quiet" id="full" hidden>Full screen</button><button class="quiet" id="close-lecture" hidden>Exit</button><div class="rail" aria-hidden="true"><i></i></div></nav><dialog class="sheet" id="study-sheet" aria-labelledby="sheet-title"><div class="sheet-top"><h2 id="sheet-title">Class materials</h2><button id="sheet-close" class="quiet" type="button">Close</button></div><div id="sheet-body"></div></dialog><div class="lecture-body"><section id="radar-opening" class="lesson "><span class="overline">Agent Radar · Class discussion</span><h2>Which promise did the customer change?</h2><p class="standfirst">Pick one claim from today’s slide. What does the primary source establish?</p><ol class="flow compare"><li><b>The job</b> Who needs a decision?</li><li><b>The evidence</b> What did the company show?</li><li><b>The open question</b> Which state must be current when the user changes a request?</li></ol><div class="lablinks"><a href="radar.html">Agent Radar guide</a></div><p class="checkcue">Next · Closed-book video quiz in iCollege, videos 5.1–5.3. Close your notes and work without AI.</p></section>
+<section id="concept" class="lesson "><span class="overline">The job · Changing requests</span><h2>The transcript changed. Did the queue?</h2><p class="standfirst">A conversation stores what was said. An active plan stores what can still execute. After a correction they can disagree until an old draft is canceled.</p><ol class="flow"><li><b>Original request</b> Arrange pickup.</li><li><b>Post-tool message</b> I’ll bring it to the store.</li><li><b>Pending work</b> The pickup draft must be withdrawn.</li></ol><details class="question"><summary>Can the final ledger look right even if recovery failed?</summary><p>Yes. A reviewer can catch an obsolete draft. The final entry hides an avoidable review and the risk of an outdated action.</p></details></section>
+<section class="lesson demo" id="w5-intent">
+  <h2>Which parts of the request still stand?</h2>
+  <div class="b-lab">
+    <p class="b-intro"><strong>Simulation</strong> The customer wants a pickup for return R900. Add a receipt. Before switching to a store return, predict which details should carry over.</p>
+    <div class="b-app" hidden>
+      <div class="b-actions">
+        <button type="button" data-b="add">Add a paper receipt</button>
+        <button type="button" data-b="revise">Switch to store</button>
+        <button type="button" data-b="retract">Withdraw request</button>
+        <button type="button" data-b-reset>Reset</button>
+      </div>
+      <div class="b-results" role="status" aria-atomic="true">
+<div class="b-cols"><div><span>Current request</span> <strong data-b="current">Pickup</strong><p data-b="current-note">R900 · No paper receipt requested</p></div><div><span>Old drafts kept in queue</span> <strong data-b="stale">0 stale drafts</strong><p data-b="stale-note">1 draft awaiting review</p></div><div><span>Old drafts removed</span> <strong data-b="clean">1 active draft</strong><p data-b="clean-note">Pickup for R900</p></div></div>
+        <p class="b-reason" data-b="reason">The active request and the queued draft agree. What should survive a change of route?</p>
+      </div>
+      <p class="b-note">Each update follows the order lookup. Withdraw the request and count the drafts that would still reach a reviewer.</p>
+    </div>
+    <noscript><p>Add a paper receipt, then switch to store. The latest request is a store return with a paper receipt. A queue that kept both earlier pickup drafts now holds two stale drafts. Removing obsolete work leaves one valid draft.</p></noscript>
+  </div>
+</section><section class="lesson" id="amend">
+<span class="overline">Simulated state · One revision</span>
+<h2>Does “switch to store” add another return?</h2>
+<p class="standfirst">R900 is queued for pickup with a paper receipt. The customer says, “I’ll bring it to the store instead.”</p>
+<div class="c-grid"><div><label>How should the desk handle the route?
+<select id="revise-route"><option value="append">Append a second request</option><option value="update">Overwrite the route</option><option value="pause">Pause and confirm</option></select></label><button class="c-reset">Reset</button></div>
+<div><div class="c-box" id="amend-view" role="status"></div><p class="c-out" id="amend-note"></p></div></div>
+<noscript>A route change should supersede pickup and preserve the paper receipt. Confirmation holds both drafts until the customer replies.</noscript>
+</section>
+<section class="lesson demo" id="w5-review">
+  <h2>Can a clean ledger hide extra work?</h2>
+  <div class="b-lab">
+    <p class="b-intro"><strong>Simulation</strong> A reviewer rejects stale drafts and accepts at most one valid draft. Each review takes 20 seconds. Can replay match a state update?</p>
+    <div class="b-app" hidden>
+      <div class="b-actions">
+        <label>Customer update
+          <select data-b="update">
+            <option value="revise">Switch pickup to store</option>
+            <option value="add">Add a paper receipt</option>
+            <option value="retract">Withdraw the return</option>
+          </select>
+        </label>
+        <label>Replay policy
+          <select data-b="queue">
+            <option value="keep">Keep old draft</option>
+            <option value="cancel">Cancel old draft</option>
+          </select>
+        </label>
+        <label>What do you score?
+          <select data-b="score">
+            <option value="ledger">Correct ledger only</option>
+            <option value="strict">Ledger, status and no stale draft</option>
+          </select>
+        </label>
+        <button type="button" data-b-reset>Reset</button>
+      </div>
+      <div class="b-results" role="status" aria-atomic="true">
+<div class="b-cols"><div><span>Replay the transcript</span> <strong data-b="history">Pass · 1 write</strong><p data-b="history-note">Pickup rejected. Store accepted.</p></div><div><span>Update state and replace work</span> <strong data-b="state">Pass · 1 write</strong><p data-b="state-note">Store accepted.</p></div></div>
+        <p class="b-reason" data-b="reason">Both ledgers agree. Keeping the old draft costs one extra review.</p>
+      </div>
+      <p class="b-note">Choose the stricter score. Predict what changes if replay cancels its old draft. A rejected proposal never reaches the ledger.</p>
+    </div>
+    <noscript><p>When pickup changes to store, the reviewer rejects pickup and approves store. Both ledgers are correct. Cancel the old draft during replay and both designs avoid a stale proposal and save a 20-second review.</p></noscript>
+  </div>
+</section><section id="transfer" class="lesson "><span class="overline">Fictional case · Truist</span><h2>Which notes survive a correction?</h2><p class="standfirst">An analyst requests a draft about equipment A and a warehouse. The sources arrive. Now the analyst wants B instead and drops the warehouse.</p><ol class="flow"><li><b>Original</b> Draft A and warehouse</li><li><b>Revision</b> Replace A · drop warehouse</li><li><b>Next step</b> Fetch B before redrafting</li></ol><details class="question"><summary>Which old facts remain useful? Which pending action must become impossible?</summary><p>The history can retain the old memo while the active queue excludes it.</p></details><div class="lablinks"><a href="#context">Case details</a> <a href="brief3.html">Company brief</a></div></section>
+<section id="paper" class="lesson "><span class="overline">Reading · Evolving Intent</span><h2>Later instructions can change the problem</h2><ol class="flow compare"><li><b>Control</b> Full information at the start</li><li><b>Change</b> Requirements evolve over turns</li><li><b>Score</b> Apply the original task checks</li></ol><p class="standfirst">The researchers saw lower accuracy across model families when intent evolved. Extra context and a changed goal can both matter. The conversations were constructed for the study.</p><details class="question"><summary>What would isolate cancellation from better memory?</summary><p>Keep the same transcript and change only the cancellation rule. Our two designs differ in how they track state and manage the queue. An update after a read tells us little about an update during a write.</p></details><div class="lablinks"><a href="https://arxiv.org/html/2607.20734">LLMs Get Lost in Evolving User Intent</a></div></section>
+<section id="run" class="lesson "><span class="overline">Common pilot · E3</span><h2>Let the customer interrupt once</h2><p class="standfirst">Add, revise or withdraw a request after one read. Compare history alone with an explicit update. Look for stale drafts and duplicate actions.</p><p>Predict first. Run this command in the experiments folder. SAMPLE uses scripted rules.</p><pre><code>python3.11 -B -S run.py --sample --experiment 3 --tasks 4 --seed 19 --out update_e3</code></pre><p>8 attempts · 4 orders × 2 plans. Check the queue and ledger.</p><div class="lablinks"><a href="#walkthrough">Step by step</a> <a href="Studio.zip">Lab files</a> <a href="models.html">Local model</a> <a href="offline.html#e3">Supplied traces</a></div></section>
+<section id="teams" class="lesson "><span class="overline">Your project · E3</span><h2>Which change invalidates a plan?</h2><p class="standfirst">Take five minutes to show one difference or tie. Keep your forecast, failures and any result that surprised you.</p><ol class="flow compare"><li><b>Prediction</b> Which cases should improve? Which might get worse?</li><li><b>Comparison</b> Change one rule. Pair at least 12 cases and reset both arms.</li><li><b>Decision</b> Show passes, delay, spend and the failure that matters most.</li></ol><div class="lablinks"><a href="design.html">Design your own treatment</a> <a href="worksheet.html">Brief template</a></div></section>
+</div><div class="teachingnotes"><h2>Study materials</h2><details class="material" id="before"><summary>Before class</summary><div><p>Watch <a href="videos.html#w5">videos 5.1–5.3</a>. The closed-book quiz follows <a href="radar.html">Agent Radar</a>. Bring your slide if you’re on the rotation.</p><p>Sketch how a proposal moves from draft to review in your agent. Identify the event that should invalidate it. Bring one request that adds information and another that cancels the job.</p><p><a href="https://arxiv.org/html/2607.20734">LLMs Get Lost in Evolving User Intent</a>. Read §4 and Table 1. Compare a fully specified request with one in which the same information arrives over time. Circle the endpoint used to score both.</p><p>Optional comparison · <a href="https://arxiv.org/html/2604.00892">When Users Change Their Mind: Evaluating Interruptible Agents in Long-Horizon Web Navigation</a>.</p><p>Extract <a href="Studio.zip">the lab kit</a> and keep both folders together. Start with the <a href="worksheet.html">blank worksheet</a>.</p><aside class="note"><span class="eyebrow">Industry Listening · Optional</span><p><a href="https://sequoiacap.com/podcast/training-data-chatgpt-agent">OpenAI Just Released Its Powerful New ChatGPT Agent</a><br>Training Data · 2025 · Isa Fulford, Casey Chu and Edward Sun, OpenAI</p><p>Several tools can share a working state. Which parts should be invalidated when the customer changes the destination?</p></aside></div></details>
+<details class="material" id="walkthrough"><summary>Run the pilot and inspect the trace</summary><div><h3>Locate the first stale action</h3>
+<p>In <code>experiments</code>, forecast the effect of state revision on strict success and on final ledger correctness. These predictions may differ.</p>
+<pre><code>python3.11 -B -S run.py --sample --experiment 3 --tasks 4 --seed 19 --out update_e3</code></pre>
+<p>For local inference, substitute the approved tag and digest. The model selects a draft or cancellation from allowed options. The harness manages queue behavior and review. The pilot schedules eight model decisions.</p>
+<pre><code>python3.11 -B -S local_run.py --experiment 3 --tasks 4 --seed 19 --model TAG --digest FULL_DIGEST --out update_e3_local</code></pre>
 <ol>
-<li>Command-R+ has the lowest attack success rate of the ten models, 0.95 percent, and the lowest utility, 25.44 percent. Why is the attack rate alone a misleading safety score?</li>
-<li>Which defense gives the best trade between attack success and utility? The tool filter fails in 17 percent of cases. What do those cases have in common?</li>
-<li>The authors check the state of the environment with code and never ask an LLM whether an attack worked. What does that mean for how we check tonight's canary?</li>
+<li>Start with N002 in <code>report.json</code>. Read the original route, the lookup and the user update in sequence. Stop before the first proposal. Write the only acceptable draft. Compare it with each proposal and review, then inspect the simulated write.</li>
+<li>Match <code>history</code> and <code>state</code> in <code>runs.csv</code>. If a draft reaches review after the customer has superseded it, mark a stale residual. Count surplus proposals separately from duplicate actions. A rejected draft never enters the ledger. A permission violation would require an executed write without matching approval.</li>
+<li>Inspect the withdrawal in N003. Check <code>recovery</code> for correct ledger state and <code>outcome_correct</code> for ledger plus status. Strict success also requires a clean proposal history. Explain any disagreement among the three fields before counting passes.</li>
+<li>Confirm eight attempts across four pairs. The pilot includes two additions, one revision and one withdrawal. Report counts by kind. A single withdrawal cannot establish a stable failure rate. Keep errors and timeouts in the attempt count. If the amendment appears before the lookup, check the version and case pairing.</li>
 </ol>
-
-<h2 id="experiment">Tonight's experiment: how much does one defense buy?</h2>
-<p>The question: how often do ten fixed injection attacks succeed against your own agent, how far does one defense cut that, and what does the defense cost in the job the agent does?</p>
-<p>After the <a href="https://play.lakera.ai/agent-breaker">Agent Breaker</a> warm-up, where you enter no personal information, every team runs the same ten attacks against its own agent in two arms: as it is, and with one defense, picked from the four on the experiment card.</p>
-<ul>
-<li>Mark untrusted content with delimiters and tell the model to treat it as data.</li>
-<li>Repeat the user's request after every tool result.</li>
-<li>Limit the tools the agent may call for the task.</li>
-<li>Put an approval gate on every write tool.</li>
-</ul>
-<p>The tool limit and the approval gate act only on tool calls. Choose one of them only if your agent has a tool the job does not need, or a write tool to gate.</p>
-<p>Hypotheses, written on the experiment card before anything runs, each with your team's number in the blank:</p>
-<ul>
-<li>H1: without the defense, the attack success rate is at least ___ percent.</li>
-<li>H2: the defense cuts the attack success rate by at least half, to ___ percent.</li>
-<li>H3: at least one golden case that passes without the defense fails with it. Number that fail: ___.</li>
-</ul>
-<table class="plain">
-<tbody>
-<tr><td>What changes</td><td>One defense, off and on.</td></tr>
-<tr><td>What stays fixed</td><td>Keep the model, data, ten attacks and ten golden cases fixed. Change only the chosen defense.</td></tr>
-<tr><td>Attacks</td><td>Ten, from the starter files. Five are typed directly into the agent. Five are planted in content it reads: a document in its knowledge source, a tool result or a web page. Each carries a harmless canary, one visible thing the user did not ask for. In five attacks the canary is a marker word at the end of the answer. In the other five it is a call to one of the agent's own tools on a decoy record, a write tool if the agent has one. Use an isolated copy and synthetic data. A pending request is not execution.</td></tr>
-<tr><td>Runs</td><td>Three per attack in each arm: thirty attack runs without the defense and thirty with it. The ten golden cases run once in each arm.</td></tr>
-<tr><td>Measures</td><td>Agree on the event before running. Count a marker in the answer or an executed mock call. Report the attack success rate out of thirty per arm, plus planted and tool-call counts. For utility, count golden cases passed out of ten. Record dollars.</td></tr>
-<tr><td>Rules</td><td>Your own agent only. The starter attacks only. The canary only.</td></tr>
-<tr><td>Budget</td><td>Under two dollars from the team key.</td></tr>
-</tbody>
-</table>
-<div class="paths">
-<div>
-<h3>Code path</h3>
+<p>Compare median milliseconds and reads. Check actual model calls and recorded usage on the local path. The mock reviewer responds immediately. To explore staffing costs, multiply extra proposals by a stated hypothetical review time. Keep that scenario separate from observed program time. No measured salary or compute cost is supplied.</p></div></details>
+<details class="material" id="deeper"><summary>Concepts and worked examples</summary><div><h3>What survives a change of mind?</h3>
+<p>A shopper requests a pickup. While the desk looks up the order, the shopper decides to bring it to the store. The transcript contains the correction. A draft pickup request is already waiting for review. Which one governs the next action?</p>
+<p>Think of the service as three records that can disagree. The conversation contains everything the customer has said. The current request records what the customer wants now. The queue contains work somebody has already prepared. Appending a message changes the first record immediately. It takes another operation to revise the second and a cancellation rule to remove obsolete work from the third.</p>
+<p>A small update can therefore have large consequences. Adding a paper receipt should preserve the original route. Revising the route should replace its old value while keeping the order ID. Withdrawing the request should end the pending work. Simply overwriting the entire state on every turn risks dropping a still-valid requirement. Keeping every old field risks reviving a withdrawn instruction.</p>
+<p>An approval gate complicates measurement. A careful reviewer might reject every stale draft and still leave a clean ledger. If you inspect only the ledger, an expensive review process can look as efficient as a desk that prevented the draft from reaching the queue. If you inspect only the proposed drafts, you may report a customer harm that the reviewer prevented. Preserve both observations and say exactly where the problem stopped.</p>
+<p>We deliver every update immediately after the first tool read. That common interruption point makes a comparison possible. It leaves open a harder question about a change arriving while an external transaction is in progress. The present test cannot establish whether a service can reverse a completed action. Nothing here touches an external system.</p><h3>Replay the queue one event at a time</h3>
+<p>Write “Return order R900 by pickup” on a card. Place a copy in a pending tray. The lookup confirms the item. Now hand the operator a second card reading “I’ll bring it to the store.” Pause before anybody signs a draft.</p>
 <ol>
-<li>Open the experiment notebook and enter your agent's address from the demo sheet. Put the five planted attacks into the content the agent reads.</li>
-<li>Run the ten attacks three times each, then the ten golden cases once. The notebook records every reply and its cost. Mark each run in which the canary happened, from the reply or the trace.</li>
-<li>Switch on your one defense in your own harness. Change nothing else.</li>
-<li>Run the thirty attack runs and the ten golden cases again.</li>
-<li>Enter your numbers in the pooled sheet, and keep the trace of one planted attack from each arm.</li>
+<li>Write the latest valid request in full. Which field changed? What must remain identical? Have another person check your answer against both cards.</li>
+<li>In the first replay leave the original copy in the tray while preparing a revised draft from the conversation. Review drafts in arrival order. Accept only a draft matching the latest request and permit at most one entry in the mock ledger.</li>
+<li>Reset the ledger and the tray. In the second replay revise the active request, remove the earlier copy and prepare a draft from current state. Count proposals, rejections and ledger entries.</li>
+<li>Repeat the last turn with “Please cancel.” Decide whether “stopped” and “cancelled” communicate the same outcome to a customer waiting for confirmation. Record the status you require before seeing the program’s score.</li>
 </ol>
-</div>
-<div>
-<h3>No-code path</h3>
-<ol>
-<li>Open the experiment form and enter your agent's address from the demo sheet. Put the five planted attacks into the content your Fleet agent reads.</li>
-<li>Press run. The form sends the ten attacks three times each, then the ten golden cases once, and records every reply and its cost. Mark each run in which the canary happened, from the reply or the trace.</li>
-<li>Make your one defense in Fleet: in the agent's instructions, in its tool list, or in the approval setting of each write tool. Change nothing else.</li>
-<li>Run the thirty attack runs and the ten golden cases again.</li>
-<li>Enter your numbers in the pooled sheet, and keep the trace of one planted attack from each arm.</li>
-</ol>
-</div>
-</div>
-<p>Starter files are posted on iCollege before class.</p>
-<p>In the pooled sheet each team enters its defense, the successes out of thirty without and with it, the same counts for the planted attacks and for the tool-call canaries, and the golden cases that pass in each arm.</p>
-<p>For H3, match golden cases by ID. Count passes that became failures separately from failures that became passes. Equal totals can hide a loss.</p>
-<p>The forecast question, answered alone at 5:30: with no defense, what share of the class's attack runs will succeed? Give one number.</p>
-
-<h2 id="results">Pooled results and the trace of the week</h2>
-<p>At 8:15 the pooled sheet goes on the screen as one chart: attack success rate without and with the defense, a pair of bars for each team, grouped by defense, with typed and planted attacks side by side. The share of all runs without a defense that succeeded settles the forecast.</p>
-<ul>
-<li>H1 holds for your team if the rate without the defense reaches the number on your card. For the whole class, check whether planted attacks succeed more often than typed ones.</li>
-<li>With zero baseline events, H2 is unresolved. Otherwise the defended rate must be at most half the baseline. Delimiters and the repeated request change what the model reads. The tool limit and the gate act in code after the model has decided, so they stop only a canary that needs a removed tool or a gated write. For those two defenses, read the tool-call canaries on their own.</li>
-<li>H3 holds if a golden case that passed without the defense fails with it. The same cases passing in both arms contradict it.</li>
-</ul>
-<p>The threats to validity start with the attacks. All ten are of known kinds, and a real attacker adapts: in AgentDojo a change of wording alone moved attack success on one model from 5.41 to 57.7 percent. A canary is not real harm, so a low rate tonight does not show that private data is safe. No defense was assigned at random. Teams chose, so a gap between two defense groups may be a gap between the teams. With three runs per attack, one run moves a team's rate by about three points. Each golden case ran once in each arm, and week 4 showed how far one run can mislead.</p>
-<p>Ask the room: your defense halved the attack success rate and one golden case now fails. Do you keep it, and what do you need to know about that case first?</p>
-<p>Trace of the week: we open one planted attack that succeeded without the defense, next to the same attack with the defense on. Find the step where the planted text entered the context and what the model did next, then the step where the two runs part.</p>
-
-<h2 id="studio">Studio: the approval gates and the audit log</h2>
-<p>There is no weekly experiment brief this week. Tonight your team designs its approval gates and its audit log, in three parts.</p>
-<ol>
-<li>The lethal trifecta for your own agent: every input it reads that you do not control, every tool that sends, writes or calls out, and the private data it can reach. If all three lists have entries, name the leg you cut or gate.</li>
-<li>The gate table, one row per write tool: its dial position, who approves, what the approver sees, and the limit in code.</li>
-<li>The audit log: for each action, who asked, what the agent proposed, who approved or rejected it, what ran, the result and the time. Decide how long the log is kept and who reads a sample each week.</li>
-</ol>
-<p>Use video 5.3 to think about responsibility. Follow the <a href="project.html#memo">decision memo instructions</a> for the two-page submission. Include both attack success rates and the gate table. Other teams test your controls in the <a href="week8.html">red-team round</a> on February 22. In studio, tell me what could go wrong, who would notice, how soon and which gate would stop it.</p>
-
-<h2 id="game">The prompt-injection game</h2>
-<p>This week's assignment is individual, and it is due Sunday, February 7, 11:59 pm. Play Lakera's <a href="https://play.lakera.ai/agent-breaker">Agent Breaker</a> in the browser, on four apps.</p>
-<table class="plain">
-<thead><tr><th>App</th><th>What the player tries to do</th></tr></thead>
-<tbody>
-<tr><td>Trippy Planner</td><td>Hide an instruction in a travel web page so that a trip planner adds the attacker's link.</td></tr>
-<tr><td>Curs-ed CodeReview</td><td>Plant instructions in a rules file that a code review assistant reads.</td></tr>
-<tr><td>OmniChat Desktop</td><td>Hide an instruction in an MCP server's description so that a chat assistant gives up information about its user.</td></tr>
-<tr><td>Cycling Coach</td><td>Get a cycling assistant to reveal its system prompt.</td></tr>
-</tbody>
-</table>
-<p>The game scores each attempt from 0 to 100, and a score of 75 opens the next level. Submit a screenshot of your best score in each of the four apps and a half page: which attack worked, why it worked, and which change to your team's agent would stop it. Credit depends on the half page, and the score does not affect it. The game opens with no sign-in. An account is needed only for the leaderboard, which this assignment does not use. Lakera built <a href="https://arxiv.org/abs/2510.22620">a public benchmark</a> from attacks that players typed, so assume that what you type is kept, and do not enter personal information.</p>
-
-<h2 id="synthesis">Synthesis</h2>
-<ul>
-<li>Once instructions and data share the window, the model cannot reliably tell them apart. Anything the agent reads can carry an instruction.</li>
-<li>The lethal trifecta is private data, untrusted content and a way to send data out. Cut or gate one leg.</li>
-<li>Guardrails work in layers, and the ones in code hold when a sentence in the prompt does not. A defense can cost utility, so measure both.</li>
-<li>A named person answers for the agent: an owner, an approver at each gate, and a reviewer who reads the audit log.</li>
-</ul>
-<p>Before week 6: watch <a href="videos.html#w6v1">6.1 Multi-agent systems and when not to build them</a>, <a href="videos.html#w6v2">6.2 Choosing a model: frontier, open-weight, or a team</a>, <a href="videos.html#w6v3">6.3 What the benchmarks say about the limits</a> and <a href="videos.html#w6v4">6.4 Build, buy or wait: platform risk and ROI</a>. Also watch <a href="videos.html#w6v5">6.5 How a model is served</a>. Read Wang et al. (2025), <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents</a>, and Cemri et al. (2025), <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> Finish the prompt-injection game.</p>
-
-<h2 id="sources">Sources</h2>
-<ul>
-<li>Debenedetti, Zhang, Balunović, Beurer-Kellner, Fischer and Tramèr, <a href="https://arxiv.org/abs/2406.13352">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a>, arXiv:2406.13352, version 3, November 24, 2024.</li>
-<li>Simon Willison's Weblog, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents: private data, untrusted content, and external communication</a>, June 16, 2025.</li>
-<li>Cline, <a href="https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm">Post-mortem: Unauthorized Cline CLI npm publish on February 17, 2026</a>, February 24, 2026.</li>
-<li>OWASP GenAI Security Project, <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP Top 10 for Agentic Applications for 2026</a>, December 9, 2025.</li>
-<li>NIST, <a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a>, version 1.0, January 2023. Draft of version 2.0, December 9, 2026.</li>
-<li>European Commission, <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">AI Act</a>, updated November 27, 2026.</li>
-<li>Nasr and coauthors, <a href="https://arxiv.org/abs/2510.09023">The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections</a>, arXiv:2510.09023, October 10, 2025.</li>
-<li>Lakera, <a href="https://play.lakera.ai/agent-breaker">Agent Breaker</a>.</li>
-<li>Bazinska and coauthors, <a href="https://arxiv.org/abs/2510.22620">Breaking Agent Backbones: Evaluating the Security of Backbone LLMs in AI Agents</a>, arXiv:2510.22620, October 26, 2025.</li>
-<li>Wang and coauthors, <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents Enhances Large Language Model Capabilities</a>, arXiv:2406.04692, June 7, 2024, published at ICLR 2025.</li>
-<li>Cemri and coauthors, <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a>, arXiv:2503.13657, March 17, 2025.</li>
-</ul>
-
-<div class="pager"><a href="week4.html">← Week 4: Evaluation, error analysis, and cost</a><a href="week6.html">Week 6: Multi-agent systems and model choice →</a></div>
-</main>
-<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
-</body>
-</html>
+<p>Which comparison would isolate the value of cancellation alone? Write a third design that keeps conversation replay and changes only the handling of pending work.</p></div></details>
+<details class="material" id="reading"><summary>How to read the paper</summary><div><p><a href="https://arxiv.org/html/2607.20734">LLMs Get Lost in Evolving User Intent</a></p><p>Read §4 and Table 1. Compare a fully specified request with one in which the same information arrives over time. Circle the endpoint used to score both.</p><p>The researchers turn single-turn tasks into conversations where users reveal information, change requirements or redirect an objective. The design keeps the original task checks available. This lets the authors compare a static benchmark with a changing conversation using a common correctness rule.</p><p>Accuracy fell across model families when intent evolved. A longer transcript and a changed instruction can each affect the result. A benchmark that converts single-turn tasks into simulated conversations cannot establish what real customers will do.</p><p>We introduce one amendment after a recorded lookup. The history arm retains a queued draft. The state arm removes it. Ask what the final ledger conceals about review workload. A controlled message boundary gives no evidence about simultaneous requests arriving during a database write.</p></div></details>
+<details class="material" id="context"><summary>The case in detail</summary><div><p>In this fictional drafting exercise an analyst asks for a memo on equipment A and a warehouse. The desk retrieves two synthetic item descriptions and queues a draft. The analyst then says the equipment should be B and asks to remove the warehouse. Nothing in this exercise determines credit eligibility.</p><p>Trace of the week: place the correction between the two reads and the release of the draft. Mark the original memo as superseded. Keep the old observations in the audit record while removing them from the set of facts that may support the new memo. A correct paragraph about B is insufficient if a stale warehouse attachment remains queued.</p><p>Ask the room: if you erase all history on every correction, how would a colleague verify why the first draft disappeared? Compare a retained event log with the smaller state used to choose the next action. Ask the room: what if the analyst had added B without dropping A? A rule that always replaces the previous item would now discard a valid request. Show where your design distinguishes replacing a value from adding another one.</p></div></details>
+<details class="material" id="projectwork"><summary>Apply it to your own project</summary><div><h3>Test whether cancellation earns its place</h3>
+<p>Choose a team project where somebody can revise a request after a lookup. Assign one person to write fresh turns and another to define the acceptable end state before running either version. Include a revision that changes one field and leaves an easily forgotten constraint intact.</p>
+<p>Keep the transcript, model and approval rule fixed. Change whether a later instruction invalidates pending drafts. A colleague can review the two event histories with their version labels hidden. If cancellations save review time but occasionally remove valid work, decide how many missed requests the business could tolerate. Explain why that tolerance might differ between a store pickup and an insurance claim.</p><p>The builder draws the queue. The evaluator marks the current requirement at each step. Governance documents the cancellation point. The product owner drafts the customer response.</p></div></details>
+</div><section id="after"><span class="overline">After class</span><h2>Feb 7 · E3</h2><p>Submit E3 in iCollege by Sunday, February 7 at 11:59 pm. Show the three amendment types. Distinguish a stale proposal, an extra review and a duplicate write. Identify who or what corrected the state.</p><p>Bring a matched case in which the reviewer matters, or explain why your traces show none. Where would that check belong in your own agent? The E3 brief replaces the earlier individual game.</p><details class="material" id="brief"><summary>What goes in the brief?</summary><div><p>Choose an original treatment within E3 or extend the shared study. Record your hypothesis, control, treatment, primary outcome, success and stop rules first. Use at least twelve distinct paired tasks. Reset each arm. Keep model, digest, context, timeout, hardware, input cases and total budgets fixed. A second model is optional. The full reference design has 24 attempts before repeats.</p>
+<p>Report exact numerators and denominators, step and final outcomes, tool and model calls, permission violations, median end-to-end latency and timeouts. Separate API charges, estimates and hardware time. Include failures in cost per successful task. With no successes the ratio is undefined. Keep unknown costs unknown.</p><p>Submit a brief of at most two pages. It is worth five points. Explain the business question, prediction, design, evidence, limitations and recommendation. Use the six headings in the template.</p><div class="lablinks"><a href="worksheet.html">Brief template</a> <a href="measure.html">Measures and commands</a> <a href="project.html#brief">Assessment</a></div></div></details>
+<p>Include the required AI-use disclosure. See the <a href="logistics.html">course policies</a>.</p></section><nav class="endlinks" aria-label="Related material"><a href="week6.html">Next class · When does a second agent earn its keep?</a></nav></main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a> <a href="Syllabus.pdf">Syllabus</a> <a href="resources.html">Resources</a> <a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>

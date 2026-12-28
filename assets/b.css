@@ -1,0 +1,67 @@
+/* Classroom exercises. Host controls the lesson title, margins and page grid. */
+.lesson.demo .b-lab {
+  --b-blue: #0039a6;
+  --b-deep: #10355b;
+  --b-teal: #005c59;
+  --b-line: #becbd8;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.32;
+  color: #172735;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.b-lab *, .b-lab *::before, .b-lab *::after {box-sizing:border-box}
+.b-lab [hidden] {display:none !important}
+.lesson.demo .b-lab p {max-width:none; margin:0; font:inherit; line-height:inherit; color:inherit}
+.lesson.demo .b-lab .b-intro strong {font:inherit; font-weight:720; color:var(--b-teal); padding-inline-end:.65em}
+.b-lab .b-actions {display:flex; align-items:end; flex-wrap:wrap; gap:10px 19px; margin:15px 0}
+.b-lab .b-actions label {display:block; font:inherit; font-size:.94em; font-weight:620; line-height:1.25; min-width:0; max-width:100%; margin:0; color:var(--b-deep)}
+.b-lab label b {color:var(--b-blue); padding-inline-start:7px; font:inherit; font-weight:750; font-variant-numeric:tabular-nums}
+.b-lab .b-actions button, .b-lab .b-actions select {
+  max-width:100%; width:auto; height:auto; min-height:43px; margin:0; padding:8px 13px;
+  background:var(--b-blue); border:1px solid var(--b-blue); color:white;
+  font:inherit; font-size:.94em; font-weight:630; line-height:1.25; border-radius:5px;
+  cursor:pointer; letter-spacing:normal; text-transform:none
+}
+.b-lab .b-actions select {display:block; font-size:1em; margin-top:4px; color:#152c41; background:white; border-color:#667e94}
+.b-lab .b-actions button[data-b-reset], .b-lab .b-actions button[aria-pressed=false] {background:white; color:var(--b-blue)}
+.b-lab .b-actions button[aria-pressed=false] {color:#753a13; border-color:#975125}
+.b-lab .b-actions button:disabled {background:#dce3eb; border-color:#a6b6c8; color:#435366; cursor:default}
+.b-lab .b-actions button:not(:disabled):hover {background:#002c7f; color:white}
+.b-lab .b-actions :focus-visible {outline:3px solid #9d4c00; outline-offset:3px}
+.b-lab .b-actions input[type=range] {display:block; width:clamp(190px,20vw,280px); max-width:100%; min-height:43px; padding:0; border:0; margin:4px 0 0; background:transparent; accent-color:var(--b-blue); cursor:pointer}
+.b-lab .b-cases {display:flex; flex-wrap:wrap; gap:7px}
+.b-lab .b-actions.b-handoff {align-items:center; border-inline-start:3px solid var(--b-teal); margin:9px 0 11px; padding-inline-start:15px}
+.b-lab .b-handoff > span {font-size:.94em; flex:1 1 310px; color:var(--b-deep)}
+.lesson.demo .b-lab [data-b=timing] {font-weight:580}
+@media(min-width:980px) {
+  #w5-review .b-actions, #w6-workers .b-actions {gap:10px 15px}
+  #w6-workers .b-actions input[type=range] {width:195px}
+}
+.b-lab .b-actions button[data-b-case] {min-width:5.5em}
+.b-lab .b-results {border-block:1px solid var(--b-line); padding:14px 0; font-variant-numeric:tabular-nums}
+.b-lab .b-cols {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:18px}
+.b-lab .b-cols>div {min-width:0}
+.b-lab .b-cols>div+div {border-inline-start:1px solid var(--b-line); padding-inline-start:18px}
+.b-lab .b-cols span {font-size:.94em; color:var(--b-deep); font-weight:625}
+.b-lab .b-cols strong {display:block; color:var(--b-blue); font:inherit; font-weight:730; font-size:clamp(23px,2.2vw,31px); letter-spacing:-.018em; margin:3px 0}
+.lesson.demo .b-lab .b-cols p {font-size:.94em}
+.lesson.demo .b-lab .b-reason {margin-top:13px; font-weight:625; color:var(--b-teal)}
+.lesson.demo .b-lab .b-note {margin-top:10px; font-size:.92em; color:#384f64}
+.b-lab .b-track {display:grid; grid-template-columns:7em minmax(0,1fr) 5em; gap:11px; align-items:center}
+.b-lab .b-track+.b-track {margin-top:10px}
+.b-lab .b-track strong {text-align:right; white-space:nowrap}
+.b-lab .b-axis {background:#e0e7ef; height:21px}
+.b-lab .b-axis i {display:block; height:100%; background:var(--b-blue)}
+.b-lab .b-axis i[data-b] {background:var(--b-teal)}
+@media(max-width:840px) {
+  .b-lab .b-cols {grid-template-columns:1fr; gap:12px}
+  .b-lab .b-cols>div+div {border-inline-start:0; padding-inline-start:0; border-top:1px solid var(--b-line); padding-top:10px}
+  .b-lab .b-actions {gap:11px}
+  .b-lab .b-actions label {width:100%}
+  .b-lab .b-actions label select, .b-lab .b-actions input[type=range] {width:100%}
+}
+@media(max-width:540px) {
+  .b-lab .b-track {grid-template-columns:1fr 5em; gap:4px}
+  .b-lab .b-axis {grid-column:1/-1; grid-row:2}
+}

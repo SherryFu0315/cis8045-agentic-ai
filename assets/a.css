@@ -1,0 +1,107 @@
+/* All Northline demo rules are scoped to the six exercises. */
+.lesson.demo .a-lab {
+  --a-blue: #0039a6;
+  --a-ink: #14223d;
+  --a-line: #c2cede;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+  color: var(--a-ink);
+  font-size: 19px;
+  line-height: 1.32;
+}
+.lesson.demo .a-lab * { box-sizing: border-box; }
+.lesson.demo .a-lab p { margin: 0; font: inherit; color: inherit; max-width: none; }
+.lesson.demo .a-lab :is(button,select) {
+  appearance: auto;
+  width: auto;
+  max-width: 100%;
+  min-height: 43px;
+  border: 1px solid #7085a2;
+  border-radius: 6px;
+  background: white;
+  color: var(--a-ink);
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.24;
+  cursor: pointer;
+}
+.lesson.demo .a-lab select { padding-right: 8px; }
+.lesson.demo .a-lab button:is([data-act="step"], [data-act="approve"]):enabled {
+  color: white;
+  background: var(--a-blue);
+  border-color: var(--a-blue);
+}
+.lesson.demo .a-lab :is(button,select):focus-visible {
+  outline: 3px solid #b34200;
+  outline-offset: 3px;
+}
+.lesson.demo .a-lab button:hover:enabled { box-shadow: 0 0 0 2px var(--a-blue); }
+.lesson.demo .a-lab button:disabled { cursor: default; color: #576577; background: #eef1f5; border-color: #c3ccd7; }
+.lesson.demo .a-lab .a-bar, .lesson.demo .a-lab .a-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 16px;
+}
+.lesson.demo .a-lab .a-bar {
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  color: #435370;
+}
+.lesson.demo .a-lab .a-bar button { min-height: 36px; font-size: 16px; padding: 4px 14px; }
+.lesson.demo .a-lab .a-controls label {
+  display: grid;
+  gap: 4px;
+  color: #435370;
+  font-size: 17px;
+  font-weight: 600;
+  min-width: 0;
+  margin: 0;
+}
+.lesson.demo .a-lab .a-controls > span { flex: 1 1 270px; align-self: center; font-size: 19px; }
+.lesson.demo .a-lab .a-live { display: grid; gap: 12px; }
+.lesson.demo .a-lab .a-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #edf3fb;
+  border-block: 1px solid var(--a-line);
+}
+.lesson.demo .a-lab .a-split.a-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lesson.demo .a-lab .a-split > div { padding: 13px 18px; overflow-wrap: anywhere; }
+.lesson.demo .a-lab .a-split > div + div { border-left: 1px solid var(--a-line); }
+.lesson.demo .a-lab .a-split span { font-size: 17px; font-weight: 600; color: #435370; }
+.lesson.demo .a-lab .a-split strong {
+  display: block;
+  color: var(--a-blue);
+  margin: 3px 0 5px;
+  font-size: clamp(24px, 2.3vw, 30px);
+  line-height: 1.14;
+  font-variant-numeric: tabular-nums;
+}
+.lesson.demo .a-lab .a-live > p { font-weight: 600; }
+.lesson.demo .a-lab .a-foot { color: #46546a; font-size: 17px; }
+.lesson.demo .a-lab .a-live > .a-inventory {
+  font-weight: 500;
+  font-size: 18px;
+  border-left: 4px solid #18726b;
+  color: #153b44;
+  padding: 2px 0 2px 13px;
+}
+.lesson.demo .a-lab [data-val="signature"] { overflow-wrap: anywhere; }
+@media (min-width: 960px) and (max-height: 780px) {
+  .lecture-mode .lesson.demo .a-lab,
+  .lecture-mode .lesson.demo .a-lab .a-live { gap: 10px; }
+  .lecture-mode .lesson.demo .a-lab .a-split > div { padding: 10px 16px; }
+}
+@media (max-width: 690px) {
+  .lesson.demo .a-lab { font-size: 17px; }
+  .lesson.demo .a-lab .a-controls label { flex: 1 1 100%; }
+  .lesson.demo .a-lab :is(button,select) { font-size: 16px; min-height: 44px; }
+  .lesson.demo .a-lab .a-split, .lesson.demo .a-lab .a-split.a-three { grid-template-columns: minmax(0, 1fr); }
+  .lesson.demo .a-lab .a-split > div + div { border-left: none; border-top: 1px solid var(--a-line); }
+  .lesson.demo .a-lab .a-bar > span { flex: 1 1 135px; }
+}

@@ -1,92 +1,118 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Logistics · CIS 8045</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/anchor.js" defer></script>
-</head>
-<body>
-<div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a class="here" href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
-<main class="wrap">
-<h1>Logistics</h1>
-<p class="meta">Meetings, tools, grading and policies. The syllabus on iCollege is the full statement of each policy.</p>
-
-<h2 id="meetings">Meetings</h2>
-<p>CIS 8045 (CRN 22244) meets on Mondays, 5:30 to 9:45 pm, in Room 1215 at the Buckhead Center, from January 4 to February 22, 2027. There is no class on Monday, January 18, which is Martin Luther King Jr. Day. Its make-up session is Saturday, January 23, 1:00 to 5:15 pm, and it counts as a regular meeting. The course meets eight times, four hours and fifteen minutes each time. The <a href="index.html#schedule">schedule</a> lists every meeting.</p>
-
-<h2 id="prerequisites">Prerequisites</h2>
-<p>At least one earlier PATH course. Python helps on the code path and is not needed on the no-code path. Bring a laptop you can install software on.</p>
-
-<h2 id="tools">Tools and accounts</h2>
-<p>Before the first class, create accounts for LangSmith and GitHub. LangSmith covers tracing, evaluation and Fleet, its no-code agent builder. The code path also uses LangGraph. A setup guide with the exact steps is posted on iCollege before the first class.</p>
-<p>Each team receives an OpenRouter key with a spending cap of $20 for the term. Experiments use open-weight models by default, and the key also covers comparisons with newer closed models. Keep the key out of shared code and public repositories. Usage on each key is visible to me, and the keys are revoked when the term ends. The <a href="market.html#labs">model market</a> page explains how OpenRouter prices and routes models. Local models through Ollama remain an option for anyone who prefers not to send data to a provider.</p>
-
-<p>A useful setup check is to open a trace on your chosen path. If a service is unavailable, tell the instructor which step failed. Keep rehearsal examples separate from measured class results.</p>
-<h2 id="certificates">Outside courses and certificates</h2>
-<p>One outside unit is required, and two deeper tracks are optional.</p>
-<p>Required for everyone: Unit 1 of the Hugging Face <a href="https://huggingface.co/learn/agents-course/unit1/introduction">Agents Course</a> (free, roughly three to four hours). It introduces agent fundamentals, message handling, tools, and the thought-action-observation cycle. Pass the unit quiz, claim the Certificate of Fundamentals of Agents, and upload it to iCollege before class on January 11. It counts for 2 points under individual work. The unit includes a hands-on Python section. Since the certificate only requires the quiz, students on the no-code path can read through the code without running it. Your Hugging Face profile is public, so feel free to use any username you prefer.</p>
-<p>As you go through Unit 1, keep three mappings to our course in mind:</p>
-<ul>
-<li>Their thought-action-observation cycle corresponds to our week 1 agent loop.</li>
-<li>Their introductory agent generates Python snippets as actions, whereas our labs use structured tool calling with named arguments.</li>
-<li>Unit 1 covers the basics up to the point where our focus on harnesses, approval gates, and tracing begins.</li>
-</ul>
-<p>Optional and ungraded: on the code path, you can continue through the rest of the Hugging Face Agents Course for its final certificate (building an agent that scores at least 30 percent on twenty benchmark questions). On the no-code path, <a href="https://n8n.io/education/">n8n Academy</a> offers free Quickstart and Introduction to Agents courses, ending with a customer-service agent and a badge. Our class labs stay on Fleet, so n8n is purely for broadening your exposure to another builder.</p>
-<p>Also optional: <a href="https://www.deeplearning.ai/courses/agent-harness-engineering">Agent Harness Engineering</a>, a one-hour DeepLearning.AI short course taught by Andrew Ng. Its five videos walk through the loop, guardrails on tool calls and results, and memory using a file-sorting agent. Their guardrails map directly to our approval gates and code-level limits. The course uses its own OpenWorker Harness SDK while our labs use LangGraph or Fleet, so watch it for the architecture and treat the hands-on build as extra. The graded quiz and the certificate require a paid membership, and you do not need either.</p>
-
-<h2 id="grading">Grading</h2>
-<table class="plain">
-<thead><tr><th>Percentage</th><th>Component</th></tr></thead>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Logistics and grading | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"></head>
+<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
+<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a href="radar.html">Agent Radar</a><a href="project.html">Project</a><a href="videos.html">Videos</a><a href="labs.html">Labs</a><a href="resources.html">Resources</a><a class="here" aria-current="page" href="logistics.html">Logistics</a></div></nav>
+<main id="main" class="wrap"><p class="label">Course policies &nbsp; / &nbsp; Spring 2027</p><h1>Logistics and grading</h1><aside class="note"><a href="Syllabus.pdf">Full syllabus (PDF)</a> · <a href="Syllabus.docx">Word copy</a> · <a href="Syllabus.md">Plain text source</a></aside><p>CIS 8045 · CRN 22244 · Buckhead Center, room 1215. Mondays 5:30 to 9:45 pm. January 18 is a holiday. The Saturday, January 23 make-up meets from 1:00 to 5:15 pm. Dr. Xinyu Fu holds office hours after class and by appointment. Use iCollege for submissions, quizzes, grades and questions.</p><p>At least one earlier PATH course is required. Bring a laptop on which you can install software. You can choose the no-code path.</p>
+<h2 id="tools">Tools and setup</h2><p>Required software subscriptions cost $0. Use the <a href="build.html">local build guide</a>. Check <a href="access.html">optional access and GSU restrictions</a> before using any external service. Use synthetic records only.</p>
+<h2 id="certificate">Unit 1 certificate</h2><p>Allow three to four hours to complete the <a href="https://huggingface.co/learn/agents-course/unit1/introduction">Hugging Face Agents Course Unit 1</a>. Upload the certificate before class January 11. If access fails, contact the instructor about this requirement.</p><h2 id="how-your-grade-is-calculated">How your grade is calculated</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Course points</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>30</td><td>Weekly assignments, 5 each. Team experiment briefs in weeks 1, 2, 4, 6 and 7, and the prompt-injection game in week 5, done individually.</td></tr>
-<tr><td>5</td><td>Paper lead and discussant, by team.</td></tr>
-<tr><td>10</td><td>Prototype demo and demo sheet on January 23, by team.</td></tr>
-<tr><td>10</td><td>Video quizzes, individual. Six quizzes, lowest dropped.</td></tr>
-<tr><td>35</td><td>Final project, by team. Prototype 15, red-team round 10, decision memo 10.</td></tr>
-<tr><td>10</td><td>Individual work. Unit 1 certificate 2, oral trace check 3, teammate evaluation 3, reflection 2.</td></tr>
+<tr>
+<td>Team build work (5) and five experiment briefs (5 each)</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Team paper lead and discussant</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Team prototype demo and demo sheet</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Individual video quizzes, best five of six</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Team final project (15 prototype, 10 peer red team, 10 decision memo)</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Individual work (2 certificate, 3 oral check, 3 teammate evaluation, 2 reflection)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>100</td>
+</tr>
 </tbody>
-</table>
-<p>The <a href="project.html">project page</a> describes each graded piece. The letter-grade scale is in the syllabus.</p>
-
-<h2 id="quizzes">Video quizzes</h2>
-<p>Each of the six content meetings opens with a short quiz on that week's videos, taken in class on iCollege, closed-book. There is no quiz on January 23 or February 22. The lowest of the six scores is dropped.</p>
-
-<h2 id="extra">Extra credit</h2>
-<p>Five extra-credit opportunities are offered this term. Each is worth 1 point on the final grade and has its own iCollege item, and all five are earned in class. Three are fixed.</p>
-<ul>
-<li>Forecasting league: at the start of each content meeting, before the experiment runs, submit your own forecast of the class result. Forecasts at five of the six content meetings earn the point, and the most accurate forecasters are named on the last day of class.</li>
-<li>Guest sessions: for each guest session, submit a question for the guest before the session and, afterward, a half-page note on what the talk means for your team's organization.</li>
-<li>Marketplace bounty on February 15: find a way to make the buyer agents choose against their buyer's interest, document it so another team can reproduce it, and propose a defense. Each valid, distinct finding earns the point for the team members present.</li>
-</ul>
-<p>The other two will be announced in class on days chosen at random. No extra credit, revision or additional work is accepted after final grades are posted.</p>
-
-<h2 id="ai">Using AI in this course</h2>
-<p>You are welcome to use AI tools in all coursework except the video quizzes and the final individual reflection. End each deliverable with a one- or two-sentence disclosure of which tools you used and how. Be ready to walk through any code, trace or analysis you submit during the oral trace check. Credit requires that you understand and can defend your work.</p>
-
-<h2 id="attendance">Attendance</h2>
-<p>The course meets eight times, so each meeting is one eighth of the course. Attendance is expected at every meeting, including Saturday, January 23. If you must miss a meeting, email me before class. Your team covers your role that day, and you complete a short make-up task within one week. The demo on January 23 and the red-team round on February 22 cannot be made up except for a valid excuse with independent documentation. The syllabus lists the valid excuses.</p>
-
-<h2 id="late">Late work</h2>
-<p>Each team has one penalty-free one-week extension for one weekly brief. Ask before the deadline. Other late work loses 20 percent and is accepted up to one week late. Work due on or after February 21 cannot be extended or submitted late, because final grades are due March 2.</p>
-
-<h2 id="disputes">Grading disputes</h2>
-<p>Contact me within one week after a grade is posted. A re-grade covers the whole item. Grading errors can occur both ways, so a re-graded score may go up or down.</p>
-
-<h2 id="honesty">Academic honesty</h2>
-<p>All work is governed by the <a href="https://codeofconduct.gsu.edu/">Georgia State Student Code of Conduct</a>, including its policy on academic honesty. Presenting another person's or team's work as your own, unauthorized collaboration, and undisclosed AI-generated work are violations. In a course built on experiments, so are fabricating results, dropping runs that did not support a hypothesis, and citing a paper that does not exist or does not say what you claim. Report every run, keep your traces, and check each citation against its source.</p>
-
-<h2 id="data">Data and confidentiality</h2>
-<p>Use public, synthetic or de-identified data only. Do not put an employer's or sponsor's confidential information into an AI tool or a shared repository. No agent connects to a live production system, and no agent spends real money. The week 7 marketplace uses test storefronts and simulated payments.</p>
-
-<h2 id="guests">Guest speakers</h2>
-<p>Guests from Atlanta-area companies and the public sector may join some sessions. Names and dates are posted on the <a href="index.html#schedule">schedule</a> once confirmed. Do not record a guest, or share what a guest says outside class, without the guest's permission.</p>
-
-<h2 id="accommodations">Accommodations</h2>
-<p>Students who wish to request accommodation for a disability may do so by registering with the Access and Accommodation Center. Students may only be accommodated upon issuance by the Access and Accommodation Center of a signed Accommodation Plan and are responsible for providing a copy of that plan to instructors of all classes in which accommodations are sought. The center is in Student Center East, Suite 304 (<a href="https://access.gsu.edu/">access.gsu.edu</a>, 404-413-1560).</p>
-</main>
-<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
-</body>
-</html>
+</table></div>
+<h2 id="in-class-and-individual-work">In class and individual work</h2>
+<p>Paper lead. Sign up in meeting 1. Each team leads once for 20 minutes on the question, method, result, limits and class test. A second team responds for five minutes. I lead January 4 and 23. Team dates are January 11 and 25, February 1, 8 and 15. See the Agent Radar section for your individual presentation.</p>
+<p>Demo. On January 23 show version 1 live for eight minutes, then take questions for four. Before class submit one page naming the user, job, tools, access limits, a trace, a known failure and a link another team can use to reach the prototype.</p>
+<p>Quizzes. At 5:45 pm after Radar, take the closed-book iCollege quiz on that week’s videos. Include video 6.5, “How a model is served,” when preparing for February 8. Each quiz is worth two course points after scaling. We drop the lowest score.</p>
+<p>Individual work. Upload the free Hugging Face Agents Course Unit 1 certificate before class on January 11. Plan for three to four hours. In a five-minute oral check, I’ll choose a trace and ask what happened and why. Your teammates will also evaluate your contribution. On February 24, submit your teammate evaluation and a one-page reflection. Write the reflection without AI and include an AI-use disclosure.</p>
+<h2 id="grade-scale">Grade scale</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Grade</th>
+<th>Points</th>
+<th>Grade</th>
+<th>Points</th>
+<th>Grade</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A+</td>
+<td>97.0–100</td>
+<td>A</td>
+<td>93.0–96.9</td>
+<td>A-</td>
+<td>90.0–92.9</td>
+</tr>
+<tr>
+<td>B+</td>
+<td>87.0–89.9</td>
+<td>B</td>
+<td>83.0–86.9</td>
+<td>B-</td>
+<td>80.0–82.9</td>
+</tr>
+<tr>
+<td>C+</td>
+<td>77.0–79.9</td>
+<td>C</td>
+<td>73.0–76.9</td>
+<td>C-</td>
+<td>70.0–72.9</td>
+</tr>
+<tr>
+<td>D</td>
+<td>60.0–69.9</td>
+<td>F</td>
+<td>Below 60.0</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="course-policies">Course policies</h2>
+<p>Attendance. The course meets eight times, so each meeting is one eighth of the course. Attendance is expected at every meeting, including Saturday, January 23. If you must miss a meeting, please email me before class. Your team will cover your role that day, and you’ll complete a short make-up task within one week. The demo on January 23 and the peer presentations on February 22 cannot be made up except for a valid excuse with independent documentation. Valid excuses include illness, family emergency, death of a close relative, immigration interviews, religious holidays, university-sponsored trips, and out-of-town job interviews.</p>
+<p>Late work. Each team has one penalty-free one-week extension for one experiment brief. Ask before the deadline. Other late work loses 20% and is accepted up to one week late. Work due on or after February 21 cannot be extended or submitted late, because final grades are due March 2.</p>
+<p>January 31 submissions. E1 and E2 are separate briefs. If you need an extension for one, name it in your request and submit the other on time. Check with me about where to upload the extended brief.</p>
+<p>Grading disputes. Contact me within one week after a grade is posted. A re-grade covers the whole item. Grading errors can occur both ways, so a re-graded score may go up or down.</p>
+<p>Academic honesty. All work is governed by the Georgia State University Student Code of Conduct, including its policy on academic honesty. Presenting another person’s or team’s work as your own, unauthorized collaboration, and undisclosed AI-generated work are violations. In a course built on experiments, so are fabricating results, dropping runs that did not support a hypothesis, and citing a paper that does not exist or does not say what you claim. Report every run, keep your traces, and check each citation against its source.</p>
+<p>Using AI in this course. You are welcome to use AI tools in all coursework except the video quizzes and the final individual reflection. End each deliverable with a one- or two-sentence disclosure of which tools you used and how. Be ready to walk through any code, trace or analysis you submit during the oral trace check. Credit requires that you understand and can defend your work.</p>
+<p>Data and confidentiality. Use public context and synthetic records only. Never use institutional data or keys, student data, confidential employer or sponsor information, or personal credentials in the project. Keep secrets out of code, traces and repositories. Never connect to production systems or authorize real purchases or payments.</p>
+<p>Software and model costs. Required software subscriptions cost $0. Codex and Claude Code are optional. You do not need a paid account. Start with local Ollama or the no-key fallback. Model runtime charges are separate and optional. Any paid run needs prior instructor approval and an agreed spending limit. Use only authorized models and access. DeepSeek is prohibited.</p>
+<p>Guest speakers. Guests from Atlanta-area companies and the public sector may join some sessions. Names and dates are posted on the course website once confirmed. Do not record a guest, or share what a guest says outside class, without the guest’s permission.</p>
+<h2 id="agent-radar--once-per-student">Agent Radar · Once per student</h2>
+<p>Present one slide on a company problem or a new development in agents. Cite a dated primary source, name the technical requirements and separate evidence from marketing. Explain one design or career implication. End with a question your classmates can debate.</p>
+<p>The usual opening has four 2½-minute talks and short responses. In a five-person round, take two minutes to speak and one for a question. The instructor will confirm the rotation.</p>
+<p>Participation. Each student presents once. The five points for leading and discussing a paper belong to the team. Radar carries no separate grade.</p>
+<h2 id="extra-credit">Extra credit</h2>
+<p>There are five in-class opportunities, each worth one point on the final grade, with a separate iCollege item for each. I’ll announce two on randomly selected class days. The three below are planned. I’ll confirm the forecast and bounty activities in class.</p>
+<p>Forecasting league. Submit your forecast before the instructor walk-through in at least five of the six quiz meetings. In the first two meetings, predict what the agent will do at an approval gate. In the next four, predict the class result before anyone runs the experiment. We recognize the most accurate forecasters on the last day.</p>
+<p>Guest sessions. For each guest, submit a question before the session and a half-page note afterward explaining what the talk means for your organization.</p>
+<p>February 15 bounty. In the simulated buyer case, show how a partial tool result could lead the buyer to choose against the customer’s interest. Document a distinct, reproducible example and propose a defense. The team members present earn the point for a valid finding. This is separate from the peer red-team score.</p>
+<p>No extra credit, revision or additional work is accepted after final grades are posted.</p>
+<p>See the syllabus for the IRB statement, accommodations and the full university policy language.</p></main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a><a href="Syllabus.pdf">Syllabus</a><a href="resources.html">Resources</a><a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>

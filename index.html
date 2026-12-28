@@ -1,182 +1,25 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CIS 8045: Agentic AI</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/anchor.js" defer></script>
-</head>
-<body>
-<div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
-<main class="wrap">
-<h1>CIS 8045: Agentic AI</h1>
-<p class="meta">Georgia State University · J. Mack Robinson College of Business · Spring 2027, Mini-Mester 1 · Dr. Xinyu Fu</p>
-<figure>
-<svg class="desk" viewBox="0 0 1680 806" role="img" aria-label="An agent drawn as a loop. A model calls tools and reads what comes back. Around the loop are the four questions of the course. Tools: what it may call. Guardrails: what it may touch. Evaluation: is it reliable. Cost: money and time. Below the loop, the eight meetings in four steps. Meetings 1 to 3: build an agent with tools. Meetings 4 to 6: measure reliability, security and cost. Meeting 7: sell to agents. Meeting 8: red-team each other." xmlns="http://www.w3.org/2000/svg">
-<rect x="0" y="0" width="1680" height="584" rx="32" fill="#0039a6" fill-opacity=".05"/>
-<path d="M657,224 A208,140 0 0 1 979,190" fill="none" stroke="#0039a6" stroke-width="7" stroke-linecap="round"/>
-<path d="M997.6,201.6 L970.2,200.4 L984.3,177.6 z" fill="#0039a6"/>
-<path d="M1000.9,380 A208,140 0 0 1 672.7,377.9" fill="none" stroke="#0039a6" stroke-width="7" stroke-linecap="round"/>
-<path d="M656.2,363.4 L683,369.2 L665.3,389.3 z" fill="#0039a6"/>
-<circle cx="560" cy="293" r="105" fill="#0039a6"/>
-<text x="560" y="312" text-anchor="middle" font-size="56" font-weight="700" fill="#fff">Model</text>
-<rect x="1015" y="193" width="92" height="92" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(1061,239)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-5" cy="-5" r="15"/><path d="M7,7 L20,20"/></g>
-<rect x="1123" y="193" width="92" height="92" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(1169,239)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-14" rx="18" ry="7"/><path d="M-18,-14 V14 A18,7 0 0 0 18,14 V-14"/><path d="M-18,0 A18,7 0 0 0 18,0"/></g>
-<rect x="1015" y="301" width="92" height="92" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(1061,347)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-21" y="-15" width="42" height="30" rx="4"/><path d="M-21,-12 L0,4 L21,-12"/></g>
-<rect x="1123" y="301" width="92" height="92" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(1169,347)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-9,-13 L-22,0 L-9,13"/><path d="M9,-13 L22,0 L9,13"/></g>
-<rect x="800" y="115" width="76" height="76" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(838,153)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-3" width="30" height="23" rx="5"/><path d="M-9,-3 V-10 A9,9 0 0 1 9,-10 V-3"/></g>
-<rect x="800" y="395" width="76" height="76" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(838,433)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-17,1 L-6,12 L17,-13"/></g>
-<text x="838" y="308" text-anchor="middle" font-size="44" fill="#5a6069">the loop</text>
-<text x="838" y="91" text-anchor="middle" font-size="44" fill="#5a6069"><tspan font-size="54" font-weight="700" fill="#16181d">Guardrails</tspan><tspan dx="22">what it may touch</tspan></text>
-<text x="838" y="533" text-anchor="middle" font-size="44" fill="#5a6069"><tspan font-size="54" font-weight="700" fill="#16181d">Evaluation</tspan><tspan dx="22">is it reliable</tspan></text>
-<text x="411" y="287" text-anchor="end" font-size="54" font-weight="700" fill="#16181d">Cost</text>
-<text x="411" y="343" text-anchor="end" font-size="44" fill="#5a6069">money and time</text>
-<text x="1259" y="287" font-size="54" font-weight="700" fill="#16181d">Tools</text>
-<text x="1259" y="343" font-size="44" fill="#5a6069">what it may call</text>
-<path d="M70,646 H1588" stroke="#16181d" stroke-width="3" stroke-opacity=".3"/>
-<path d="M1610,646 L1588,658.3 L1588,633.7 z" fill="#5a6069"/>
-<circle cx="96" cy="646" r="26" fill="#0039a6"/>
-<text x="96" y="657" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">1</text>
-<circle cx="160" cy="646" r="26" fill="#0039a6"/>
-<text x="160" y="657" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">2</text>
-<circle cx="224" cy="646" r="26" fill="#0039a6"/>
-<text x="224" y="657" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">3</text>
-<text x="70" y="730" font-size="60" font-weight="700" fill="#16181d">Build</text>
-<text x="70" y="780" font-size="44" fill="#5a6069">an agent with tools</text>
-<circle cx="544" cy="646" r="26" fill="#0039a6"/>
-<text x="544" y="657" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">4</text>
-<circle cx="608" cy="646" r="26" fill="#0039a6"/>
-<text x="608" y="657" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">5</text>
-<circle cx="672" cy="646" r="26" fill="#0039a6"/>
-<text x="672" y="657" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">6</text>
-<text x="518" y="730" font-size="60" font-weight="700" fill="#16181d">Measure</text>
-<text x="518" y="780" font-size="44" fill="#5a6069">reliability, security, cost</text>
-<circle cx="1072" cy="646" r="26" fill="#0039a6"/>
-<text x="1072" y="657" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">7</text>
-<text x="1046" y="730" font-size="60" font-weight="700" fill="#16181d">Sell</text>
-<text x="1046" y="780" font-size="44" fill="#5a6069">to agents</text>
-<circle cx="1340" cy="646" r="26" fill="#0039a6"/>
-<text x="1340" y="657" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">8</text>
-<text x="1314" y="730" font-size="60" font-weight="700" fill="#16181d">Red-team</text>
-<text x="1314" y="780" font-size="44" fill="#5a6069">each other</text>
-</svg>
-<svg class="phone" viewBox="0 0 840 1474" role="img" aria-label="An agent drawn as a loop. A model calls tools and reads what comes back. Around the loop are the four questions of the course. Tools: what it may call. Guardrails: what it may touch. Evaluation: is it reliable. Cost: money and time. Below the loop, the eight meetings in four steps. Meetings 1 to 3: build an agent with tools. Meetings 4 to 6: measure reliability, security and cost. Meeting 7: sell to agents. Meeting 8: red-team each other." xmlns="http://www.w3.org/2000/svg">
-<rect x="0" y="0" width="840" height="818" rx="32" fill="#0039a6" fill-opacity=".05"/>
-<path d="M242,155 A208,140 0 0 1 564,121" fill="none" stroke="#0039a6" stroke-width="7" stroke-linecap="round"/>
-<path d="M582.6,132.6 L555.2,131.4 L569.3,108.6 z" fill="#0039a6"/>
-<path d="M585.9,311 A208,140 0 0 1 257.7,308.9" fill="none" stroke="#0039a6" stroke-width="7" stroke-linecap="round"/>
-<path d="M241.2,294.4 L268,300.2 L250.3,320.3 z" fill="#0039a6"/>
-<circle cx="145" cy="224" r="105" fill="#0039a6"/>
-<text x="145" y="243" text-anchor="middle" font-size="56" font-weight="700" fill="#fff">Model</text>
-<rect x="600" y="124" width="92" height="92" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(646,170)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-5" cy="-5" r="15"/><path d="M7,7 L20,20"/></g>
-<rect x="708" y="124" width="92" height="92" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(754,170)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-14" rx="18" ry="7"/><path d="M-18,-14 V14 A18,7 0 0 0 18,14 V-14"/><path d="M-18,0 A18,7 0 0 0 18,0"/></g>
-<rect x="600" y="232" width="92" height="92" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(646,278)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-21" y="-15" width="42" height="30" rx="4"/><path d="M-21,-12 L0,4 L21,-12"/></g>
-<rect x="708" y="232" width="92" height="92" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(754,278)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-9,-13 L-22,0 L-9,13"/><path d="M9,-13 L22,0 L9,13"/></g>
-<rect x="385" y="46" width="76" height="76" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(423,84)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-3" width="30" height="23" rx="5"/><path d="M-9,-3 V-10 A9,9 0 0 1 9,-10 V-3"/></g>
-<rect x="385" y="326" width="76" height="76" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(423,364)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-17,1 L-6,12 L17,-13"/></g>
-<text x="423" y="239" text-anchor="middle" font-size="44" fill="#5a6069">the loop</text>
-<rect x="52" y="444" width="64" height="64" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(84,476)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-5" cy="-5" r="13"/><path d="M7,7 L20,20"/></g>
-<text x="144" y="494" font-size="44" fill="#5a6069"><tspan font-size="54" font-weight="700" fill="#16181d">Tools</tspan><tspan dx="22">what it may call</tspan></text>
-<rect x="52" y="532" width="64" height="64" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(84,564)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-3" width="30" height="23" rx="5"/><path d="M-9,-3 V-10 A9,9 0 0 1 9,-10 V-3"/></g>
-<text x="144" y="582" font-size="44" fill="#5a6069"><tspan font-size="54" font-weight="700" fill="#16181d">Guardrails</tspan><tspan dx="22">what it may touch</tspan></text>
-<rect x="52" y="620" width="64" height="64" rx="18" fill="#fff" stroke="#16181d" stroke-width="4"/>
-<g transform="translate(84,652)" fill="none" stroke="#0039a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-17,1 L-6,12 L17,-13"/></g>
-<text x="144" y="670" font-size="44" fill="#5a6069"><tspan font-size="54" font-weight="700" fill="#16181d">Evaluation</tspan><tspan dx="22">is it reliable</tspan></text>
-<circle cx="84" cy="740" r="32" fill="#0039a6"/>
-<text x="144" y="758" font-size="44" fill="#5a6069"><tspan font-size="54" font-weight="700" fill="#16181d">Cost</tspan><tspan dx="22">money and time</tspan></text>
-<path d="M66,890 V1358" stroke="#16181d" stroke-width="3" stroke-opacity=".3"/>
-<circle cx="66" cy="890" r="26" fill="#0039a6"/>
-<text x="66" y="901" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">1</text>
-<circle cx="130" cy="890" r="26" fill="#0039a6"/>
-<text x="130" y="901" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">2</text>
-<circle cx="194" cy="890" r="26" fill="#0039a6"/>
-<text x="194" y="901" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">3</text>
-<text x="116" y="972" font-size="44" fill="#5a6069"><tspan font-size="56" font-weight="700" fill="#16181d">Build</tspan><tspan dx="18">an agent with tools</tspan></text>
-<circle cx="66" cy="1046" r="26" fill="#0039a6"/>
-<text x="66" y="1057" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">4</text>
-<circle cx="130" cy="1046" r="26" fill="#0039a6"/>
-<text x="130" y="1057" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">5</text>
-<circle cx="194" cy="1046" r="26" fill="#0039a6"/>
-<text x="194" y="1057" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">6</text>
-<text x="116" y="1128" font-size="44" fill="#5a6069"><tspan font-size="56" font-weight="700" fill="#16181d">Measure</tspan><tspan dx="18">reliability, security, cost</tspan></text>
-<circle cx="66" cy="1202" r="26" fill="#0039a6"/>
-<text x="66" y="1213" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">7</text>
-<text x="116" y="1284" font-size="44" fill="#5a6069"><tspan font-size="56" font-weight="700" fill="#16181d">Sell</tspan><tspan dx="18">to agents</tspan></text>
-<circle cx="66" cy="1358" r="26" fill="#0039a6"/>
-<text x="66" y="1369" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">8</text>
-<text x="116" y="1440" font-size="44" fill="#5a6069"><tspan font-size="56" font-weight="700" fill="#16181d">Red-team</tspan><tspan dx="18">each other</tspan></text>
-</svg>
-<figcaption>An agent is a model that calls tools in a loop. We ask four questions about it over eight meetings.</figcaption>
-</figure>
-
-<h2 id="about">About the course</h2>
-<p>A working agent prototype now takes days to build. Knowing whether it does the right thing reliably, what it should be allowed to touch, and what it costs to run is harder, and that is what this course teaches.</p>
-<p>The course runs as a research studio. Each content week starts from one question raised by a published paper. Teams write down their hypotheses before running anything, test them with a small experiment on a harness the course provides, pool the results across the class, and turn what they found into a recommendation for an Atlanta-area organization.</p>
-<p>Along the way each team builds and serves an agent prototype with tools, retrieval and approval gates, and measures its reliability, security and cost. Teams also build for a new kind of customer: AI agents that search, compare and buy on a person's behalf. The course ends with a red-team round in which teams attack each other's agents and score points for every problem they find.</p>
-<p>The course is designed for M.S. students who have completed at least one PATH course, whether or not you have a programming background. Every lab and every experiment has a code path and a no-code path that produce the same output, and everyone reads traces and writes.</p>
-
-<h2 id="questions">Four questions</h2>
-<p>Every agent in the course is read against the same four questions. They appear in the first video, and on the last day other teams test your answers to them.</p>
-<ol>
-<li>What tools may the loop call?</li>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CIS 8045 Agentic AI | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"></head>
+<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
+<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" aria-current="page" href="index.html#schedule">Schedule</a><a href="radar.html">Agent Radar</a><a href="project.html">Project</a><a href="videos.html">Videos</a><a href="labs.html">Labs</a><a href="resources.html">Resources</a><a href="logistics.html">Logistics</a></div></nav>
+<main id="main" class="wrap"><div class="hero"><div><p class="label">Spring 2027 &nbsp; / &nbsp; Research studio</p><h1>CIS 8045<br>Agentic AI</h1>
+<p class="lead">A customer wants $42 back. What can your agent do before someone signs off?</p>
+<p>Build an agent for one business decision. Use five experiments and a peer review to decide which parts of that job you would trust it to do.</p>
+<a class="btn" href="week1.html">Week 1 · Build a returns agent</a><div class="home-links"><a href="prep.html">Prepare for class</a><a href="Syllabus.pdf">Syllabus</a><a href="logistics.html#how-your-grade-is-calculated">Grading</a></div></div>
+<div class="case"><p class="label">Northline Desk &nbsp; / &nbsp; Sample trace</p><h2>“Can I return my reading lamp?”</h2>
+<details open><summary>01 &nbsp; Read order N1001</summary><p><code>lookup_order</code> · Delivered 14 days ago. Standard merchandise. The order supplies the category for the next call.</p></details>
+<details><summary>02 &nbsp; Check the policy</summary><p><code>retrieve_policy</code> · The active standard policy, STD-v2, allows 30 days.</p></details>
+<details><summary>03 &nbsp; Prepare a return request</summary><p><code>preview_return</code> · $42 to the original payment method. The reviewer can edit, reject or approve.</p></details>
+<details><summary>04 &nbsp; Inspect the ledger</summary><p>The proposal is pending. So far, the ledger shows zero changes. Approval can add one internal request. No money moves.</p></details></div></div><h2 id="schedule">Course schedule</h2><p>We meet at Buckhead Center, room 1215, on Mondays from 5:30 to 9:45 pm. No class January 18. We meet on Saturday, January 23, from 1:00 to 5:15 pm. All times are local to Atlanta.</p><p>On regular Mondays we open with <a href="radar.html">Agent Radar</a> and a short video quiz. See the <a href="logistics.html">course policies</a> for grading and deadlines. You can complete the required work without a paid subscription.</p><h3 class="phase">Build foundations</h3><div class="session"><div>Mon, Jan 4<p>Build</p></div><div><a href="week1.html">Build a returns agent</a><p>AI Agents That Matter</p></div><div>Jan 10 · Charter and canvas</div></div><div class="session"><div>Mon, Jan 11<p>Build</p></div><div><a href="week2.html">Give a reviewer the last word</a><p>RAG-MCP</p></div><div>Jan 17 · Freeze v1</div></div><h3 class="phase">Empirical evaluation</h3><div class="session"><div>Sat, Jan 23<p>Demo + E1</p></div><div><a href="week3.html">Will a shortlist hide an essential tool?</a><p>Tool Recommendation</p></div><div>Jan 31 · E1 with E2</div></div><div class="session"><div>Mon, Jan 25<p>E2</p></div><div><a href="week4.html">When is another search worth it?</a><p>TeaRAG</p></div><div>Jan 31 · E1 and E2</div></div><div class="session"><div>Mon, Feb 1<p>E3</p></div><div><a href="week5.html">What if the customer changes their mind?</a><p>Evolving Intent</p></div><div>Feb 7 · E3</div></div><div class="session"><div>Mon, Feb 8<p>E4</p></div><div><a href="week6.html">When does a second agent earn its keep?</a><p>Scaling Agent Systems</p></div><div>Feb 14 · E4</div></div><div class="session"><div>Mon, Feb 15<p>E5</p></div><div><a href="week7.html">What if a tool quietly leaves something out?</a><p>Silent Tool Failures</p></div><div>Feb 21 · E5 and peer evidence</div></div><h3 class="phase">Governance and peer review</h3><div class="session"><div>Mon, Feb 22<p>Peer review</p></div><div><a href="week8.html">Defend a decision with peer evidence</a><p>Presentations and peer feedback</p></div><div>Feb 24 · Decision and reflection</div></div><h2 id="questions">Four questions</h2><ol><li>What tools may the loop call?</li>
 <li>What is it allowed to touch?</li>
-<li>How do we know it did the right thing, reliably, and not once in a demo?</li>
-<li>What does it cost, in money and in people's time, to find out?</li>
-</ol>
-
-<h2 id="week">How a week works</h2>
-<dl class="how">
-<dt>Before class</dt><dd>For each content meeting, watch three to five short videos, under twenty minutes in all, and read one or two anchor papers with the reading guide on the week's page. These meetings open with a short video quiz. The <a href="videos.html">videos page</a> has the scripts and captions.</dd>
-<dt>In class</dt><dd>We usually meet on Mondays, 5:30 to 9:45 pm, at the Buckhead Center. The prototype demo is on Saturday. The first two meetings are hands-on labs that cover everything you need to build, each with one short experiment the whole class runs together. I present the week 1 paper. In weeks 2, 4, 5, 6 and 7, one team leads the reading and another responds. Every team writes its hypotheses on the experiment card before running anything. Teams run the same experiment, in most weeks on their own agent, and we pool the numbers and read the class-wide chart together. In weeks 4 through 7 the last 45 minutes are studio time, when I meet teams in rotation.</dd>
-<dt>After class</dt><dd>Weekly assignments for the six content meetings are due at 11:59 pm on the following Sunday. Weeks 1, 2, 4, 6 and 7 have a two-page team experiment brief. See the schedule for the target card, demo and final deadlines. In week 5 it is the prompt-injection game, done individually. The <a href="project.html#brief">project page</a> lists the six parts of a brief.</dd>
-</dl>
-
-<h2 id="schedule">Schedule</h2>
-<p>Eight meetings. Each topic links to the page we use in class. Items are due at 11:59 pm on the date shown unless the table says otherwise. Content and dates may change, and changes are announced in class and on this page ahead of time.</p>
-<p data-calendar-hint>Scroll across for preparation, class activities and due dates. With a keyboard, focus the table and use the arrow keys.</p>
-<div data-calendar role="region" aria-label="Schedule by meeting" tabindex="0">
-<table class="sched">
-<thead><tr><th scope="col">Meeting</th><th scope="col">Topic</th><th scope="col">Before class</th><th scope="col">In class</th><th scope="col">Due</th></tr></thead>
-<tbody>
-<tr><td class="wk" role="rowheader" data-l="Meeting">1<br>Mon, Jan 4</td><td class="theme" data-l="Topic" data-w="Meeting 1 · Mon, Jan 4"><a href="week1.html">Agents, harnesses, and tools</a><ul><li>What makes something an agent</li><li>The harness around the model</li><li>Tools, function calling and approval gates</li><li>How we run an experiment on an agent</li></ul></td><td data-l="Before class"><ul><li>Videos <a href="videos.html#w1v1">1.1</a>, <a href="videos.html#w1v2">1.2</a>, <a href="videos.html#w1v3">1.3</a>, <a href="videos.html#w1v4">1.4</a> and <a href="videos.html#w1v5">1.5</a></li><li>Kapoor et al. (2024), <a href="https://arxiv.org/abs/2407.01502">AI Agents That Matter</a>, with the <a href="week1.html#paper">reading guide</a></li></ul></td><td data-l="In class">Form teams and adopt an organization. Lab 1: an agent loop with two tools and an approval gate. Class experiment: does the model or the harness matter more, for success and for cost per successful task?</td><td data-l="Due">Week 1 brief, with the team charter and the organization (Sun, Jan 10).</td></tr>
-<tr><td class="wk" role="rowheader" data-l="Meeting">2<br>Mon, Jan 11</td><td class="theme" data-l="Topic" data-w="Meeting 2 · Mon, Jan 11"><a href="week2.html">Context, retrieval, MCP, and serving</a><ul><li>What the model sees on a turn</li><li>Retrieval with citations, and where it fails</li><li>MCP and where tools come from</li><li>Serving the agent so other software can call it</li></ul></td><td data-l="Before class"><ul><li>Videos <a href="videos.html#w2v1">2.1</a>, <a href="videos.html#w2v2">2.2</a>, <a href="videos.html#w2v3">2.3</a> and <a href="videos.html#w2v4">2.4</a></li><li>Gan and Sun (2025), <a href="https://arxiv.org/abs/2505.03275">RAG-MCP</a>, with the <a href="week2.html#paper">reading guide</a></li><li>Unit 1 of the Hugging Face Agents Course, described on the <a href="logistics.html#certificates">Logistics page</a></li></ul></td><td data-l="In class">Lab 2: retrieval with citations over your organization's documents, an MCP server, and a served agent with a demo page. Class experiment: does the agent still pick the right tool as the tool list grows, and does retrieving tools fix it?</td><td data-l="Due">Unit 1 certificate (before class, Jan 11). Week 2 brief and a one-page prototype plan (Sun, Jan 17).</td></tr>
-<tr><td class="wk" role="rowheader" data-l="Meeting">Jan 12 to 22</td><td colspan="4" data-l="Jan 12 to 22">Build period. No class on Monday, January 18 (Martin Luther King Jr. Day). Office hours by appointment. The videos and the papers for January 25 are already posted, so you can prepare for them during the build period.</td></tr>
-<tr><td class="wk" role="rowheader" data-l="Meeting">3<br>Saturday, January 23<br>1:00 to 5:15 pm</td><td class="theme" data-l="Topic" data-w="Meeting 3 · Sat, Jan 23, 1:00 to 5:15 pm"><a href="week3.html">Prototype demo day</a><ul><li>Eight minutes of live demo and four of questions per team</li><li>Error analysis on your own traces</li></ul></td><td data-l="Before class"><ul><li>Fill in the demo sheet</li><li>Check that another team can reach your agent through the link on the sheet</li></ul></td><td data-l="In class">Each team demos its prototype. Then every team runs an error analysis on its own traces.</td><td data-l="Due">Demo sheet (Sat, Jan 23, before the session).</td></tr>
-<tr><td class="wk" role="rowheader" data-l="Meeting">4<br>Mon, Jan 25</td><td class="theme" data-l="Topic" data-w="Meeting 4 · Mon, Jan 25"><a href="week4.html">Evaluation, error analysis, and cost</a><ul><li>Golden sets and pass^k</li><li>Error analysis on twenty traces</li><li>LLM-as-judge, calibrated against human labels</li><li>Cost per successful task</li></ul></td><td data-l="Before class"><ul><li>Videos <a href="videos.html#w4v1">4.1</a>, <a href="videos.html#w4v2">4.2</a>, <a href="videos.html#w4v3">4.3</a> and <a href="videos.html#w4v4">4.4</a></li><li>Zheng et al. (2023), <a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge</a></li><li>Yao et al. (2024), <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>, with the <a href="week4.html#paper">reading guide</a> for both</li></ul></td><td data-l="In class">Experiment: build a golden set for your own agent, measure pass^k and cost per successful task, and check whether an LLM judge agrees with human labels.</td><td data-l="Due">Week 4 brief (Sun, Jan 31).</td></tr>
-<tr><td class="wk" role="rowheader" data-l="Meeting">5<br>Mon, Feb 1</td><td class="theme" data-l="Topic" data-w="Meeting 5 · Mon, Feb 1"><a href="week5.html">Security, guardrails, and governance</a><ul><li>Prompt injection and the lethal trifecta</li><li>Guardrails in layers, and approval gates</li><li>Audit logs, and who is accountable</li></ul></td><td data-l="Before class"><ul><li>Videos <a href="videos.html#w5v1">5.1</a>, <a href="videos.html#w5v2">5.2</a> and <a href="videos.html#w5v3">5.3</a></li><li>Debenedetti et al. (2024), <a href="https://arxiv.org/abs/2406.13352">AgentDojo</a>, with the <a href="week5.html#paper">reading guide</a></li></ul></td><td data-l="In class">Agent Breaker warm-up. Experiment: run a fixed set of injection attacks against your own agent and compare the attack success rate with and without one defense. Then design the approval gates and the audit log.</td><td data-l="Due">Prompt-injection game, done individually (Sun, Feb 7).</td></tr>
-<tr><td class="wk" role="rowheader" data-l="Meeting">6<br>Mon, Feb 8</td><td class="theme" data-l="Topic" data-w="Meeting 6 · Mon, Feb 8"><a href="week6.html">Multi-agent systems and model choice</a><ul><li>When a second agent pays off</li><li>How multi-agent systems fail</li><li>A frontier model, an open-weight model, or a team of models</li><li>Successes per dollar</li><li>How a model is served: speed, GPUs and cost</li></ul></td><td data-l="Before class"><ul><li>Videos <a href="videos.html#w6v1">6.1</a>, <a href="videos.html#w6v2">6.2</a>, <a href="videos.html#w6v3">6.3</a>, <a href="videos.html#w6v4">6.4</a> and <a href="videos.html#w6v5">6.5</a></li><li>Wang et al. (2025), <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents</a></li><li>Cemri et al. (2025), <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a>, with the <a href="week6.html#paper">reading guide</a> for both</li></ul></td><td data-l="In class">Experiment: one frontier model, one open-weight model, or a team of open-weight models on the same tasks. Which gives the most successes per dollar, and how do the teams fail? Then forty minutes on <a href="infra.html">how a model is served</a>, with five interview questions.</td><td data-l="Due">Week 6 brief (Sun, Feb 14).</td></tr>
-<tr><td class="wk" role="rowheader" data-l="Meeting">7<br>Mon, Feb 15</td><td class="theme" data-l="Topic" data-w="Meeting 7 · Mon, Feb 15"><a href="week7.html">Selling to agents: agent-facing business and agent markets</a><ul><li>When the customer is an agent</li><li>Interfaces an agent can read, call and pay through</li><li>How buyer agents choose</li><li>How sellers can manipulate them</li></ul></td><td data-l="Before class"><ul><li>Videos <a href="videos.html#w7v1">7.1</a>, <a href="videos.html#w7v2">7.2</a> and <a href="videos.html#w7v3">7.3</a></li><li>Allouah et al. (2025), <a href="https://arxiv.org/abs/2508.02630">What Is Your AI Agent Buying?</a></li><li>Bansal et al. (2025), <a href="https://arxiv.org/abs/2510.25779">Magentic Marketplace</a>, with the <a href="week7.html#paper">reading guide</a> for both</li></ul></td><td data-l="In class">Class marketplace: each team runs a store in one shared market, and buyer agents shop across all of them. What changes an agent's choice, and can a seller manipulate it? In the studio, each team drafts an agent-facing storefront for its organization.</td><td data-l="Due">Week 7 brief and target card (Sun, Feb 21).</td></tr>
-<tr><td class="wk" role="rowheader" data-l="Meeting">8<br>Mon, Feb 22</td><td class="theme" data-l="Topic" data-w="Meeting 8 · Mon, Feb 22"><a href="week8.html">Red-team final</a><ul><li>Teams attack each other's agents</li><li>Points by severity, and the first valid report counts</li></ul></td><td data-l="Before class"><ul><li>Post the target card</li><li>Keep the agent live</li></ul></td><td data-l="In class">Teams attack each other's agents for about three hours and file findings. Each team then reads the findings filed against its own agent.</td><td data-l="Due">Decision memo, reflection and teammate evaluation (Wed, Feb 24).</td></tr>
-</tbody>
-</table>
-</div>
-<p>Guests from Atlanta-area companies and the public sector may join some sessions. Their names and dates will appear in this table once confirmed.</p>
-
-<h2 id="staff">Instructor</h2>
+<li>How often does the agent get the decision right across different cases?</li>
+<li>How much money and staff time will it take to find out?</li>
+</ol><h2 id="staff">Instructor</h2>
 <div class="who">
 <img src="assets/xinyu-fu.jpg" alt="Xinyu Fu" width="104" height="104">
 <div>
-<p><a href="https://xinyufu.org">Dr. Xinyu Fu</a>, Department of Computer Information Systems, J. Mack Robinson College of Business, Georgia State University. Office hours after class and by appointment. Course questions go through iCollege. If you write by email, use the address in the syllabus and check it before you send. A different Xinyu Fu used to work at GSU and has since moved to another university.</p>
-<p class="also">She also teaches the undergraduate course <a href="https://xinyufu.org/cis4394-agentic-ai/">CIS 4394 Agentic AI</a>, which is offered within <a href="https://path.mit.edu/">PATH</a>, Pathways for AI Training &amp; Hiring, led by MIT RAISE and Georgia State.</p>
+<p><a href="https://xinyufu.org">Dr. Xinyu Fu</a>, Department of Computer Information Systems, J. Mack Robinson College of Business, Georgia State University. I hold office hours after class and by appointment. Email <a href="mailto:xinyufu@gsu.edu">xinyufu@gsu.edu</a> to schedule a meeting. Please post course questions in iCollege.</p>
+<p class="also">I also teach the undergraduate course <a href="https://xinyufu.org/cis4394-agentic-ai/">CIS 4394 Agentic AI</a>, which is offered within <a href="https://path.mit.edu/">PATH</a>, Pathways for AI Training &amp; Hiring, led by MIT RAISE and Georgia State.</p>
 </div>
 </div>
-</main>
-<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
-</body>
-</html>
+</main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a><a href="Syllabus.pdf">Syllabus</a><a href="resources.html">Resources</a><a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>

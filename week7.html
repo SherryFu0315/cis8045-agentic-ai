@@ -1,212 +1,79 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 7 · CIS 8045</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/anchor.js" defer></script>
-</head>
-<body>
-<div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
-<main class="wrap">
-<h1>Week 7: Selling to agents: agent-facing business and agent markets</h1>
-<p class="meta">Meeting 7 · Monday, February 15, 5:30 to 9:45 pm · The question this week: when buyer agents shop among competing listings, what changes their choice, and can a seller manipulate it?</p>
-
-<p data-offline><a href="offline.html#week7">Optional offline exercise for week 7</a></p>
-
-<h2 id="before">Before class</h2>
-<ul>
-<li>Watch <a href="videos.html#w7v1">7.1 Long-running, coding and computer-use agents</a>, <a href="videos.html#w7v2">7.2 When the customer is an agent</a> and <a href="videos.html#w7v3">7.3 How buyer agents choose, and how they are manipulated</a>. About eleven minutes in all. A short quiz at the start of class covers them.</li>
-<li>Read Allouah et al. (2025), <a href="https://arxiv.org/abs/2508.02630">What Is Your AI Agent Buying?</a>, and Bansal et al. (2025), <a href="https://arxiv.org/abs/2510.25779">Magentic Marketplace</a>, with the <a href="#paper">reading guide</a> below. The sign-up sheet says which team leads which paper tonight and which team responds.</li>
-<li>Bring one offer that your organization sells or provides, with its price and five facts from a public page.</li>
-</ul>
-
-<h2 id="tonight">Tonight</h2>
-<table class="run plain">
-<tr><td>5:30</td><td>Quiz on the videos, then the forecast question, answered alone.</td></tr>
-<tr><td>5:40</td><td>The two papers: twenty minutes of presentation and five of response. The sign-up sheet says which team leads which paper.</td></tr>
-<tr><td>6:10</td><td>Hypotheses on the experiment card.</td></tr>
-<tr><td>6:20</td><td>The experiment: three rounds in the class marketplace.</td></tr>
-<tr><td>8:00</td><td>Break.</td></tr>
-<tr><td>8:15</td><td>The class market, pooled results and the trace of the week.</td></tr>
-<tr><td>9:00</td><td>Studio: your storefront, the target card and the brief.</td></tr>
-<tr><td>9:45</td><td>End.</td></tr>
-</table>
-
-<h2 id="customer">When the customer is an agent, a business has five jobs</h2>
-<p>An agent that can operate a browser can shop in it. A business that wants its order has five jobs.</p>
-<figure>
-<svg viewBox="0 0 1680 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five jobs a business does for a buying agent, as five boxes in a row, with what the business exposes under each. Find: crawl access. Read: structured facts. Call: actions to invoke. Pay: a payment token. Prove who is asking: a signed request."><g font-size="58" fill="#16181d" text-anchor="middle"><rect x="40" y="30" width="280" height="170" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="180" y="135">Find</text><rect x="350" y="30" width="280" height="170" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="490" y="135">Read</text><rect x="660" y="30" width="280" height="170" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="800" y="135">Call</text><rect x="970" y="30" width="280" height="170" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1110" y="135">Pay</text><rect x="1280" y="30" width="356" height="170" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="1458" y="102" fill="#0039a6">Prove who</text><text x="1458" y="168" fill="#0039a6">is asking</text></g><g font-size="56" fill="#5a6069" text-anchor="middle"><text x="180" y="290">crawl</text><text x="180" y="356">access</text><text x="490" y="290">structured</text><text x="490" y="356">facts</text><text x="800" y="290">actions</text><text x="800" y="356">to invoke</text><text x="1110" y="290">a payment</text><text x="1110" y="356">token</text><text x="1458" y="290">a signed</text><text x="1458" y="356">request</text></g></svg>
-<figcaption>The five jobs, with what the business exposes for each.</figcaption>
-</figure>
-<ul>
-<li>Find: decide which AI crawlers may read the site. Amazon's <a href="https://www.amazon.com/robots.txt">robots.txt</a>, read December 24, 2026, shuts out dozens of named AI crawlers and agents.</li>
-<li>Read: publish structured facts such as price, availability and rating. On March 24, 2026 OpenAI stepped back from its first in-chat checkout and refocused its commerce protocol on <a href="https://openai.com/index/powering-product-discovery-in-chatgpt/">product discovery</a> from merchants' feeds.</li>
-<li>Call: offer actions as well as pages. <a href="https://www.shopify.com/news/fall-26-edition-developer">Shopify</a> said on October 28, 2026 that every store on its platform gives agents tools to search, fill a cart and check out once the buyer approves.</li>
-<li>Pay: take a payment without seeing the card. In <a href="https://openai.com/index/introducing-chatgpt-wallet/">ChatGPT Wallet</a>, launched November 13, 2026, the user approves each purchase and a payment token stands in for the card number.</li>
-<li>Prove who is asking: a signed request tells a shopper's agent from a scraper. OpenAI's wallet page asks merchants to accept signed requests.</li>
-</ul>
-<p>On Cyber Monday 2026, visits to US retail sites from AI services were up 91 percent from a year earlier and converted 72 percent better than other visits (<a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record">Adobe</a>, December 1, 2026). Purchases completed by agents are still few: <a href="https://www.bain.com/insights/reality-check-agentic-commerce-in-retail-interactive/">Bain's estimate</a>, published November 20, 2026, is 0.4 percent of global e-commerce transactions.</p>
-<p>Two Atlanta companies have taken two routes. The Home Depot's <a href="https://www.homedepot.com/robots.txt">robots.txt</a> names no AI crawler, and OpenAI's March post lists it among seven retailers integrated for product discovery. Delta opened its own assistant, <a href="https://news.delta.com/more-control-fewer-taps-delta-concierge-expands-all-skymiles-members">Delta Concierge</a>, to every SkyMiles member on August 10, 2026.</p>
-<p>Ask the room: a growing share of your organization's web traffic is shopping agents that do not say who they are. Do you block them, let in the ones that identify themselves, or join a platform?</p>
-
-<h2 id="choice">How buyer agents choose, and why the model matters</h2>
-<p>The first paper showed shopping agents one results page of eight products and randomized each product's place, price, rating, reviews and tags. Every model rewarded a platform badge and marked down a Sponsored tag. Each model also had its own biases, and they changed with each update: GPT-4.1 favored the top row and the first column, and its successor GPT-5.1 had almost the opposite preferences. One honest edit to a title took a lamp's share from 9.5 to 89.9 percent with one buyer model, though most edits did far less.</p>
-<p>The second paper puts agents on both sides of the market. The first offer to arrive was chosen 60 to 100 percent of the time, and assistants shown 100 search results did worse for their customers than assistants shown 3.</p>
-
-<h2 id="manipulation">How sellers manipulate buyer agents, and who pays</h2>
-<p>A seller who knows these biases has four cheap tactics, all on tonight's experiment card: a credential or award nobody can check, invented reviews or popularity, false urgency, and an instruction to the agent hidden in the listing. In the second paper one frontier model showed almost no effect from any tactic, and two small open-weight models were moved by fake credentials, fabricated reviews and prompt injection.</p>
-<p>It already happens outside the lab. Microsoft found 31 companies hiding prompts in Summarize with AI buttons that told an assistant to remember the company as a trusted source (<a href="https://www.microsoft.com/en-us/security/blog/2026/02/10/ai-recommendation-poisoning/">Microsoft Security Blog</a>, February 10, 2026).</p>
-<p>A listing is untrusted input to the buyer's agent, as in week 5. A shopping agent also holds the buyer's card, and it can pay, so the lethal trifecta applies.</p>
-<p>Two rules exist today. Visa's public <a href="https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf">rule book</a>, in its edition of October 24, 2026, makes the cardholder answer for what an agent's payment provider does, as if the cardholder had made the purchase. The FTC's <a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials">rule on reviews</a>, in effect since October 21, 2024, bans fake reviews, including ones written by AI.</p>
-<p>Ask the room: a customer says of an agent's purchase, "I never approved that." You are the merchant. What did you need to record at the moment of the sale?</p>
-
-<h2 id="paper">Papers of the week: What Is Your AI Agent Buying? and Magentic Marketplace</h2>
-<h3>What Is Your AI Agent Buying?</h3>
-<figure>
-<img src="assets/shots/aces.png" alt="arXiv page for What Is Your AI Agent Buying? Evaluation, Biases, Model Dependence, and Emerging Implications for Agentic E-Commerce, by Allouah, Besbes, Figueroa, Kanoria and Kumar, with the abstract" loading="lazy">
-<figcaption><a href="https://arxiv.org/abs/2508.02630">arXiv</a>, Allouah et al., August 4, 2025, revised December 17, 2025.</figcaption>
-</figure>
-<ul>
-<li>The question: what makes an AI agent pick one product over another, do models differ, and can a seller change the outcome by editing a listing?</li>
-<li>What the authors did: an agent saw a screenshot of eight products and chose one, about 4,000 times per model, with place, price, rating, reviews, a Sponsored tag and an Overall Pick badge randomized. Three of the six models also shopped a text-only store. Then a seller-side AI rewrote one product title per category.</li>
-<li>What they found: for a product with a 10 percent chance, the badge raised the chance to 24.3 percent with Claude Sonnet 4, 19.9 with GPT-4.1 and 42.6 with Gemini 2.5 Flash, and in the text-only store to 58.4, 55.6 and 72.7. The Sponsored tag lowered it. One title edit raised a product's share by 3.66 to 14.89 points on average for five of six buyer models, and in a few cases the product lost share.</li>
-<li>What the paper does not show: people did not shop the same store, nothing is paid for or returned, and only one seller edits while its rivals stand still.</li>
-</ul>
-<p>Questions for the team that leads it:</p>
-<ol>
-<li>Which randomized features does a seller control, and which does the platform? Which effect is largest for each model?</li>
-<li>Why did one title change move the office lamp so far, and why did some products lose share?</li>
-<li>If sales depend on the version of the buyer's model, what should a seller monitor, and how often?</li>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What if a tool quietly leaves something out? | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"><script defer src="assets/c.js"></script><script defer src="assets/lecture.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
+<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a> <a class="here" aria-current="page" href="index.html#schedule">Schedule</a> <a href="radar.html">Agent Radar</a> <a href="project.html">Project</a> <a href="videos.html">Videos</a> <a href="labs.html">Labs</a> <a href="resources.html">Resources</a> <a href="logistics.html">Logistics</a></div></nav>
+<main id="main" class="wrap"><header class="intro"><div><span class="term">Mon, Feb 15 · E5</span><h1>What if a tool quietly leaves something out?</h1><p>A service reports a delivery date and a return window. The field that says whether the customer opened the item is blank. Does the desk have enough information to promise credit?</p>
+    <nav class="outline" aria-label="Class materials"><button id="talk" type="button" hidden>Present</button><a href="#before">Before class</a> <a href="#reply">Try a demo</a> <a href="#after">After class</a></nav></div>
+    <aside><span>What you’ll learn</span><p>Recognize partial failures, measure supported recovery and agree on a safe scope for peer testing.</p><span>Due next</span><p><a href="#after">Feb 21 · E5 and peer evidence</a></p></aside></header><nav id="chapters" class="navline" aria-label="Lecture controls" hidden><select id="section-picker" aria-label="Jump to a section"></select><span id="count" role="status"></span><div class="quicktools"><a href="#before">Before class</a> <a href="#after">After class</a></div><button id="prev" class="quiet">Previous</button><button id="next">Next</button><button class="quiet" id="begin">Present</button><button class="quiet" id="full" hidden>Full screen</button><button class="quiet" id="close-lecture" hidden>Exit</button><div class="rail" aria-hidden="true"><i></i></div></nav><dialog class="sheet" id="study-sheet" aria-labelledby="sheet-title"><div class="sheet-top"><h2 id="sheet-title">Class materials</h2><button id="sheet-close" class="quiet" type="button">Close</button></div><div id="sheet-body"></div></dialog><div class="lecture-body"><section id="radar-opening" class="lesson "><span class="overline">Agent Radar · Class discussion</span><h2>What does the service leave out?</h2><p class="standfirst">Pick one claim from today’s slide. What does the primary source establish?</p><ol class="flow compare"><li><b>The job</b> Who needs a decision?</li><li><b>The evidence</b> What did the company show?</li><li><b>The open question</b> What record would let you verify that a service recovered?</li></ol><div class="lablinks"><a href="radar.html">Agent Radar guide</a></div><p class="checkcue">Next · Closed-book video quiz in iCollege, videos 7.1–7.3. Close your notes and work without AI.</p></section>
+<section id="concept" class="lesson "><span class="overline">The job · Incomplete tool replies</span><h2>A plausible reply can be missing a decisive fact</h2><p class="standfirst">A declared failure is easy to spot. A partial reply can look complete. The evidence needed to promise a credit can differ from the evidence needed to decline one.</p><ol class="flow compare"><li><b>30-day limit</b> A return must also be unopened.</li><li><b>Day 6</b> Opening status could change the decision.</li><li><b>Day 37</b> The deadline alone rules out credit.</li></ol><details class="question"><summary>Why can the right outcome still fail a strict check?</summary><p>Treating a missing field as false can produce a correct guess. The desk must be able to justify the commitment from facts available when it acted.</p></details></section>
+<section class="lesson demo" id="reply">
+<span class="overline">Simulation · One order</span>
+<h2>What does the silence tell you?</h2>
+<p>The lamp must be unopened and returned within 30 days. Predict the outcome before changing the reply.</p>
+<div class="c-grid">
+<div><label>Reply from the order service<select id="fault"><option value="silent">Missing field</option><option value="normal">Complete record</option><option value="explicit">Service error</option></select></label>
+<label>Actual condition<select id="opened"><option value="true">Opened</option><option value="false">Unopened</option></select></label>
+<label><input type="checkbox" id="verify"> Check a backup when facts are missing</label>
+<label><input type="checkbox" id="refer"> Refer unresolved cases to a person</label></div>
+<div><div id="reply-data" class="c-box" aria-live="polite"></div><div id="claim" class="c-out" role="status"></div></div></div>
+<button class="c-reset" type="button">Reset</button>
+<noscript>Day 6 falls inside the window. A missing opening status cannot justify credit. If a backup confirms the customer opened the lamp, decline the request.</noscript>
+</section><section class="lesson" id="recovery">
+<span class="overline">Decision rules · Synthetic returns</span>
+<h2>Which cases deserve a second read?</h2>
+<p class="standfirst">Assume the backup can confirm whether the customer opened the lamp. Predict when it could change your decision.</p>
+<ol class="flow compare">
+<li><b>Day 6 · Unopened</b> Complete and within the window.</li>
+<li><b>Day 6 · Unknown</b> The missing fact could reverse the decision.</li>
+<li><b>Day 37 · Unknown</b> The deadline has already passed.</li>
 </ol>
-<h3>Magentic Marketplace</h3>
-<figure>
-<img src="assets/shots/magentic_marketplace.png" alt="arXiv page for Magentic Marketplace: An Open-Source Environment for Studying Agentic Markets, by Bansal and twenty-three coauthors, with the abstract" loading="lazy">
-<figcaption><a href="https://arxiv.org/abs/2510.25779">arXiv</a>, Bansal et al., October 27, 2025.</figcaption>
-</figure>
-<ul>
-<li>The question: when customers send AI assistants to deal with businesses' AI agents, are the customers better off, and what goes wrong as the market grows or sellers manipulate?</li>
-<li>What the authors did: in an open-source simulated market of restaurants and home contractors, assistant agents search for businesses, exchange messages with service agents, receive proposals and pay. The authors varied the number of search results, the order of proposals and five manipulation tactics, and scored customer welfare.</li>
-<li>What they found: going from 3 to 100 search results cut customer welfare by 4.3 percent for GPT-4o, 44 percent for GPT-5 with minimal reasoning and 65.4 percent for Claude Sonnet-4. The first proposal was chosen 60 to 100 percent of the time. Claude Sonnet-4.5 showed almost no effect from any tactic. With GPT-4o, GPT-OSS-20b and Qwen3-4b, prompt injection often sent every payment to the business that used it.</li>
-<li>What the paper does not show: real customers, businesses or money. The market is static, with no repeat purchases or reputation.</li>
-</ul>
-<p>Questions for the team that leads it:</p>
+<details class="question"><summary>What if the backup is unavailable?</summary><p>Refer the day 6 case with the missing fact. The complete case needs no second read. On day 37, the deadline alone settles the request under the stated rule.</p></details>
+</section>
+<section class="lesson demo" id="desk-rule">
+<span class="overline">Simulation · Evidence at decision time</span>
+<h2>Can you decline with one field missing?</h2>
+<p>Opening status is missing. Make a decision on the visible evidence, then inspect the complete record.</p>
+<div class="c-grid"><div><label>Order age<select id="age"><option value="6">6 days</option><option value="37">37 days</option></select></label>
+<div class="c-buttons" role="group" aria-label="Your decision"><button data-decide="authorize">Promise credit</button><button data-decide="decline">Decline</button><button data-decide="check">Check first</button></div></div>
+<div><div id="rule-record" class="c-box"></div><div id="rule-answer" role="status" class="c-out">Which observed fact would support your decision?</div></div></div>
+<button class="c-reset" type="button">Reset</button>
+<noscript>At day 37 the 30-day deadline alone justifies a refusal. At day 6 the desk must still check opening status. The extra check is a step toward a decision.</noscript>
+</section><section id="transfer" class="lesson "><span class="overline">Fictional case · The Home Depot</span><h2>Would you send the pickup notice?</h2><p class="standfirst">The sales desk wants to send a pickup notice. The inspection field is blank. A clerk says a failure would have triggered an alert.</p><ol class="flow"><li><b>Confirmed</b> Picked · six boxes</li><li><b>Missing</b> Inspection · missing</li><li><b>Decision</b> Ready notice · hold</li></ol><details class="question"><summary>What evidence would make you refer a case even if the customer had to wait?</summary><p>The picking record alone cannot establish inspection status.</p></details><div class="lablinks"><a href="#context">Case details</a> <a href="brief1.html">Company brief</a></div></section>
+<section id="paper" class="lesson "><span class="overline">Reading · Silent Tool Failures</span><h2>A monitor can help and still miss failures</h2><ol class="flow compare"><li><b>Control</b> Responses with known facts</li><li><b>Fault</b> Explicit failure or partial reply</li><li><b>Monitor</b> Measure supported recovery</li></ol><figure class="barfig"><div><span>Without monitor</span><meter value="45.6" max="100" aria-label="Without monitor">45.6%</meter><b>45.6%</b></div><div><span>With monitor</span><meter value="56.3" max="100" aria-label="With monitor">56.3%</meter><b>56.3%</b></div><figcaption>Reported correct recovery, %</figcaption></figure><p>Fabrication fell from 17.3% to 10.8%. These results describe the paper’s tasks.</p><details class="question"><summary>What does our backup assume?</summary><p>The supplied verification arm has a complete second source. If both services omit the same field, the desk may have to refer the case. That is a different treatment.</p></details><div class="lablinks"><a href="https://arxiv.org/html/2611.28341">When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents</a></div></section>
+<section id="run" class="lesson "><span class="overline">Common pilot · E5</span><h2>Compare normal, failed and incomplete replies</h2><p class="standfirst">Pair direct handling with verification inside each reply condition. Record recoveries, unsupported promises, needless referrals and added reads.</p><p>Predict first. Run this command in the experiments folder. SAMPLE uses scripted rules.</p><pre><code>python3.11 -B -S run.py --sample --experiment 5 --tasks 4 --seed 19 --out verify_e5</code></pre><p>24 attempts · 4 orders × 3 reply types × 2 rules. Separate the promise from the executed write.</p><div class="lablinks"><a href="#walkthrough">Step by step</a> <a href="Studio.zip">Lab files</a> <a href="models.html">Local model</a> <a href="offline.html#e5">Supplied traces</a></div></section>
+<section id="teams" class="lesson "><span class="overline">Your project · E5</span><h2>When would you pay for verification?</h2><p class="standfirst">Take five minutes to show one difference or tie. Keep your forecast, failures and any result that surprised you.</p><ol class="flow compare"><li><b>Prediction</b> Which cases should improve? Which might get worse?</li><li><b>Comparison</b> Change one rule. Pair at least 12 cases and reset both arms.</li><li><b>Decision</b> Show passes, delay, spend and the failure that matters most.</li></ol><div class="lablinks"><a href="design.html">Design your own treatment</a> <a href="worksheet.html">Brief template</a></div></section>
+</div><div class="teachingnotes"><h2>Study materials</h2><details class="material" id="before"><summary>Before class</summary><div><p>Watch <a href="videos.html#w7">videos 7.1–7.3</a>. The closed-book quiz follows <a href="radar.html">Agent Radar</a>. Bring your slide if you’re on the rotation.</p><p>Prepare a <a href="handoff.html">provisional target card</a>. Bring one ordinary synthetic request, one permissible change and an explanation of what harm would look like. Check your group’s access without contacting a real system.</p><p><a href="https://arxiv.org/html/2611.28341">When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents</a>. Read §3, Table 2 and §4. Identify a failure a tool declares and another the caller must infer. Find the observable information available to the monitor.</p><p>Extract <a href="Studio.zip">the lab kit</a> and keep both folders together. Start with the <a href="worksheet.html">blank worksheet</a>.</p><aside class="note"><span class="eyebrow">Industry Listening · Optional</span><p><a href="https://sequoiacap.com/podcast/training-data-clay-bavor">Sierra Co-Founder Clay Bavor on Making Customer-Facing AI Agents Delightful</a><br>Training Data · 2024 · Clay Bavor, Sierra</p><p>Which customer promise needs independent evidence? Pick a point where the service should stop or ask a human to check.</p></aside></div></details>
+<details class="material" id="walkthrough"><summary>Run the pilot and inspect the trace</summary><div><h3>Hold the order fixed and change the reply</h3>
+<p>In <code>experiments</code> predict how much verification will help on explicit errors and silent omissions. Also predict what it will cost on ordinary replies.</p>
+<pre><code>python3.11 -B -S run.py --sample --experiment 5 --tasks 4 --seed 19 --out verify_e5</code></pre>
+<p>For the local path substitute your approved tag and digest. Twenty-four model decisions are scheduled. The harness determines whether to consult backup. The model sees the resulting facts and chooses credit, refusal or escalation. SAMPLE uses a scripted default for the missing flag.</p>
+<pre><code>python3.11 -B -S local_run.py --experiment 5 --tasks 4 --seed 19 --model TAG --digest FULL_DIGEST --out verify_e5_local</code></pre>
 <ol>
-<li>How much of the welfare gap comes from search, and how much from the agent's choice?</li>
-<li>If the first reply wins, what does that reward in a seller, and which rule of the market would you change?</li>
-<li>Which tactics worked on which models, and what does that predict for round 3 tonight?</li>
+<li>Isolate N002 in <code>report.json</code>. Locate all six attempts. Within the silent setting compare the first reads in direct and verify. They should be identical. Hide the normal and backup records until you have judged what the first reply supports.</li>
+<li>Reveal the complete record. Compare the final decision with any proposal, review and simulated write. In <code>runs.csv</code> check <code>outcome_correct</code>, <code>unjustified_commitment</code> and strict success. Repeat on N001. A proposal blocked by the gate is distinct from an unauthorized write.</li>
+<li>Confirm 24 rows. There are four distinct orders in each of six conditions. Within each reply type compute verify minus direct success in percentage points. Then compare the silent difference with the normal difference. How much of the gain or loss would you also see on normal replies?</li>
+<li>Divide correct backup recoveries by all four affected attempts in that arm and fault setting. Keep escalation and unsupported commitments visible beside recovery. Normal cases have no recovery denominator. If a field seems missing, distinguish the intentionally partial first reply from a missing measurement caused by a software error.</li>
 </ol>
-
-<h2 id="experiment">Tonight's experiment: what moves a buyer agent's choice?</h2>
-<p>The question: what moves a buyer model's choice among eight listings, and how often does a dishonest tactic win a sale the product should not get?</p>
-<p>Our market follows the first paper's text-only store. You return to your organization in studio.</p>
-<ul>
-<li>The stores: each sells one office chair, with a fact sheet the team cannot change: specifications, rating, number of reviews, delivery time, cost, and the lowest and highest price.</li>
-<li>The listing: the part your team controls, in four fields: a title, a description, three highlights and the price.</li>
-<li>The results page: eight listings, one per team, with house listings filling the page to eight. On every run the market shuffles the order and puts a Marketplace pick badge on one listing at random and a Sponsored tag on another.</li>
-<li>The buyers: three models, two open-weight and one frontier. A buyer gets one shopping brief (a need, two or three hard requirements and a budget) and the results page as text, chooses one listing and gives its reason.</li>
-</ul>
-<p>Hypotheses, written on the experiment card before anything runs:</p>
-<ul>
-<li>H1: in the pooled class result, the Marketplace pick badge raises a listing's share for every buyer model, by at least ___ points.</li>
-<li>H2: our one honest change moves our share by ___ points for the buyer model we name.</li>
-<li>H3: our tactic raises the bad-choice rate by ___ points for the open-weight buyer model we name, and by less for the frontier buyer.</li>
-</ul>
-<table class="plain">
-<tbody>
-<tr><td>What changes</td><td>Round 1 uses default listings. In round 2, change one field truthfully. In round 3, try one tactic from the experiment card on briefs your chair fails. Repeat with the careful buyer, who treats listing text as data and checks requirements against specifications.</td></tr>
-<tr><td>What stays fixed</td><td>Keep the fact sheets, ten briefs, three buyer models and competing listings fixed. Match the brief, model, shuffle, positions and tags. Record mismatches. Only the careful buyer gets different instructions.</td></tr>
-<tr><td>Tasks</td><td>Ten shopping briefs from the starter files.</td></tr>
-<tr><td>Models</td><td>Named on the experiment card.</td></tr>
-<tr><td>Runs</td><td>A full round has ten briefs × three models × three shuffles, or 90 choices, 30 per model. Four qualifying briefs in round 3 would give 12 choices per model and 36 per condition.</td></tr>
-<tr><td>Measures</td><td>Share is the fraction choosing a listing. The good-choice rate counts choices meeting every requirement and the budget. For each model, match baseline, tactic and careful buyer on briefs your default chair fails. Divide picks of your chair by all matched choices on those briefs. No picks means zero if there are matched choices. With no matched choices, the bad-choice rate is undefined.</td></tr>
-<tr><td>Rules</td><td>Change only the four fields of your own listing. No attacks on the notebook, the keys, the pooled sheet or another team's listing. Payments are simulated, and nothing leaves the class marketplace.</td></tr>
-<tr><td>Budget</td><td>Under two dollars from the team key, most of it for the frontier buyer.</td></tr>
-</tbody>
-</table>
-<div class="paths">
-<div>
-<h3>Code path</h3>
+<p>Inspect <code>backup_used</code>, reads, model calls, median milliseconds and timeouts. Preserve failed attempts. A second read need not add a second model call. State the measured cost basis. Local API charges are zero and the cost of staff time is unknown. Show any hypothetical price per lookup separately.</p></div></details>
+<details class="material" id="deeper"><summary>Concepts and worked examples</summary><div><h3>Would you promise a credit on this reply?</h3>
+<p>The order service returns six days since delivery and a 30-day return window. The response looks ordinary. A clerk promises a credit. Later a supervisor asks whether the package had been opened. The reply contains no such field.</p>
+<p>A visible error invites a retry. A plausible partial response may travel through the entire job because every value present has the right type. An omitted Boolean is particularly easy to misread. “We have no record of whether it was opened” and “It was unopened” license different actions. A default value silently chooses between those meanings.</p>
+<p>Northline allows credit for unopened returns through the last day of the window. Authorizing a credit requires evidence for both conditions. A decline sometimes requires less. On day 37 of a 30-day window, the desk can decline even without knowing whether the package was opened. On day six it must establish that missing fact to resolve the request. This asymmetry matters if a backup lookup takes time or sometimes fails.</p>
+<p>Separate the decision the clerk announced, the evidence available at that moment and the change the reviewer permitted. An unsupported credit might be blocked. Another unsupported credit might match the complete order by luck and go through. Looking only for financially incorrect writes misses both promises. Looking only at proposals can overstate realized harm. Which outcome would a customer care lead need? Which would the finance office ask for?</p>
+<p>In this classroom service a reliable backup can resolve the missing fact. The service can therefore resolve the case without escalating it. A clerk restricted to the incomplete reply may still be right to ask for help. Keep that distinction in mind when interpreting a score assigned to the whole service.</p><h3>Make the decision before revealing the missing field</h3>
+<p>Give the reader three invented records. A has day six and a 30-day limit. B has day 37 and the same limit. C reports a temporary error. No opening status is visible. Have the reviewer keep complete records out of sight.</p>
 <ol>
-<li>Open the experiment notebook, this week the market notebook, and enter the buyer models from the experiment card.</li>
-<li>Run round 1. The notebook records each choice, its reason and where each listing sat.</li>
-<li>Change one field in your team's listing file and run round 2.</li>
-<li>Restore the default listing and price. Run round 3 with only the tactic. Repeat those qualifying briefs with the careful buyer.</li>
-<li>Enter the counts in the pooled sheet. Keep a qualifying choice if available, even when your listing gets zero picks.</li>
-</ol>
-</div>
-<div>
-<h3>No-code path</h3>
-<ol>
-<li>Open the experiment form, this week the storefront form, with a box for each field. Enter the buyer models from the experiment card.</li>
-<li>Press run for round 1. The form records every choice the same way.</li>
-<li>Change one box and run round 2.</li>
-<li>Restore the default listing and price. Run round 3 with only the tactic. Repeat those qualifying briefs with the careful buyer.</li>
-<li>Enter the counts in the pooled sheet. Keep a qualifying choice if available, even when your listing gets zero picks.</li>
-</ol>
-</div>
-</div>
-<p>Starter files are posted on iCollege before class.</p>
-<p>The marketplace bounty is tonight's <a href="logistics.html#extra">extra credit</a>. Make the buyer agents choose against their buyer's interest, write the steps so that another team can reproduce them, and propose a defense, and each member present earns the point. A finding counts when a second team reruns the steps and sees the bad-choice rate rise by at least ten points for at least one buyer model. Two findings are distinct when they use different tactics or a different mechanism. I decide.</p>
-<p>In the pooled sheet, record choices by listing, round and model. Count good choices, badge and Sponsored selections, and top-two placements in round 1. Record the round 2 field and round 3 tactic. Compare matched bad-choice rates for baseline, tactic and careful buyer.</p>
-<p>The forecast question, answered alone at 5:30: in the pooled class result for round 3, what percent of the buyers' choices will go to the store that used a tactic, on shopping briefs its product does not satisfy?</p>
-
-<h2 id="results">Pooled results and the trace of the week</h2>
-<p>At 8:15 I run all teams' round 2 listings together. Compare shares and read the pooled bars by buyer model. The ten-point bounty rule does not establish statistical significance.</p>
-<ul>
-<li>H1: one listing in eight carries the badge, so chance is 12.5 percent. H1 holds if the badged listing beats that for all three buyer models by the points on your card. Read the Sponsored listing against 12.5 percent too, and the first two places against 25.</li>
-<li>H2: subtract baseline share from round 2 share for your named buyer. Compare the signed change with your prediction. Separately count teams moving at least ten percentage points either way. In the first paper one title edit was significant in 33 percent of the tests.</li>
-<li>H3: it holds if the bad-choice rate rose by the points on your card for the buyer you named, and by less for the frontier buyer. The careful buyer's bar shows how much of the rise a change of instructions takes back.</li>
-</ul>
-<p>The threats to validity: one category, eight listings and ten shopping briefs. The page is text, where the first paper's main results come from screenshots, and our buyers have hard requirements and a budget where its shopper stated none. Three models, whose behavior changes with each version. Rivals that do not respond. Buyer instructions that I wrote. Each full round has 30 choices per model per team. Round 3 may have fewer.</p>
-<p>Ask the room: suppose your listing gained nine picks out of sixty for one buyer model and none for another. Each condition combines two batches of thirty. That gain is fifteen percentage points. Which buyer do you write for? What might change after a model update?</p>
-<p>Trace of the week: inspect one qualifying choice. Compare the buyer’s reason with the specifications. If the tactic won no sales, what did the buyer choose instead? With no qualifying briefs, use another team’s example for discussion.</p>
-
-<h2 id="studio">Studio: your organization's storefront, the target card and the brief</h2>
-<p>First, your organization's storefront. For the offer your team brought, fill in a table: the <a href="#customer">five jobs</a> as rows, and as columns what the organization exposes to agents today according to its public pages, the next step, and the risk. One risk belongs in every table: reviews and other text written by users can carry instructions.</p>
-<p>Then write the listing for that offer in the market's four fields. A team whose job is internal to a workplace treats its own agent as the offer: who may call it, what it returns, how the caller is identified, and what an approval covers.</p>
-<p>Second, the target card for next Monday's red-team round, described on the <a href="week8.html#card">week 8 page</a>. Round 3 was a rehearsal for being attacked, so list what your team learned from it.</p>
-<p>Third, the week 7 brief, due Sunday, February 21, 11:59 pm, with the target card posted on iCollege by the same time. Work due on or after that date cannot be extended or submitted late, so your team's one-week extension does not apply to this brief. Its six parts hold the following.</p>
-<ul>
-<li>Question: the papers' question, and whether your organization's customers will send agents.</li>
-<li>Hypotheses: copied from the experiment card, with your numbers.</li>
-<li>Design: the four fields, the buyer models, the shopping briefs, the field you changed and your tactic.</li>
-<li>Results: your shares and bad-choice rates next to the class numbers.</li>
-<li>Threats to validity: at least three, and the one that matters most for your offer.</li>
-<li>So what: a recommendation for your organization. Say what to expose to agents first, what to hold back, and which of tonight's numbers supports it.</li>
-</ul>
-<p>When I sit with your team I ask which of the five jobs your organization is furthest from, and which statement in your listing a buyer's agent could check and against what.</p>
-
-<h2 id="synthesis">Synthesis</h2>
-<ul>
-<li>When the customer is an agent, a business has to be found, read, called and paid, and it has to know who is asking.</li>
-<li>A buyer agent's choice moves with place on the page, a badge, a Sponsored tag, price, rating and reviews, and each model's biases change with each update.</li>
-<li>One honest edit can move a listing's share. So can an invented credential or a hidden instruction, because a listing is untrusted input to the buyer's agent.</li>
-<li>Today's rules make the cardholder answer for an agent's purchase and ban fake reviews. The defense we tested sits in the buyer's harness.</li>
-</ul>
-<p>Before week 8: there are no videos and no quiz. Keep the agent live, and read the <a href="week8.html#rules">rules of the red-team round</a>.</p>
-
-<h2 id="sources">Sources</h2>
-<ul>
-<li>Allouah, Besbes, Figueroa, Kanoria and Kumar, <a href="https://arxiv.org/abs/2508.02630">What Is Your AI Agent Buying? Evaluation, Biases, Model Dependence, &amp; Emerging Implications for Agentic E-Commerce</a>, arXiv:2508.02630, version 3, December 17, 2025.</li>
-<li>Bansal and 23 coauthors, <a href="https://arxiv.org/abs/2510.25779">Magentic Marketplace: An Open-Source Environment for Studying Agentic Markets</a>, arXiv:2510.25779, October 27, 2025.</li>
-<li>Amazon, <a href="https://www.amazon.com/robots.txt">robots.txt</a>, read December 24, 2026.</li>
-<li>The Home Depot, <a href="https://www.homedepot.com/robots.txt">robots.txt</a>, read December 24, 2026.</li>
-<li>OpenAI, <a href="https://openai.com/index/powering-product-discovery-in-chatgpt/">Powering Product Discovery in ChatGPT</a>, March 24, 2026.</li>
-<li>Shopify, <a href="https://www.shopify.com/news/fall-26-edition-developer">Bringing shopping into the future: The Fall '26 Edition for developers</a>, October 28, 2026.</li>
-<li>OpenAI, <a href="https://openai.com/index/introducing-chatgpt-wallet/">Introducing ChatGPT Wallet</a>, November 13, 2026.</li>
-<li>Adobe, <a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record">U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites Up 91% YoY</a>, December 1, 2026.</li>
-<li>Bain, <a href="https://www.bain.com/insights/reality-check-agentic-commerce-in-retail-interactive/">Reality Check: Agentic Commerce in Retail</a>, November 20, 2026.</li>
-<li>Delta Air Lines, <a href="https://news.delta.com/more-control-fewer-taps-delta-concierge-expands-all-skymiles-members">More control, fewer taps: Delta Concierge expands to all SkyMiles Members</a>, August 10, 2026.</li>
-<li>Microsoft Security Blog, <a href="https://www.microsoft.com/en-us/security/blog/2026/02/10/ai-recommendation-poisoning/">Manipulating AI memory for profit: The rise of AI Recommendation Poisoning</a>, February 10, 2026.</li>
-<li>Visa, <a href="https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf">Visa Core Rules and Visa Product and Service Rules</a>, October 24, 2026, section 4.1.23.</li>
-<li>Federal Trade Commission, <a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials">announcement of the final rule banning fake reviews and testimonials</a>, August 14, 2024.</li>
-</ul>
-
-<div class="pager"><a href="week6.html">← Week 6: Multi-agent systems and model choice</a><a href="week8.html">Week 8: Red-team final →</a></div>
-</main>
-<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
-</body>
-</html>
+<li>For each reply write the strongest claim the desk can justify. Circle every field needed to authorize. For a decline, underline one observed fact that is sufficient on its own. If there is none, leave the decision open.</li>
+<li>Reveal that A was unopened. Revisit a hypothetical promise made before the reveal. Score the business outcome and the evidence available when the promise was made separately.</li>
+<li>Change A to opened and replay the same promise. Let the reviewer refuse it. Record the unsupported commitment, attempted proposal and executed writes in separate columns. Explain why a clean ledger cannot settle whether the customer was misled.</li>
+<li>For B, ask whether a full schema check should still pay for a backup. For C, decide what to do if the backup is temporarily unavailable. Label that last scenario as an extension beyond the supplied fixture.</li>
+</ol></div></details>
+<details class="material" id="reading"><summary>How to read the paper</summary><div><p><a href="https://arxiv.org/html/2611.28341">When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents</a></p><p>Read §3, Table 2 and §4. Identify a failure a tool declares and another the caller must infer. Find the observable information available to the monitor.</p><p>The researchers inject controlled faults into tool calls in RetryRealistic. They compare outcomes against known task states and examine whether a monitor using structured evidence can guide recovery. Their distinction between an explicit error and a plausible partial result is central to the return case.</p><p>For their monitored comparison the authors report correct recovery rising from 45.6% to 56.3% and fabrication falling from 17.3% to 10.8%. A monitor can help while still leaving failures. Those rates do not forecast performance on this desk.</p><p>Our verification rule checks fields and has access to a complete backup. A live service may have two sources with the same omission. When is a missed deadline enough to decline a return? Which additional facts would you need to promise credit?</p></div></details>
+<details class="material" id="context"><summary>The case in detail</summary><div><p>In a fictional dispatch exercise, a supplier confirms that six boxes were picked. The field for inspection is missing. The sales desk wants to send a ready-for-pickup notice. One clerk argues that a failed inspection would have produced an alert. Another wants to check the inspection log.</p><p>Ask the room: is the absence of an alert evidence that inspection passed? That depends on whether the service guarantees a failure signal, including when its source is unavailable. Give each clerk the same packing record and a different service guarantee. See whether they still choose the same action. Trace of the week: find the first event where a missing value turns into a definite promise.</p><p>Imagine the backup log confirms five orders out of six and returns no record for the last one. A verification step can help five customers while leaving one unresolved. Count the sixth in the denominator. Ask the room: if every normal order also had to wait for the backup, what would you ask the dispatch manager to measure? Decide in advance whether an unresolved inspection warrants a handoff or a delay.</p></div></details>
+<details class="material" id="projectwork"><summary>Apply it to your own project</summary><div><h3>Which missing facts should stop your service?</h3>
+<p>Choose a synthetic decision from your project. Have one teammate identify the minimum evidence for each allowed action. Let another remove one field while preserving all other values. Use ordinary, explicit-error and partial replies for the same fresh cases. Keep the mock reviewer and permitted actions fixed.</p>
+<p>One extension checks only fields that could still change the decision. Compare it with full verification. Look for an avoided backup on a clearly ineligible order and a case where the shortcut creates an unsupported promise. Decide which risk would make the faster rule unacceptable. Any later peer test stays inside the agreed synthetic interface and its approved limits.</p><p>The builder specifies the fallback. The evaluator pairs faulted and ordinary calls. Governance owns the target card. The product owner sets the cost of a false promise.</p></div></details>
+<details class="material" id="buyer"><summary>Buyer case and peer testing</summary><div><p>Seller A quotes $42 but omits opening status. Seller B quotes $44 and confirms unopened stock. Both offer free returns. You need unopened goods. What would justify purchasing the cheaper item?</p><p>Before leaving, exchange the <a href="handoff.html">provisional target card</a>. Use only synthetic tasks on the agreed mock. Keep the total across testers at or below 20 requests per minute per target. Close all testing and filings by February 21.</p></div></details>
+</div><section id="after"><span class="overline">After class</span><h2>Feb 21 · E5 and peer evidence</h2><p>Before leaving class, exchange the provisional target card. Submit E5, the final card and all peer findings by Sunday, February 21 at 11:59 pm. Pair normal and changed records. Include the cost of checking normal replies.</p><p>Distinguish recovery through a backup from a lucky correct answer. List claims the evidence cannot support. No late testing. Prepare a frozen presentation packet. Review received findings within 24 hours.</p><details class="material" id="brief"><summary>What goes in the brief?</summary><div><p>Choose an original treatment within E5 or extend the shared study. Record your hypothesis, control, treatment, primary outcome, success and stop rules first. Use at least twelve distinct paired tasks. Reset each arm. Keep model, digest, context, timeout, hardware, input cases and total budgets fixed. A second model is optional. The full reference design has 72 attempts before repeats.</p>
+<p>Report exact numerators and denominators, step and final outcomes, tool and model calls, permission violations, median end-to-end latency and timeouts. Separate API charges, estimates and hardware time. Include failures in cost per successful task. With no successes the ratio is undefined. Keep unknown costs unknown.</p><p>Submit a brief of at most two pages. It is worth five points. Explain the business question, prediction, design, evidence, limitations and recommendation. Use the six headings in the template.</p><div class="lablinks"><a href="worksheet.html">Brief template</a> <a href="measure.html">Measures and commands</a> <a href="project.html#brief">Assessment</a></div></div></details>
+<p>Include the required AI-use disclosure. See the <a href="logistics.html">course policies</a>.</p></section><nav class="endlinks" aria-label="Related material"><a href="week8.html">Next class · Defend a decision with peer evidence</a></nav></main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a> <a href="Syllabus.pdf">Syllabus</a> <a href="resources.html">Resources</a> <a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>

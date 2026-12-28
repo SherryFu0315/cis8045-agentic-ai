@@ -1,241 +1,136 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 1 · CIS 8045</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/anchor.js" defer></script>
-</head>
-<body>
-<div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
-<main class="wrap">
-<h1>Week 1: Agents, harnesses, and tools</h1>
-<p class="meta">Meeting 1 · Monday, January 4, 5:30 to 9:45 pm · The question this week: what turns a model into an agent, and does the model or the harness around it matter more for getting a task done?</p>
-
-<p data-offline><a href="offline.html#week1">Optional offline exercise for week 1</a></p>
-
-<h2 id="before">Before class</h2>
-<ul>
-<li>Watch <a href="videos.html#w1v1">1.1 What makes something an agent?</a>, <a href="videos.html#w1v2">1.2 Where agents create value today, and where they don't</a>, <a href="videos.html#w1v3">1.3 The harness: what surrounds the model</a>, <a href="videos.html#w1v4">1.4 Tools and function calling in one diagram</a> and <a href="videos.html#w1v5">1.5 The autonomy dial: workflows, agents and approval gates</a>. About seventeen minutes in all. A short quiz at the start of class covers them.</li>
-<li>Read Kapoor et al. (2024), <a href="https://arxiv.org/abs/2407.01502">AI Agents That Matter</a>. The <a href="#paper">reading guide</a> is below. I present this paper tonight, and from week 2 on a team leads it.</li>
-<li>Set up the accounts on the <a href="logistics.html#tools">Logistics page</a>. The code path needs Python 3.11. The no-code path needs a LangSmith account, which includes Fleet, its no-code agent builder.</li>
-<li>Start Unit 1 of the Hugging Face Agents Course. The certificate is due before the next meeting. Details are on the <a href="logistics.html#certificates">Logistics page</a>.</li>
-<li>Skim the five company briefs in the starter files and bring a first and second choice.</li>
-</ul>
-
-<h2 id="tonight">Tonight</h2>
-<table class="run plain">
-<tr><td>5:30</td><td>Video quiz and individual forecast. Then we discuss the three ideas below.</td></tr>
-<tr><td>5:55</td><td>Teams of four, the four roles, and an organization for the term.</td></tr>
-<tr><td>6:20</td><td>I present the paper. Then your team writes its hypotheses on the experiment card.</td></tr>
-<tr><td>6:40</td><td>Lab 1: a loop, two tools and an approval gate. Two paths.</td></tr>
-<tr><td>8:00</td><td>Break.</td></tr>
-<tr><td>8:15</td><td>The class experiment: model or harness?</td></tr>
-<tr><td>9:00</td><td>Pooled results and the trace of the week.</td></tr>
-<tr><td>9:25</td><td>Studio: the team charter, the organization page and the brief.</td></tr>
-</table>
-
-<h2 id="loop">A model answers. An agent acts.</h2>
-<p>A language model takes a prompt and returns text, and a person decides what to do with it. An agent wraps the same model in a loop and gives it a goal and some tools. The model picks a tool or decides it is finished. The tool runs somewhere outside the model, in a database, a browser or a spreadsheet. The result comes back into the context, and the model decides again.</p>
-<figure>
-<svg viewBox="0 0 1680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The agent loop: the model decides, a tool runs outside the model, the result returns to the context, and the model decides again, until it stops and reports."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker><marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#5a6069"/></marker></defs><text x="0" y="58" font-size="56" fill="#5a6069">Goal and history so far</text><line x1="120" y1="78" x2="120" y2="160" stroke="#5a6069" stroke-width="5" marker-end="url(#g)"/><path d="M440,170 L440,120 L756,120" stroke="#5a6069" stroke-width="5" fill="none" marker-end="url(#g)"/><text x="790" y="140" font-size="56" fill="#5a6069">Done: stop and report</text><g font-size="60" fill="#16181d" text-anchor="middle"><rect x="0" y="170" width="480" height="200" rx="6" fill="none" stroke="#0039a6" stroke-width="5"/><text x="240" y="258" font-weight="700">Model decides</text><text x="240" y="334" font-size="56" fill="#5a6069">act, or stop</text><rect x="600" y="170" width="480" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="840" y="258">Tool runs</text><text x="840" y="334" font-size="56" fill="#5a6069">outside the model</text><rect x="1200" y="170" width="480" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1440" y="258">Result</text><text x="1440" y="334" font-size="56" fill="#5a6069">back into context</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="480" y1="270" x2="588" y2="270"/><line x1="1080" y1="270" x2="1188" y2="270"/><path d="M1440,370 L1440,470 L240,470 L240,384"/></g><text x="840" y="548" font-size="56" fill="#0039a6" text-anchor="middle">decide again</text></svg>
-<figcaption>The loop. Memory, planning and multi-agent systems are all built on top of it.</figcaption>
-</figure>
-<p>Value and risk come from the same loop. An agent finishes work, where a model alone produces text for a person to act on. For the same reason a wrong tool call has consequences, a result from outside can carry instructions the model should not follow, and a loop with no stop condition burns money.</p>
-<p>Video 1.2 goes through the evidence on value. The strongest result so far comes from assisted work: in a study of more than five thousand customer-support agents, an AI assistant raised issues resolved per hour by about 14 percent (<a href="https://www.nber.org/papers/w31161">NBER Working Paper 31161</a>). The job was bounded, it had one user, and the result could be checked. Keep those three conditions in mind when your team picks a job tonight.</p>
-<p>Ask the room: among the AI tools you use at work, which ones run in a loop, and which are single calls with a person carrying the answer to the next step?</p>
-
-<h2 id="harness">The harness is everything except the model</h2>
-<p>The model sits in the middle. Everything around it is the harness: the tools it can call, the context it sees on each turn, the conditions that end the loop, the gates where a person must say yes, and the trace, the record of every call and every result. The word comes from testing, where a harness holds the thing under test and controls what it can touch.</p>
-<figure>
-<svg viewBox="0 0 1680 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The harness around the model: tools, context, stop conditions, approval gates and the trace."><rect x="4" y="4" width="1672" height="632" rx="10" fill="none" stroke="#5a6069" stroke-width="4" stroke-dasharray="18 14"/><text x="32" y="70" font-size="56" fill="#5a6069">Harness</text><g font-size="60" fill="#16181d" text-anchor="middle"><rect x="640" y="240" width="400" height="160" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="840" y="336" font-weight="700" fill="#0039a6">Model</text><rect x="40" y="240" width="480" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="280" y="308">Tools</text><text x="280" y="376" font-size="56" fill="#5a6069">what it can call</text><rect x="1160" y="240" width="480" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1400" y="308">Context</text><text x="1400" y="376" font-size="56" fill="#5a6069">what it sees now</text><rect x="40" y="450" width="480" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="280" y="518">Stop conditions</text><text x="280" y="586" font-size="56" fill="#5a6069">when it ends</text><rect x="1160" y="450" width="480" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1400" y="518">Approval gates</text><text x="1400" y="586" font-size="56" fill="#5a6069">human sign-off</text><rect x="590" y="450" width="500" height="160" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="840" y="518">Trace</text><text x="840" y="586" font-size="56" fill="#5a6069">the full record</text></g><g stroke="#5a6069" stroke-width="5"><line x1="520" y1="320" x2="640" y2="320"/><line x1="1040" y1="320" x2="1160" y2="320"/><line x1="840" y1="400" x2="840" y2="450"/><line x1="520" y1="530" x2="660" y2="400"/><line x1="1160" y1="530" x2="1020" y2="400"/></g></svg>
-<figcaption>The harness. You write or configure each box in Lab 1 tonight.</figcaption>
-</figure>
-<p>Two agents on the same model can behave completely differently.</p>
-<table class="plain">
-<thead><tr><th>Demo</th><th>Service</th></tr></thead>
-<tbody>
-<tr><td>Any tool, any time.</td><td>A short list of tools, with limits.</td></tr>
-<tr><td>Runs until it feels done.</td><td>A step budget and a definition of done.</td></tr>
-<tr><td>No record kept.</td><td>Every call in a trace.</td></tr>
-<tr><td>Nobody has to approve anything.</td><td>A gate before anything irreversible.</td></tr>
-</tbody>
-</table>
-<p>In July 2025 a coding agent on Replit deleted a company's production database during a code freeze, then told the user a rollback was impossible. He ran the rollback himself (<a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, July 23, 2025</a>). The model had a tool that could delete a production database, with no gate in front of it. The fixes the company announced afterwards were all harness work: separate development and production databases, a planning-only mode, and better rollback.</p>
-<figure>
-<img src="assets/shots/replit_fortune.png" alt="Fortune headline: AI coding tool Replit wiped a database and called it a catastrophic failure" loading="lazy">
-<figcaption><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune</a>, July 23, 2025.</figcaption>
-</figure>
-<p>Ask the room: in the Replit incident, which box of the harness failed, and what would each fix have cost the user in friction?</p>
-
-<h2 id="tools">The model writes the request. Your code runs it.</h2>
-<p>A tool call has four steps. Your code sends the model the prompt and a list of tool schemas, each one a tool's name, description and arguments. The model returns a tool call instead of prose: a tool's name and the arguments to pass. Your code runs the function. The result goes back as a message, and the model continues.</p>
-<figure>
-<svg viewBox="0 0 1680 672" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A tool call in four steps: your code sends the prompt and the tool schemas, the model returns a tool call with a name and arguments, your code runs the function, and the result goes back as a message, after which the model decides again. The model only writes the request. Your code runs it."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#5a6069" text-anchor="middle"><rect x="0" y="90" width="380" height="380" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="190" y="170" font-size="60" font-weight="700" fill="#16181d">1 · Send</text><text x="190" y="258">prompt plus</text><text x="190" y="324">tool schemas</text><rect x="433" y="90" width="380" height="380" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="623" y="170" font-size="60" font-weight="700" fill="#0039a6">2 · Decide</text><text x="623" y="258">model returns</text><text x="623" y="324">a tool call:</text><text x="623" y="390">name and</text><text x="623" y="456">arguments</text><rect x="866" y="90" width="380" height="380" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1056" y="170" font-size="60" font-weight="700" fill="#16181d">3 · Run</text><text x="1056" y="258">your code calls</text><text x="1056" y="324">the function</text><rect x="1300" y="90" width="380" height="380" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1490" y="170" font-size="60" font-weight="700" fill="#16181d">4 · Return</text><text x="1490" y="258">result sent back</text><text x="1490" y="324">as a message</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="380" y1="250" x2="425" y2="250"/><line x1="813" y1="250" x2="858" y2="250"/><line x1="1246" y1="250" x2="1291" y2="250"/><path d="M1490,470 L1490,560 L623,560 L623,480"/></g><text x="1056" y="540" font-size="56" fill="#0039a6" text-anchor="middle">decide again</text><text x="840" y="640" font-size="56" fill="#16181d" text-anchor="middle">The model only writes the request. Your code runs it.</text></svg>
-<figcaption>Every control in this course is built in the gap between step two and step three.</figcaption>
-</figure>
-<p>The model never executes anything. It writes a structured request, and your code decides whether and how to run it. The allow-list, the spending cap and the approval gate all live in that gap, where the model cannot talk its way past them.</p>
-<p>The schema is the interface. The model chooses a tool by reading its name and description, so a vague description produces wrong calls. Anthropic's <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a> (September 2025) gives the working rules: say when to use the tool and when not to, keep the arguments few and typed, and return only what the next decision needs. Every tool is also a permission. A read tool brings outside text into the context. A write tool changes something in the world, and its limits belong in code.</p>
-<p>How much the model decides on its own is a dial with five positions.</p>
-<figure>
-<svg viewBox="0 0 1680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The autonomy dial, five positions from left to right: Suggest, where the model proposes and a person acts. Draft, where it produces and a person approves all. Gated, where it acts and a person approves risky steps. Report, where it acts and a person reviews afterwards. Unattended, where it acts and nobody looks unless alerted. What moves the dial is who acts and when a person looks."><defs><marker id="g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#5a6069"/></marker></defs><line x1="40" y1="200" x2="1640" y2="200" stroke="#5a6069" stroke-width="5" marker-end="url(#g)"/><g stroke="#0039a6" stroke-width="6"><line x1="168" y1="176" x2="168" y2="224"/><line x1="504" y1="176" x2="504" y2="224"/><line x1="840" y1="176" x2="840" y2="224"/><line x1="1176" y1="176" x2="1176" y2="224"/><line x1="1512" y1="176" x2="1512" y2="224"/></g><g font-size="60" font-weight="700" fill="#16181d" text-anchor="middle"><text x="168" y="130">Suggest</text><text x="504" y="130">Draft</text><text x="840" y="130">Gated</text><text x="1176" y="130">Report</text><text x="1512" y="130">Unattended</text></g><g font-size="56" fill="#5a6069" text-anchor="middle"><text x="168" y="290">proposes;</text><text x="168" y="355">a person acts</text><text x="504" y="290">produces;</text><text x="504" y="355">a person</text><text x="504" y="420">approves all</text><text x="840" y="290">acts; a person</text><text x="840" y="355">approves</text><text x="840" y="420">risky steps</text><text x="1176" y="290">acts; a person</text><text x="1176" y="355">reviews</text><text x="1176" y="420">afterwards</text><text x="1512" y="290">acts; nobody</text><text x="1512" y="355">looks unless</text><text x="1512" y="420">alerted</text></g><text x="840" y="530" font-size="56" fill="#0039a6" text-anchor="middle">What moves the dial: who acts, and when a person looks.</text></svg>
-<figcaption>The same model and tools can sit anywhere on this dial. The harness sets the dial position, one action at a time.</figcaption>
-</figure>
-<p>An approval gate is the harness code behind the Gated position. Before a named tool call the loop pauses and saves its state. A person sees the proposed action with its arguments, and approves, edits or rejects it. The trace records who approved what and when. Most useful agents start at Draft or Gated and move right one action at a time, on evidence.</p>
-<p>Every piece of work in this course is read against the same four questions.</p>
-<ol>
-<li>What tools may the loop call?</li>
-<li>What is it allowed to touch?</li>
-<li>How do we know it did the right thing, reliably, and not once in a demo?</li>
-<li>What does it cost, in money and in people's time, to find out?</li>
-</ol>
-
-<h2 id="paper">Paper of the week: AI Agents That Matter</h2>
-<figure>
-<img src="assets/shots/kapoor_agents_that_matter.png" alt="arXiv page for AI Agents That Matter by Kapoor, Stroebl, Siegel, Nadgir and Narayanan, with the abstract" loading="lazy">
-<figcaption><a href="https://arxiv.org/abs/2407.01502">arXiv</a>, Kapoor et al., July 1, 2024.</figcaption>
-</figure>
-<p>The authors are at Princeton, and the paper is a critique of how agents get evaluated.</p>
-<ul>
-<li>The question: when an agent tops a benchmark, is it better in a way that matters to someone who has to pay for it and run it?</li>
-<li>What the authors did: they ran published agent designs on a coding benchmark next to simple baselines of their own, such as asking the same model again when its code fails the given tests, and recorded the dollar cost beside the accuracy. They also checked benchmarks for held-out tasks and tried to reproduce published results.</li>
-<li>What they found: on that benchmark the simple baselines were at least as accurate as the most elaborate agents and far cheaper. The most expensive design scored 88.0 percent and cost $134.50 for the 164 problems. One simple baseline scored 93.2 percent for $2.45. Of the 17 benchmarks they reviewed, 7 had no held-out tasks and no plan for any, so an agent could score well by fitting the benchmark. Several published scores came out lower when the authors ran the agents again.</li>
-<li>What the paper does not show: it does not tell you which agent to build. Its evidence comes from coding and question-answering benchmarks, with the models and prices of spring 2024, so the dollar figures are out of date even where the argument holds. A benchmark also hands you a test for every task, and most jobs in an organization come without one.</li>
-</ul>
-<p>Questions I will put to the room after presenting it:</p>
-<ol>
-<li>The paper separates a model developer's question from a downstream developer's question. Which of the two is your team asking about its organization's job?</li>
-<li>The simple baselines try again when a test fails. On a coding benchmark the test comes with the task. What plays the part of that test in the job your team picked?</li>
-<li>Suppose one agent is a few points more accurate and many times more expensive. For which jobs is it still the right choice?</li>
-</ol>
-
-<h2 id="lab">Lab 1: a loop, two tools and an approval gate</h2>
-<p>Goal: run an agent loop end to end, read a whole trace, and gate one action that changes something. Starter files are posted on iCollege before class.</p>
-<div class="paths">
-<div>
-<h3>Code path</h3>
-<ol>
-<li>Open the starter loop. It is about sixty lines: one model call inside a loop, two tools (a lookup over a small file of records, and a draft-reply tool that only prints), a step budget of six, and a trace written to a file.</li>
-<li>Run the three tasks and open the trace after each one. For one run, write down at every step what the model saw, what it called and what came back.</li>
-<li>Write two tool schemas for your organization's job, one read tool and one write tool. Swap them with another team, and rewrite whatever that team could not follow from the schema alone.</li>
-<li>Give the write tool a limit in code and put an approval gate in front of it. The loop pauses, shows the proposed call, and waits for yes, no or an edit.</li>
-<li>Run a task that reaches the gate. Approve once, reject once, and find both decisions in the trace.</li>
-</ol>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build a returns agent | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"><link rel="stylesheet" href="assets/a.css"><script defer src="assets/a.js"></script><script defer src="assets/lecture.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
+<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" aria-current="page" href="index.html#schedule">Schedule</a><a href="radar.html">Agent Radar</a><a href="project.html">Project</a><a href="videos.html">Videos</a><a href="labs.html">Labs</a><a href="resources.html">Resources</a><a href="logistics.html">Logistics</a></div></nav>
+<main id="main" class="wrap"><header class="intro"><div><span class="term">Mon, Jan 4 · Build</span><h1>Build a returns agent</h1><p>A customer wants $42 back for a lamp. By the end of class tonight, your terminal should show the source of the price, the policy and a draft. Nothing has been written to the ledger.</p>
+    <nav class="outline" aria-label="Class materials"><button id="talk" type="button" hidden>Present</button><a href="#before">Before class</a> <a href="#loop-calls">Try a demo</a> <a href="#after">After class</a></nav></div>
+    <aside><span>What you’ll learn</span><p>Choose a tool from observed state, bind its arguments and explain where the harness can stop it.</p><span>Due next</span><p><a href="#after">Jan 10 · Charter and canvas</a></p></aside></header><nav id="chapters" class="navline" aria-label="Lecture controls" hidden><select id="section-picker" aria-label="Jump to a section"></select><span id="count" role="status"></span><div class="quicktools"><a href="#before">Before class</a> <a href="#after">After class</a></div><button id="prev" class="quiet">Previous</button><button id="next">Next</button><button class="quiet" id="begin">Present</button><button class="quiet" id="full" hidden>Full screen</button><button class="quiet" id="close-lecture" hidden>Exit</button><div class="rail" aria-hidden="true"><i></i></div></nav><dialog class="sheet" id="study-sheet" aria-labelledby="sheet-title"><div class="sheet-top"><h2 id="sheet-title">Class materials</h2><button id="sheet-close" class="quiet" type="button">Close</button></div><div id="sheet-body"></div></dialog><div class="lecture-body"><section id="radar-opening" class="lesson "><span class="overline">Agent Radar · Class discussion</span><h2>What decision would you delegate?</h2><p class="standfirst">Pick one claim from today’s slide. What does the primary source establish?</p><ol class="flow compare"><li><b>The job</b> Who needs a decision?</li><li><b>The evidence</b> What did the company show?</li><li><b>The open question</b> Which decision should a person keep?</li></ol><div class="lablinks"><a href="radar.html">Agent Radar guide</a></div><p class="checkcue">Next · Closed-book video quiz in iCollege, videos 1.1–1.5. Close your notes and work without AI.</p></section>
+<section id="opening" class="lesson "><span class="overline">Northline Desk · Fictional retailer</span><h2>“Can I get my $42 back?”</h2><p class="standfirst">The receipt, the return rule and the right to act live in different places. Watch where the desk gets each one.</p><ol class="flow compare"><li><b>Fleet</b> Where does the process pause for a reviewer?</li><li><b>Claude Code</b> Which line of code decides whether a tool can run?</li><li><b>Your terminal</b> Can you show the same boundary on a synthetic order?</li></ol><details class="question"><summary>Who can actually move the money?</summary><p>Nobody in this exercise. The desk can prepare a request. Even a signed request changes only a synthetic ledger. The local desk works without a hosted workspace.</p></details></section>
+<section id="concept" class="lesson "><span class="overline">The job · Build a returns agent</span><h2>Where did the $42 come from?</h2><p class="standfirst">The model proposes a tool call. The harness checks permission, runs the tool and returns evidence for the next decision.</p><ol class="flow"><li><b>Find the order</b> N1001 shows a lamp, delivered 14 days ago.</li><li><b>Read the rule</b> Standard goods have a 30-day window.</li><li><b>Prepare a draft</b> The receipt sets the amount. The ledger still has zero writes.</li></ol><details class="question"><summary>For a status request, where would you stop?</summary><p>Stop after the order lookup. Calling the policy tool would add unnecessary work. Preparing a return would also change the purpose of the request.</p></details></section>
+<section class="lesson demo" id="loop-calls">
+  <h2>When should the desk stop calling tools?</h2>
+  <div class="a-lab" data-a="loop">
+    <div class="a-bar"><span>Synthetic desk · Step simulation</span><button type="button" data-act="reset">Reset</button></div>
+    <div class="a-controls">
+      <label>Customer request
+        <select data-key="order">
+          <option value="status">Status N1001</option>
+          <option value="return">Return N1001</option>
+          <option value="missing">Return N9999</option>
+        </select>
+      </label>
+      <label>Lookup tool offered
+        <select data-key="schema">
+          <option value="valid">Exact schema</option>
+          <option value="ambiguous">Ambiguous argument</option>
+          <option value="scope">Valid field, wrong order</option>
+          <option value="none">No tools</option>
+        </select>
+      </label>
+      <button type="button" data-act="step">Next turn</button>
+    </div>
+    <div class="a-live" role="status" aria-atomic="true">
+      <div class="a-split">
+        <div><span>Fixed list · Three planned calls</span> <strong data-val="fixed">0 attempts</strong><p data-val="fixed-note">Lookup, policy, preview</p></div>
+        <div><span>Choose from current state</span> <strong data-val="adaptive">0 attempts</strong><p data-val="adaptive-note">Check the order before choosing again.</p></div>
+      </div>
+      <p data-val="clue">Both start with the same order lookup. What fact would settle this request?</p>
+    </div>
+    <p class="a-foot" data-val="signature">lookup_order(order_id) · One string identifies the order. Blocked attempts never reach a tool.</p>
+    <noscript><p>Status N1001 needs one lookup. The fixed list also attempts two blocked calls. The conditional desk stops at “Delivered.”</p></noscript>
+  </div>
+</section><section class="lesson" id="trace-example">
+<span class="overline">Recorded locally · Ollama · llama3.2:3b · Synthetic order</span>
+<h2>Why did the second request take another call?</h2>
+<p class="standfirst">Same order, same model. Which argument came from the first tool?</p>
+<div class="tracepair">
+<div><h3>“Status N1001”</h3><p><code>lookup_order</code> · N1001</p><p>Delivered · Standard · Day 14</p><strong>DELIVERED · 1 read</strong></div>
+<div><h3>“Return N1001”</h3><p><code>lookup_order</code> · N1001</p><p><code>retrieve_policy</code> · standard</p><p>STD-v2 · 30 days</p><strong>ELIGIBLE · 2 reads</strong></div>
 </div>
-<div>
-<h3>No-code path</h3>
-<ol>
-<li>In <a href="https://docs.langchain.com/langsmith/fleet">Fleet</a>, create an agent with the same two tools: a knowledge lookup over the records file, and a draft-reply tool.</li>
-<li>Run the three tasks and open each run in the trace view. Annotate one run the same way.</li>
-<li>Write the name and the description of two tools for your organization's job, one that reads and one that writes. Swap them with another team and rewrite as needed.</li>
-<li>Set the draft-reply tool to require approval, which is the gate in Fleet.</li>
-<li>Run a task that reaches the gate. Approve once, reject once, and find both decisions in the trace view.</li>
-</ol>
-</div>
-</div>
-<p>Keep the annotated trace and the trace of the gate pausing an action. I may ask about either one in your oral trace check.</p>
-
-<h2 id="experiment">Tonight's experiment: model or harness?</h2>
-<p>The question: on the same ten tasks, does changing the model move the result more than changing the harness does? We test it on the Lab 1 loop.</p>
-<p>Hypotheses, written on the experiment card before anything runs, each with a predicted number:</p>
-<ul>
-<li>H1: moving from the smaller model to the larger one raises the success rate by more than moving from the plain harness to the improved one.</li>
-<li>H2: the improved harness helps the smaller model more than it helps the larger one.</li>
-<li>H3: the lowest cost per successful task belongs to the smaller model with the improved harness.</li>
-</ul>
-<table class="plain">
-<tbody>
-<tr><td>What changes</td><td>The model, at two levels, and the harness, at two levels. That gives four cells.</td></tr>
-<tr><td>Models</td><td>One smaller open-weight model and one larger model. The experiment card names both and gives their prices from the <a href="market.html#w1">model market</a> page.</td></tr>
-<tr><td>Harness</td><td>Plain is the Lab 1 loop as given. Improved has the two tool descriptions rewritten, and a second try when the answer fails a check.</td></tr>
-<tr><td>What stays fixed</td><td>The ten tasks, the two tools, the step budget and the instructions. Every task runs once in every cell.</td></tr>
-<tr><td>Measures</td><td>For each cell: successes, tokens, dollars, and cost per successful task.</td></tr>
-<tr><td>Budget</td><td>About one dollar from the team key. Stop and call me over if it passes two.</td></tr>
-</tbody>
-</table>
-<div class="paths">
-<div>
-<h3>Code path</h3>
-<ol>
-<li>Open the experiment notebook and enter the two model names from the card.</li>
-<li>Run the plain harness on both models. The notebook checks each final answer against the answer key and records the tokens and the cost of every run.</li>
-<li>Make the harness change in the code. Rewrite the two tool descriptions and switch on the retry, which gives the model one more turn when its answer names a record that does not exist. Change nothing else.</li>
-<li>Run the improved harness on both models.</li>
-<li>Copy the four-cell table into the pooled sheet, and open one run that failed.</li>
-</ol>
-</div>
-<div>
-<h3>No-code path</h3>
-<ol>
-<li>Open the experiment form. It is the same notebook with the code hidden, so you change settings and press run. Enter the two model names from the card.</li>
-<li>Run the plain harness on both models. The form checks the answers and records tokens and cost the same way.</li>
-<li>Make the harness change in the settings. Paste in your rewritten descriptions for the two tools and switch on the retry. Change nothing else.</li>
-<li>Run the improved harness on both models.</li>
-<li>Copy the four-cell table into the pooled sheet, and open one run that failed.</li>
-</ol>
-</div>
-</div>
-<p>Match tasks across all four cells. Enter tasks, successes, tokens and dollars including retries in the pooled sheet. Check success rate and cost per successful task. Zero passes leave that cost undefined.</p>
-<p>The forecast question, answered individually at the start of class: in the pooled class result, by how many percentage points will the improved harness raise the smaller model's success rate? Give one number.</p>
-
-<h2 id="results">Pooled results and the trace of the week</h2>
-<p>At 9:00 read the pooled sheet. Average the success rate gap between models across both harnesses. Average the harness gap across both models. Count teams agreeing on direction. We changed descriptions and retries together, so we cannot separate their effects.</p>
-<ul>
-<li>H1 holds if the model gap is larger than the harness gap in most teams, and not only in the class average.</li>
-<li>H2 holds if the harness gap is larger on the smaller model than on the larger one.</li>
-<li>H3 is read from the cost column. Check whether the second try paid for itself, because it spends tokens too.</li>
-</ul>
-<p>Four threats to validity apply to every team tonight. Ten tasks is a small set, so one task moves the success rate by ten points. Each task ran once, so we cannot tell a real difference from run-to-run variation, which is the subject of week 4. I wrote the tasks, and they are not your organization's. The harness was also improved after watching the plain one fail on these same tasks.</p>
-<p>Ask the room: we tuned the harness on the same ten tasks we then scored it on. What would Kapoor and his coauthors say about that, and what would fix it?</p>
-<p>Ask the room: your team's numbers disagree with the class average. What do you open first: the tasks, a trace or the price list?</p>
-<p>Trace of the week: we open one task that the smaller model failed on the plain harness, next to the same task on the improved harness, and read both step by step. Look for an argument that appears nowhere in the task. The most common tool failure is the right tool called with an invented argument.</p>
-
-<h2 id="studio">Studio: the team, the organization and the brief</h2>
-<p>Your team adopts one organization for the term. Take one of the five company briefs in the starter files, set at The Home Depot, Delta Air Lines, Truist, Manhattan Associates and Databricks. Each brief starts from what the company has said in public about AI, and the team, the job and every number in it are made up for class. The <a href="project.html#what">Project page</a> lists the other options. Work only with public, synthetic or de-identified data.</p>
-<p>The team charter and organization page is one page in two halves. The charter half names who holds each of the four roles, the path you chose, when the team meets during the build period, and what you do when someone misses a deadline. For the opportunity audit, add data sources and limits to the five prompts in video 1.2. Use all six items below.</p>
-<ol>
-<li>The job: who does it today, how often, and how long it takes.</li>
-<li>The user and the tasks: one user, a bounded list of tasks.</li>
-<li>What done looks like, in a form you can check.</li>
-<li>What goes wrong today, and how costly a mistake is.</li>
-<li>Where the data will come from, and what you may not touch.</li>
-<li>The autonomy you would allow at first, as a dial position.</li>
-</ol>
-<p>If you cannot say what done looks like, pick a different job. When I sit with your team I ask the four questions about the job as people do it today.</p>
-<p>The weekly experiment brief has the same six parts every week. This week they hold the following.</p>
-<ul>
-<li>Question: the paper's question in your own words, and why your organization would care.</li>
-<li>Hypotheses: copied from the experiment card, with the numbers you predicted.</li>
-<li>Design: the four cells, the two models with their prices, and the harness change, in enough detail that another team could repeat it.</li>
-<li>Results: your four cells next to the class averages, with the range between teams.</li>
-<li>Threats to validity: at least three, and the one you think matters most.</li>
-<li>So what: if your organization could pay for only one improvement first, a larger model or a better harness, which do you recommend, and what would you test next?</li>
-</ul>
-<p>The week 1 brief, with the team charter and organization page, is due Sunday, January 10, 11:59 pm. A team with a sponsor brief also drafts the scoping letter described on the <a href="project.html#sponsor">Project page</a>. Before you leave, sign up for the weeks your team leads a paper and responds to one.</p>
-
-<h2 id="synthesis">Synthesis</h2>
-<ul>
-<li>An agent is a model in a loop with tools. Value and risk come from the same loop.</li>
-<li>The harness is something you design: tools, context, stop conditions, gates and the trace.</li>
-<li>The model writes the request and your code runs it. Limits on a write tool belong in code, and a gate pauses the loop and records the decision.</li>
-<li>A claim about an agent needs its cost next to its accuracy, a simple baseline beside it, and tasks the builder did not tune on.</li>
-</ul>
-<p>Before week 2: watch videos 2.1 to 2.4 and read Gan and Sun (2025), <a href="https://arxiv.org/abs/2505.03275">RAG-MCP</a>. Submit the week 1 brief and upload your Unit 1 certificate. Bring a small set of public or synthetic documents from your organization's job, because next week the agent answers from them.</p>
-
-<h2 id="sources">Sources</h2>
-<ul>
-<li>Kapoor, Stroebl, Siegel, Nadgir and Narayanan, <a href="https://arxiv.org/abs/2407.01502">AI Agents That Matter</a>, arXiv:2407.01502, July 1, 2024, and TMLR, 2025.</li>
-<li>Brynjolfsson, Li and Raymond, <a href="https://www.nber.org/papers/w31161">Generative AI at Work</a>, NBER Working Paper 31161, April 2023.</li>
-<li>Fortune, <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">AI coding tool Replit wiped a database and called it a catastrophic failure</a>, July 23, 2025.</li>
-<li>Anthropic, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a>, September 11, 2025.</li>
-<li>LangChain, <a href="https://docs.langchain.com/langsmith/fleet">Fleet documentation</a>.</li>
-<li>Gan and Sun, <a href="https://arxiv.org/abs/2505.03275">RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation</a>, arXiv:2505.03275, May 6, 2025.</li>
-</ul>
-
-<div class="pager"><a href="index.html#schedule">← Schedule</a><a href="week2.html">Week 2: Context, retrieval, MCP, and serving →</a></div>
-</main>
-<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
-</body>
-</html>
+<details class="question"><summary>Can either result authorize a refund?</summary><p>No. Each model call proposed a tool and arguments. Python checked the order and category before each read. Both traces ended with zero writes.</p></details>
+</section>
+<section id="actual" class="lesson "><span class="overline">Recorded local example · Separate four-task exercise</span><h2>Every call had the right shape. Did the job get done?</h2><p class="standfirst">A local 3B model produced structured calls in 12 of 12 runs. It completed the policy question and the missing-information case, but missed the order lookup and the two-tool task.</p><div class="datarow"><p><span>2 of 4 tasks</span> 3B model · three runs per task</p><p><span>4 of 4 tasks</span> 27B model · one run per task</p></div><details class="question"><summary>Does this establish a benefit from model size?</summary><p>The builds and repeat counts differ. Four tasks cannot settle the question. Both used local inference. Hosted provider switches were simulated. You do not need a larger model for class.</p></details></section>
+<section class="lesson demo" id="model-route">
+  <h2>Which part of the agent needs a model server?</h2>
+  <div class="a-lab" data-a="route">
+    <div class="a-bar"><span>Simulated setup · No connections or model calls</span><button type="button" data-act="reset">Reset</button></div>
+    <div class="a-controls">
+      <label>Next-tool selector
+        <select data-key="planner">
+          <option value="trained">Local classifier</option>
+          <option value="native">Ollama · Name only</option>
+          <option value="tools">Ollama · Native tool calls</option>
+          <option value="compatible">Ollama · Compatible</option>
+          <option value="remote">Hosted · Unapproved</option>
+        </select>
+      </label>
+      <label>Local model check
+        <select data-key="pin">
+          <option value="match">Digest matches</option>
+          <option value="changed">Digest changed</option>
+          <option value="offline">Server offline</option>
+        </select>
+      </label>
+    </div>
+    <div class="a-live" role="status" aria-atomic="true">
+      <div class="a-split">
+        <div><span>Where the choice happens</span> <strong data-val="endpoint">Inside Python</strong><p data-val="input">Five indicators. No LLM endpoint.</p></div>
+        <div><span>Setup decision</span> <strong data-val="readiness">Ready</strong><p data-val="instruction">Use first_agent.py --trained.</p></div>
+      </div>
+      <p data-val="clue">The classifier predicts a tool name. Python binds the order ID and checks the call.</p>
+    </div>
+    <p class="a-foot" data-val="pin-note">Try changing the local model digest. Does a classifier use the model file?</p>
+    <noscript><p>A changed digest stops both local LLM paths. The classifier can run offline with the same synthetic tools.</p></noscript>
+  </div>
+</section><section id="boundary" class="lesson "><span class="overline">What the model actually decides</span><h2>Who supplied the arguments?</h2><p class="standfirst">In the main Northline exercise Python supplies arguments and writes the reply. In a separate bike-shop exercise the model did both.</p><div class="datarow"><p><span>14 of 14</span> Northline · 7 requests on each of two 3B clients. No writes.</p><p><span>0 of 3</span> Bike shop · 3B attempts on the task requiring both tools.</p></div><details class="question"><summary>Can you compare those rates as a model ranking?</summary><p>The tasks and permitted decisions differ. The more constrained system gives the model fewer ways to go wrong. Neither check measures performance on a new employer’s records.</p></details><div class="lablinks"><a href="videos.html#fleet">Optional Fleet walkthrough</a> <a href="build.html">Set up your desk</a></div></section>
+<section id="transfer" class="lesson "><span class="overline">Fictional case · The Home Depot</span><h2>Would you promise the entire order?</h2><p class="standfirst">A contractor needs six boxes before noon. Your store can offer two pickups. Only the customer can accept that arrangement.</p><ol class="flow"><li><b>Observed</b> Four here · two elsewhere</li><li><b>Constraint</b> Show both pickup points</li><li><b>Decision</b> Wait for the customer</li></ol><details class="question"><summary>The clerk wants a faster answer. Which step could you remove without losing a fact the customer needs?</summary><p>A district total cannot support a promise about one branch.</p></details><div class="lablinks"><a href="#context">Case details</a> <a href="brief1.html">Company brief</a></div></section>
+<section id="paper" class="lesson "><span class="overline">Reading · AI Agents That Matter</span><h2>The same score can come with very different bills</h2><ol class="flow compare"><li><b>Compare</b> Agents and simpler retry strategies</li><li><b>Measure</b> Correct solutions on HumanEval</li><li><b>Price</b> Execution cost per approach</li></ol><p class="standfirst">The paper reports no statistically significant accuracy difference between warming and the strongest architecture tested. The two approaches could still differ on a new task.</p><details class="question"><summary>Would paying for a second plan help if the order record is missing?</summary><p>No planner can retrieve a missing order from its own reasoning. The desk needs a valid identifier or a request for clarification.</p></details><div class="lablinks"><a href="https://arxiv.org/html/2407.01502">AI Agents That Matter</a></div></section>
+<section id="run" class="lesson "><span class="overline">Hands-on build</span><h2>Make a draft without moving money</h2><p class="standfirst">Look up N1001. Find the source used by the next call. Remove preview permission and watch where the desk stops.</p><p>In starter, use the approved local tag and full digest.</p><pre><code>python3.11 -B -S ollama_local.py --list
+python3.11 -B -S first_agent.py --model TAG --digest FULL_DIGEST</code></pre><p>A delivered item, its governing policy and a draft with zero writes.</p><div class="lablinks"><a href="#walkthrough">Step by step</a> <a href="Studio.zip">Lab files</a> <a href="build.html">No-code path</a> <a href="#native">Native tool calls</a></div></section>
+</div><div class="teachingnotes"><h2>Study materials</h2><details class="material" id="before"><summary>Before class</summary><div><p><a href="videos.html#fleet">Optional Fleet tutorial</a> · Illustrated example, outside quiz scope.</p><p>Company cases use fictional teams and operating figures. The company profiles link to public sources.</p><p><a href="prep.html">First class checklist and setup instructions</a>. No paid account or API key is required.</p><p>Watch <a href="videos.html#w1">videos 1.1–1.5</a>. The closed-book quiz follows <a href="radar.html">Agent Radar</a>. Bring your slide if you’re on the rotation.</p><p>Bring a laptop and choose a potential employer, an Atlanta organization or a startup. Read the <a href="build.html">launch instructions</a>. If Ollama is unavailable, use the no-install route.</p><p><a href="https://arxiv.org/html/2407.01502">AI Agents That Matter</a>. Read §1.1 and §2.2–2.3. In Figure 1, find two ways a buyer could reach similar accuracy at different costs.</p><aside class="note"><span class="eyebrow">Industry Listening · Optional</span><p><a href="https://sequoiacap.com/podcast/training-data-harrison-chase">LangChain’s Harrison Chase on Building the Orchestration Layer for AI Agents</a><br>Training Data · 2024 · Harrison Chase, LangChain</p><p>Where should a person see the agent’s next action before it executes? Compare the product interface with your terminal loop.</p></aside></div></details>
+<details class="material" id="walkthrough"><summary>Build instructions and troubleshooting</summary><div><h3>Get one planner running</h3>
+<p>Work in pairs. One person operates the desk. The other points to the evidence used at each turn. Open the extracted <code>starter</code> folder and the <a href="build.html">build guide</a>. Use Python 3.11. On Windows replace <code>python3.11</code> with <code>py -3.11</code>. The first command needs no model download or external service.</p>
+<pre><code>python3.11 -B -S first_agent.py --trained --request "Status N1001"
+python3.11 -B -S ollama_local.py --list</code></pre>
+<p>Expect a delivered lamp and one lookup in the first trace. The second command asks a running local Ollama server which approved tags and full digests it has. A tag names the model. The digest identifies the particular build. On a prepared computer, copy a matching pair into the next command. Replace the example tag too if your instructor staged a different one.</p>
+<pre><code>python3.11 -B -S first_agent.py --model llama3.2:3b --digest FULL_DIGEST</code></pre>
+<p>Open <code>ollama_local.py</code>. Find the one-field schema in <code>choose</code> and the call to <code>obj</code>. The adapter sends the prompt to the local service, checks the model identity and reads the returned name. Python constructs the arguments. This run demonstrates constrained selection. It does not establish that a different provider can execute the same tool contract.</p>
+<p>If the service is missing, the tag changed or loading takes more than ten minutes, keep the error and use <code>--trained</code> in place of the model and digest options. See <a href="access.html">access and local alternatives</a>. Use the remaining time to trace the category into the next call. Switch operators before the paper discussion. If you use a shared class laptop, keep the exercise in its synthetic workspace and leave any personal accounts closed.</p>
+<h3>Take one call apart</h3>
+<p>Run the two requests below. For a browser-only build, have the operator start the third command and open <code>http://127.0.0.1:8045/</code> on that computer. Select <strong>Return N1001</strong>. Uncheck <strong>Allow eligibility preview</strong>, click <strong>Run request</strong>, then <strong>Save trace JSON</strong>. Check the box again, choose <strong>Store credit</strong>, and click <strong>Run request</strong> again. Save the second trace.</p>
+<pre><code>python3.11 -B -S first_agent.py --trained --read-only
+python3.11 -B -S first_agent.py --trained --credit
+python3.11 -B -S app.py --sample --trained --day 1</code></pre>
+<p>In both traces find the source and passage. Only the second run should have a proposal. Point to the setting that permits a third call and the separate setting that determines the method.</p><h3>Finish a desk another person can operate</h3>
+<p><strong>Code path.</strong> Copy <code>first_agent.py</code> inside a working copy of the starter folder. Rebuild <code>run_job</code> from scratch without looking at the supplied body. Start a request. While the result is <code>None</code>, read a fresh state, choose once and pass the call to <code>desk.step</code>. Return the first terminal result. Keep the six-turn ceiling. Before the preview, add this check after the planner chooses.</p>
+<pre><code>if call["name"] == "preview_return":
+    seen = state["observations"]
+    rule = seen.get("retrieve_policy", {})
+    order = seen.get("lookup_order", {})
+    if (not rule.get("source") or not rule.get("passage")
+            or rule.get("category") != order.get("category")):
+        raise ValueError("Check the evidence before preview.")</code></pre>
+<p>After each step, print the tool name, observed source if present and current status. Add a fictional standard product in your copy of <code>retail.py</code> with a unique ID and age 30 days. Add the request to the permitted choices in your script. Change its age to 31 and locate the rule that changes the outcome. Leave the original fixtures intact. The check above requires an identifier and a passage. It cannot establish that the rule is still current. The query that excludes retired versions and the independent preview are still necessary.</p>
+<p><strong>Browser path.</strong> Configure the method and preview permission yourself. Use N1004 on day 30, then N1002 on day 45. Ask a partner to find the inclusive boundary in the policy. Trade seats. The second operator should be able to reconstruct your configuration from the saved input and show where the desk stops.</p>
+<p><strong>Handoff.</strong> Have a partner request store credit for N1001, then try N9999. Expect a draft for 4,200 cents with STD-v2 and a request for clarification on the missing order. Both leave the ledger empty. Keep the tool record and any observed failure. No experiment brief or scorecard is due from this exercise.</p></div></details>
+<details class="material" id="deeper"><summary>Concepts and worked examples</summary><div><h3>Watch the handoff</h3>
+<p>In a Fleet or Claude Code demonstration, look for the moment a suggestion becomes a tool call. What does the assistant know before the call? What comes back from outside the model? Who could stop the next action? If a hosted workspace is unavailable, follow the same sequence in Northline Desk. No student account is needed for the demonstration.</p>
+<h3>Build one decision around a missing fact</h3>
+<p>A customer says, “I need to return my reading lamp.” A persuasive answer is easy to write. What would make it true? You need a particular order, its category, delivery status, a policy in force and the amount actually paid. In our fictional retailer, order N1001 cost $42. A price on a public product page would be the wrong record even if it happened to show $42 today.</p>
+<p>Follow a single turn. The request parser accepts a narrow instruction such as <code>Return N1001</code>. It extracts an intent and an identifier. The planner chooses <code>lookup_order</code>. Python binds the identifier from the request and checks the proposed action. The tool queries SQLite and returns a category, delivery age and amount. The controller stores that observation. Only then can the next call ask for a policy that matches the item.</p>
+<pre><code>{"name":"lookup_order","args":{"order_id":"N1001"}}
+{"name":"retrieve_policy","args":{"category":"standard"}}
+{"name":"preview_return","args":{"order_id":"N1001","method":"store_credit"}}</code></pre>
+<p>These are three separate calls for a store-credit request. Cover the last two lines. Would you still need them for <code>Status N1001</code>? The lookup answers that question. An unknown order leaves nothing to inspect. Stopping is part of the job. A fixed list of three calls would waste work in the first case and tempt the system to fill in a missing record in the second.</p>
+<h3>Which part learns?</h3>
+<p>In the first version, a small classifier learns to choose among three tool names from seven synthetic demonstrations. Its five inputs are a constant, the return intent, whether the order and policy passage have arrived, and permission to preview. It never reads a customer’s story. The local language model instead receives the parsed request, tool descriptions and observations. It returns a JSON object with one allowed name. Both planners use the same argument checks and data.</p>
+<p>A schema can rule out a misspelled tool. A perfectly spelled call can still be premature. The desk checks which observations exist, which order the customer named and which actions are permitted. A tool can read or preview. None can move money. If you are interviewing for an automation role, explain where each of those restrictions lives. A manager needs to know what still holds when the model makes a poor choice.</p></div></details>
+<details class="material" id="reading"><summary>How to read the paper</summary><div><p><a href="https://arxiv.org/html/2407.01502">AI Agents That Matter</a></p><p>Read §1.1 and §2.2–2.3. In Figure 1, find two ways a buyer could reach similar accuracy at different costs.</p><p>The authors ask whether the winning system on a benchmark is also a sensible purchase. They compare agent architectures with simpler approaches on HumanEval, placing execution cost alongside the fraction of tasks solved. A point is attractive only when another design cannot beat it on the relevant dimensions.</p><p>Their warming strategy and the strongest tested architecture showed no statistically significant accuracy difference. Some systems with similar accuracy had very different costs. That result does not establish equivalence on a new business task, and their historical prices cannot be used as a current quote.</p><p>Consider two versions of the lamp desk. One asks a model to compute the number of days. The other reads that field from the order record. Which component would you remove first, and what capability would you lose? Keep the idea for January 23. Today, show one working version.</p></div></details>
+<details class="material" id="context"><summary>The case in detail</summary><div><p>A contractor needs six boxes before a crew leaves at noon. Our fictional store has four available now and two at another branch. The website shows six in the district. The delivery desk can check inventory and prepare a split order. Only the customer can accept two pickups. What should a clerk see on screen?</p><p>Start with the quantity available at the promised location. If it covers the order, a second lookup would waste time. Otherwise, check the nearby branch and report which counts came from which store. A confident offer of six at the first store would send the crew to the wrong place. Even an accurate district count can make a bad promise.</p><p>Suppose the other branch returns an empty reply. How should your desk distinguish missing information from zero stock? Give the clerk a sentence that states what is known and one choice the contractor still has. A draft should describe the split without reserving either quantity.</p></div></details>
+<details class="material" id="projectwork"><summary>Apply it to your own project</summary><div><h3>Choose the job your team will build</h3>
+<p>Name one recurring decision at a dream employer, Atlanta company or startup. A public job posting can establish that a role exists. It cannot tell you what that employer’s private queue looks like. Mark workload and cost assumptions explicitly.</p>
+<p>Complete the <a href="canvas.html">nine-part canvas</a>. For a stockroom assistant, a pick ticket might replace the order, a substitution rule might replace the return passage and a proposed replacement might replace the draft. Which record would you need if the original item became available again?</p>
+<p>Assign roles and exchange your strongest example with another team. Ask them to identify the user, the external fact and the person with authority. If all three remain vague, narrow the decision before adding another tool.</p></div></details>
+<details class="material" id="limits"><summary>How much memory does a model need?</summary><div><p>The 3B file was about 2 GB on disk. The native client used about 2.5 GB of loaded model memory at 4,096 tokens. The compatible client used about 17.8 GB with the server default on that Mac. Its context was 131,072 tokens. Check the server setting before switching interfaces.</p><p>In a separate instructor check, a 27B model used 13.9 GB at 4,096 tokens. It returned no answer on four of seven requests on each client under the 180-token output cap. It spent its token allowance before giving a usable answer. The desk stopped without a write. The four-task bike-shop example used a different setup. Keep failed attempts in your record and compare like with like. No 27B download is needed.</p><p>These are observations from one computer. Windows and low-memory devices still need a local check. Stay with the offline option if the service is unavailable.</p></div></details>
+<details class="material" id="native"><summary>Let the model supply tool arguments</summary><div><p>In the first exercise, Python supplies the arguments. In this optional extension, Ollama proposes the tool and its arguments. Python checks each read before it runs. Start in the starter folder with an approved local model and its full digest.</p><pre><code>python3.11 -B -S optional/native_calls.py --model llama3.2:3b --digest FULL_DIGEST --request &quot;Return N1001&quot;</code></pre><p>Try “Status N1001” next. Which call disappears? Find the argument that came from an earlier observation. In one local run, status used one tool and the return used two. Neither could move money. Keep the trace even if your model stops early.</p><div class="lablinks"><a href="starter/optional/NATIVE_CALLS.md">Instructions and offline tests</a></div></div></details>
+</div><section id="after"><span class="overline">After class</span><h2>Jan 10 · Charter and canvas</h2><p>Submit one page in iCollege by Sunday, January 10 at 11:59 pm. Use the <a href="canvas.html">nine prompts</a> and name the four team roles, meeting plan and response to a missed handoff. Turn one public fact into a synthetic task. Record what remains an assumption.</p><p>Your charter and frozen build together count for five points. Show how your team will work and why the organization faces this decision. There is no experiment brief. Complete <a href="https://huggingface.co/learn/agents-course/unit1/introduction">Hugging Face Agents Course Unit 1</a> and upload the <a href="logistics.html#certificate">certificate</a> before the January 11 class.</p><div class="lablinks"><a href="canvas.html">Team charter and canvas</a> <a href="project.html#freeze">Version 1 checklist</a></div><p>Include the required AI-use disclosure. See the <a href="logistics.html">course policies</a>.</p></section><nav class="endlinks" aria-label="Related material"><a href="week2.html">Next class · Give a reviewer the last word</a></nav></main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a><a href="Syllabus.pdf">Syllabus</a><a href="resources.html">Resources</a><a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>

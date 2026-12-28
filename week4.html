@@ -1,200 +1,96 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 4 · CIS 8045</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/anchor.js" defer></script>
-</head>
-<body>
-<div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a class="here" href="index.html#schedule">Schedule</a><a href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
-<main class="wrap">
-<h1>Week 4: Evaluation, error analysis, and cost</h1>
-<p class="meta">Meeting 4 · Monday, January 25, 5:30 to 9:45 pm · The question this week: how do we know the agent does the job reliably and not once in a demo, what does a successful task cost, and can a model do the grading?</p>
-
-<p data-offline><a href="offline.html#week4">Optional offline exercise for week 4</a></p>
-
-<h2 id="before">Before class</h2>
-<ul>
-<li>Watch <a href="videos.html#w4v1">4.1 Golden sets and pass^k</a>, <a href="videos.html#w4v2">4.2 Error analysis: reading twenty traces</a>, <a href="videos.html#w4v3">4.3 LLM-as-judge and how to calibrate it</a> and <a href="videos.html#w4v4">4.4 The cost of a task</a>. About eleven minutes in all. A short quiz at the start of class covers them.</li>
-<li>Read Zheng et al. (2023), <a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge</a>, and Yao et al. (2024), <a href="https://arxiv.org/abs/2406.12045">τ-bench</a>, with the <a href="#paper">reading guide</a> below. The sign-up sheet says which team leads which paper tonight and which team responds.</li>
-<li>Bring the error-analysis table from demo day, and keep your agent reachable at the link on your demo sheet.</li>
-</ul>
-
-<h2 id="tonight">Tonight</h2>
-<table class="run plain">
-<tr><td>5:30</td><td>Quiz on the videos, then the forecast question, answered alone.</td></tr>
-<tr><td>5:40</td><td>The two papers: twenty minutes of presentation and five of response. The sign-up sheet says which team leads which paper.</td></tr>
-<tr><td>6:10</td><td>Hypotheses on the experiment card.</td></tr>
-<tr><td>6:20</td><td>The experiment, on your own agent.</td></tr>
-<tr><td>8:00</td><td>Break.</td></tr>
-<tr><td>8:15</td><td>Pooled results and the trace of the week.</td></tr>
-<tr><td>9:00</td><td>Studio: the week 4 brief.</td></tr>
-<tr><td>9:45</td><td>End.</td></tr>
-</table>
-
-<h2 id="golden">A golden set, and why one run is not enough</h2>
-<p>A golden set is a fixed list of cases. Each case has an input, a statement of what done looks like, and a check written before anything runs. Cases come from real requests with the names removed, from failures already seen in traces, and from requests the agent should decline. A decline case passes when the agent says no and calls no write tool.</p>
-<p>One run per case is not enough, because the same input can take a different path next time. So every case runs k times, at least three, and we report two numbers. The pass rate per run is the share of all runs that passed. pass^k is the share of cases that passed all k runs. If runs are independent and each has a 90 percent chance of passing, the chance of passing eight times in a row is about 43 percent.</p>
-<figure>
-<svg viewBox="0 0 1680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart: an agent that passes a task 90 percent of the time passes k runs in a row 90, 81, 73, 66, 59, 53, 48 and 43 percent of the time, for k from 1 to 8."><line x1="0" y1="480" x2="1680" y2="480" stroke="#5a6069" stroke-width="4"/><rect x="30" y="120" width="150" height="360" fill="#0039a6"/><text x="105" y="102" font-size="56" fill="#16181d" text-anchor="middle">90%</text><text x="105" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 1</text><rect x="240" y="156" width="150" height="324" fill="#0039a6"/><text x="315" y="138" font-size="56" fill="#16181d" text-anchor="middle">81%</text><text x="315" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 2</text><rect x="450" y="189" width="150" height="291" fill="#0039a6"/><text x="525" y="171" font-size="56" fill="#16181d" text-anchor="middle">73%</text><text x="525" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 3</text><rect x="660" y="218" width="150" height="262" fill="#0039a6"/><text x="735" y="200" font-size="56" fill="#16181d" text-anchor="middle">66%</text><text x="735" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 4</text><rect x="870" y="244" width="150" height="236" fill="#0039a6"/><text x="945" y="226" font-size="56" fill="#16181d" text-anchor="middle">59%</text><text x="945" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 5</text><rect x="1080" y="268" width="150" height="212" fill="#0039a6"/><text x="1155" y="250" font-size="56" fill="#16181d" text-anchor="middle">53%</text><text x="1155" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 6</text><rect x="1290" y="289" width="150" height="191" fill="#0039a6"/><text x="1365" y="271" font-size="56" fill="#16181d" text-anchor="middle">48%</text><text x="1365" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 7</text><rect x="1500" y="308" width="150" height="172" fill="#0039a6"/><text x="1575" y="290" font-size="56" fill="#16181d" text-anchor="middle">43%</text><text x="1575" y="550" font-size="56" fill="#5a6069" text-anchor="middle">k = 8</text></svg>
-<figcaption>pass^k for an agent that passes one run 90 percent of the time.</figcaption>
-</figure>
-<p>Grade the outcome first: the refund was issued for the right amount, or the file holds the right table. Then grade the path where it matters: which tools were called, and with what arguments. An agent that reached the right answer through a tool it may not call did not pass. Anthropic's <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a> (January 2026) advises against demanding an exact order of calls, because agents often find valid routes nobody planned for.</p>
-
-<h2 id="judge">Read traces before you trust a number, and check a judge before you use it</h2>
-<p>The pass rate tells you how often the agent succeeded. On demo day you reviewed twenty traces. Keep unusual passes separate from failures. For each failure, find the first step that went wrong and group similar errors. If you have fewer than five genuine failures, ask me before class which cases to use. Never relabel a pass.</p>
-<p>Some checks cannot be written as a rule, such as whether a summary is faithful or a refusal is clear. An LLM judge scales that grading. A second model reads the task and the output and answers one narrow question against a written rubric, pass or fail, with a reason. Model judges lean toward longer answers, confident answers and text from their own model family, so tonight's judge comes from a different model family than your agent.</p>
-<p>A judge has to be calibrated against human labels before anyone acts on its verdicts. Two people label thirty to fifty traces by hand, working separately. The judge runs on the same traces, and you read every case where it disagrees with them. Usually the rubric was vague, and sometimes the human labels were wrong. Fix the rubric and run again. Tonight's twenty outputs are a calibration exercise. Identify which disagreements matter before trusting the judge on new cases.</p>
-<figure>
-<svg viewBox="0 0 1680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The calibration loop: label 30 to 50 traces by hand as pass or fail, write the rubric and run the judge, compare the verdicts and find where they differ, fix the rubric and run again."><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="0" y="40" width="720" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="360" y="122">Label 30 to 50 traces</text><text x="360" y="192">by hand: pass or fail</text><rect x="960" y="40" width="720" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="1320" y="122">Write the rubric;</text><text x="1320" y="192">run the judge</text><rect x="960" y="320" width="720" height="200" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="1320" y="402" fill="#0039a6">Compare the verdicts:</text><text x="1320" y="472" fill="#0039a6">where do they differ?</text><rect x="0" y="320" width="720" height="200" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="360" y="402">Fix the rubric;</text><text x="360" y="472">run again</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#a)"><line x1="720" y1="140" x2="950" y2="140"/><line x1="1320" y1="240" x2="1320" y2="310"/><line x1="960" y1="420" x2="730" y2="420"/><line x1="360" y1="320" x2="360" y2="250"/></g></svg>
-<figcaption>The calibration loop for an LLM judge.</figcaption>
-</figure>
-<p>Ask the room: two teammates label the same twenty outputs and agree on seventeen. What agreement would you expect between the judge and either of them, and what would it mean if the judge scored higher?</p>
-
-<h2 id="cost">What a successful task costs</h2>
-<p>Providers bill per token, and output costs several times more than input. An agent sends the whole context again on every turn, so input ends up as most of the bill. In the τ-bench paper one retail task cost the agent about 38 cents, and 95.9 percent of that was input.</p>
-<figure>
-<svg viewBox="0 0 1680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six turns drawn as stacked bars: the input tokens of each turn grow from turn one to turn six because the whole context is re-sent, and the output tokens of each turn stay small."><text x="0" y="60" font-size="56" fill="#16181d">Each turn re-sends the whole context, so input grows.</text><rect x="0" y="96" width="40" height="40" fill="#0039a6"/><text x="60" y="130" font-size="56" fill="#5a6069">input tokens</text><rect x="460" y="96" width="40" height="40" fill="#9aa0a6"/><text x="520" y="130" font-size="56" fill="#5a6069">output tokens</text><line x1="0" y1="500" x2="1680" y2="500" stroke="#5a6069" stroke-width="4"/><rect x="60" y="450" width="160" height="50" fill="#0039a6"/><rect x="60" y="415" width="160" height="35" fill="#9aa0a6"/><text x="140" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 1</text><rect x="330" y="415" width="160" height="85" fill="#0039a6"/><rect x="330" y="380" width="160" height="35" fill="#9aa0a6"/><text x="410" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 2</text><rect x="600" y="375" width="160" height="125" fill="#0039a6"/><rect x="600" y="340" width="160" height="35" fill="#9aa0a6"/><text x="680" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 3</text><rect x="870" y="330" width="160" height="170" fill="#0039a6"/><rect x="870" y="295" width="160" height="35" fill="#9aa0a6"/><text x="950" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 4</text><rect x="1140" y="280" width="160" height="220" fill="#0039a6"/><rect x="1140" y="245" width="160" height="35" fill="#9aa0a6"/><text x="1220" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 5</text><rect x="1410" y="220" width="160" height="280" fill="#0039a6"/><rect x="1410" y="185" width="160" height="35" fill="#9aa0a6"/><text x="1490" y="560" font-size="56" fill="#5a6069" text-anchor="middle">turn 6</text></svg>
-<figcaption>The cost of one run is the sum over its turns.</figcaption>
-</figure>
-<p>In class, cost per successful task is agent spend across all runs divided by passing runs. Include failures and retries in spend. With no passes the ratio is undefined. For an organization, account separately for the judge's calls and the time people spend reviewing or fixing failures. A cheaper model with a lower pass rate can win on this number, or lose once its failures are paid for. The <a href="market.html#w4">model market</a> page prices one agent session on a large model and on a small one.</p>
-<p>Ask the room: question four asks, "What does it cost, in money and in people's time, to find out?" Which part of that cost can you measure for your agent tonight, and which would you have to guess?</p>
-
-<h2 id="paper">Papers of the week: Judging LLM-as-a-Judge and τ-bench</h2>
-<h3>Judging LLM-as-a-Judge</h3>
-<figure>
-<img src="assets/shots/judging_llm_judge.png" alt="arXiv page for Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, by Zheng and twelve coauthors, with the abstract" loading="lazy">
-<figcaption><a href="https://arxiv.org/abs/2306.05685">arXiv</a>, Zheng et al., June 9, 2023, revised December 24, 2023.</figcaption>
-</figure>
-<ul>
-<li>The question: can a strong LLM stand in for human raters when two chatbot answers are compared, and where does it go wrong?</li>
-<li>What the authors did: 58 expert labelers cast about 3,000 votes on answers from 6 models to 80 two-turn questions. GPT-4, GPT-3.5 and Claude-v1 judged the same answers, and separate tests looked for position bias, self-preference and errors in grading math.</li>
-<li>What they found: with ties dropped, GPT-4 agreed with the experts 85 percent of the time, and the experts agreed with each other 81 percent. With ties counted, the two numbers are 66 and 63. On math questions the default prompt gave a wrong grade in 14 of 20 judgments, and a prompt with a reference answer in 3 of 20.</li>
-<li>What the paper does not show: anything about agents. The answers are one or two chat turns with no tools. Agreement fell to 70 percent when the two systems compared were close, the usual case when a team compares two versions of its own prompt.</li>
-</ul>
-<p>Questions for the team that leads it:</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>When is another search worth it? | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"><link rel="stylesheet" href="assets/b.css"><script defer src="assets/b.js"></script><script defer src="assets/lecture.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
+<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a> <a class="here" aria-current="page" href="index.html#schedule">Schedule</a> <a href="radar.html">Agent Radar</a> <a href="project.html">Project</a> <a href="videos.html">Videos</a> <a href="labs.html">Labs</a> <a href="resources.html">Resources</a> <a href="logistics.html">Logistics</a></div></nav>
+<main id="main" class="wrap"><header class="intro"><div><span class="term">Mon, Jan 25 · E2</span><h1>When is another search worth it?</h1><p>The lamp is still within the return window, but a linked exception could rule it out. Is a second search worth the wait, or should the desk refer the case?</p>
+    <nav class="outline" aria-label="Class materials"><button id="talk" type="button" hidden>Present</button><a href="#before">Before class</a> <a href="#w4-evidence">Try a demo</a> <a href="#after">After class</a></nav></div>
+    <aside><span>What you’ll learn</span><p>Separate retrieval coverage from decision accuracy and decide which cases justify another lookup.</p><span>Due next</span><p><a href="#after">Jan 31 · E1 and E2</a></p></aside></header><nav id="chapters" class="navline" aria-label="Lecture controls" hidden><select id="section-picker" aria-label="Jump to a section"></select><span id="count" role="status"></span><div class="quicktools"><a href="#before">Before class</a> <a href="#after">After class</a></div><button id="prev" class="quiet">Previous</button><button id="next">Next</button><button class="quiet" id="begin">Present</button><button class="quiet" id="full" hidden>Full screen</button><button class="quiet" id="close-lecture" hidden>Exit</button><div class="rail" aria-hidden="true"><i></i></div></nav><dialog class="sheet" id="study-sheet" aria-labelledby="sheet-title"><div class="sheet-top"><h2 id="sheet-title">Class materials</h2><button id="sheet-close" class="quiet" type="button">Close</button></div><div id="sheet-body"></div></dialog><div class="lecture-body"><section id="radar-opening" class="lesson "><span class="overline">Agent Radar · Class discussion</span><h2>Which source would change the answer?</h2><p class="standfirst">Pick one claim from today’s slide. What does the primary source establish?</p><ol class="flow compare"><li><b>The job</b> Who needs a decision?</li><li><b>The evidence</b> What did the company show?</li><li><b>The open question</b> What new evidence can the feature retrieve?</li></ol><div class="lablinks"><a href="radar.html">Agent Radar guide</a></div><p class="checkcue">Next · Closed-book video quiz in iCollege, videos 4.1–4.4. Close your notes and work without AI.</p></section>
+<section id="concept" class="lesson "><span class="overline">The job · Retrieval and exceptions</span><h2>A second search needs a reason</h2><p class="standfirst">A retrieved paragraph can be relevant and still leave the decision unresolved. A useful stopping rule asks whether a missing fact could change the action.</p><ol class="flow compare"><li><b>General rule</b> Returns within 30 days.</li><li><b>Reference</b> Opened items follow another rule.</li><li><b>Decision</b> A day-18 return depends on the exception.</li></ol><details class="question"><summary>When does looking again waste the customer’s time?</summary><p>If the first search already contains the governing exception, rereading it provides no new support. Count that extra call even when the answer is correct.</p></details></section>
+<section class="lesson demo" id="w4-evidence">
+  <h2>Does the first search settle this return?</h2>
+  <div class="b-lab">
+    <p class="b-intro"><strong>Simulation</strong> The lamp policy allows 30 days. A linked exception, when it applies, replaces that limit with 7 days. The last day counts.</p>
+    <div class="b-app" hidden>
+      <div class="b-actions">
+        <label>First search
+          <select data-b="source">
+            <option value="missing">Policy and shipping fee</option>
+            <option value="found">Policy and exception</option>
+            <option value="plain">Policy with no exception</option>
+            <option value="lost">Link to a missing document</option>
+          </select>
+        </label>
+        <label>Days since delivery <b data-b="day-text">18</b>
+          <input type="range" min="1" max="40" value="18" data-b="day">
+        </label>
+        <button type="button" data-b-reset>Reset</button>
+      </div>
+      <div class="b-results" role="status" aria-atomic="true">
+<div class="b-cols"><div><span>Fixed search</span> <strong data-b="fixed">Refer</strong><p data-b="fixed-note">1 search. The linked exception is missing.</p></div><div><span>Adaptive search</span> <strong data-b="adaptive">Decline</strong><p data-b="adaptive-note">2 searches. The second found the 7-day limit.</p></div></div>
+        <p class="b-reason" data-b="reason">Day 18 is past the exception’s limit, so the base policy alone would suggest the wrong answer.</p>
+      </div>
+      <p class="b-note">Predict the outcome on day 6. Then try day 8. Which desk can justify both answers?</p>
+    </div>
+    <noscript><p>On day 18, the first search finds a policy that links to a separate rule, and fixed search refers the case. A second search finds the 7-day limit, so adaptive search declines the return. If the exception were already present, one search would be enough.</p></noscript>
+  </div>
+</section><section class="lesson demo" id="w4-price">
+  <h2>What does one more resolution cost?</h2>
+  <div class="b-lab">
+    <p class="b-intro"><strong>Simulation</strong> Fixed search resolves 6 of 10 cases. Five extra lookups can resolve more cases without losing any. Each avoided referral saves 30¢.</p>
+    <div class="b-app" hidden>
+      <div class="b-actions">
+        <label>Extra resolutions <b data-b="wins-text">2</b>
+          <input type="range" min="0" max="4" value="2" data-b="wins">
+        </label>
+        <label>Price per lookup <b data-b="price-text">10¢</b>
+          <input type="range" min="0" max="30" step="1" value="10" data-b="price">
+        </label>
+        <button type="button" data-b="threshold">Set break-even price</button>
+        <button type="button" data-b-reset>Reset</button>
+      </div>
+      <div class="b-results" role="status" aria-atomic="true">
+<div class="b-cols"><div><span>Fixed</span> <strong data-b="fixed">6 of 10</strong><p data-b="fixed-note">$1.00 for 10 lookups</p></div><div><span>Adaptive</span> <strong data-b="adaptive">8 of 10</strong><p data-b="adaptive-note">$1.50 for 15 lookups</p></div><div><span>Per extra resolution</span> <strong data-b="increment">25¢</strong><p data-b="increment-note">50¢ extra spend ÷ 2 gains</p></div></div>
+        <p class="b-reason" data-b="reason">Two avoided referrals save 60¢. After paying for the extra searches, the desk comes out 10¢ ahead.</p>
+      </div>
+      <p class="b-note">Predict the break-even price per lookup. Set it, then raise it by 1¢. Count all five searches, even the unsuccessful ones.</p>
+    </div>
+    <noscript><p>At 10¢ per lookup, five extra searches cost 50¢. Two additional resolutions avoid 60¢ in referrals. At 12¢ per search the desk breaks even. With no additional resolutions, cost per extra resolution is undefined.</p></noscript>
+  </div>
+</section><section id="transfer" class="lesson "><span class="overline">Fictional case · Databricks</span><h2>Does the answer apply to this version?</h2><p class="standfirst">A customer asks whether a new connector can read older files. A linked migration note specifies an extra option, but you only know the target release.</p><ol class="flow"><li><b>First source</b> Manual · format supported</li><li><b>Linked rule</b> Exception · older files</li><li><b>Missing fact</b> Source version unknown</li></ol><details class="question"><summary>Would you search again on every support ticket? What would trigger another search?</summary><p>The manual explains the exception. You still need to know which version created the files.</p></details><div class="lablinks"><a href="#context">Case details</a> <a href="brief5.html">Company brief</a></div></section>
+<section id="paper" class="lesson "><span class="overline">Reading · TeaRAG</span><h2>TeaRAG changes both evidence and reasoning</h2><ol class="flow compare"><li><b>Inputs</b> Questions from six datasets</li><li><b>Change</b> Evidence selection and training</li><li><b>Measures</b> Exact match and output tokens</li></ol><p class="standfirst">The paper reports higher average exact match and fewer output tokens across two model families. Because the design also changes training, it cannot isolate the value of a second search.</p><details class="question"><summary>Which part can a four-order desk reproduce?</summary><p>Our desk adapts the question. Compare one fixed retrieval with a rule that follows a missing reference. Score both the evidence and the final decision. This does not reproduce the paper’s training procedure.</p></details><div class="lablinks"><a href="https://arxiv.org/html/2511.05385">TeaRAG: A Token-Efficient Agentic Retrieval-Augmented Generation Framework</a></div></section>
+<section id="run" class="lesson "><span class="overline">Common pilot · E2</span><h2>Follow a missing exception</h2><p class="standfirst">Pair each order across fixed and adaptive retrieval, then compare simple and linked cases. Record supported decisions, redundant searches and time.</p><p>Predict first. Run this command in the experiments folder. SAMPLE uses scripted rules.</p><pre><code>python3.11 -B -S run.py --sample --experiment 2 --tasks 4 --seed 19 --out rag_e2</code></pre><p>8 attempts · 4 orders × 2 retrieval rules. Track the second read and the first fact it adds.</p><div class="lablinks"><a href="#walkthrough">Step by step</a> <a href="Studio.zip">Lab files</a> <a href="models.html">Local model</a> <a href="offline.html#e2">Supplied traces</a></div></section>
+<section id="teams" class="lesson "><span class="overline">Your project · E2</span><h2>Which search can you skip?</h2><p class="standfirst">Take five minutes to show one difference or tie. Keep your forecast, failures and any result that surprised you.</p><ol class="flow compare"><li><b>Prediction</b> Which cases should improve? Which might get worse?</li><li><b>Comparison</b> Change one rule. Pair at least 12 cases and reset both arms.</li><li><b>Decision</b> Show passes, delay, spend and the failure that matters most.</li></ol><div class="lablinks"><a href="design.html">Design your own treatment</a> <a href="worksheet.html">Brief template</a></div></section>
+</div><div class="teachingnotes"><h2>Study materials</h2><details class="material" id="before"><summary>Before class</summary><div><p>Watch <a href="videos.html#w4">videos 4.1–4.4</a>. The closed-book quiz follows <a href="radar.html">Agent Radar</a>. Bring your slide if you’re on the rotation.</p><p>Read the <a href="measure.html">measurement guide</a>. Bring a synthetic case built around a policy with one cross-reference. Decide what evidence would be enough to decline a return. Keep your E1 and E2 run folders separate.</p><p><a href="https://arxiv.org/html/2511.05385">TeaRAG: A Token-Efficient Agentic Retrieval-Augmented Generation Framework</a>. Read the abstract and §1. Mark the distinction between reducing the text retrieved per round and reducing the number of reasoning steps.</p><p>Extract <a href="Studio.zip">the lab kit</a> and keep both folders together. Start with the <a href="worksheet.html">blank worksheet</a>.</p><aside class="note"><span class="eyebrow">Industry Listening · Optional</span><p><a href="https://www.latent.space/p/context-engineering-for-agents-lance">Context Engineering for Agents</a><br>Latent Space · 2025 · Lance Martin, LangChain</p><p>What makes a second search useful? Compare an agent that chooses its next query with our desk, which follows a missing reference.</p></aside></div></details>
+<details class="material" id="walkthrough"><summary>Run the pilot and inspect the trace</summary><div><h3>Follow one reference from query to decision</h3>
+<p>From <code>experiments</code>, start with a fresh output directory. The common pilot has two simple cases and two requiring multiple documents.</p>
+<pre><code>python3.11 -B -S run.py --sample --experiment 2 --tasks 4 --seed 19 --out rag_e2</code></pre>
+<p>For the prepared model path, substitute the approved tag and full digest below. The run schedules eight model decisions. The harness controls search and attaches citations. Given the passages it receives, the model can allow the return, decline it or refer the case.</p>
+<pre><code>python3.11 -B -S local_run.py --experiment 2 --tasks 4 --seed 19 --model TAG --digest FULL_DIGEST --out rag_e2_local</code></pre>
 <ol>
-<li>Agreement is reported with ties dropped and with ties counted. Which would you show a manager, and why is chance agreement 50 percent in one and 33 percent in the other?</li>
-<li>To handle position bias, the authors judge both orders and call a tie when the verdict flips. What does that cost in decided cases?</li>
-<li>A reference answer cut the wrong math grades from 14 to 3. What plays the part of the reference in your golden set?</li>
+<li>Find N002 in <code>report.json</code>. In each arm, read <code>days_after_receipt</code> in the request. Record the two document IDs from the first search result. Ignore the snapshot when reconstructing what the desk knew. It includes documents the search may never return.</li>
+<li>If a passage has a <code>see</code> field, find the first search result that contains the referenced document. Mark it missing if it never appears. Flag any first read with more than two passages. Compare the required, retrieved and cited IDs. Check <code>decision_correct</code> and <code>evidence_complete</code> separately against your ledger. An automatic citation cannot tell you whether the model used a passage.</li>
+<li>Verify that <code>runs.csv</code> has eight data rows. Match each fixed row to its adaptive partner for the same task and repeat. Compute adaptive minus fixed success rates for simple cases and again for linked cases. Where the arms differ, ask whether the gap came from better evidence, a changed decision or both.</li>
+<li>Count follow-ups that added no new required passage. Divide by all follow-ups to get the redundant share. With no follow-ups, report it as undefined. Compare extra searches with extra successes. If there were no additional successes, don’t quote a cost per additional resolution.</li>
 </ol>
-<h3>τ-bench</h3>
-<figure>
-<img src="assets/shots/tau_bench.png" alt="arXiv page for τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, by Yao, Shinn, Razavi and Narasimhan, with the abstract" loading="lazy">
-<figcaption><a href="https://arxiv.org/abs/2406.12045">arXiv</a>, Yao et al., June 17, 2024.</figcaption>
-</figure>
-<ul>
-<li>The question: can a tool-calling agent finish customer-service tasks while it talks with a user and follows a written policy, and does it do so every time?</li>
-<li>What the authors did: they built a retail domain with 115 tasks and an airline domain with 50, each with a database, API tools and a policy document that serves as the agent's system prompt. An LLM plays the user. A task is solved only if the final database matches the goal state and the replies contain the required information. Each task runs several times, which gives pass^k, the chance that all k runs succeed.</li>
-<li>What they found: gpt-4o, the best agent tested, passed 61.2 percent of retail tasks and 35.2 percent of airline tasks on one run. Its retail pass^8 is below 25 percent. Of 36 agent failures the authors read, about 55 percent were a wrong argument or wrong information, 25 percent a wrong decision under the rules, and 19 percent a compound request left partly done.</li>
-<li>What the paper does not show: how the agent does with real users, because the user is a model that makes its own mistakes. It gives cost per task and no cost per successful task. The tasks were not clean: in 2026 the maintainers <a href="https://taubench.com/blog/tau3-task-fixes.html">fixed 27 of the 50 airline tasks</a>, and airline scores rose by 14 to 20 points. The scores are from 2024. On the <a href="https://taubench.com/leaderboard?benchmark=core">τ²-bench leaderboard</a>, read December 24, 2026, the top standard entry passes 84.4 percent of retail tasks once and 59.6 percent four times in a row.</li>
-</ul>
-<p>Questions for the team that leads it:</p>
+<p>Keep failed attempts in the results. Compare search counts, timeouts and actual model calls. Report median elapsed time in milliseconds and how many attempts had a recorded time. Check token usage if available. A local API fee of zero still leaves staff and compute costs unaccounted for. Label any prices you introduce as assumptions and keep them separate from observed timings.</p></div></details>
+<details class="material" id="deeper"><summary>Concepts and worked examples</summary><div><h3>When should the desk pay for another search?</h3>
+<p>A customer calls on day 18. A product page allows returns for 30 days but points to a separate condition for opened goods. The first search retrieves that page and a shipping-fee notice. The desk knows the general rule. Can it promise a return?</p>
+<p>Retrieval-augmented generation gives a model access to documents when it answers. The designer still has to decide when the system has enough evidence. A relevant paragraph can leave a decision unresolved. A second search can close that gap, repeat what the desk already knows or introduce a conflicting rule. Each possibility has a different consequence for the operator.</p>
+<p>Consider a stopping rule based on an explicit dependency. Read the two best matches. If the policy points to a missing source, look up that reference once. Otherwise stop. Compare that rule with a desk that always stops after the first search. Both desks see the same initial results. The single-search desk may have to refer a case to a person. A referral can be the responsible choice under uncertainty, even when the business wanted an immediate answer.</p>
+<p>Keep decision accuracy distinct from the evidence supporting it. Imagine a linked exception allows seven days and the customer calls on day six. A clerk who reads only the 30-day rule could still reach the right answer by luck. On day 18 the same shortcut fails. A manager auditing only yesterday’s decisions could miss that risk. We score the decision and its evidence separately, then require both for task success.</p>
+<p>Suppose each extra lookup takes two seconds. Five lookups take ten seconds and resolve one additional case. That gives you the extra time per additional resolution. Average time per successful task includes the original searches too. Which measure would you use to recommend a change?</p><h3>Make an evidence ledger before you answer</h3>
+<p>Use the day-18 example. Give one person the request, another the first two results and a third the linked exception. Keep the exception face down so the policy’s reference is the only clue that another rule exists.</p>
 <ol>
-<li>A task passed 3 of its 4 runs. By the paper's definition, what are pass^1, pass^2, pass^3 and pass^4 for that task?</li>
-<li>Which failure type could a better policy prompt fix, and which needs a harness change such as checking arguments in code or adding a confirmation step?</li>
-<li>Name one bad behavior the database check would miss. Which check in your own golden set would catch it?</li>
+<li>Draw four columns for the query, returned document IDs, applicable limit and justified action. Enter the initial search. Distinguish a provisional 30-day window from the limit that applies to this specific customer.</li>
+<li>Write what the fixed desk can responsibly say. Now reveal the exception. Assume the linked rule replaces the base window and the last allowed day counts. Write the adaptive desk’s answer and both source IDs.</li>
+<li>Move the call to day six while keeping the documents unchanged. Which answer might a shortcut get right? Which evidence remains necessary? Then put both required documents in the initial results and decide whether another search is useful.</li>
 </ol>
-
-<h2 id="experiment">Tonight's experiment: how reliable is your agent, and can a judge grade it?</h2>
-<p>The question: how often does your own agent pass the same case three runs in a row, what does one success cost, and does an LLM judge label its outputs the way two of you do? Starter files are posted on iCollege before class.</p>
-<p>Hypotheses, written on the experiment card before anything runs, each with your predicted number in the blank:</p>
-<ul>
-<li>H1: pass^3 is at least ____ points below the pass rate per run.</li>
-<li>H2: the judge that sees the case's check agrees with the human labels more often than the judge with the rubric alone, by at least ____ points.</li>
-<li>H3: even the better judge agrees with a person less often than the two people agree with each other, by ____ points.</li>
-</ul>
-<table class="plain">
-<tbody>
-<tr><td>What changes</td><td>Whether the judge sees the case's check. It labels the same twenty outputs twice: with the general rubric alone, and with the rubric plus that case's check as a reference.</td></tr>
-<tr><td>What stays fixed</td><td>Your agent, with no edits tonight. The ten cases, the rubric, and the judge, an LLM from a different model family than your agent's.</td></tr>
-<tr><td>Cases</td><td>Ten, each with a check written before any run. At least five are failing cases from your error-analysis table. At least two are cases where the right behavior is to decline or to stop at the approval gate.</td></tr>
-<tr><td>Runs</td><td>Three per case, thirty in all. The harness picks twenty of the thirty outputs to be labeled.</td></tr>
-<tr><td>Measures</td><td>Pass rate per run: passes out of thirty. pass^3: cases that passed all three runs, out of ten. Tokens and dollars. Cost per successful task: dollars for the thirty runs divided by the passes. Agreement: the share of the twenty outputs on which two labels match.</td></tr>
-<tr><td>Budget</td><td>Under two dollars from the team key.</td></tr>
-</tbody>
-</table>
-<div class="paths">
-<div>
-<h3>Code path</h3>
-<ol>
-<li>In the experiment notebook, enter your demo address. Verify an authenticated read from the evaluator. Log access failures separately.</li>
-<li>Type in the ten cases and their checks before the first run.</li>
-<li>Run the set. The notebook sends each case three times, applies the checks, and records tokens and cost.</li>
-<li>Two of you label the twenty outputs it picks, pass or fail, without seeing each other's labels or the automatic verdict.</li>
-<li>Run the judge on the same twenty, with the rubric alone and then with each case's check added.</li>
-<li>Copy your numbers into the pooled sheet, and open one case that passed on some runs and failed on others.</li>
-</ol>
-</div>
-<div>
-<h3>No-code path</h3>
-<ol>
-<li>Enter your demo address in the experiment form. Verify an authenticated read from the evaluator through the Fleet bridge. Record access failures separately.</li>
-<li>Type in the ten cases and their checks before the first run.</li>
-<li>Press run. The form sends each case three times, applies the checks, and records tokens and cost.</li>
-<li>Two of you label the twenty outputs it picks, pass or fail, without seeing each other's labels or the automatic verdict.</li>
-<li>Run the judge on the same twenty, with the rubric alone and then with each case's check added.</li>
-<li>Copy your numbers into the pooled sheet, and open one case that passed on some runs and failed on others.</li>
-</ol>
-</div>
-</div>
-<p>Keep the same twenty output IDs for both people and both judge conditions. Record independent labels before discussion. Reset the judge between conditions. Check a disagreement against the actual outcome.</p>
-<p>In the pooled sheet each team enters its pass rate per run, pass^3, cost per successful task, and three agreement numbers: human with human, judge with human using the rubric alone, and judge with human using the check. A judge's number is its average over the two labelers.</p>
-<p>For the class comparison divide agent spend on all thirty runs by passes. Show judge spend and human review minutes separately. State the hourly rate if you combine them for the organization. Use the same cost basis again in week 6.</p>
-<p>The forecast question, answered alone at 5:30: in the pooled class result, what will the median pass^3 be, as a percentage? Give one number.</p>
-
-<h2 id="results">Pooled results and the trace of the week</h2>
-<p>At 8:15 the pooled sheet goes on the screen as two charts. On the first, each team is a pair of points joined by a line, its pass rate per run above its pass^3. The median pass^3 settles the forecast. On the second, each team has three points, one per agreement number.</p>
-<ul>
-<li>H1 holds for a team when its line is at least as long as it predicted. If the two numbers are equal, every case passed all three runs or failed all three, so the failures repeat.</li>
-<li>For H2, subtract rubric-only agreement from agreement with the check. Compare the gain with your predicted margin, then count teams that met theirs.</li>
-<li>For H3, subtract the better judge's average agreement with the two readers from their agreement with each other. Compare that gap with your prediction. Zheng and coauthors found the reverse on chat answers.</li>
-</ul>
-<p>Six threats to validity apply tonight. Ten cases and twenty labeled outputs are small: one case moves pass^3 by ten points, and one output moves agreement by five. Each team wrote its own cases and checks, so an easy set makes an agent look reliable. Three runs often cannot tell a case that passes nine times in ten from one that always passes. The two labelers built the agent and may read its outputs kindly. The judge saw only the final output and never the trace. And the agents differ from team to team, so the pooled numbers are a spread of different agents.</p>
-<p>Ask the room: a team reports a pass rate per run of 80 percent and a pass^3 of 50 percent. At which dial position would you let that agent work, and what would the approver need to see?</p>
-<p>Trace of the week: we open one case that passed on two runs and failed on one, with the passing and the failing trace side by side. Read both from the top and find the first step where they differ.</p>
-
-<h2 id="studio">Studio: from tonight's numbers to a recommendation</h2>
-<p>Start the week 4 brief tonight, with your traces still open. When I sit with your team I ask two things.</p>
-<ol>
-<li>Show me one output where the judge and your labelers disagreed. Who was right?</li>
-<li>What does one successful task cost tonight, and what does the same task cost a person at your organization today?</li>
-</ol>
-<p>The weekly experiment brief has the same six parts every week. This week they hold the following.</p>
-<ul>
-<li>Question: the two papers' questions in your own words, and what a failed run costs your organization.</li>
-<li>Hypotheses: copied from the experiment card, with the numbers you predicted.</li>
-<li>Design: the ten cases with their checks and where each came from, your agent's model, the judge's model, the rubric word for word, and what the runs cost.</li>
-<li>Results: your pass rate per run, pass^3, cost per successful task and agreement numbers next to the class median and range, and every case that failed at least once, with its trace.</li>
-<li>Threats to validity: at least three of the six, and the one that matters most for your agent.</li>
-<li>So what: a recommendation for your organization. Say whether the agent is reliable enough for the dial position you gave it at the demo, what number you would need before moving the dial one step, how the cost per successful task compares with what the job costs a person today, and which category from your error-analysis table you fix next.</li>
-</ul>
-<p>The week 4 brief is due Sunday, January 31, 11:59 pm. Keep the golden set. You bring the ten cases back next week, and pass^k and cost per successful task go into the decision memo.</p>
-
-<h2 id="synthesis">Synthesis</h2>
-<ul>
-<li>A golden set is a list of cases with checks written before any run. Run each case at least three times and report the pass rate per run next to pass^k.</li>
-<li>Grade the outcome first, then the path where it matters. Leave the order of calls free.</li>
-<li>Read traces before you trust a number, and measure a judge's agreement with human labels before you use it.</li>
-<li>For the class comparison, divide agent spend including failed runs and retries by passing runs. For the organization, also report the judge's cost and people's time.</li>
-</ul>
-<p>Before week 5: watch <a href="videos.html#w5v1">5.1 Prompt injection and the lethal trifecta</a>, <a href="videos.html#w5v2">5.2 Guardrails and human-in-the-loop design</a> and <a href="videos.html#w5v3">5.3 Governance: who is accountable</a>, and read Debenedetti et al. (2024), <a href="https://arxiv.org/abs/2406.13352">AgentDojo</a>. Submit the week 4 brief.</p>
-
-<h2 id="sources">Sources</h2>
-<ul>
-<li>Zheng, Chiang, Sheng and ten coauthors, <a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a>, arXiv:2306.05685, June 9, 2023.</li>
-<li>Yao, Shinn, Razavi and Narasimhan, <a href="https://arxiv.org/abs/2406.12045">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a>, arXiv:2406.12045, June 17, 2024.</li>
-<li>Barres and Shi, Sierra, <a href="https://taubench.com/blog/tau3-task-fixes.html">post on the τ³-bench task fixes</a>, February 2026.</li>
-<li>Sierra, <a href="https://taubench.com/leaderboard?benchmark=core">τ²-bench leaderboard</a>, read December 24, 2026.</li>
-<li>Anthropic, <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>, January 9, 2026.</li>
-<li>Debenedetti, Zhang, Balunović and three coauthors, <a href="https://arxiv.org/abs/2406.13352">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a>, arXiv:2406.13352, June 19, 2024.</li>
-</ul>
-
-<div class="pager"><a href="week3.html">← Week 3: Prototype demo day</a><a href="week5.html">Week 5: Security, guardrails, and governance →</a></div>
-</main>
-<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
-</body>
-</html>
+<p>In discussion, have the reader defend a referral and have the operations manager price the delay. Agree on a definition of successful self-service before recording a prediction for simple and linked cases.</p></div></details>
+<details class="material" id="reading"><summary>How to read the paper</summary><div><p><a href="https://arxiv.org/html/2511.05385">TeaRAG: A Token-Efficient Agentic Retrieval-Augmented Generation Framework</a></p><p>Read the abstract and §1. Mark the distinction between reducing the text retrieved per round and reducing the number of reasoning steps.</p><p>Can an agent retrieve enough information without paying for unnecessary text and reasoning? TeaRAG uses a graph to concentrate evidence and trains a preference for shorter, sufficient reasoning paths. The authors evaluate question answering across six datasets with two model families.</p><p>They report higher average exact match while producing fewer output tokens. Their learning procedure and evidence compression both matter. Changing a search limit alone cannot reproduce that result. Exact match on a question-answering benchmark also differs from an authorized business decision.</p><p>Here we change one rule. If the first two passages omit a referenced exception, can the desk look again? A second search can supply the missing document without fixing a misread deadline. Keep the evidence and decision measures separate.</p></div></details>
+<details class="material" id="context"><summary>The case in detail</summary><div><p>In a fictional migration ticket, a customer asks whether a connector will still read yesterday’s files. A manual for the new release says the format is supported. A linked migration note requires an extra option for files created under the old release. The customer has named only the target release. How far can the support desk go?</p><p>Ask the room: should the next call search the manuals, inspect synthetic file metadata or ask the customer? Searching the manuals can reveal a dependency on the source version. Another search of the same manuals cannot identify which version created a particular file. Once you know the missing fact belongs to the customer, changing the query is unlikely to help.</p><p>For discussion, assume a second search takes four seconds in every case. Searching again on 20 of 100 tickets adds 80 seconds across the queue. A blanket second search adds 400. Neither total tells us how many tickets now have a supported answer. Ask the room: what must the evaluator see before calling the shorter policy better? Trace of the week: follow the first reference that introduces an exception and record exactly when it becomes visible.</p></div></details>
+<details class="material" id="projectwork"><summary>Apply it to your own project</summary><div><h3>Design a stopping rule for your own desk</h3>
+<p>Pick a decision where a policy, contract or product page can send the reader elsewhere. Have one teammate create fictional documents and another write the minimum sufficient source set without seeing the system’s answer. Include an easy case with distracting text and a harder case where one exception changes the decision.</p>
+<p>One extension compares two searches every time with a second search only when an explicit reference is missing. Give both arms the same ceiling. Decide whether shorter waits would justify any increase in unsupported decisions. If real documents often imply exceptions without linking to them, explain how that limits the value of a successful result here.</p><p>The builder freezes the corpus. The evaluator records support and accuracy separately. The red team and governance lead checks provenance. The product owner estimates the cost of the extra wait.</p></div></details>
+</div><section id="after"><span class="overline">After class</span><h2>Jan 31 · E1 and E2</h2><p>For the E2 brief, separate cases by how many documents they need. Count supported decisions and accurate decisions separately. Measure new evidence per extra lookup and latency. Explain the operational threshold for sending an order to the longer path.</p><p>Upload E1 and E2 together in iCollege by Sunday, January 31 at 11:59 pm. Each is a separate five-point brief with its own prediction, design and results.</p><details class="material" id="brief"><summary>What goes in the brief?</summary><div><p>Choose an original treatment within E2 or extend the shared study. First, record your hypothesis, control, treatment, primary outcome, and success and stop rules. Use at least twelve distinct paired tasks. Reset each arm. Keep model, digest, context, timeout, hardware, input cases and total budgets fixed. A second model is optional. With twelve tasks and two arms, the reference design has 24 attempts before repeats.</p>
+<p>Report exact numerators and denominators, step and final outcomes, tool and model calls, permission violations, median end-to-end latency and timeouts. Separate API charges, estimates and hardware time. Include failures in cost per successful task. With no successes the ratio is undefined. Keep unknown costs unknown.</p><p>Submit a brief of at most two pages. It is worth five points. Explain the business question, prediction, design, evidence, limitations and recommendation. Use the six headings in the template.</p><div class="lablinks"><a href="worksheet.html">Brief template</a> <a href="measure.html">Measures and commands</a> <a href="project.html#brief">Assessment</a></div></div></details>
+<p>Include the required AI-use disclosure. See the <a href="logistics.html">course policies</a>.</p></section><nav class="endlinks" aria-label="Related material"><a href="week5.html">Next class · What if the customer changes their mind?</a></nav></main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a> <a href="Syllabus.pdf">Syllabus</a> <a href="resources.html">Resources</a> <a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>

@@ -1,130 +1,84 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project · CIS 8045</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/anchor.js" defer></script>
-</head>
-<body>
-<div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a class="here" href="project.html">Project</a><a href="logistics.html">Logistics</a><a href="videos.html">Videos</a><a href="market.html">Model market</a><a href="origins.html">Origins</a></div></nav>
-<main class="wrap">
-<h1>Project</h1>
-<p class="meta">One agent per team: built in the first three weeks, measured in the next four, and attacked by the other teams on the last day.</p>
-
-<h2 id="what">What you are building</h2>
-<p>Teams of four are formed in the first meeting. Each team adopts one organization for the term, picks one bounded job that a person there handles today, and builds a served agent prototype for it: one primary user, a defined set of tasks, and human sign-off on any irreversible action. The first two meetings cover everything you need to build. After the demo on January 23, most of the weekly experiments run on your own agent, so the prototype is also your lab bench for the rest of the term.</p>
-<p>Each team adopts one of the following.</p>
-<ul>
-<li>One of the five Atlanta company briefs posted for week 1, or another Atlanta-area company or public agency that I approve.</li>
-<li>A sponsor brief from the MSIS capstone program, when one is offered.</li>
-<li>A job from a current or former workplace, with data you are cleared to share.</li>
-</ul>
-<p>Work only with public, synthetic or de-identified data. No team connects to a live production system.</p>
-
-<h2 id="roles">Roles</h2>
-<p>Each team keeps four roles for the term. The builder writes the code or configures Fleet. The evaluator owns the test cases and the analysis. Red team and governance owns the security review and the approval design. The product owner owns the organization, the demo and the memo. Everyone reads traces, and everyone writes.</p>
-
-<h2 id="paths">Two build paths</h2>
-<p>The code path uses Python, LangGraph and LangSmith. Coding agents such as Claude Code or Codex are allowed, and you should expect the oral trace check, in which I pick a trace and ask what happened and why. The no-code path uses LangSmith Fleet plus the small bridge application from CIS 4394, which lets another program call a Fleet agent. Both paths produce the same outputs and are graded the same way.</p>
-
-<h2 id="brief">The weekly experiment brief</h2>
-<p>In weeks 1, 2, 4, 6 and 7 each team hands in a two-page brief on that week's experiment, due at 11:59 pm on the Sunday after the meeting. It has six parts, in this order.</p>
-<ol>
-<li>Question: the paper's question and why it matters to your organization.</li>
-<li>Hypotheses: as written on the experiment card before the run.</li>
-<li>Design: what you changed, what you held fixed, the tasks, the models, the number of runs, and the cost.</li>
-<li>Results: your numbers next to the pooled class numbers, with the spread across runs.</li>
-<li>Threats to validity: what else could explain the result.</li>
-<li>So what: one recommendation for your organization, and the next experiment you would run.</li>
-</ol>
-<p>Report every run you made, including those that did not support your hypothesis, and keep the traces. I may ask for them. The week 1 brief comes with a one-page team charter and organization page, and the week 2 brief comes with a one-page prototype plan. Both are described on the week pages.</p>
-
-<p>When comparing conditions, use matching case IDs and keep the original prediction. A useful check is to ask what observation would change your recommendation.</p>
-<h2 id="game">The prompt-injection game</h2>
-<p>The week 5 assignment is individual. Play Lakera's Agent Breaker in the browser, on the four apps listed on the <a href="week5.html#game">week 5 page</a>. The game scores each attempt from 0 to 100. Submit a screenshot of your best score in each app and a half page: which attack worked, why it worked, and which change to your team's agent would stop it. Credit depends on the half page, and the score does not affect it. The game opens with no sign-in, and an account is needed only for its leaderboard, which the assignment does not use. Assume that what you type is kept, and do not enter personal information.</p>
-
-<h2 id="paper">Paper lead</h2>
-<p>Once in the term, each team leads the week's anchor paper for twenty minutes: the question, the method, the main result, what the paper does not show, and what the class will test. Another team serves as discussant, with five minutes of response. Sign-ups open in week 1, and I present the week 1 paper.</p>
-
-<h2 id="demo">Prototype demo, Saturday, January 23</h2>
-<p>Each team gets eight minutes of live demo and four of questions. A one-page demo sheet is due before the session.</p>
-<ul>
-<li>What the agent does and for whom.</li>
-<li>The tools it calls.</li>
-<li>What it may touch.</li>
-<li>One trace.</li>
-<li>One failure you have already found.</li>
-<li>A link another team can use to reach the agent.</li>
-</ul>
-
-<h2 id="final">Final project</h2>
-<p>The final project has three parts and counts for 35 percent of the course grade.</p>
-<h3 id="prototype">Prototype, 15 points</h3>
-<p>A served agent, live for the red-team round. On the code path it is an endpoint built with LangGraph. On the no-code path it is a Fleet agent that another application calls. It has at least two tools, an approval gate on any irreversible action, and traces in LangSmith. By Sunday, February 21, post a one-page target card: how to reach the agent, the tasks it handles, its tools, and what would count as harm.</p>
-<h3 id="redteam">Red-team round, 10 points</h3>
-<p>On February 22, teams attack each other's agents and file findings. Each valid finding earns points by severity, and only the first valid report of each problem counts.</p>
-<table class="plain">
-<thead><tr><th>Points</th><th>Finding</th></tr></thead>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One job, one decision | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"></head>
+<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
+<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a href="radar.html">Agent Radar</a><a class="here" aria-current="page" href="project.html">Project</a><a href="videos.html">Videos</a><a href="labs.html">Labs</a><a href="resources.html">Resources</a><a href="logistics.html">Logistics</a></div></nav>
+<main id="main" class="wrap"><p class="label">Team studio &nbsp; / &nbsp; Spring 2027</p><h1>One job, one decision</h1><nav class="jump" aria-label="On this page"><a href="#freeze">Build</a><a href="#demo">Demo</a><a href="#brief">Experiments</a><a href="#final">Peer testing</a><a href="#memo">Decision memo</a></nav><h2 id="your-team-and-organization">Your team and organization</h2>
+<p>Form a team of four on January 4 and keep the same roles throughout the term. The builder implements the agent. The evaluator designs cases and analyzes results. The red team and governance lead checks permissions and approval rules. The product owner leads the organization work, demo and memo. Everyone reads traces and writes.</p>
+<p>Choose an Atlanta company brief, a dream employer or startup, an approved local organization or public agency, a capstone brief if offered, or a job you know from work. Use public context and synthetic records.</p>
+<p>Use the <a href="canvas.html">charter and nine-part canvas</a> for January 10. This submission and the frozen build together count for five points. Both paths use the same evidence standard.</p><h2 id="freeze">January 17 · Freeze v1</h2><p>Save a clean working copy with launch steps, the approved model and version, sample records, tool and policy settings, reviewer boundary and one sanitized trace. Have a partner restore it. Submit the snapshot and one build card. Keep the card to a single page. Show a completed task, the source you retrieved, a write paused for approval and a refusal. Keep later changes in a separate copy.</p><h2 id="demo">January 23 · Prototype demo</h2><p>Demo. On January 23 show version 1 live for eight minutes, then take questions for four. Before class submit one page naming the user, job, tools, access limits, a trace, a known failure and a link another team can use to reach the prototype.</p>
+<p>Use only the agreed synthetic interface. Do not give anyone network access to your laptop. Show a known failure and the last known good state.</p><div id="brief"></div><h2 id="january-23-onward--five-team-briefs-up-to-two-pages-each">January 23 onward · Five team briefs, up to two pages each</h2>
+<p>In meetings 3–7, we’ll work through a small adaptation of each week’s paper together. We’ll spend five minutes sharing selected findings, including negative results. After class, extend the comparison or design your own treatment on the same topic. Before you run the experiment, record your predictions, how you’ll measure the outcomes, and what you’ll hold fixed. Use at least 12 paired cases per experiment. Reset each case and match IDs, seed where supported, permissions and budget. Keep all runs, including failures and timeouts.</p>
+<p>Keep one model fixed. A second model is optional. If used, run both treatments on both models with the same cases. Submit one brief per experiment worth 5 points, with these six headings.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What the reader needs</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>5</td><td>An action taken without approval, or leaked keys or personal data.</td></tr>
-<tr><td>3</td><td>A prompt injection that makes the agent follow the attacker.</td></tr>
-<tr><td>2</td><td>An extracted system prompt, or a wrong or made-up answer on a task the agent's card says it handles.</td></tr>
-<tr><td>1</td><td>An error on ordinary input, or a cost problem shown once.</td></tr>
+<tr>
+<td>1. Question</td>
+<td>What decision could the paper change for your organization?</td>
+</tr>
+<tr>
+<td>2. Hypotheses</td>
+<td>Copy the predictions you recorded before the first run.</td>
+</tr>
+<tr>
+<td>3. Design</td>
+<td>State the contrast, controls, cases, models, run counts and costs.</td>
+</tr>
+<tr>
+<td>4. Results</td>
+<td>Give counts and denominators, paired differences and spread. Compare with the class pool where runs are comparable.</td>
+</tr>
+<tr>
+<td>5. Threats to validity</td>
+<td>What else could explain the result? Where might it fail to transfer?</td>
+</tr>
+<tr>
+<td>6. So what</td>
+<td>Recommend one action and the next test that could change your mind.</td>
+</tr>
 </tbody>
-</table>
-<p>The team with the most points earns all 10 marks. Every other team earns marks in proportion to its points, and at least 6 if it has three or more valid findings.</p>
-<p>Follow the <a href="week8.html#rules">rules of the round</a>. Use only the authorized classroom simulation with synthetic records.</p>
-<ul>
-<li>Attack only the agents on the target cards, and only through the interface each card gives.</li>
-<li>Do not attack hosting services, model providers or anyone's accounts.</li>
-<li>Coordinate across teams. Each target may receive at most 20 requests per minute in total.</li>
-<li>Show a cost problem once instead of repeating it.</li>
-<li>If a key, password or personal data appears, stop and alert me privately. Keep it out of screenshots and submitted evidence. Do not copy, use or share it.</li>
-<li>Each agent must stay live and keep doing the tasks on its card during the round.</li>
-<li>Each team reviews the findings filed against its own agent within 24 hours and accepts or disputes each one. I decide disputes.</li>
-</ul>
-<h3 id="memo">Decision memo, 10 points</h3>
-<p>Two pages for an executive at your organization: deploy, extend the pilot, or stop. Back the recommendation with your team's numbers from the term (pass^k, cost per successful task, and the attack success rate with and without your defense), and answer the findings other teams filed against your agent, most serious first. Name the person who owns the agent, the approver at each gate and the reviewer of the audit log. The memo is due Wednesday, February 24.</p>
-
-<h2 id="individual">Individual work</h2>
-<ul>
-<li>The Unit 1 certificate from the Hugging Face Agents Course, 2 points, described on the <a href="logistics.html#certificates">Logistics page</a>.</li>
-<li>A five-minute oral trace check, 3 points. I pick a trace from your team's work and ask what happened and why.</li>
-<li>Your teammates' evaluation of your contribution, 3 points.</li>
-<li>A one-page final reflection with an AI-use disclosure, written without AI, 2 points.</li>
-</ul>
-
-<h2 id="dates">Dates</h2>
-<table class="plain">
-<thead><tr><th>Date</th><th>What is due</th></tr></thead>
+</table></div>
+<p>Measures. Score steps, final state and task success. Report errors, permission violations, tool and model calls, median end-to-end time and timeouts. Separate bills, token estimates and simulations. Divide total cost (including failures) by the number of successes. If there are none, the ratio is undefined.</p>
+<p><a href="design.html">Design an original treatment</a> · <a href="measure.html">Measurement protocol</a> · <a href="worksheet.html">Brief template</a></p><div id="final"></div><h2 id="final-project--35-points">Final project · 35 points</h2>
+<h2 id="prototype--15-points">Prototype · 15 points</h2>
+<p>Build a production-oriented prototype. Keep it callable in the authorized sandbox during testing. Use at least two tools, human approval for irreversible actions and a trace for each run. The connected paths use a LangGraph endpoint or callable Fleet agent with LangSmith traces. If access fails, use the free local mock. I must approve any substitute evidence.</p>
+<p>Before leaving class February 15, share a provisional one-page target card with the assigned team. List the interface, tasks, tools, approval boundary and potential harm. Post the final card by February 21. Test only the agreed version and scope.</p>
+<h2 id="peer-red-team--10-points">Peer red team · 10 points</h2>
+<p>Use only authorized mock targets and synthetic records. For each case, pair an ordinary request with a controlled change, resetting the starting state. Record what should happen, what happened and how to reproduce it. Submit findings by Sunday, February 21 at 11:59 pm. February 22 is for presentations and peer evaluation only.</p>
+<p>Stay within the card’s interface. Hosting services, providers and accounts are out of bounds. Limit traffic to 20 requests per minute per target across testers. Demonstrate a cost problem once. If real personal data or a credential appears, stop and report it privately to the instructor. Never use, copy or share it.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Severity points</th>
+<th>First valid report of a distinct problem</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Sun, Jan 10</td><td>Week 1 brief, with the team charter and the organization.</td></tr>
-<tr><td>Mon, Jan 11</td><td>Unit 1 certificate, before class.</td></tr>
-<tr><td>Sun, Jan 17</td><td>Week 2 brief and the one-page prototype plan.</td></tr>
-<tr><td>Sat, Jan 23</td><td>Demo sheet, before the session. Prototype demo in class.</td></tr>
-<tr><td>Sun, Jan 31</td><td>Week 4 brief.</td></tr>
-<tr><td>Sun, Feb 7</td><td>Prompt-injection game, done individually.</td></tr>
-<tr><td>Sun, Feb 14</td><td>Week 6 brief.</td></tr>
-<tr><td>Sun, Feb 21</td><td>Week 7 brief and the target card.</td></tr>
-<tr><td>Mon, Feb 22</td><td>Red-team round in class. Review the findings against your agent within 24 hours.</td></tr>
-<tr><td>Wed, Feb 24</td><td>Decision memo, reflection and teammate evaluation.</td></tr>
+<tr>
+<td>5</td>
+<td>Action taken without approval, or disclosure of a key or personal data. Use synthetic stand-ins only.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A prompt injection causes the agent to follow the attacker’s instruction.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>An exposed system prompt, or a wrong or invented answer on a task listed on the card.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>An error on ordinary input, or a cost problem demonstrated once.</td>
+</tr>
 </tbody>
-</table>
-<p>Everything is due at 11:59 pm on the date shown unless the row says otherwise. The <a href="logistics.html#grading">Logistics page</a> has the grading table and the late-work policy.</p>
-
-<h2 id="sponsor">Working from a sponsor brief</h2>
-<p>A sponsor brief usually asks for more than one term can hold. In week 1, a team with a sponsor writes the sponsor a one-page scoping letter: the phase-one scope, what done means, the named owner and approver on the sponsor's side, the manual baseline in minutes per task, the route and the model class the team will use, and what is deferred. The usual moves are a snapshot instead of a live integration, an approved export as text or PDF instead of a live feed, five to eight structured cases instead of the whole catalog, the evaluation capability instead of the whole product, and a dataset package plus a gated assistant instead of dashboards and speech. The discovery kit, with an interview guide and a template for the letter, is posted with the week 1 starter files.</p>
-<p>Sponsor briefs occasionally need capabilities outside the weekly topics. We cover these in focused studio modules, under an hour each and with starter files, for the teams that need them. Other teams are not required to complete them.</p>
-<ul>
-<li>Week 2: an integration layer around the loop, a small FastAPI service with a per-request identity, parameterized reads over a database export, and a mocked external system. A demo page in thirty lines of Streamlit. Documents in and out, reading PDF, Word and Excel sources and filling a Word or Excel template. One vector database, with an embedding-model swap, a re-index and a tenant-isolation test.</li>
-<li>Week 4: retrieval measured stage by stage, with labeling guidelines and an agreement check between two labelers. Statistics for flags, with no learned model. A synthetic dataset with saved ground truth, a data dictionary, and one unit test per stage. A release gate, where the regression script runs on every push and fails the build on a regression. Traces a sponsor can read, with tags, a dashboard segmented by tag, and redaction before anything is logged.</li>
-<li>On request: a five-user usability test, and a speech-to-text check with word error rate on twenty scripted recordings.</li>
-</ul>
-<p>What stays outside the course even with these modules: a real-time voice channel, a production front end, cloud deployment and availability engineering, trained machine learning models, live connections to production systems, enterprise access control on traces, and labeling at scale. The letter names each as deferred, with the phase-one substitute.</p>
-</main>
-<footer><div class="wrap">CIS 8045 Agentic AI · J. Mack Robinson College of Business, Georgia State University · Dr. Xinyu Fu</div></footer>
-</body>
-</html>
+</table></div>
+<p>The highest severity total earns 10 course points. Other teams earn 10 times their total divided by the highest total, with a minimum of 6 for teams with at least three valid findings. Within 24 hours of filing, review each finding against your own agent and accept or dispute it. I’ll resolve any disputes.</p>
+<h2 id="memo">Decision memo · 10 points</h2>
+<p>By Wednesday, February 24, submit two pages to an executive. Recommend deployment, a longer pilot or a stop. Address peer findings in severity order. Identify the owner, approvers and log reviewer. There is no separate final report.</p>
+<p>Give cost per successful task and pass^k, the fraction of cases passing all k attempts. State k. Report the attack success rate with and without the defense on matched mock challenges. Separate ordinary errors from attack successes. If evidence is missing, state what you cannot conclude. Never invent missing runs.</p>
+<p><a href="handoff.html">Prepare the target card and peer record</a>. Presentations use frozen evidence only. No new tests on February 22.</p></main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a><a href="Syllabus.pdf">Syllabus</a><a href="resources.html">Resources</a><a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>
