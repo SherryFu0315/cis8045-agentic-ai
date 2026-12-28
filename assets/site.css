@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('studio.css');
 /* CIS 8045 site. Four text sizes: 14 (notes), 16 (tables, nav), 18 (body), headings. 14px is the floor. One 1160px column, the same width as the CIS 4394 site; text, tables and figures all run the full column. */
 :root{--ink:#16181d;--muted:#5d6069;--line:#e3e1da;--blue:#0039a6;--fs-xs:14px;--fs-s:16px;--fs-m:18px;--max:1160px}
 *{box-sizing:border-box}
@@ -46,13 +46,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:20px 0 44px;colo
 @media (max-width:760px){
   nav.top a.brand{flex-basis:100%}
   nav.top .wrap{gap:6px 20px}
-  .sched thead{display:none}
-  .sched tr{display:block;border-bottom:1px solid var(--line);padding:14px 0}
-  .sched td,.sched td.wk,.sched td.theme{display:block;border:0;padding:3px 0;width:auto}
-  .sched td:nth-child(3),.sched td:nth-child(4){width:auto}
-  .sched td::before{content:attr(data-l);display:block;color:var(--muted);font-size:var(--fs-xs);font-weight:600}
-  .sched td.wk{display:none}
-  .sched td.theme::before{content:attr(data-w)}
+
 }
 /* Session pages (week1.html to week8.html). Same four sizes; figures and the run-of-show table are the only additions. */
 figure{margin:18px 0 28px}
@@ -69,3 +63,24 @@ table.run td{font-size:var(--fs-m)}
 .pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-size:var(--fs-s)}
 .pager a:last-child{text-align:right}
 @media (max-width:760px){.paths{grid-template-columns:1fr}}
+
+/* The schedule keeps its headers and dates even when scripts are disabled. */
+[data-calendar]{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-color:#667fa8 #eaf1fa}
+[data-calendar] table.sched{min-width:1000px;margin-top:0}
+[data-calendar] td[role=rowheader]{font-variant-numeric:tabular-nums}
+[data-calendar]:focus-visible{outline:3px solid #0063ce;outline-offset:3px}
+@media(max-width:1100px){
+  [data-calendar] :is(td,th):first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 #bccde3}
+  [data-calendar] td[role=rowheader]{background:#fff}
+  [data-calendar] th:first-child{background:#e9f0fb}
+  [data-calendar] a{scroll-margin-inline-start:145px}
+  [data-calendar]{max-height:74dvh;overflow:auto;scroll-padding-top:64px}
+  [data-calendar] thead th{position:sticky;top:0;z-index:2;background:#e9f0fb}
+  [data-calendar] thead th:first-child{z-index:3}
+}
+
+[data-calendar-hint]{display:none}
+@media(max-width:1100px){
+  [data-calendar-hint]{display:block;font-size:16px;color:#395272;line-height:1.45}
+}
+@media print{[data-calendar-hint]{display:none}}

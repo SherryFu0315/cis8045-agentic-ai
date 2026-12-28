@@ -13,6 +13,8 @@
 <h1>Week 2: Context, retrieval, MCP, and serving</h1>
 <p class="meta">Meeting 2 · Monday, January 11, 5:30 to 9:45 pm · The question this week: how do the right facts and the right tools get into the window, and does the agent still pick the right tool when the list grows long?</p>
 
+<p data-offline><a href="offline.html#week2">Optional offline exercise for week 2</a></p>
+
 <h2 id="before">Before class</h2>
 <ul>
 <li>Watch <a href="videos.html#w2v1">2.1 Context engineering: what goes in the window</a>, <a href="videos.html#w2v2">2.2 RAG and why retrieval fails</a>, <a href="videos.html#w2v3">2.3 MCP: where the tools come from</a> and <a href="videos.html#w2v4">2.4 Memory and skills</a>. About fourteen minutes in all. A short quiz at the start of class covers them.</li>
@@ -58,7 +60,7 @@
 <tr><td>Refusing</td><td>Nothing relevant was retrieved, and the model answered anyway.</td><td>Decide what counts as nothing relevant, and give the agent a fixed response for it.</td></tr>
 </tbody>
 </table>
-<p>Measure retrieval on its own before you look at any answer. Write test questions, mark the passage that answers each one, and compute recall@k: the share of questions for which that passage is in the top k. If recall@k is 60 percent, then at most 60 percent of answers can be grounded in your documents, whatever the prompt says. A retrieval miss is easy to overlook because it reads like a fluent answer. Models do not decline by default, so the decline has to be designed.</p>
+<p>Measure retrieval on its own before you look at any answer. For each answerable question mark the passage it needs. Compute recall@k, the share of answerable questions with that passage in the top k. If recall@k is 60 percent and each answer requires its one marked passage, at most 60 percent can use that source. A retrieval miss is easy to overlook because it reads like a fluent answer. Models do not decline by default, so the decline has to be designed.</p>
 <p>Ask the room: what is a realistic question your users will ask that your documents cannot answer, and what should the agent say?</p>
 
 <h2 id="mcp">MCP: where tools come from, and what they cost</h2>
@@ -96,22 +98,22 @@
 <h3>Code path</h3>
 <ol>
 <li>Part one. Chunk your documents by their structure, embed the chunks and build an index. Add a search tool that returns the top k passages with the source of each, and tell the agent to cite the passage behind every claim.</li>
-<li>Write ten questions and mark the passage that answers each. Make one a question the documents cannot answer. Run the ten, compute recall@k, and name the stage of every miss.</li>
+<li>Write ten questions. Leave one unanswerable and mark the supporting passage for each of the other nine. Run all ten. Compute recall@k on the nine and score the decline separately. Trace each miss.</li>
 <li>Make the agent decline when nothing relevant comes back, and keep the trace of it declining.</li>
 <li>Part two. Wrap one of your tools as an MCP server from the starter template, and connect your loop to it as a client. Answer the checklist from video 2.3, and read in the trace how many tokens its schemas add.</li>
-<li>Part three. Put your loop behind the starter service. It has two routes: one runs a request, and one carries an approval decision. A write that needs approval returns a pending reply, and the second route resumes it.</li>
-<li>Open the starter's demo page, which is a small chat page on that endpoint. Send one request through it and approve one action.</li>
+<li>Part three. Once access is confirmed, connect your loop through the approved adapter. Check that the reviewer sees the pending action and its arguments.</li>
+<li>Approve one simulated action and check the result. If access fails, tell me where it stopped. Keep rehearsal results separate.</li>
 </ol>
 </div>
 <div>
 <h3>No-code path</h3>
 <ol>
 <li>Part one. In <a href="https://docs.langchain.com/langsmith/fleet">Fleet</a>, load your documents as a knowledge source and tell the agent to cite the passage behind every claim.</li>
-<li>Write the same ten questions and ask them one at a time. In the trace view, record which passage each answer used. The share of questions whose answering passage was retrieved is your recall@k. Name the stage of every miss.</li>
+<li>Ask the same ten questions individually. For the nine answerable questions, check the top k passages in the trace against the marked passages. If only citations are visible, record recall@k as unknown. Score the decline separately. Trace each miss.</li>
 <li>Set what the agent says when retrieval returns nothing, ask the unanswerable question, and keep the trace.</li>
 <li>Part two. Add one MCP server to the agent after answering the checklist from video 2.3. Expose only the tools you need, and read in the trace view how many tokens its schemas add.</li>
-<li>Part three. Run the bridge application from the starter files. It is a small chat page that forwards each message to your Fleet agent, so other people and other software can reach it.</li>
-<li>Send one request through the bridge page, approve one action, and save the call and the reply.</li>
+<li>Part three. Use the course bridge to call your Fleet agent from a separate application. Check the pending action and arguments. If the bridge is unavailable, tell me before proceeding.</li>
+<li>Approve one simulated action. Save the call and reply with private details removed.</li>
 </ol>
 </div>
 </div>
@@ -129,7 +131,7 @@
 <table class="plain">
 <tbody>
 <tr><td>What changes</td><td>The size of the tool list (5, 20, 50 and 100 tools), and whether the harness first retrieves the five most relevant tools.</td></tr>
-<tr><td>What stays fixed</td><td>Twenty requests, each with exactly one right tool. The model, named on the experiment card. The instructions, and the text of every tool description.</td></tr>
+<tr><td>What stays fixed</td><td>Twenty requests, each with exactly one right tool. Hold the model, instructions and tool descriptions fixed. Use the same requests and starting lists in both conditions. At five tools, keep the same order.</td></tr>
 <tr><td>Tools</td><td>A pool of one hundred tool schemas in the starter files, with near neighbors of every right tool. The notebook draws the distractors at random from your team number and shuffles where the right tool sits in the list.</td></tr>
 <tr><td>Measures</td><td>Selection accuracy, which is the share of requests whose first tool call goes to the right tool. Prompt tokens per request. With retrieval on, whether the right tool was in the short list.</td></tr>
 <tr><td>Budget</td><td>Under one dollar from the team key.</td></tr>
@@ -157,23 +159,23 @@
 </ol>
 </div>
 </div>
-<p>In the pooled sheet each team enters, for every list size with retrieval off and on, the right choices out of twenty and the average prompt tokens. With retrieval on it also enters how many times the right tool was in the short list.</p>
+<p>For each size and condition enter correct choices out of twenty and mean prompt tokens in the pooled sheet. With retrieval on, count short list hits and wrong choices where the right tool was absent.</p>
 <p>The forecast question, answered alone at 5:30: with all one hundred tools in the prompt and retrieval off, what share of requests will the class send to the right tool, on average? Give one number.</p>
 
 <h2 id="results">Pooled results and the trace of the week</h2>
-<p>At 8:45 we draw two lines from the pooled sheet, selection accuracy against list size, one with retrieval off and one with it on. The prompt tokens go on a second chart.</p>
+<p>At 8:45 plot accuracy by list size with retrieval off and on. Plot prompt tokens separately.</p>
 <ul>
 <li>H1 holds if the line without retrieval falls from left to right in most teams. A flat line is a result too, and it would mean the paper's effect does not appear at this scale with this model.</li>
 <li>H2 holds if the line with retrieval ends no more than ten points below where it started.</li>
-<li>H3 is read from the last column: of the wrong choices with retrieval on, how many had the right tool in the short list?</li>
+<li>For H3, divide wrong choices missing the right tool by all wrong choices with retrieval on. With no wrong choices, H3 is unresolved.</li>
 </ul>
-<p>Read each line as a whole. With twenty requests, one team's point is good to about twenty points either way, so only the pooled line from all teams carries weight.</p>
-<p>The threats to validity this week: twenty requests is a small set. I wrote the hundred tools, and a real catalog may be harder or easier than mine. One model ran, once per request. Our pool is also far smaller than the largest in the paper, so tonight says nothing about thousands of tools.</p>
+<p>With twenty requests, one choice moves accuracy by five percentage points. Near 50 percent, a rough 95 percent margin is about twenty points if requests are independent. Compare matched requests. Pooling the same tasks limits generalization.</p>
+<p>The threats to validity this week: twenty requests is a small set. I wrote the hundred tools, and a working tool list may be harder or easier than mine. One model ran once per request in each condition. Our pool is also far smaller than the largest in the paper, so tonight says nothing about thousands of tools.</p>
 <p>Ask the room: your organization's agent has twelve tools today and may have sixty next year. What does tonight's chart tell you to build now, and what can wait?</p>
 <p>Trace of the week: we open one request that went to the wrong tool at one hundred tools, next to the same request with retrieval on. Read the prompt tokens of the first model call, look at which tools sat beside the right one, and check the arguments the model wrote.</p>
 
 <h2 id="studio">Studio: the prototype plan and the brief</h2>
-<p>Two things are due Sunday, January 17, 11:59 pm: the week 2 brief and a one-page prototype plan. It has six parts.</p>
+<p>Use the memory and skill questions in video 2.4 to check your design. Submit the two-page week 2 brief and the one-page prototype plan by Sunday, January 17 at 11:59 pm. The plan has six parts.</p>
 <ol>
 <li>The job and the user, carried over from the opportunity audit.</li>
 <li>The architecture in words: what calls the agent, what the loop calls, and where the trace goes.</li>
@@ -197,7 +199,7 @@
 <h2 id="synthesis">Synthesis</h2>
 <ul>
 <li>On any turn the model knows only what is in the window. The harness keeps it small with four moves: select, trim, compact, notes.</li>
-<li>Retrieval fails at four stages: chunking, retrieval, reading and refusing. recall@k on ten questions shows which stage is failing.</li>
+<li>Retrieval fails at four stages: chunking, retrieval, reading and refusing. Use recall@k and the traces from all ten questions to tell them apart.</li>
 <li>MCP standardizes where tools come from. Every server adds schemas to every turn, and the model has to choose among them.</li>
 <li>A served agent answers a request from other software, and a paused write waits for a second request that carries the approval.</li>
 </ul>

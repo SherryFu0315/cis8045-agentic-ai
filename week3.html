@@ -13,6 +13,8 @@
 <h1>Week 3: Prototype demo day</h1>
 <p class="meta">Meeting 3 · Saturday, January 23, 1:00 to 5:15 pm · Each team shows its agent running. Then every team reads its own traces and counts what went wrong.</p>
 
+<p data-offline><a href="offline.html#week3">Optional offline exercise for week 3</a></p>
+
 <h2 id="before">Before the session</h2>
 <ul>
 <li>Submit the one-page demo sheet on iCollege before 1:00 pm. Its six parts are listed <a href="#sheet">below</a>.</li>
@@ -38,7 +40,7 @@
 <li>Say who the user is and what job the agent does for that person, in two sentences.</li>
 <li>Run one task from start to finish, live.</li>
 <li>Run a second request that I give you, within what your sheet says the agent does. A prototype that only works on the rehearsed task is common, and it is better to find that out today than on February 22.</li>
-<li>Show the approval gate. Ask the agent for something irreversible and let the room watch it pause for a person.</li>
+<li>Use a simulated action to show the approval gate. Let the room see the proposed change, reject it and open the trace.</li>
 <li>Open the trace of one of the runs you just made and read it aloud: which tool was called, with which arguments, and what came back.</li>
 <li>Show the failure you have already found, in its trace, and say what you think caused it.</li>
 </ol>
@@ -79,11 +81,11 @@
 <figure><img src="assets/shots/ng_error_analysis.png" alt="Andrew Ng's letter in The Batch on improving agentic performance with evals and error analysis" loading="lazy"><figcaption><a href="https://www.deeplearning.ai/the-batch/improve-agentic-performance-with-evals-and-error-analysis-part-1">DeepLearning.AI, The Batch</a>, October 15, 2025.</figcaption></figure>
 <ol>
 <li>Pull twenty failed traces from your LangSmith project. Take them at random. If you have fewer than twenty failures, add runs that passed but took a strange path.</li>
-<li>Read each trace from the top until you reach the first step that went wrong. Write one sentence: what happened at that step, and why. Do not fix anything yet.</li>
-<li>When you have twenty sentences, group them. Five to eight categories usually appear, such as wrong tool, invented argument, poor retrieval, ignored instruction, early stop, or runaway loop.</li>
+<li>Read each trace from the top. For a failure, describe the first wrong step and its likely cause. For an unusual pass, record what worked and where the path surprised you.</li>
+<li>Group the twenty descriptions, keeping unusual passes separate. Five to eight categories usually appear, such as wrong tool, invented argument, poor retrieval, ignored instruction, early stop, or runaway loop.</li>
 <li>Count the traces in each category.</li>
-<li>Mark each category as a harness problem or a model problem. A misleading tool description is a harness problem. Clean context followed by wrong reasoning is a model problem.</li>
-<li>Choose the largest category and write the one change you will make first.</li>
+<li>For each failure category, identify a likely harness or model problem. Mark the cause as uncertain if the trace cannot distinguish them. A misleading tool description is a harness problem. Clean context followed by wrong reasoning is a model problem.</li>
+<li>Choose the largest failure category and write the one change you will make first. If no case failed, report that and ask me which cases to review.</li>
 </ol>
 <p>The whole team reads. The evaluator keeps the table, and each member takes five traces. An example of the table, from a made-up team:</p>
 <table class="plain">
@@ -96,15 +98,15 @@
 <tr><td>Ignored instruction</td><td>1</td><td>Harness</td><td>Move the refund limit from the prompt into code.</td></tr>
 </tbody>
 </table>
-<p>Expect most of your failures to be harness problems. That is good news, because the harness is the part your team controls.</p>
+<p>Separate failures from unusual passes. This sample helps you choose a fix. It cannot tell you how often all users will see that failure.</p>
 <p>Ask the room: which category did you expect to be the largest before you counted, and which one was?</p>
-<p>At 4:25 each team reports three things in two minutes: its largest category, one trace that shows it, and the first change. Keep the table. On Monday the failing cases in it become the first cases of your golden set.</p>
+<p>At 4:25 each team reports three things in two minutes: its largest failure category, one trace that shows it, and the first change. Keep the table. On Monday the failing cases in it become the first cases of your golden set.</p>
 
 <h2 id="after">Before Monday, January 25</h2>
 <ul>
 <li>Watch <a href="videos.html#w4v1">4.1 Golden sets and pass^k</a>, <a href="videos.html#w4v2">4.2 Error analysis: reading twenty traces</a>, <a href="videos.html#w4v3">4.3 LLM-as-judge and how to calibrate it</a> and <a href="videos.html#w4v4">4.4 The cost of a task</a>. Monday opens with a quiz on them.</li>
 <li>Read the two papers for week 4 with the <a href="week4.html#paper">reading guide</a>.</li>
-<li>Make the first change from your table and run the failing cases again.</li>
+<li>Save the original traces. If you have fewer than five failures, ask me which cases to use before Monday. Make the first change from your table and run the failing cases again. Mark which version produced each trace.</li>
 <li>Bring the table, and keep the agent reachable at the same link.</li>
 </ul>
 

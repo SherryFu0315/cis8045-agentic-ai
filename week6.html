@@ -13,9 +13,12 @@
 <h1>Week 6: Multi-agent systems and model choice</h1>
 <p class="meta">Meeting 6 · Monday, February 8, 5:30 to 9:45 pm · The question this week: on the same tasks, which gives the most successes per dollar, one frontier model, one open-weight model or a team of open-weight models, and how does the team fail?</p>
 
+<p data-offline><a href="offline.html#week6">Optional offline exercise for week 6</a></p>
+
 <h2 id="before">Before class</h2>
 <ul>
 <li>Watch <a href="videos.html#w6v1">6.1 Multi-agent systems and when not to build them</a>, <a href="videos.html#w6v2">6.2 Choosing a model: frontier, open-weight, or a team</a>, <a href="videos.html#w6v3">6.3 What the benchmarks say about the limits</a>, <a href="videos.html#w6v4">6.4 Build, buy or wait: platform risk and ROI</a> and <a href="videos.html#w6v5">6.5 How a model is served</a>. About eighteen minutes in all. A short quiz at the start of class covers them.</li>
+<li>Correction to video 6.4 at 2:08. Divide minutes saved per task by 60, then multiply by tasks per month and hourly labor cost including benefits. Ten minutes saved on each of 60 tasks at $30 per hour saves $300 per month. Convert review minutes to hours too.</li>
 <li>Read Wang et al. (2025), <a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents</a>, and Cemri et al. (2025), <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> The <a href="#paper">reading guide</a> for both is below. The sign-up sheet says which team leads which paper tonight and which team responds.</li>
 <li>Bring the ten golden cases from week 4, and keep your agent reachable at the link on the demo sheet.</li>
 </ul>
@@ -54,7 +57,7 @@
 <p>Open-weight also does not mean open source. The license decides what a company may do with the weights. Of the flagship models of nine open-weight families listed that day, six carried a custom license. The <a href="market.html#w6">model market</a> page shows who serves each model and at what price.</p>
 
 <h2 id="spd">Successes per dollar, with the success rate next to it</h2>
-<p>Successes per dollar is successful runs divided by total dollars. It is cost per successful task from week 4 turned over, so larger is better. The total covers every run, failed ones and retries included, and for a team of models every call to every member. Take the dollars from the cost the API reports with each response, because the price depends on which provider served the call.</p>
+<p>Divide successful runs by total agent spend in dollars. Count failed runs, retries and every proposer and aggregator call. Use the actual charges from the API. With positive spend and at least one success, successes per dollar is the reciprocal of week 4’s cost per successful task.</p>
 <p>Always report the success rate next to it, because the cheapest result per success can be one that fails most tasks. On the same leaderboard, read December 24, 2026, GPT-6 Luna came to 1.44 dollars per success and succeeded on 50 of 330 trials, about 15 percent.</p>
 <p>Ask the room: one arrangement gives twice the successes per dollar and fails four tasks in ten. Where in your agent's job would you accept that, and at which dial position?</p>
 
@@ -120,7 +123,7 @@
 <svg viewBox="0 0 1680 560" role="img" aria-label="Arm C. Three proposer models each answer the same task. Their three answers go to one aggregator model, which writes the one answer that the check sees."><defs><marker id="w6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#0039a6"/></marker></defs><g font-size="56" fill="#16181d" text-anchor="middle"><rect x="10" y="15" width="400" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="99">Proposer 1</text><rect x="10" y="215" width="400" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="299">Proposer 2</text><rect x="10" y="415" width="400" height="130" rx="6" fill="none" stroke="#16181d" stroke-width="4"/><text x="210" y="499">Proposer 3</text><rect x="660" y="15" width="420" height="530" rx="6" fill="none" stroke="#0039a6" stroke-width="6"/><text x="870" y="299" fill="#0039a6">Aggregator</text></g><g stroke="#0039a6" stroke-width="5" fill="none" marker-end="url(#w6)"><line x1="410" y1="80" x2="652" y2="80"/><line x1="410" y1="280" x2="652" y2="280"/><line x1="410" y1="480" x2="652" y2="480"/><line x1="1080" y1="280" x2="1220" y2="280"/></g><text x="1300" y="299" font-size="56" fill="#16181d">One answer</text></svg>
 <figcaption>Arm C: three proposers, one aggregator, one round.</figcaption>
 </figure>
-<p>The second half of the question is how the team fails. Two teammates label arm C's failed runs, up to ten, and two successful ones with the failure modes of the taxonomy in the second paper. They work alone, then compare. A mode that does not apply is recorded as not applicable: several modes describe a conversation between agents, and arm C's proposers never exchange messages.</p>
+<p>The second half of the question is how the team fails. Choose up to ten arm C failures and two successes, or all available if fewer. Two teammates independently label the same traces using the second paper’s taxonomy. Then compare. A mode that does not apply is recorded as not applicable: several modes describe a conversation between agents, and arm C's proposers never exchange messages.</p>
 <div class="paths">
 <div>
 <h3>Code path</h3>
@@ -128,7 +131,7 @@
 <li>Open the experiment notebook and enter the models from the experiment card: one each for arms A and B, three proposers and an aggregator for arm C.</li>
 <li>Run it. The notebook interleaves the arms, checks every run and records the cost of every call.</li>
 <li>Read the table: successes out of thirty, dollars, success rate and successes per dollar for each arm.</li>
-<li>Label arm C's failed runs and two successful ones, two of you, each alone. Each trace shows every proposer's answer and the aggregator's.</li>
+<li>Label the selected arm C traces independently. Each trace shows every proposer's answer and the aggregator's.</li>
 <li>Compare. Record on how many traces your labels match, settle the differences, and count the failed runs' labels in each category.</li>
 <li>Enter your row in the pooled sheet.</li>
 </ol>
@@ -139,28 +142,28 @@
 <li>Open the experiment form, which is the same notebook with the code hidden, and choose the models from the experiment card for each arm.</li>
 <li>Press run. The form makes the same runs and records the same costs.</li>
 <li>Read the table: the same four numbers for each arm.</li>
-<li>Label arm C's failed runs and two successful ones, two of you, each alone.</li>
+<li>Label the selected arm C traces independently.</li>
 <li>Compare, record the matches, settle the differences and count the failed runs' labels in each category.</li>
 <li>Enter your row in the pooled sheet.</li>
 </ol>
 </div>
 </div>
-<p>In the pooled sheet each team enters the successes out of thirty and the dollars for each arm, and for arm C the number of labels in each of the three categories and how often the two labelers agreed. The sheet computes the rest.</p>
+<p>In the pooled sheet enter successes out of thirty and dollars by arm, then arm C counts by category and labeler agreement. For each arm, divide pooled successes by pooled agent spend in dollars. Count every call, including retries. If spend is missing or totals zero, the ratio is undefined.</p>
 <p>The forecast question, answered alone at 5:30: in the pooled class result, which arm will give the most successes per dollar: A, B or C?</p>
 
 <h2 id="results">Pooled results and the trace of the week</h2>
-<p>At 8:15 the pooled sheet goes on the screen as two charts. The first shows the success rate and successes per dollar for each arm, with one dot per team. Each team is one replication, so a gap between arms smaller than the spread between teams is not a finding yet. The second shows arm C's failure labels by category.</p>
+<p>At 8:15 compare each team's success rate and successes per dollar by arm, then arm C's failure counts by category. The intervals assume independent runs. Teams share ten tasks. Inspect paired differences by task and the range across teams.</p>
 <ul>
 <li>H1 holds if arm B's successes per dollar, divided by arm A's, reach the multiple on your card. Then read arm B's success rate. Could your organization live with it?</li>
-<li>H2 has two halves. Arm C needs more successes than arm B, by more than the teams differ from each other, and fewer successes per dollar. It fails if the extra calls bought no successes, or if arm C wins per dollar as well.</li>
-<li>H3 holds if the category on your card collects the most labels. In the paper that was system design issues, with 44.2 percent. Arm C's models never converse, so our order may differ.</li>
+<li>For H2, subtract B’s successes from C’s out of thirty. Compare the gain with your prediction. C must pass more runs and deliver fewer successes per dollar. Report team spread separately.</li>
+<li>For H3, count one agreed category per failure. Report ties or no failures as inconclusive. In the paper that was system design issues, with 44.2 percent. Arm C's models never converse, so our order may differ.</li>
 </ul>
 <p>Five threats to validity apply tonight. Ten tasks are few, and a different ten could reorder the arms. Arm C is one layout, so its result says nothing about an orchestrator with workers or a reviewer. Sampling settings are unequal, because some closed models accept no temperature setting. Repeated runs are our only control. Providers and prices change, so tonight's order holds at tonight's prices. One control is missing: the best single open-weight model sampled three times and combined. Without it we cannot tell mixing models from having three answers.</p>
 <p>Ask the room: on your own sheet arm C beat arm B by two successes out of thirty, and a manager wants to switch tomorrow. What do you tell her?</p>
 <p>Trace of the week: we open one arm C run in which the proposers disagreed and the combined answer was wrong. Read what each proposer said, then what the aggregator kept. Was a correct answer on the table and dropped, or did none of the three have it? Label the run from the taxonomy.</p>
 
 <h2 id="studio">Studio: your own agent on one other model</h2>
-<p>Part two of the night runs on your own agent: the ten golden cases from week 4, three times each, on one other model. A team that built on a closed model tries an open-weight one, and the reverse. Change nothing else. Compare pass^3 and cost per successful task with your week 4 numbers. This is the model-choice evidence for the <a href="project.html#memo">decision memo</a>.</p>
+<p>In an isolated copy of your week 4 agent, run the same ten cases three times each. Switch from closed to open-weight or the reverse. Keep the harness and data fixed. If only a tier change is available, tell me before drawing a model comparison. Compare pass^3 and cost per successful task with your week 4 numbers. This is the model-choice evidence for the <a href="project.html#memo">decision memo</a>.</p>
 <p>When I sit with your team I ask two questions.</p>
 <ol>
 <li>Which golden case changed its result with the model, and where in the trace do the two models part?</li>

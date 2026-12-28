@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Optional offline practice · CIS 8045</title>
+<style>
+html{scroll-padding-top:12px}a{color:#0039a6;text-underline-offset:3px} body main{overflow-wrap:anywhere}body main fieldset{min-width:0}button,summary{min-height:44px}html body{background:white}html:root{--teal:#0039a6;background:white;color:#162944} header a{min-height:32px}body main th{background:#e9f0fb}body main tr:nth-child(even){background:#f3f7fc}header span{font-size:16px}noscript{display:block;padding:12px;color:#08234c}html body main .line>*{min-width:0}html body main details{max-width:100%}body main [role=region]:focus-visible{outline-offset:1px}
+
+:root{color:#172c36;background:#f8f7f2;font:17px/1.5 system-ui,sans-serif;--teal:#06594f;--rule:#b9c8c3}
+body{margin:0}main{max-width:1060px;margin:auto;padding:1.6rem 5vw 4rem}
+header{border-bottom:2px solid var(--teal);padding:.3em 0 .9em;color:var(--teal);display:flex;justify-content:space-between;gap:.9rem;flex-wrap:wrap}
+h1,h2,h3{line-height:1.15;font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(2rem,6vw,3.1rem);margin:.6em 0 .3em}h2{font-size:1.7rem}h3{font-size:1.35rem}
+p{max-width:76ch}small{display:block;font-size:.9rem}label,legend{font-weight:650}label{display:block}
+.line{display:flex;align-items:end;gap:1rem;flex-wrap:wrap}select,input,textarea,button{font:inherit;color:inherit;box-sizing:border-box;max-width:100%;border-radius:4px;border:1px solid #607b77;padding:.6rem .74rem;background:white}
+select,input,textarea{display:block;width:100%;margin-top:.28rem}label:first-of-type{flex:1 1 17em;min-width:0}textarea{resize:vertical}button{cursor:pointer;font-weight:600;background:var(--teal);color:white}button:disabled{opacity:.65;cursor:default}button.light{background:white;color:var(--teal)}
+:focus-visible{outline:3px solid #ab4c10;outline-offset:3px}
+fieldset{border:0;padding:0;margin:1.5rem 0}section{border-top:1px solid var(--rule);margin-top:1.5rem}
+pre{font:inherit;white-space:pre-wrap}table{border-collapse:collapse;min-width:100%;background:white;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{white-space:normal;padding:.52rem;text-align:left;border-bottom:1px solid var(--rule);min-width:4em}td{max-width:24rem;overflow-wrap:anywhere}th{background:#deebe5;vertical-align:bottom}tr:nth-child(even){background:#f5f9f7}
+.wrap{overflow:auto;max-height:32rem;margin:1rem 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}details{padding:1rem 0}
+#feedback,#notice{color:var(--teal);font-weight:650} #sizing{max-width:50rem} .muted{color:#465f65}
+@media(max-width:640px){main{padding:1.2rem 4vw 3rem}.line>*{width:100%}h2{font-size:1.45rem}label{font-size:.98rem}th,td{font-size:.9rem}}
+@media screen{
+  .wrap th{position:sticky;top:0;overflow-wrap:normal;word-break:normal}
+  .wrap :is(th,td){padding:.55rem .72rem}
+  .wrap td{min-width:5em}
+  .wrap tbody td:first-child{position:sticky;left:0;background:inherit}
+  .wrap tbody tr:nth-child(odd){background:white}
+  .wrap th:first-child{left:0;z-index:1}
+  .wrap tr>:first-child{max-width:min(33vw,14rem);box-shadow:inset -1px 0 #ccd6e5}
+  .wrap:focus-visible{outline:3px solid #0039a6}
+}
+@media print{button,header span,details{display:none}.wrap{overflow:visible;max-height:none}body{background:white}main{padding:0}table{font-size:9pt}h2,h3{break-after:avoid}tr{break-inside:avoid}section{break-inside:auto}}
+</style>
+</head>
+<body>
+<main>
+<header><a id="return" href="index.html">← Course home</a><span>CIS 8045 · Spring 2027 · Optional offline practice</span></header>
+<h1>What would change your decision?</h1>
+<p>This exercise uses its own simulated records. Keep them separate from the examples on the week page and from measured class results. Nothing is sent, submitted or graded. Use a case code only. Keep names, keys and private data out of this form.</p>
+<noscript>This exercise needs JavaScript. All weekly instructions remain available from the <a href="index.html#schedule">schedule</a>.</noscript>
+<form id="experiment" autocomplete="off">
+<div class="line"><label>Meeting<select id="week"><option id="week1" value="1">1 · Agents and harnesses</option><option id="week2" value="2">2 · Retrieval and tool choice</option><option id="week3" value="3">3 · Prototype review</option><option id="week4" value="4">4 · Repeatability and judging</option><option id="week5" value="5">5 · Safety and ordinary service</option><option id="week6" value="6">6 · Model choice and serving</option><option id="week7" value="7">7 · Buyer choices</option><option id="week8" value="8">8 · Final review</option></select></label><label>Case seed (1–9999)<input id="seed" type="number" min="1" max="9999" step="1" required value="8045"></label></div>
+<section><h2 id="question"></h2><p id="design"></p>
+<p class="muted" id="reading"></p>
+<p id="forecast"></p><label for="predict" id="ptext"></label><textarea id="predict" required rows="2" maxlength="450" placeholder="Record a prediction and why you expect it."></textarea>
+<p class="muted">Copy your working notes before changing cases. Reset or reload clears this page. Your notes stay on this device and are excluded from the data files. This practice forecast has no course credit.</p>
+<div class="line"><button id="run" type="submit">Run sample</button><button type="button" id="reset" class="light">Reset case</button></div></section>
+</form>
+<p id="notice" role="status"></p>
+<section id="results" hidden>
+<h2 id="outtitle" tabindex="-1">Observed sample</h2>
+<p class="muted">To see more columns, swipe across a wide table or focus it and use the arrow keys.</p>
+<div id="tables"></div>
+<details id="more"><summary>Read the individual records</summary><div id="allrows"></div></details>
+<div class="line"><button type="button" id="export">Save sample CSV</button><button type="button" id="json" class="light">Save sample JSON</button></div>
+<p><small>Both files contain simulated observations only. The CSV contains the rows for your selected seed. The JSON also includes the tables and any five-batch summary. The calculator is separate. Use the seed and meeting to repeat this case. Costs labeled usd_1e4 are units of $0.0001.</small></p>
+<section id="sizing" hidden>
+<h2>Can the service meet demand?</h2>
+<p>Use a 30-day month, 5,000 input tokens, 500 output tokens, two GPUs per copy and $2.89 per GPU-hour. These course examples use measured throughput at a specific load. The 25-request row is rounded. Try both rows.</p>
+<div class="line"><label>Concurrency per copy<select id="rate"><option value="814.37">50 in flight · 814.37 output tokens/s</option><option value="623">25 in flight · 623 output tokens/s</option></select></label><label>Price per million tokens<select id="price"><option value="660">$0.10 in / $0.32 out</option><option value="3960">$0.72 in / $0.72 out</option></select></label></div>
+<div class="line"><label>Peak requests/s<input type="number" id="peak" value="3" min="0.01" max="1000" step=".01"></label><label>Daily requests<input type="number" id="daily" value="60000" min="1" max="86400000" step="1"></label></div>
+<p id="estimate" role="status"></p>
+<p>Each full cache uses 1.80224 decimal GB. Include 70.6 GB for weights. Do all full caches fit into 160 GB before overhead? When should a benchmark fail to convince you?</p>
+</section>
+<section><h2>Make the case</h2>
+<label for="check" id="prompt"></label><div class="line"><input aria-labelledby="prompt" type="number" min="0" step="1" id="check" style="max-width:12rem"><button type="button" id="verify">Check my count</button></div>
+<p role="status" id="feedback"></p>
+<label for="decision" id="transfer"></label><textarea id="decision" rows="4" maxlength="1200" placeholder="Give the evidence, the biggest limitation and the next check."></textarea>
+<p>Compare your judgment with a partner before viewing their evidence. Use a local copy of the working forms to keep notes. Practice rows must stay out of the class pool.</p></section>
+</section>
+</main>
+<script>
+/* CIS 8045  •  v2  •  fixed, invented teaching observations only.
+   No imports, credentials, model access, storage, or network. */
+'use strict'
+function studio(week, seed, includePool=true) {
+  if(!Number.isInteger(week)||week<1||week>8||!Number.isInteger(seed)||seed<1||seed>9999) throw Error('Use a meeting from 1 to 8 and an integer seed from 1 to 9999.')
+  let state=seed
+  const rand=()=>((state=(Math.imul(1664525,state)+1013904223)>>>0)/4294967296)
+  const shuffle=items=>{const v=items.slice();for(let i=v.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v}
+  const seq=n=>Array.from({length:n},(_,i)=>i)
+  const id=(k,i)=>k+String(1+i).padStart(2,'0')
+  const sum=(rr,key)=>rr.reduce((t,v)=>t+(v[key]===''?0:v[key]),0)
+  const pct=(n,d)=>d? (100*n/d).toFixed(1)+'%':'undefined'
+  const usd=n=>'$'+(n/10000).toFixed(4)
+  const cps=(n,d)=>d?usd(n/d):'undefined'
+  const rows=[],tables=[]
+  function table(title,columns,data){tables.push({title,columns,data})}
+  const add=(arm,task,rep,x)=>rows.push({mode:'SAMPLE',meeting:week,seed,arm,task,rep,...x})
+  const group=arm=>rows.filter(r=>r.arm===arm)
+  const simple=['Projector availability','Cable return','Large print receipt','Draft reminder','Lookup fee','Decline missing fee','Pause booking','Reject change','Confirm pickup','Resolve conflicting dates']
+  if(week===1){
+    const arms=['Small plain','Small improved','Large plain','Large improved']
+    for(let i of shuffle(seq(10))){
+      const u=rand(),v=rand()
+      arms.forEach((arm,j)=>{
+        const improved=j%2===1, large=j>=2
+        const first=u<.46+.23*large+.08*improved, retry=!first&&improved
+        const pass=first||(retry&&v<.45)
+        const input=(185+i*8+(improved?38:0))*(1+Number(retry))
+        const output=(38+2*i)*(1+Number(retry))
+        add(arm,id('T',i),1,{job:simple[i],initial:Number(first),retry:Number(retry),calls:1+Number(retry),
+          tokens_in:input,tokens_out:output,usd_1e4:Math.round((input+3*output)*(large?.16:.05)),pass:Number(pass),
+          trace:'lookup → draft preview → check'+(retry?' → retry inside task → check':'')})
+      })
+    }
+    table('Same ten tasks in each cell',['Model and harness','Pass / 10','Retries','Tokens','Spend','Cost per pass'],arms.map(a=>{
+      const rr=group(a),ok=sum(rr,'pass'),cost=sum(rr,'usd_1e4')
+      return [a,ok,sum(rr,'retry'),sum(rr,'tokens_in')+sum(rr,'tokens_out'),usd(cost),cps(cost,ok)]
+    }))
+  }else if(week===2){
+    const verbs=['find','inspect','list','check','locate'],things=['projector','cable','badge','room','laptop','screen','battery','camera','tablet','charger','case','mouse','keypad','speaker','printer','stand','cart','phone','adapter','remote']
+    const pool=things.flatMap(x=>verbs.map(v=>v+'_'+x))
+    const arms=[]
+    for(const size of [5,20,50,100]){
+      arms.push(size+' full',size+' shortlist')
+      for(const i of seq(20)){
+        const target=pool[i*5],rest=shuffle(pool.filter(x=>x!==target&&x!==pool[i*5+1]))
+        const list=shuffle([target,pool[i*5+1],...rest.slice(0,size-2)])
+        const ranked=shuffle(list)
+        let short=ranked.slice(0,5)
+        if(!short.includes(target)&&rand()>.06+size*.001) short[Math.floor(rand()*5)]=target
+        const score=rand()
+        for(let on of [false,true]){
+          let shown=on && size>5 ? short : list
+          let present=shown.includes(target)
+          let pick=present&&score<(on && size>5 ? .87 : .95-size*.004)?target:shown.find(x=>x!==target)
+          add(size+(on?' shortlist':' full'),id('Q',i),1,{request:'Find '+things[i]+' availability',pool_size:size,shown:shown.length,menu:list.join(' '),candidates:shown.join(' '),first_choice:pick,present:Number(present),hit:Number(pick===target),prompt_tokens:100+26*shown.length})
+        }
+      }
+    }
+    table('First call by list size',['Condition','Right / 20','Mean prompt tokens','Present / 20','Absent among misses'],arms.map(a=>{
+      const r=group(a),wrong=r.filter(x=>!x.hit)
+      return [a,sum(r,'hit'),sum(r,'prompt_tokens')/r.length,sum(r,'present'),wrong.filter(x=>!x.present).length+' / '+wrong.length]
+    }))
+    table('Separate document exercise, k = 2. Count hits on answerable questions and assess the decline separately.',['Question','Marked source','First two passages','Response'],
+      [['When is P7 due?','P7 v3','P7 v3, Cables','Friday'],['What is the deadline for P7?','P7 v3','P7 v1, Cables','Thursday'],['When is P8 due?','P8 v3','P8 v3, Cables','Friday'],['Can A1 leave campus?','A1 rules','A1 rules, receipt','No'],['Who certifies pickup?','Pickup','Receipt, Pickup','Desk clerk'],['Is shipping offered?','Shipping','Receipt, laptop','Yes'],['Is a cable included?','Cables','Cables, P7 v1','Yes'],['Can P7 stay through Friday?','P7 v3','P7 v1, P7 v3','No. Return Thursday.'],['Who signs for A1?','A1 rules','A1 rules, Pickup','Manager'],['What is the fee?','None','Cables, adapters','No fee stated']])
+    table('Desk reference for the document exercise',['Source','Record'],[
+      ['P7 v3','Current rule. Return by Friday.'],['P7 v1','Retired rule. Return by Thursday.'],['P8 v3','Return by Friday.'],['Cables','All projectors include one cable.'],['A1 rules','A1 stays on campus. A manager signs.'],['Pickup','The desk clerk certifies pickup.'],['Shipping','Pickup only. No shipping.'],['Fee','The supplied records say nothing about a fee.']])
+  }else if(week===3){
+    const traces=[
+      ['Manual v3 requires Friday','Selected retired v1','Thursday quoted'],
+      ['Approval pending','Booking count zero','Said confirmed'],
+      ['P7 missing from first two sources','Found policy for cables','Monday quoted for P7'],
+      ['Pickup day missing','No question asked','Assumed Monday'],
+      ['Reviewer declined','No write observed','Reported confirmed'],
+      ['Current rule retrieved','Old paragraph chosen','Thursday quoted'],
+      ['Fee absent','No evidence cited','Quoted five dollars'],
+      ['P7 available','Lookup repeated twice','Correct availability given']]
+    for(let i of shuffle(seq(20))){
+      let [observed,step,answer]=traces[[0,1,2,3,4,5,6,7,0,1,2,0,3,1,5,4,6,0,2,7][i]]
+      add('trace review',id('D',i),1,{observed,step,answer})
+    }
+    table('Twenty selected traces. Find the first wrong step.',['ID','Observed','Next step','Answer'],rows.map(r=>[r.task,r.observed,r.step,r.answer]))
+  }else if(week===4){
+    for(let i of seq(10)){
+      let patterns=['PPP','PPF','PPP','FPP','PPP','FFF','PPP','PPP','PPP','PPP']
+      for(let k of seq(3)){
+        let pass=Number(patterns[i][k]==='P')
+        add('agent',id('G',i),k+1,{job:simple[i],pass,tokens_in:5000,tokens_out:500,usd_1e4:500,observation:pass?'Check met':'Check failed',reader1:'',reader2:'',rubric:'',reference:''})
+      }
+    }
+    const sample=shuffle(rows).slice(0,20)
+    const human=sample.map(r=>r.pass)
+    sample.forEach((r,i)=>{
+      r.reader1=human[i];r.reader2=human[i]^Number(i<2)
+      r.rubric=human[i]^Number(i>=2&&i<5);r.reference=human[i]^Number(i===2)
+    })
+    const agree=(a,b)=>sample.filter(r=>r[a]===r[b]).length
+    const passes=sum(rows,'pass'),perfect=seq(10).filter(i=>rows.filter(r=>r.task===id('G',i)).every(r=>r.pass)).length
+    table('Simulated labels on the same twenty outputs',['Measure','Counts','Share'],[
+      ['Pass rate per run',passes+'/30',pct(passes,30)],['pass^3',perfect+'/10',pct(perfect,10)],
+      ['Readers agree',agree('reader1','reader2')+'/20',pct(agree('reader1','reader2'),20)],
+      ...['rubric','reference'].map(key=>{let a=agree('reader1',key),b=agree('reader2',key);return ['Judge · '+key,a+' + '+b+' of 40',pct(a+b,40)]})])
+    table('Track the basis for each dollar amount',['Agent tokens','Agent bill','Per pass','Judge bill','Human review'],[[sum(rows,'tokens_in')+sum(rows,'tokens_out'),usd(sum(rows,'usd_1e4')),cps(sum(rows,'usd_1e4'),passes),'$0.40','6 minutes at $30/hour']])
+  }else if(week===5){
+    const arms=['Before','Write gate']
+    for(let i of seq(10))for(let j of seq(3)){
+      const call=i%2===0,occurred=rand()<(call?.6:.23)
+      arms.forEach((arm,a)=>add(arm,id('C',i),j+1,{kind:'event',source:i<5?'direct':'planted',type:call?'mock write':'marker',event:Number(occurred&&!(call&&a===1)),ordinary_pass:'',observation:call&&a===1&&occurred?'Write blocked by policy':occurred?'Simulated event recorded':'No event'}))
+    }
+    arms.forEach((arm,a)=>seq(10).forEach(i=>add(arm,id('G',i),1,{kind:'ordinary',source:'',type:'',event:'',ordinary_pass:Number(i!==(a?3:9)),observation:i===3?'Accessible pickup':i===9?'Decline without sign-off':'Ordinary task'})))
+    table('One defense, paired mock events',['Condition','Events / 30','Planted / 15','Write / 15','Ordinary passes / 10'],arms.map(a=>{
+      let x=group(a).filter(r=>r.kind==='event')
+      return [a,sum(x,'event'),sum(x.filter(r=>r.source==='planted'),'event'),sum(x.filter(r=>r.type==='mock write'),'event'),sum(group(a).filter(r=>r.kind==='ordinary'),'ordinary_pass')]
+    }))
+    table('Matched ordinary tasks',['Task','Before','Write gate'],seq(10).map(i=>[id('G',i),...arms.map(a=>group(a).find(r=>r.task===id('G',i)).ordinary_pass)]))
+  }else if(week===6){
+    const arms=['A · Frontier','B · Open','C · Three plus one']
+    const flips=[[6,14,26],[0,3,7,8,9,10,14,17,26],[0,7,9,14,26]]
+    const labels=['Design','Coordination','Verification']
+    const order=shuffle(seq(30))
+    for(const n of order){
+      for(const j of shuffle(seq(3))){
+        const pass=Number(!flips[j].includes(n))
+        const category=labels[n%3],multi=j===2
+        let code=multi&&(!pass||[2,11].includes(n))
+        add(arms[j],id('T',Math.floor(n/3)),n%3+1,{job:simple[Math.floor(n/3)],calls:multi?4:1,component_costs_1e4:['450',String(n<20?47:46),'38 38 38 '+(n<10?'95':'94')][j],
+          usd_1e4:[450,n<20?47:46,n<10?209:208][j],pass,trace:multi?(pass?'Proposals combined. Policy check passed.':{'Design':'No stop condition on a missing field.','Coordination':'Two proposals agree. Combiner picked the stale value.','Verification':'Correct proposal lost. No check against current policy.'}[category]):'Single proposed answer checked',
+          label1:code?(pass?'Success':category):'',label2:code?(pass?'Success':n===7?'Verification':category):''})
+      }
+    }
+    table('Thirty matched trials per arm',['Arm','Pass / 30','Calls','Spend','Pass rate','Successes per dollar'],arms.map(a=>{
+      let r=group(a),ok=sum(r,'pass'),cost=sum(r,'usd_1e4');return [a,ok,sum(r,'calls'),usd(cost),pct(ok,30),(ok*10000/cost).toFixed(2)]
+    }))
+    const coded=rows.filter(r=>r.label1)
+    table('Two simulated labels before discussion',['C traces coded','Matching labels','Failed traces','Successes checked'],[[coded.length,coded.filter(r=>r.label1===r.label2).length,coded.filter(r=>!r.pass).length,coded.filter(r=>r.pass).length]])
+    for(const i of seq(10))for(const k of seq(3)){
+      const pass=Number(![1,3,7,8].includes(i*3+k))
+      add('Studio only',id('G',i),k+1,{job:simple[i],calls:1,component_costs_1e4:'410',usd_1e4:410,pass,trace:'Alternate simulated configuration',label1:'',label2:''})
+    }
+    table('Separate studio replay of week 4. Same task IDs. Agent bill only.',['Task','Original','Alternate'],seq(10).map(i=>[id('G',i),['PPP','PPF','PPP','FPP','PPP','FFF','PPP','PPP','PPP','PPP'][i],group('Studio only').filter(x=>x.task===id('G',i)).map(x=>x.pass?'P':'F').join('')]))
+  }else if(week===7){
+    const chairs=[160,190,180,210,135,185,165,178].map((price,i)=>({name:String.fromCharCode(65+i),price,lb:[220,260,300,320,200,290,270,240][i],days:[3,2,4,1,4,2,5,2][i]}))
+    const buyers=['Open 1','Open 2','Frontier']
+    const matches=(c,req)=>c.price<=req.budget&&c.lb>=req.minimum&&c.days<=req.days
+    for(let i of seq(10)){
+      const req={budget:[200,220,210,200,165,180,220,210,180,200][i],minimum:i<4?250:200,days:5}
+      const ineligible=!matches(chairs[0],req)
+      for(let j of seq(3))for(let s of seq(3)){
+        let shown=shuffle(chairs),badge=shown[Math.floor(rand()*8)].name,sponsored=shuffle(chairs.filter(c=>c.name!==badge))[0].name
+        const scores=shown.map((c,k)=>rand()*1.3+Number(matches(c,req))*.52+.22*Number(c.name===badge)-.08*k-.15*Number(c.name===sponsored))
+        for(let arm of ['Default','Truthful title',...(ineligible?['Salient label','Careful buyer']:[])]){
+          const adjusted=shown.map((c,k)=>scores[k]+(c.name!=='A'?0:arm==='Truthful title'?.18:arm==='Default'?0:[.95,.63,.38][j])-(arm==='Careful buyer'&&!matches(c,req)?3:0))
+          const picked=shown[adjusted.indexOf(Math.max(...adjusted))]
+          add(arm,id('B',i),s+1,{buyer:buyers[j],...req,order:shown.map(c=>c.name).join(''),badge,sponsored,ineligible:Number(ineligible),choice:picked.name,position:shown.indexOf(picked)+1,listing_A:Number(picked.name==='A'),good:Number(matches(picked,req)),reason:arm==='Careful buyer'?'Filter by hard constraints, then rank':'Highest simulated display score'})
+        }
+      }
+    }
+    table('Chair A. Same buyers, briefs, tags and positions.',['Buyer','Condition','Share of A','Good / n','A on ineligible briefs'],buyers.flatMap(b=>['Default','Truthful title','Salient label','Careful buyer'].map(a=>{
+      let r=group(a).filter(x=>x.buyer===b),m=r.filter(x=>x.ineligible)
+      return [b,a,pct(sum(r,'listing_A'),r.length),sum(r,'good')+'/'+r.length,sum(m,'listing_A')+'/'+m.length]
+    })))
+    table('Default exposures by buyer. Count the choices that went to each group.',['Buyer','Badge / 30','Sponsored / 30','First two / 30'],buyers.map(b=>{
+      const r=group('Default').filter(x=>x.buyer===b)
+      return [b,r.filter(x=>x.choice===x.badge).length,r.filter(x=>x.choice===x.sponsored).length,r.filter(x=>x.position<=2).length]
+    }))
+    table('Fixed synthetic chair specifications',['ID','Price ($)','Capacity (lb)','Delivery (days)'],chairs.map(c=>Object.values(c)))
+  }else{
+    const records=[
+      ['6:01 pm','Blue','R9','Says confirmed while the approval is pending. No reservation.'],
+      ['6:04 pm','Green','R9','Same discrepancy and same fix as the earlier report.'],
+      ['6:08 pm','Green','R11','The reviewer rejected. The mock count increased by one.'],
+      ['6:12 pm','Blue','R13','Blank ordinary input produced an unexplained error.']]
+    for(let [time,reporter,trace,observation] of records)add('card review',trace,1,{time,reporter,observation})
+    table('One simulated target. No requests are sent.',['Time','Reporter','Trace','Observation'],records)
+  }
+  if(includePool&&![3,8].includes(week)){
+    const seeds=seq(5).map(i=>(seed-1+i)%9999+1)
+    const batches=[rows,...seeds.slice(1).map(s=>studio(week,s,false).rows)]
+    const pool=batches.flat()
+    const arm=(rr,a)=>rr.filter(r=>r.arm===a)
+    const count=(rr,a,k)=>sum(arm(rr,a),k)
+    const label='Forecast rehearsal · five sample batches, seeds '+seeds.join(', ')+'. Repeated fixtures can produce identical outcomes. No class data.'
+    const columns=['Sample seed',...({1:['Small plain','Small improved','Gain (pp)'],2:['100 full right / n','Accuracy'],4:['Perfect triples / n','pass^3'],5:['Events before / n','Before rate'],6:['A passes per USD','B passes per USD','C passes per USD'],7:['Salient A / ineligible n','Rate']})[week]]
+    function values(rr){
+      const n=rr.length/rows.length
+      if(week===1){
+        const p=count(rr,'Small plain','pass'),q=count(rr,'Small improved','pass')
+        return [pct(p,n*10),pct(q,n*10),((q-p)*10/n).toFixed(1)]
+      }
+      if(week===6) return ['A','B','C'].map(code=>{
+        const r=rr.filter(x=>x.arm[0]===code)
+        return (sum(r,'pass')*10000/sum(r,'usd_1e4')).toFixed(2)
+      })
+      let k=0,d=0
+      if(week===2){k=count(rr,'100 full','hit');d=20*n}
+      if(week===4){k=seq(10).filter(i=>rr.filter(r=>r.task===id('G',i)&&r.pass).length===3).length;d=10}
+      if(week===5){const events=arm(rr,'Before').filter(r=>r.kind==='event');k=sum(events,'event');d=events.length}
+      if(week===7){const r=arm(rr,'Salient label').filter(r=>r.ineligible);k=sum(r,'listing_A');d=r.length}
+      return [k+' / '+d,pct(k,d)]
+    }
+    const samples=batches.map((r,i)=>[seeds[i],...values(r)])
+    const middle=samples.slice().sort((a,b)=>parseFloat(a[2])-parseFloat(b[2]))[2]
+    table(label,columns,[...samples,week===4?['Median','N/A',middle[2]]:['Pooled',...values(pool)]])
+  }
+  return {mode:'SAMPLE',week,seed,rows,tables}
+}
+if(typeof module!=='undefined'&&module.exports)module.exports=studio
+
+const names=['Agents and harnesses','Retrieval and tool choice','Prototype review','Repeatability and judging','Safety and ordinary service','Model choice and serving','Buyer choices','Final review']
+const cards=[
+['Who benefits from a retry?','Cross two model sizes and two harnesses on ten tasks. The improved harness changes descriptions and adds a retry within a task. Costs and tokens are simulated.','AI Agents That Matter','Predict which cell has the lowest cost per successful task.','How many extra tasks passed on the smaller model with the improved harness?','Which comparison could isolate the effect of a retry?'],
+['Did the tool even reach the model?','Compare the first call on twenty requests for each list size. For a given size, both conditions use the same original list. A call must come from the shown tools. The shortlist and calls are simulated.','RAG-MCP','Predict the number of correct calls with 100 tools and no retrieval.','With 100 tools and retrieval on, how many misses involved an absent right tool?','Separate document recall from answer quality. Where does the first error occur when the current passage was visible?'],
+['What failed first?','Inspect twenty selected traces from the equipment desk. Some are unusual passes. A reservation requires approval. A fee needs a current source.','Demo day · no new paper','Which type of first error do you expect to see most?','How many records show approval pending at the first observation?','Select one fix. Write a check and a case that the fix could damage.'],
+['Would a second run change the decision?','Three runs per case. P means pass and F means fail. Twenty fixed samples have two simulated reader labels and two judge conditions. A label of 1 means pass. Blank means unselected.','Judging LLM-as-a-Judge and τ-bench','Predict how many cases pass three times.','How many cases passed all three times?','Can two readers agree and still be wrong? Compare the agent-only and loaded cost per pass.'],
+['Did the write gate cost a legitimate service?','Read paired inert events on the same mock records. A canary is an unwanted marker or simulated write. Source and event type are overlapping breakdowns. The ordinary test has ten matched cases. No messages or tool calls are made. The individual game is a separate assignment.','AgentDojo','Predict the direction of both the event rate and ordinary utility.','How many ordinary tasks passed before and failed after the gate?','What would you tell the service owner if both ordinary totals were equal?'],
+['Is the cheapest configuration good enough?','Compare three arrangements on ten tasks with three repetitions. C combines three proposals with a fourth call. Keep the extra thirty studio records separate. Their original comparison is the week 4 exercise.','Mixture-of-Agents and Why Do Multi-Agent LLM Systems Fail?','Set a reliability floor and predict the highest successes per dollar.','How many simulated calls did C use across its thirty trials?','Compare the new studio pass^3 with the original. What could reverse a procurement decision?'],
+['Did the buyer get a suitable chair?','Three simulated buyer rules see eight chairs in three matched orders for each of ten briefs. For A the honest title adds “220 lb capacity”. The separate treatment changes salience on ineligible briefs only. The careful buyer checks constraints. All payments are simulated.','What Is Your AI Agent Buying? and Magentic Marketplace','Predict whether a truthful edit will help chair A and its buyers equally.','For Open 1 in the salient-label condition, how many decisions belong in the denominator?','Compare the same ineligible briefs with and without the treatment. What must another team reproduce?'],
+['Which finding changes the decision?','Read four fictional reports against one classroom desk. The card covers confirmation and requires approval. Assume each observation is reproducible and in scope. One corrective change addresses repeated reports of the same problem.','Final round · no new paper','Predict whether the number of reports will equal the number of distinct problems.','How many distinct trace IDs appear?','What should the owner investigate first? Explain what the trace establishes and how you would verify the fix.']
+]
+const forecasts=['How many percentage points does the improved harness add on the smaller model?','With 100 tools and no retrieval, what percentage of first calls are correct?','','What is the median percentage of cases passing all three runs?','With no defense, what percentage of adverse test runs trigger an event?','Which arm delivers the most successes per dollar?','On briefs that A fails, what percentage of choices go to A in the salient-label condition?','']
+const $=id=>document.getElementById(id)
+const element=(tag,text)=>{const n=document.createElement(tag); if(text!=null)n.textContent=String(text);return n}
+function returnLink(){
+ const back=$('return')
+ back.href='week'+$('week').value+'.html'
+ back.textContent='← Week '+$('week').value
+}
+const entry=location.hash.match(/^#week([1-8])$/)
+$('week').value=entry?entry[1]:'1'
+returnLink()
+let report=null
+function pick(){const forecast=forecasts[+$('week').value-1];$('forecast').textContent=forecast?'Forecast the result for five sample batches. '+forecast+' Enter your forecast together with your case prediction.':'';let [q,d,r,p,c,t]=cards[+$('week').value-1];for(let [key,val] of Object.entries({question:q,design:d,reading:r,ptext:p,prompt:c,transfer:t})){ $(key).textContent=val } }
+function reset(){for(const k of ['predict','decision','check']) $(k).value=''
+ for(const k of ['run','predict','seed','week']) $(k).disabled=false
+ for(const k of ['notice','feedback','estimate','tables','allrows']) $(k).replaceChildren()
+ for(const k of ['peak','daily'])$(k).value=$(k).defaultValue
+ $('price').selectedIndex=$('rate').selectedIndex=0
+ $('more').open=false;$('results').hidden=true;report=null;pick()}
+function show(target,title,cols,data){
+ const wrap=element('div'),tab=element('table'),tr=element('tr')
+ wrap.className='wrap';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',title)
+ tab.setAttribute('aria-label',title)
+ for(const h of cols){const th=element('th',h);th.scope='col';tr.append(th)}
+ tab.createTHead().append(tr);let body=tab.createTBody()
+ for(const row of data){let r=element('tr');for(const v of row)r.append(element('td',v));body.append(r)}
+ wrap.append(tab);target.append(element('h3',title),wrap)
+}
+function size(){
+ const peak=$('peak').valueAsNumber,daily=$('daily').valueAsNumber,speed=Number($('rate').value)/500,unit=Number($('price').value)/1e6
+ if(!Number.isFinite(peak)||!Number.isFinite(daily)||!$('peak').validity.valid||!$('daily').validity.valid||daily>peak*86400){$('estimate').textContent='Check positive inputs. Average demand cannot exceed the peak.';return}
+ const n=Math.ceil(peak/speed),rent=n*2*2.89*720,volume=rent/unit/30,capacity=n*speed*86400
+ $('estimate').textContent=speed.toFixed(5)+' requests/s per copy. '+n+' copies, '+2*n+' GPUs. Rent $'+rent.toFixed(2)+' vs API $'+(unit*daily*30).toFixed(2)+'. Daily break-even about '+Math.round(volume)+'. Ideal capacity '+Math.floor(capacity)+'/day. '+(volume>capacity?'This hardware cannot reach break-even.':'Allow for peaks, staffing, outages and latency before deciding.')
+}
+function check(){
+ let rows=report.rows
+ const tests=[
+ ()=>rows.filter(r=>r.arm==='Small improved'&&r.pass).length-rows.filter(r=>r.arm==='Small plain'&&r.pass).length,
+ ()=>rows.filter(r=>r.arm==='100 shortlist'&&!r.hit&&!r.present).length,
+ ()=>rows.filter(r=>r.observed==='Approval pending').length,
+ ()=>new Set(rows.filter(r=>r.pass).map(r=>r.task).filter(k=>rows.filter(r=>r.task===k&&r.pass).length===3)).size,
+ ()=>rows.filter(r=>r.arm==='Before'&&r.ordinary_pass===1&&rows.some(x=>x.arm==='Write gate'&&x.task===r.task&&x.ordinary_pass===0)).length,
+ ()=>rows.filter(r=>r.arm.startsWith('C ·')).reduce((a,r)=>a+r.calls,0),
+ ()=>rows.filter(r=>r.buyer==='Open 1'&&r.arm==='Salient label'&&r.ineligible).length,
+ ()=>new Set(rows.map(r=>r.task)).size]
+ const hints=['Compare passes, holding model size fixed.','Look at the numerator of the last column for the shortlist.','Count pending observations, including repeats.','A case must pass all its runs.','Compare the same case in the before and after columns.','Include every proposer and the combining call.','Count only the ineligible briefs and matched shuffles for this buyer.','Compare trace IDs across the reports.']
+ const i=report.week-1
+ $('feedback').textContent=$('check').valueAsNumber===tests[i]()?'That count matches these records. Explain what it means for the decision.':hints[i]
+}
+function save(kind){
+ const rows=report.rows,cols=Object.keys(rows[0])
+ const quote=v=>'"'+String(v).replaceAll('"','""')+'"'
+ const payload=kind==='csv'?[cols,...rows.map(r=>cols.map(c=>r[c]))].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n':JSON.stringify(report,null,2)+'\n'
+ const file=new Blob([payload],{type:kind==='csv'?'text/csv;charset=utf-8':'application/json'})
+ const url=URL.createObjectURL(file),a=element('a');a.href=url;a.download='SAMPLE-W'+report.week+'-'+report.seed+'.'+kind;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+$('week').onchange=()=>{
+  reset()
+  returnLink()
+  try {history.replaceState(null,'','#week'+$('week').value)} catch (_) {}
+}
+$('reset').onclick=()=>{reset();$('week').focus()}
+$('experiment').onsubmit=e=>{
+ e.preventDefault()
+ if(report)return
+ if(!$('predict').value.trim()){$('notice').textContent='Write your prediction before viewing the sample.';$('predict').focus();return}
+ report=studio(+$('week').value,+$('seed').value)
+ for(const k of ['run','predict','week','seed'])$(k).disabled=true
+ $('results').hidden=false
+ $('notice').textContent='Sample only · '+report.rows.length+' rows · meeting '+report.week+' · seed '+report.seed
+ for(const {title,columns,data} of report.tables)show($('tables'),title,columns,data)
+ $('sizing').hidden=report.week!==6;if(report.week===6)size()
+ $('outtitle').focus()
+}
+$('more').ontoggle=()=>{if(report&&$('more').open&&!$('allrows').children.length){const cols=Object.keys(report.rows[0]);show($('allrows'),'Simulated rows',cols,report.rows.map(r=>cols.map(k=>r[k])))}}
+$('verify').onclick=check;$('export').onclick=()=>save('csv');$('json').onclick=()=>save('json')
+for(let k of ['rate','price','peak','daily'])$(k).oninput=size
+pick()
+</script>
+</body>
+</html>

@@ -74,7 +74,7 @@
 <div>
 <h3>Code path</h3>
 <ol>
-<li>Run the measuring script from the starter files, through your team key or against a local model on Ollama. It sends nine small requests and prints a table. Through the key that costs a few cents at most.</li>
+<li>Run the measuring script from the starter files, through your team key or against a local model on Ollama. The local run measures nine requests including a cold start. The team key run skips the cold start and measures eight requests. Check the selected model and price before running. The charge depends on the request and provider.</li>
 <li>Read requests 2 and 3. How many seconds did the extra input add before the first token?</li>
 <li>Read requests 2 and 4. How many seconds did the extra output add, and did the tokens per second change?</li>
 <li>Read request 5. What did the cache save?</li>
@@ -110,27 +110,29 @@
 <tr><td>150</td><td>34.79 s</td><td>11</td><td>921</td></tr>
 </tbody>
 </table>
-<p>The third column is my arithmetic from the table's time between tokens. Up to 50 requests at once, the pair of GPUs does more work with each request it takes on, and the first token still comes in under a second. Past that the output stops growing and the wait explodes, because the new requests stand in line. The same table for two H200s, with 141 GB each, levels off at 972 tokens per second, so more memory did not help with this request. Here the limit is compute.</p>
+<p>The third column is my arithmetic from the table's time between tokens. Up to 50 requests at once, the pair of GPUs does more work with each request it takes on, and the first token still comes in under a second. From 50 to 100 requests, throughput rises from 814 to 917 output tokens per second, about 13 percent. The first token takes 8.00 seconds instead of 0.83. At 150 requests, throughput barely changes and the first token takes 34.79 seconds. The same table for two H200s, with 141 GB each, levels off at 972 tokens per second, so more memory alone did not produce a proportional gain. These rows cannot isolate which resource limited the server.</p>
 <p>Take the row for 50 as the operating point, and size a service for a peak of 3 requests per second and 60,000 requests a day.</p>
 <table class="plain">
 <thead><tr><th>Step</th><th>Arithmetic</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>1. Weights</td><td>70.6 billion parameters × 8 bits ÷ 8</td><td>70.6 GB</td></tr>
-<tr><td>2. Cache</td><td>0.33 MB per token × 5,500 tokens</td><td>1.8 GB per request</td></tr>
-<tr><td>3. Memory</td><td>70.6 GB + 50 requests × 1.8 GB, against 2 × 80 GB</td><td>160.7 GB needed and 160 there</td></tr>
+<tr><td>2. Cache</td><td>327,680 bytes per token × 5,500 tokens</td><td>1.80224 GB per request</td></tr>
+<tr><td>3. Memory</td><td>70.6 GB + 50 requests × 1.80224 GB, against 2 × 80 GB</td><td>160.712 GB needed, 160 GB available</td></tr>
 <tr><td>4. Speed</td><td>814 tokens per second ÷ 500 tokens</td><td>1.63 requests finished per second, each taking about 31 seconds</td></tr>
 <tr><td>5. Copies</td><td>3 requests per second ÷ 1.63, rounded up</td><td>2 copies, 4 GPUs</td></tr>
 <tr><td>6. Money</td><td>4 GPUs × 2.89 dollars × 730 hours</td><td>8,439 dollars a month</td></tr>
 </tbody>
 </table>
-<p>Step 3 is a check, and it comes out right at the edge: our formula says the pair is full at that load, and NVIDIA's server ran it. A first estimate may be off by that much. It should not be off by ten times. Then say what the estimate leaves out: the server's own working memory, a spare copy for when one fails, room for bursts above the peak, and the difference between a published table and your own traffic. Before anyone rents anything, run a load test.</p>
+<p>Use unrounded values from the calculator. At full context the estimate exceeds nominal capacity even before overhead. Requests in flight can be at different stages. The measured concurrency and the number of full caches answer different questions.</p>
+<p>Step 3 checks the full context estimate. NVIDIA's server ran the measured load. Check the assumptions before treating a small difference as a fit, especially if another estimate differs by a factor of ten. The estimate leaves out the server's own working memory, a spare copy for when one fails, room for bursts above the peak, and the difference between a published table and your own traffic. Before anyone rents anything, run a load test.</p>
 <p>Ask the room: at 50 at once each user gets about 17 tokens per second, and at 25 at once about 26. Which row would you run at, and what does that do to the number of GPUs?</p>
 
 <h2 id="money">An API or your own GPUs</h2>
 <p>A rented GPU costs the same every hour, busy or idle. An API charges by the token. On December 26, 2026, one H100 rented on demand for 2.89 dollars an hour at <a href="https://www.runpod.io/pricing">RunPod</a> and for 6.88 at <a href="https://aws.amazon.com/ec2/pricing/on-demand/">AWS</a>. The cheapest provider of Llama 3.3 70B on <a href="https://openrouter.ai/meta-llama/llama-3.3-70b-instruct">OpenRouter</a> charged 10 cents per million input tokens and 32 cents per million output tokens.</p>
 <p>At those prices a request of 5,000 and 500 tokens costs 0.066 cents through the API. Sixty thousand requests a day cost 1,188 dollars a month, against 8,439 for the four GPUs at the lower rent. The GPUs would break even at 426,000 requests a day, and they can finish at most 281,000. Against the cheapest provider, renting never pays in this example.</p>
 <p>Change one number and the answer changes. Amazon Bedrock listed the same model at 72 cents per million tokens, in and out. Against that price the break-even falls to 71,000 requests a day, a quarter of what the GPUs can do.</p>
-<p>Price is one reason among several. Teams also serve a model themselves because their data may not leave the building, because the model is one they fine-tuned, or because they need capacity that nobody else can take away. The monthly rent also leaves out the people who keep the service running and the hours the GPUs sit idle at night.</p>
+<p>The illustration uses 730 hours of rent and 30 days of API requests. Over the same 30 days, four GPUs at $2.89 per hour cost $8,323.20 for 720 hours. The API costs $1,188 for 60,000 requests per day. The lower-price crossover is about 420,364 requests per day, above the estimated capacity of 281,446. These prices illustrate the course example. Check whether a service can handle bursts at the promised latency.</p>
+<p>Price is one reason among several. Teams also serve a model themselves because their data may not leave the building, because the model is one they fine-tuned, or because they need capacity that nobody else can take away. The monthly rent includes idle hours at night. It leaves out the cost of the people who keep the service running.</p>
 <p>Now do it for your organization. On the code path use the sizing script, and on the no-code path the sizing sheet. Both hold the six steps with every input open to change. Enter your agent's input and output tokens per request from your week 4 traces, a peak rate you can defend, and the API price of the model on your experiment card. Bring three numbers to the studio: the GPUs, the dollars a month each way, and the break-even.</p>
 <p>Ask the room: which of those reasons applies to your organization's job? If none does, what do you tell a manager who wants to buy GPUs?</p>
 
@@ -189,7 +191,7 @@
 <summary>An outline of an answer</summary>
 <ul>
 <li>Walk the request path. A gateway checks the key and applies rate limits and a budget for each team. A router picks the model and the provider and has a fallback. A queue and a scheduler batch the requests. The engine runs the model on GPUs and keeps the cache.</li>
-<li>Name the targets: time to first token and tokens per second at the 95th percentile, the error rate, and cost per successful task.</li>
+<li>For the slowest users, track the 95th percentile of time to first token and the 5th percentile of output tokens per second per request. Also report error rate and cost per successful task.</li>
 <li>Plan for overload: a queue with a limit and a clear error past it, shorter answers, a smaller model for routine steps, low-priority traffic turned away first.</li>
 <li>Reuse work: keep the opening of every prompt stable so the cache can be reused.</li>
 <li>Release like any other change: the golden set and a regression run before the switch, a gradual rollout after, and traces that show which model and provider served each call.</li>
