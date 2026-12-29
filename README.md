@@ -6,7 +6,7 @@ This is the graduate course on agentic AI in the Master of Science in Informatio
 
 Start with the [January 4 checklist](https://xinyufu.org/cis8045-agentic-ai/prep.html) and the [course syllabus](https://xinyufu.org/cis8045-agentic-ai/Syllabus.pdf). The [schedule](https://xinyufu.org/cis8045-agentic-ai/#schedule) links to all eight meetings.
 
-Teams build a returns agent in the first two meetings. After the prototype demo they run five experiments on tool selection, retrieval, changing instructions, coordination and silent failures. They use peer testing and their own results to recommend what an organization should let its agent do.
+Teams build a returns agent in the first two meetings. After the prototype demo they run five experiments on tool selection, retrieval, changing instructions, coordination and silent failures. Each team then tests the other teams’ prototypes and presents what it found.
 
 The site uses static HTML, CSS and JavaScript. The [first-class archive](https://xinyufu.org/cis8045-agentic-ai/Jan4_Prep.zip) includes the January 4 videos and captions for offline use. For the labs, extract [Studio.zip](https://xinyufu.org/cis8045-agentic-ai/Studio.zip) and keep the starter and experiments folders together.
 

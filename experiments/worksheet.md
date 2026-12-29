@@ -1,6 +1,6 @@
 # Team worksheet | One experiment per brief
 
-Copy the six headings below. Keep the brief within two pages. Save the run folder separately. Follow the syllabus for submission, disclosure and deadlines.
+Copy the six headings below. Keep the brief within two pages. Save the run folder separately. Follow the syllabus for submission and deadlines.
 
 ## 1. Question
 
@@ -37,4 +37,4 @@ Name one feature of this simulator, sample or treatment that could account for t
 
 ## 6. So what
 
-What should the operator change, keep or delay? Give the threshold for reversing that choice and one test on fresh cases. Close with the course AI-use disclosure.
+What should the operator change, keep or delay? Give the threshold for reversing that choice and one test on fresh cases.
