@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>The model market | CIS 8045</title><link href="assets/site.css" rel="stylesheet"/><link href="assets/weekly.css" rel="stylesheet"/><link href="assets/lecture.css" rel="stylesheet"/><link href="assets/studio.css" rel="stylesheet"/><link href="assets/course-editorial.css" rel="stylesheet"/></head>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>LLM Marketplaces &amp; Model Procurement | CIS 8045</title><link href="assets/site.css" rel="stylesheet"/><link href="assets/weekly.css" rel="stylesheet"/><link href="assets/lecture.css" rel="stylesheet"/><link href="assets/studio.css" rel="stylesheet"/><link href="assets/course-editorial.css" rel="stylesheet"/></head>
 <body class="studio support-studio"><a class="skip" href="#main">Skip to content</a>
 <a class="skip" href="#main">Skip to content</a><header class="studio-header"><div class="studio-shell mast"><a aria-label="CIS 8045 schedule" class="studio-brand" href="index.html"><img alt="Georgia State University Robinson College of Business" class="gsu-course-logo" src="assets/gsu-robinson-logo.png"/></a><nav aria-label="Course" class="studio-nav"><a href="index.html">Schedule</a><a aria-current="page" href="skills.html">Skills</a><a href="project.html">Final project</a><a href="fun-facts.html">Fun facts</a></nav><span class="term-mark">CIS 8045 · Spring 2027</span></div></header>
-<main class="wrap" id="main"><p class="label">Course guide   /   Spring 2027</p><h1>The model market</h1><aside class="note">Optional historical reading · This is the original December 16, 2026 snapshot. A model appearing in a chart does not authorize its use. DeepSeek is prohibited. No account, key or purchase is required. <a href="logistics.html#tools">Course tool rules</a></aside><h2 id="what">What OpenRouter is</h2>
+<main class="wrap" id="main"><p class="label">Course guide   /   Spring 2027</p><h1>LLM Marketplaces &amp; Model Procurement</h1><aside class="note">Optional historical reading · This is the original December 16, 2026 snapshot. A model appearing in a chart does not authorize its use. DeepSeek is prohibited. No account, key or purchase is required. <a href="logistics.html#tools">Course tool rules</a></aside><h2 id="what">OpenRouter: LLM API Marketplace</h2>
 <p>OpenRouter is a model router sitting between applications and inference providers. Using one OpenAI-compatible endpoint and a single API key, an application specifies the model it wants. OpenRouter routes the request to an eligible provider, fails over to another provider if needed, and bills per token. Stripe agreed to acquire OpenRouter in August 2026.</p>
 <p>OpenRouter reports token traffic across model makers on its gateway. Its public data show which models receive the most tokens, which applications send them and what each model costs. We use three public sources.</p>
 <ul>
@@ -11,7 +11,7 @@
 <li>The <a href="https://openrouter.ai/models">models list</a>: each model's price for input and output tokens, its context window and the features it supports. The same list is public as JSON at <code>openrouter.ai/api/v1/models</code>, with no key needed. For any one model, <code>/api/v1/models/&lt;id&gt;/endpoints</code> lists every provider that serves it, with its price and recent uptime.</li>
 <li>The yearly State of AI reports. The <a href="https://arxiv.org/abs/2601.10088">2025 report</a>, written with a16z, studies 100 trillion tokens. The <a href="https://openrouter.ai/state-of-ai/2026">2026 report</a> covers 3.13 quadrillion tokens from December 2025 through November 2026.</li>
 </ul>
-<h2 id="glance">A snapshot of the models list</h2>
+<h2 id="glance">Model &amp; Provider Catalog</h2>
 <p>The December 16, 2026 snapshot counts distinct models on OpenRouter’s public models list. It excludes aliases, batch listings and routers. A free variant and its paid counterpart count as one model. The separate free offer count includes free listings that also have a paid version.</p>
 <table class="plain">
 <thead><tr><th>Measure</th><th>December 16, 2026</th></tr></thead>
@@ -380,7 +380,7 @@
 </svg>
 <figcaption>Output price per million tokens for the 320 paid models. Each dot is one model, and the line marks the median. OpenRouter models list, December 16, 2026.</figcaption>
 </figure>
-<h2 id="read">Reading the data carefully</h2>
+<h2 id="read">Pricing &amp; Availability Data</h2>
 <p>OpenRouter's rankings reflect traffic through its own gateway rather than the whole market. Keep three measurement caveats in mind when interpreting these figures:</p>
 <ul>
 <li>Selection bias: Many large enterprises buy directly from model makers or through cloud providers, so OpenRouter traffic skews toward developers, startups, and coding tools. On December 16, 2026, top token-generating apps included Claude Code, Hermes Agent, and Kilo Code, and only applications that self-identify appear in the rankings.</li>
@@ -388,7 +388,7 @@
 <li>Promotional pricing effects: In the week ending December 15, 2026, the second-busiest model was a free release, Meta's Muse Ember 1.1, whose free version was listed to expire on December 16. Temporary free access can lift a model in the rankings until paid pricing takes effect.</li>
 </ul>
 <p>Ask the room: if your company's own model spending appeared on this page, would it look like the market, and why or why not?</p>
-<h2 id="labs">The procurement question</h2><p>Are you buying from the model maker, from a cloud provider or through a router? If you run locally, who pays for the hardware and support? Compare the same number of successful tasks over the same period. <a href="infra.html">Work the capacity example</a></p><h2 id="sources">Sources</h2>
+<h2 id="labs">Model Procurement &amp; Routing</h2><p>Are you buying from the model maker, from a cloud provider or through a router? If you run locally, who pays for the hardware and support? Compare the same number of successful tasks over the same period. <a href="infra.html">Work the capacity example</a></p><h2 id="sources">Sources</h2>
 <ul>
 <li>OpenRouter, <a href="https://openrouter.ai/models">Models</a>, the public JSON list at <code>openrouter.ai/api/v1/models</code>, and the provider list for DeepSeek V4.1 Flash 1017, read December 16, 2026.</li>
 <li>OpenRouter, <a href="https://openrouter.ai/rankings">Rankings</a>, read December 16, 2026. Rankings data by OpenRouter, licensed under CC BY 4.0.</li>
