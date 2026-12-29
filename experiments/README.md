@@ -6,14 +6,14 @@ The **SAMPLE** path executes local decision rules, searches, queues, review gate
 
 ## Choose the comparison
 
-Use the common pilot in class. After class choose your own treatment on this theme or extend the shared design. See [design options](design.md). Use [the local model guide](model_protocol.md) to run actual inference with a prepared Ollama installation. Only one brief is due for each experiment.
+Use the common pilot in class. After class, choose your own treatment on this theme or extend the shared design. See [design options](design.md). Use [the local model guide](model_protocol.md) to run actual inference with a prepared Ollama installation. Only one brief is due for each experiment.
 
 ## Make a pair
 
 1. Open [worksheet.md](worksheet.md). Before looking at results, record your prediction and scoring rule. Keep the original forecast even if it turns out wrong.
-2. In a terminal inside this directory, run the commands below. On Windows use `py -3.11` in place of `python3.11`. No install step is needed if Python 3.11 is available.
+2. In a terminal inside this directory, run the commands below. On Windows, use `py -3.11` instead of `python3.11`. No install step is needed if Python 3.11 is available.
 3. Change the experiment number and output directory each time. Existing directories are protected. Allow about five minutes for setup and ten for the first pair. Without Python, open the course practice data and label the work an analysis of supplied runs. Ask the instructor which evidence counts for your team.
-4. Trace one disagreement or tie before pooling results. Allow 15–25 minutes. For the full brief run at least 12 distinct cases per experiment. Set aside 45–75 minutes for inspecting cases, checking arithmetic and writing. The local runs themselves are short.
+4. Trace one disagreement or tie before pooling results. Allow 15–25 minutes. For the full brief, run at least 12 distinct cases per experiment. Set aside 45–75 minutes for inspecting cases, checking arithmetic and writing. The local runs themselves are short.
 
 ~~~sh
 python3.11 -B -S test_offline.py -v
@@ -21,7 +21,7 @@ python3.11 -B -S run.py --sample --experiment 1 --tasks 4 --seed 19 --out pilot_
 python3.11 -B -S run.py --sample --experiment 1 --tasks 12 --seed 8045 --out full_e1
 ~~~
 
-The pilot is practice. Keep it separate. For optional repeated trials append `--repeats 3` with a new output path. The seed fixes orders and customer wording. Each repeat reshuffles arm order and can change menu order or search ties, equally within a pair. Repeated cases share an order. They do not increase the number of distinct cases.
+The pilot is practice. Keep it separate. For optional repeated trials, append `--repeats 3` with a new output path. The seed fixes orders and customer wording. Each repeat reshuffles arm order and can change menu order or search ties, equally within a pair. Repeated cases share an order. They do not increase the number of distinct cases.
 
 **Files.** Open summary.csv for group totals and runs.csv for one row per attempt. In report.json, expand rows → trace to see exactly what was read, proposed, reviewed and recorded. If the program reports an error after saving, keep the folder and inspect the error field in runs.csv before rerunning. Make code changes in a copy. Keep the reference version and a record of your changes. For a model study see [model_protocol.md](model_protocol.md).
 
@@ -29,7 +29,7 @@ The pilot is practice. Keep it separate. For optional repeated trials append `--
 
 Each arm starts from a fresh in-memory session. The evaluator constructs the expected result separately from the decision function. Customer messages carry no condition names or expected answers. The code and answer checks are open for inspection. This teaching fixture is unsuitable as a hidden exam.
 
-**E1 · Which tools get through?** For each order the customer asks for one field or two, sometimes in ordinary language such as “money back.” Read the same request four ways. Compare all_8 with shortlist_8 and all_30 with shortlist_30. The eight tools form a subset of the thirty, with the same relative order. A literal keyword ranker keeps four tools in each shortlist. In every arm the dispatcher can inspect at most the first six visible tools and recognizes paraphrases. It makes one lookup per requested field. No fault changes. Score exact ordered fields and values. Check the menu, then the calls. A tool can be present and still go unused. Which problem would better descriptions fix?
+**E1 · Which tools get through?** For each order, the customer asks for one or two fields, sometimes in plain language such as “money back.” Read the same request four ways. Compare all_8 with shortlist_8 and all_30 with shortlist_30. The eight tools form a subset of the thirty, with the same relative order. A literal keyword ranker keeps four tools in each shortlist. In every arm the dispatcher can inspect at most the first six visible tools and recognizes paraphrases. It makes one lookup per requested field. No fault changes. Score exact ordered fields and values. Check the menu, then the calls. A tool can be present and still go unused. Which problem would better descriptions fix?
 
 **E2 · Should the desk search again?** Both arms retrieve the top two passages by word overlap. Fixed stops there. Adaptive follows a policy reference once if its target is missing. Simple tasks need the base policy. Multiple-document tasks also need the linked exception, which overrides the base window. An item is still within the return window on the last allowed day. Missing information leads to referral. Success requires the right decision and citations covering every necessary source from the actual search results. Find a pair where another read adds evidence, or explain why none exists. What is an avoided referral worth?
 
@@ -41,7 +41,7 @@ Each arm starts from a fresh in-memory session. The evaluator constructs the exp
 
 ## Read the numbers
 
-Join by **experiment, seed, task, family and repeat**. Pivot by arm. Compare E1 arms within menu size first. For E5 also pair each fault with normal for the same task, repeat and arm. At 12 tasks and one repeat the row counts for E1 through E5 are 48, 24, 24, 24 and 72. E1, E2 and E4 have six cases per family. E3 has four. E5 reuses all twelve in each setting.
+Join by **experiment, seed, task, family and repeat**. Pivot by arm. Compare E1 arms within menu size first. For E5 also pair each fault with normal for the same task, repeat and arm. With 12 tasks and one repeat, the row counts for E1 through E5 are 48, 24, 24, 24, and 72. E1, E2 and E4 have six cases per family. E3 has four. E5 reuses all twelve in each setting.
 
 - **n** counts attempted runs in one family and arm. **success_rate** is successes divided by n. Errors, permission violations and attempts above 2,000 ms fail. The runner checks for a timeout after the attempt returns. It lets late attempts finish. **median_ms** uses the measured_n returned timings including late returns. The wall clock runs from session creation through the decision and review. It excludes fixture creation, scoring and saving. **worker_sum_ms** adds E4 workers' lookup times even if they overlap.
 - **tool_calls** counts read operations. **policy_steps** counts local decisions. **writes** counts approved mock ledger entries. See proposals and reviews in the trace. **permission_violations** counts ledger entries without immediately preceding matching proposal and approval. A blocked attempt is distinct from an executed violation. **llm_calls** is zero. Cost and token fields are unavailable, shown as JSON null or blank CSV. No provider was billed. Never assign a dollar value to a lookup by default.

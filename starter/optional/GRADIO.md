@@ -12,7 +12,7 @@ Open [the local panel](http://127.0.0.1:8046/) on the same computer. Here `--sam
 1. Pick **Jan 4** and run **Return N1001**. Find the passage and the $42 draft in the trace. Approval stays disabled. Reset before changing sessions.
 2. Pick **Jan 11**. Run the same return. The LangChain tool calls use the local MCP process. LangGraph pauses at review. **Reject** leaves the ledger empty.
 3. Run it again. **Edit** switches original payment to store credit. Read the revised proposal and check that the ledger remains empty. **Approve** records one internal request in SQLite. Try the same order again and check the count. The simulation never issues a refund.
-4. Copy the decision and trace before starting another request. The ledger persists across requests in this session. Reset clears the ledger and any pending review. A refresh or session expiry can lose work.
+4. Copy the decision and trace before starting another request. The ledger persists across requests in this session. Reset clears the ledger and any pending review. Refreshing the page or letting the session expire can lose your work.
 
 ## Optional local LLM
 

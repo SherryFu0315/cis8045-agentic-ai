@@ -93,7 +93,7 @@
            !start ? "No automatic fallback. Choose the local classifier explicitly or check the prepared machine." :
            mode === "tools" ? "4,096-token context. A wrong order ID must fail before the tool reads a record." :
            mode === "native" ? "With a 4,096-token context, one Mac loaded the 3B model at about 2.5 GB. This check does not run the model." :
-           "The compatible client inherits the server context. At 131,072 tokens the same 3B model loaded at 17.8 GB. Use the native path on a smaller machine.");
+           "The compatible client inherits the server context. At 131,072 tokens, the same 3B model loaded at 17.8 GB. Use the native path on a smaller machine.");
     }
 
     function source() {

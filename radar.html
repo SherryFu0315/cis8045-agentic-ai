@@ -1,11 +1,12 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Radar | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"></head>
-<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a class="here" aria-current="page" href="radar.html">Agent Radar</a><a href="project.html">Project</a><a href="videos.html">Videos</a><a href="labs.html">Labs</a><a href="resources.html">Resources</a><a href="logistics.html">Logistics</a></div></nav>
-<main id="main" class="wrap"><p class="label">Individual presentation · Once per student</p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Agent Radar | CIS 8045</title><link href="assets/site.css" rel="stylesheet"/><link href="assets/weekly.css" rel="stylesheet"/><link href="assets/lecture.css" rel="stylesheet"/><link href="assets/studio.css" rel="stylesheet"/><link href="assets/course-editorial.css" rel="stylesheet"/></head>
+<body class="studio support-studio"><a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a><header class="studio-header"><div class="studio-shell mast"><a aria-label="CIS 8045 schedule" class="studio-brand" href="index.html"><img alt="Georgia State University Robinson College of Business" class="gsu-course-logo" src="assets/gsu-robinson-logo.png"/></a><nav aria-label="Course" class="studio-nav"><a aria-current="page" href="index.html">Schedule</a><a href="skills.html">Skills</a><a href="project.html">Final project</a><a href="fun-facts.html">Fun facts</a></nav><span class="term-mark">CIS 8045 · Spring 2027</span></div></header>
+<main class="wrap" id="main"><p class="label">Individual presentation · Once per student</p>
 <h1>Agent Radar</h1>
 <p class="lead">Pick one piece of news about agentic AI and present it to the class. Give us one technical claim we can question.</p>
-<p>Slides are optional. If you use one, keep it readable. You have about two minutes to speak and one for a question. Lead with what changed and who is affected. Cite one dated primary source. For a hiring example, use the employer’s own posting. For a product claim, find the release notes and state what was demonstrated. If an announcement omits a denominator or test conditions, say so.</p>
+<p>Slides are optional. If you use one, keep it readable. You have about two minutes to speak and one for a question. Lead with what changed and who is affected. Cite a dated source, preferably a primary source, and explain one design or career implication. For a hiring example, use the employer’s own posting. For a product claim, find the release notes and state what was demonstrated. If an announcement omits a denominator or test conditions, say so.</p>
 <h2>The opening twenty minutes</h2><p>Present once on January 11 or 25, or February 1, 8 or 15. Each of these meetings opens with five or six talks. Take about two minutes to speak and one for a question. End with a question your classmates can debate. The quiz follows at about 5:50 pm. January 4, January 23 and February 22 have no Radar.</p>
 <p>Use the instructor’s private sign-up channel. The <a href="Radar_slots.csv">blank schedule</a> is a planning aid. Use a slot code, a source link and a topic. Never enter student names, contact details or private material in this local template.</p>
 <h2>Example of an argument</h2>
@@ -14,16 +15,16 @@
 <h2>Make a one-slide brief if you want one</h2>
 <p>Type into the fields below. Preview the result and check that the text is readable from the back of a room. Save the editable HTML locally, or print the preview in landscape. The download works offline. Your edits stay on this device.</p>
 <form id="radarform">
-<label for="claim">What happened? Name the company and the consequence.</label><textarea rows="2" maxlength="100" id="claim" required></textarea>
-<label for="evidence">What does the dated source actually establish?</label><textarea id="evidence" maxlength="170" required></textarea>
-<label for="need">Which business problem and technical requirement matter?</label><textarea id="need" maxlength="160" required></textarea>
-<label for="act">What would you change in a design or show at an interview?</label><textarea id="act" maxlength="160" required></textarea>
-<label for="ask">What should the room debate?</label><textarea id="ask" maxlength="125" required></textarea>
-<label for="publisher">Source title and date</label><input id="publisher" type="text" maxlength="100" required>
-<label for="source">Primary source link beginning with https://</label><input type="url" id="source" required pattern="https://.+" maxlength="400">
+<label for="claim">What happened? Name the company and the consequence.</label><textarea id="claim" maxlength="100" required="" rows="2"></textarea>
+<label for="evidence">What does the dated source actually establish?</label><textarea id="evidence" maxlength="170" required=""></textarea>
+<label for="need">Which business problem and technical requirement matter?</label><textarea id="need" maxlength="160" required=""></textarea>
+<label for="act">What would you change in a design or show at an interview?</label><textarea id="act" maxlength="160" required=""></textarea>
+<label for="ask">What should the room debate?</label><textarea id="ask" maxlength="125" required=""></textarea>
+<label for="publisher">Source title and date</label><input id="publisher" maxlength="100" required="" type="text"/>
+<label for="source">Primary source link beginning with https://</label><input id="source" maxlength="400" pattern="https://.+" required="" type="url"/>
 <p><button id="make" type="submit">Preview the slide</button></p></form>
-<div id="preview" hidden><article id="radarslide"></article><button id="keep">Save editable HTML</button><button id="print">Print slide</button><span role="status" id="saved"></span></div>
+<div hidden="" id="preview"><article id="radarslide"></article><button id="keep">Save editable HTML</button><button id="print">Print slide</button><span id="saved" role="status"></span></div>
 <script src="assets/radar.js"></script>
 <h2>What peers should listen for</h2><p>Can you name the affected user, the primary evidence, the technical requirement, a limit to the claim and one action worth taking? Ask a short follow-up about the weakest link. If the speaker cites a job posting, separate the employer’s stated requirements from your inference about the market.</p>
 <p>Each student presents once. The presentation is worth 5 course points.</p>
-</main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a><a href="Syllabus.pdf">Syllabus</a><a href="resources.html">Resources</a><a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>
+</main><footer class="studio-footer"><div class="studio-shell"><div><b>Georgia State University</b><br/>J. Mack Robinson College of Business</div><div><a href="Syllabus.pdf">Syllabus</a><a href="logistics.html">Course policies</a><a href="https://icollege.gsu.edu/">iCollege</a><a href="https://xinyufu.org/">Instructor</a></div></div></footer></body></html>

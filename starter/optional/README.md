@@ -17,7 +17,7 @@ On an approved higher-memory machine, try [ministral-3:8b or :3b](https://ollama
 
 ## Prepare the framework once
 
-An instructor can stage this environment before class. The lock file reflects the tested macOS arm64 Python 3.11 environment. Install only in an isolated environment from approved wheels. On Windows substitute py -3.11 for python3.11 and .venv\Scripts\python.exe for .venv/bin/python. Allow 10–20 minutes plus download time on a fresh machine. If a wheel is unavailable, use the standard library path.
+An instructor can stage this environment before class. The lock file reflects the tested macOS arm64 Python 3.11 environment. Install only in an isolated environment from approved wheels. On Windows, substitute py -3.11 for python3.11 and .venv\Scripts\python.exe for .venv/bin/python. Allow 10–20 minutes plus download time on a fresh machine. If a wheel is unavailable, use the standard library path.
 
 ~~~sh
 python3.11 -m venv .venv

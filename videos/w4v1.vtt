@@ -1,109 +1,201 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.864
-This video is about measuring whether an agent is reliable.
+00:00:00.000 --> 00:00:05.419
+Imagine calling Northline, our fictional returns desk, three times about the same order.
 
 2
-00:00:03.914 --> 00:00:10.910
-The measurement rests on two foundations: a golden set and a consistency metric called pass^k.
+00:00:05.519 --> 00:00:08.889
+Twice the desk finds the exception that makes you eligible.
 
 3
-00:00:11.660 --> 00:00:17.286
-A golden set is a fixed collection of representative tasks with known expected outcomes.
+00:00:08.989 --> 00:00:10.781
+Once it sends you to a specialist.
 
 4
-00:00:17.336 --> 00:00:27.016
-Each case specifies three things: the input, what done looks like, and how to verify it (exact match, a programmatic rule, or human review).
+00:00:10.881 --> 00:00:12.652
+Same order, same policy.
 
 5
-00:00:27.066 --> 00:00:33.098
-Start with ten cases and grow the set toward twenty as you find new failures.
+00:00:12.752 --> 00:00:15.163
+Which of those three calls would you put in a demo?
 
 6
-00:00:33.148 --> 00:00:43.234
-Draw cases from anonymized real requests, actual failures spotted in traces, and edge cases like empty inputs, ambiguous requests, and tasks the agent must refuse.
+00:00:15.263 --> 00:00:20.340
+If you pick the best call, you'll hide the very inconsistency the customer experienced.
 
 7
-00:00:43.284 --> 00:00:48.505
-A set made only of straightforward cases gives a false sense of reliability.
+00:00:20.940 --> 00:00:26.295
+A golden set is a fixed collection of representative tasks with known correct outcomes.
 
 8
-00:00:49.255 --> 00:00:51.635
-Why run each case multiple times?
+00:00:26.395 --> 00:00:29.723
+Write down the input, what done looks like, and how you'll check it.
 
 9
-00:00:51.685 --> 00:00:56.899
-Because agents are non-deterministic: the same input can follow different paths across runs.
+00:00:29.823 --> 00:00:32.660
+For this order, exact match can check the decision.
 
 10
-00:00:56.949 --> 00:01:04.999
-A clear example is τ-bench, published in June 2024, which evaluated customer-service agents using real tools and a simulated user.
+00:00:32.760 --> 00:00:37.859
+A programmatic rule can compare the required document IDs with the retrieved ones.
 
 11
-00:01:05.049 --> 00:01:13.909
-The best model passed about 61 percent of the retail tasks and 35 percent of the airline tasks on a single run.
+00:00:37.959 --> 00:00:42.631
+Human review can tell you whether the explanation actually applies the exception.
 
 12
-00:01:13.959 --> 00:01:21.603
-Asked to pass the same retail task eight times in a row, it succeeded on fewer than a quarter.
+00:00:43.231 --> 00:00:48.500
+Start with ten cases and grow the set toward twenty as you find failures in traces.
 
 13
-00:01:21.653 --> 00:01:26.463
-The authors introduced pass^k to measure that consistency gap.
+00:00:48.600 --> 00:00:52.333
+In practice, teams can learn from anonymized real requests.
 
 14
-00:01:27.213 --> 00:01:28.507
-Look at the math.
+00:00:52.433 --> 00:00:56.252
+For this course, use public context and synthetic records only.
 
 15
-00:01:28.557 --> 00:01:41.611
-If an agent passes a task 90 percent of the time, the probability of passing k consecutive runs drops to 81 percent at k equals 2, 59 percent at k equals 5, and 43 percent at k equals 8.
+00:00:56.352 --> 00:01:02.475
+Try an empty input, a request that requires refusal, and a case with two acceptable answers.
 
 16
-00:01:41.661 --> 00:01:48.331
-A user relying on the agent once per workday sees an error-free week less than six times out of ten.
+00:01:02.575 --> 00:01:07.887
+If the checker recognizes only one, the evaluation itself will manufacture a failure.
 
 17
-00:01:48.381 --> 00:01:53.707
-That reliability drop is what matters operationally, and it rarely shows up in a single demo.
+00:01:08.487 --> 00:01:15.825
+Suppose a simulated refund lands on the right order for the right amount, but the agent used an unauthorized tool.
 
 18
-00:01:53.757 --> 00:02:06.811
-For every case in your golden set, run the agent at least three times and report two numbers side by side: overall pass rate per run, and pass^k, the share of cases that passed every time.
+00:01:15.925 --> 00:01:16.864
+Does it pass?
 
 19
-00:02:07.561 --> 00:02:09.460
-What counts as a pass?
+00:01:16.964 --> 00:01:17.625
+No.
 
 20
-00:02:09.510 --> 00:02:15.698
-Anthropic's January 2026 agent evaluation guide draws a practical line between outcome grading and path grading.
+00:01:17.725 --> 00:01:23.059
+Anthropic's agent evaluation guide distinguishes outcome grading from path grading.
 
 21
-00:02:15.748 --> 00:02:19.597
-Grade the outcome: did the final state end up right?
+00:01:23.159 --> 00:01:26.465
+Check the final state and the steps that matter for safety.
 
 22
-00:02:19.647 --> 00:02:25.835
-Was the refund issued for the right amount, and does the file contain the right table?
+00:01:26.565 --> 00:01:29.232
+Two valid searches can happen in either order.
 
 23
-00:02:25.885 --> 00:02:31.683
-And grade the path where it matters: which tools were called, and with what arguments?
+00:01:29.332 --> 00:01:32.639
+Have the harness log every run so you can tell the difference.
 
 24
-00:02:31.733 --> 00:02:39.091
-The guide advises against demanding an exact order of calls, because agents often find valid routes nobody planned for.
+00:01:33.239 --> 00:01:35.841
+Add a second order that passes all three times.
 
 25
-00:02:39.141 --> 00:02:44.159
-Reaching the right answer while calling an unauthorized tool is still a failure.
+00:01:35.941 --> 00:01:38.757
+Across both rows, five of six runs passed.
 
 26
-00:02:44.209 --> 00:02:49.228
-Because path checks require inspecting traces, your harness should log every evaluation run.
+00:01:38.857 --> 00:01:40.799
+How many orders passed every time?
 
 27
-00:02:49.978 --> 00:03:01.570
-When you report an evaluation, include the golden set and its checks, the number of runs per case, pass rate per run alongside pass^k, and links to the traces for every failed case.
+00:01:40.899 --> 00:01:42.115
+Just one out of two.
+
+28
+00:01:42.215 --> 00:01:43.367
+Here, k is three.
+
+29
+00:01:43.467 --> 00:01:45.365
+We call this measure pass to the k.
+
+30
+00:01:45.465 --> 00:01:48.111
+It's the share of cases that pass all k runs.
+
+31
+00:01:48.211 --> 00:01:54.931
+For a consistency evaluation, run each case at least three times and report both measures side by side.
+
+32
+00:01:55.531 --> 00:01:57.259
+Here's why the gap can be large.
+
+33
+00:01:57.359 --> 00:02:02.415
+Suppose each run independently succeeds with the same ninety percent probability.
+
+34
+00:02:02.515 --> 00:02:06.525
+To get two successes in a row, multiply point nine by point nine.
+
+35
+00:02:06.625 --> 00:02:08.055
+That's eighty-one percent.
+
+36
+00:02:08.155 --> 00:02:12.763
+Five in a row gives about fifty-nine percent, and eight gives about forty-three.
+
+37
+00:02:12.863 --> 00:02:18.921
+A customer who depends on one decision each workday gets a clean week less than six times in ten.
+
+38
+00:02:19.521 --> 00:02:24.172
+When an agent is non-deterministic, the same request can take different routes.
+
+39
+00:02:24.272 --> 00:02:33.147
+Yao and colleagues introduced pass to the k in tau-bench, where a simulated user interacted with customer-service agents using real tools.
+
+40
+00:02:33.247 --> 00:02:39.967
+The best single-run results were about sixty-one percent in retail and thirty-five percent in airline tasks.
+
+41
+00:02:40.067 --> 00:02:43.672
+Fewer than a quarter of retail tasks passed eight times running.
+
+42
+00:02:43.772 --> 00:02:46.119
+That last number comes from repeated trials.
+
+43
+00:02:46.219 --> 00:02:48.907
+You can't infer it from the retail average alone.
+
+44
+00:02:49.507 --> 00:02:55.352
+In our E2 adaptation of TeaRAG, predict which orders will benefit from another search.
+
+45
+00:02:55.452 --> 00:02:58.524
+Pair each order across fixed and adaptive retrieval.
+
+46
+00:02:58.624 --> 00:02:59.904
+Reset both arms.
+
+47
+00:03:00.004 --> 00:03:03.951
+Twelve distinct orders give you twenty-four attempts before repeats.
+
+48
+00:03:04.051 --> 00:03:06.867
+Three tries on one order still count as one case.
+
+49
+00:03:06.967 --> 00:03:10.444
+Compare simple orders with those that need linked documents.
+
+50
+00:03:10.544 --> 00:03:17.840
+When you report consistency, include the golden set, each check, the run count per case and a trace link for every failure.

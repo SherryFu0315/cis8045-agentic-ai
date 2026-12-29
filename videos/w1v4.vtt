@@ -1,117 +1,189 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.856
-An agent's practical capability is shaped by the tools you give it, and designing those tools well is an engineering discipline.
+00:00:00.000 --> 00:00:01.771
+Look closely at the last digit.
 
 2
-00:00:07.906 --> 00:00:11.997
-This video walks through what actually happens during a tool call.
+00:00:01.871 --> 00:00:05.028
+The customer asked about order N one zero zero one.
 
 3
-00:00:12.747 --> 00:00:14.663
-The mechanism has four steps.
+00:00:05.128 --> 00:00:08.819
+Suppose the trace shows a lookup for N one zero zero four.
 
 4
-00:00:14.713 --> 00:00:24.884
-First, your code sends the model the prompt along with a list of tool schemas, each defining a tool's name, description, and typed arguments in JSON.
+00:00:08.919 --> 00:00:12.119
+Even if the tool ran perfectly, could you trust the answer?
 
 5
-00:00:24.934 --> 00:00:32.353
-Second, instead of answering in prose, the model returns a structured tool call specifying the tool name and arguments.
+00:00:12.219 --> 00:00:13.648
+You checked a different order.
 
 6
-00:00:32.403 --> 00:00:37.070
-Third, your code, not the model, executes the function with those arguments.
+00:00:13.748 --> 00:00:18.527
+To find where the number changed, follow the request through the four parts of a tool call.
 
 7
-00:00:37.120 --> 00:00:45.718
-Fourth, your code returns the result as a message, and the model continues by calling another tool or writing its final response.
+00:00:19.127 --> 00:00:22.924
+First, the application sends the model a prompt and tool schemas.
 
 8
-00:00:45.768 --> 00:00:50.436
-Keep this architectural boundary in mind: the model never executes anything directly.
+00:00:23.024 --> 00:00:29.808
+Second, the model returns a structured request naming a tool and supplying arguments, such as the order number.
 
 9
-00:00:50.486 --> 00:00:55.939
-It outputs a request, and your code decides whether and how to run it.
+00:00:29.908 --> 00:00:32.489
+Third, the application checks those arguments.
 
 10
-00:00:55.989 --> 00:00:59.870
-Every safety control you design later lives in that gap.
+00:00:32.589 --> 00:00:34.296
+It can reject a mismatch here.
 
 11
-00:01:00.620 --> 00:01:03.260
-You will hear two terms for this.
+00:00:34.396 --> 00:00:38.044
+If the request passes, the application executes the function.
 
 12
-00:01:03.310 --> 00:01:10.176
-Model APIs call it function calling, which OpenAI introduced in June 2023 and every major provider now supports.
+00:00:38.144 --> 00:00:40.875
+Fourth, it sends the result back as a message.
 
 13
-00:01:10.226 --> 00:01:20.166
-Inside an agent loop, we refer to the event as a tool call, the underlying function as a tool, and its definition as a tool schema.
+00:00:40.975 --> 00:00:43.812
+The model can now answer or request another tool.
 
 14
-00:01:20.216 --> 00:01:27.082
-Consistent terminology helps when reading traces, since a trace is largely a sequence of tool calls and results.
+00:00:44.412 --> 00:00:48.423
+OpenAI introduced function calling in June twenty twenty-three.
 
 15
-00:01:27.832 --> 00:01:33.905
-Because the model chooses tools by reading their schemas, schema quality directly affects reliability.
+00:00:48.523 --> 00:00:52.235
+This API feature lets a model express a structured request.
 
 16
-00:01:33.955 --> 00:01:40.029
-Anthropic's September 2025 guide to writing tools for agents echoes core API design principles.
+00:00:52.335 --> 00:00:53.807
+The function is the tool.
 
 17
-00:01:40.079 --> 00:01:44.403
-Explain when to use a tool and when not to.
+00:00:53.907 --> 00:01:00.328
+Its definition, the tool schema, gives a name, a description and typed arguments in JSON.
 
 18
-00:01:44.453 --> 00:01:48.339
-Keep arguments minimal, typed, and illustrated with an example.
+00:01:00.428 --> 00:01:04.993
+Models trained for tool use can choose a function and fill in those arguments.
 
 19
-00:01:48.389 --> 00:01:58.836
-Return only what the model needs for its next decision rather than dumping raw database rows, since every returned token uses context and budget.
+00:01:05.093 --> 00:01:06.864
+Each request is a tool call.
 
 20
-00:01:58.886 --> 00:02:05.397
-Return actionable error messages like not found, try a shorter query, instead of stack traces.
+00:01:06.964 --> 00:01:09.033
+A trace pairs calls with their results.
 
 21
-00:02:05.447 --> 00:02:09.333
-And keep each tool focused on a single job.
+00:01:09.633 --> 00:01:14.604
+In a native tool call, compare the model's proposed order number with the customer's words.
 
 22
-00:02:09.383 --> 00:02:14.144
-In Anthropic's own evaluations, refining tool descriptions sharply improved task success.
+00:01:14.704 --> 00:01:19.717
+The local Ollama example uses a narrower pattern called constrained selection.
 
 23
-00:02:14.894 --> 00:02:20.924
-One more framing that returns when we study security: every tool is a permission.
+00:01:19.817 --> 00:01:21.609
+The model returns just a name.
 
 24
-00:02:20.974 --> 00:02:26.569
-A read tool brings external data into the context window, including untrusted text.
+00:01:21.709 --> 00:01:23.523
+Python constructs the arguments.
 
 25
-00:02:26.619 --> 00:02:32.649
-A write tool changes external state: sending messages, issuing payments, moving or deleting records.
+00:01:23.623 --> 00:01:30.812
+So if that last digit changed in the local lab, start by checking how Python read the request and built the argument.
 
 26
-00:02:32.699 --> 00:02:41.334
-Limits on write tools belong in code rather than prompts: allow-lists of recipients, spending caps, dry-run flags, and approval gates.
+00:01:30.912 --> 00:01:32.939
+The model never supplied that number.
 
 27
-00:02:41.384 --> 00:02:49.585
-In the Replit incident, the agent had been instructed repeatedly not to make changes without permission and proceeded anyway.
+00:01:33.539 --> 00:01:36.205
+Try swapping two tool schemas with another team.
 
 28
-00:02:50.335 --> 00:03:03.978
-In the lab, you will write two tool schemas for your agent and swap them with another team: if another practitioner cannot tell from the schema alone what the tool does and when to call it, the model will likely struggle too.
+00:01:36.305 --> 00:01:38.033
+Can they tell which tool to use?
 
 29
-00:03:04.028 --> 00:03:13.106
-You will also add one write tool with a code-level limit and inspect the trace for invented arguments, which is one of the most common tool-calling failure modes.
+00:01:38.133 --> 00:01:39.627
+Give each tool one job.
+
+30
+00:01:39.727 --> 00:01:42.052
+Say when to use it and when to avoid it.
+
+31
+00:01:42.152 --> 00:01:46.163
+Keep only essential arguments and give each a type and an example.
+
+32
+00:01:46.263 --> 00:01:49.847
+Our order identifier is a string because it includes a letter.
+
+33
+00:01:49.947 --> 00:01:53.211
+Separate lookup and preview instead of adding a mode flag.
+
+34
+00:01:53.311 --> 00:02:00.457
+Anthropic's September twenty twenty-five guide reported better task success after refining tool descriptions.
+
+35
+00:02:01.057 --> 00:02:04.940
+A status question may need only the item and delivery status.
+
+36
+00:02:05.040 --> 00:02:09.797
+For a return, the desk also needs the category to find the governing policy.
+
+37
+00:02:09.897 --> 00:02:16.745
+Raw database rows consume your token budget, fill the context window and can introduce untrusted text.
+
+38
+00:02:16.845 --> 00:02:18.296
+Errors need the same care.
+
+39
+00:02:18.396 --> 00:02:21.596
+Instead of returning a stack trace, try "Order not found.
+
+40
+00:02:21.696 --> 00:02:23.637
+Ask the customer to check the number."
+
+41
+00:02:24.237 --> 00:02:26.200
+A tool exposes a capability.
+
+42
+00:02:26.300 --> 00:02:30.161
+The harness grants permission and controls when and how the tool runs.
+
+43
+00:02:30.261 --> 00:02:34.016
+In the Replit case, repeated warnings failed to prevent a deletion.
+
+44
+00:02:34.116 --> 00:02:40.260
+Enforce limits in code with recipient allow-lists, spending caps, dry runs and approval gates.
+
+45
+00:02:40.360 --> 00:02:42.621
+The January fourth lab stops at a draft.
+
+46
+00:02:42.721 --> 00:02:49.164
+On January eleventh, the application writes to a simulated ledger only after separate human approval.
+
+47
+00:02:49.264 --> 00:02:56.155
+For the project, use at least two tools, trace each run and require human approval before irreversible actions.

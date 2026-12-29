@@ -1,97 +1,189 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.331
-This video sets up your team's decision memo.
+00:00:00.000 --> 00:00:06.805
+Northline's operations manager is looking at a proposal to automate the first draft of every return decision.
 
 2
-00:00:03.381 --> 00:00:09.249
-Decision-makers face three practical options: build the agent, buy a vendor solution, or wait.
+00:00:06.905 --> 00:00:08.825
+Each draft could save six minutes.
 
 3
-00:00:09.299 --> 00:00:16.435
-This video outlines how to compare them rigorously and highlights two real-world platform risks to account for.
+00:00:08.925 --> 00:00:15.496
+The desk handles six hundred returns a month, and an hour of staff time costs thirty dollars including benefits.
 
 4
-00:00:17.185 --> 00:00:19.986
-Weigh all three options with clear trade-offs.
+00:00:15.596 --> 00:00:17.345
+What's that time worth each month?
 
 5
-00:00:20.036 --> 00:00:28.134
-Building gives you full control over tools, data, the dial, and evaluation, paid for in engineering time and ongoing maintenance.
+00:00:17.445 --> 00:00:20.603
+Start with the number of hours you could give back to the team.
 
 6
-00:00:28.184 --> 00:00:34.244
-Buying gets you started faster, though you inherit the vendor's data handling and evaluation criteria.
+00:00:21.203 --> 00:00:28.157
+Divide the minutes saved per task by sixty, then multiply by tasks per month and the loaded hourly wage.
 
 7
-00:00:34.294 --> 00:00:39.947
-Always ask for pass rates on your own test cases, not their demo set.
+00:00:28.257 --> 00:00:30.284
+Six minutes is a tenth of an hour.
 
 8
-00:00:39.997 --> 00:00:47.280
-Waiting is a legitimate choice while models improve rapidly, though it defers both business value and organizational learning.
+00:00:30.384 --> 00:00:34.779
+Across six hundred returns, that's sixty hours, worth eighteen hundred dollars.
 
 9
-00:00:47.330 --> 00:00:53.390
-A tightly scoped pilot with real measurement is often the most productive way to wait.
+00:00:34.879 --> 00:00:38.015
+Assume the estimate includes failed attempts and rework.
 
 10
-00:00:54.140 --> 00:00:57.591
-Two practical risks deserve space in your memo.
+00:00:38.115 --> 00:00:41.379
+Northline still has to decide how it will use that time.
 
 11
-00:00:57.641 --> 00:01:16.408
-First, platform churn: OpenAI launched its visual Agent Builder inside AgentKit in October 2025, announced its retirement in June 2026, and shut it down on November 30, 2026, pointing users to its code-first SDK or to Workspace Agents in ChatGPT.
+00:00:41.479 --> 00:00:43.761
+Its payroll could stay exactly the same.
 
 12
-00:01:16.458 --> 00:01:20.346
-That is under fourteen months from launch to shutdown.
+00:00:44.361 --> 00:00:46.409
+All six hundred drafts reach review.
 
 13
-00:01:20.396 --> 00:01:28.660
-If you recommend buying or building on a managed platform, state your exit plan if the vendor changes direction.
+00:00:46.509 --> 00:00:47.768
+Five hundred pass.
 
 14
-00:01:29.410 --> 00:01:30.678
-Second, agent washing.
+00:00:47.868 --> 00:00:52.369
+Two minutes of review per case takes twenty hours a month, or six hundred dollars.
 
 15
-00:01:30.728 --> 00:01:48.244
-In the same June 2025 report predicting over 40 percent of agentic projects would be canceled by 2027, Gartner estimated that only a small fraction of vendors marketing agentic AI offered true agents rather than rebranded chatbots or scripted workflows.
+00:00:52.469 --> 00:01:01.643
+Add three hundred dollars for all runs, including failures and retries, and three hundred for engineering, licenses, regression runs and monitoring.
 
 16
-00:01:48.294 --> 00:01:57.028
-You now know how to vet claims: ask to inspect the loop, tool schemas, live traces, and golden-set pass rates.
+00:01:01.743 --> 00:01:03.855
+Here we measured savings before review.
 
 17
-00:01:57.078 --> 00:02:04.933
-If a vendor cannot show real traces and evaluations, you cannot verify the dial position they are promising.
+00:01:03.955 --> 00:01:09.373
+If you already measured time saved after approval, charging for review again would count it twice.
 
 18
-00:02:05.683 --> 00:02:08.228
-Back your recommendation with unit economics.
+00:01:09.973 --> 00:01:12.576
+The monthly net benefit is six hundred dollars.
 
 19
-00:02:08.278 --> 00:02:19.043
-On the benefit side, calculate minutes saved per task times monthly volume times loaded hourly labor cost, plus measurable speed gains or avoided error costs.
+00:01:12.676 --> 00:01:18.329
+Divide that by twelve hundred in costs for an estimated fifty percent return on investment.
 
 20
-00:02:19.093 --> 00:02:30.723
-On the cost side, include cost per successful task from your traces, human review and approval minutes, and build-and-run overhead covering staff, licenses, regression runs, and monitoring.
+00:01:18.429 --> 00:01:20.456
+What if review averages four minutes?
 
 21
-00:02:30.773 --> 00:02:40.672
-If your ROI assumes unattended operation but your pass^k only supports gated execution, price the gated model instead.
+00:01:20.556 --> 00:01:23.756
+Review costs double, and the entire gain disappears.
 
 22
-00:02:41.422 --> 00:02:43.738
-Structure your decision memo in two pages.
+00:01:23.856 --> 00:01:27.867
+Count faster cycle time only if someone values it enough to pay.
 
 23
-00:02:43.788 --> 00:02:54.893
-Page one covers the job, the agent, and the measured numbers: pass^k, cost per successful task, the attack success rate with and without your defense, and the recommended dial position.
+00:01:27.967 --> 00:01:32.639
+Price avoided errors at today's cost and check whether you've already counted the rework.
 
 24
-00:02:54.943 --> 00:03:08.076
-Page two answers the problems other teams found in your agent, most serious first, names the owner and approvers, and gives a clear recommendation to deploy, extend the pilot, or stop, along with what evidence would change that call.
+00:01:33.239 --> 00:01:34.561
+Build, buy or wait?
+
+25
+00:01:34.661 --> 00:01:40.229
+Building gives Northline control of the tools, data, authority dial and evaluation.
+
+26
+00:01:40.329 --> 00:01:43.209
+It also leaves Northline responsible for fixes.
+
+27
+00:01:43.309 --> 00:01:45.187
+Buying can save time up front.
+
+28
+00:01:45.287 --> 00:01:49.596
+Ask how the vendor handles data and request pass rates on your own cases.
+
+29
+00:01:49.696 --> 00:01:51.723
+Waiting delays benefits and learning.
+
+30
+00:01:51.823 --> 00:01:55.001
+A small pilot can settle a key question while you wait.
+
+31
+00:01:55.101 --> 00:01:57.448
+Can reviewers average less than four minutes?
+
+32
+00:01:58.048 --> 00:02:01.419
+Consider the platform churn example in the course materials.
+
+33
+00:02:01.519 --> 00:02:09.049
+The timeline for OpenAI's visual Agent Builder in AgentKit runs less than fourteen months from launch to shutdown.
+
+34
+00:02:09.149 --> 00:02:15.400
+The case names the Agents S D K and ChatGPT Workspace Agents as migration options.
+
+35
+00:02:15.500 --> 00:02:22.391
+Could Northline reconstruct its tool schemas, approval rules and golden set on another platform by that deadline?
+
+36
+00:02:22.491 --> 00:02:24.432
+Include the cost of an exit plan.
+
+37
+00:02:25.032 --> 00:02:32.179
+Gartner forecast that over forty percent of agentic A I projects would be canceled by the end of twenty twenty-seven.
+
+38
+00:02:32.279 --> 00:02:38.615
+It also warned about agent washing, where a vendor markets a chatbot or scripted workflow as an agent.
+
+39
+00:02:38.715 --> 00:02:41.744
+Ask to inspect the loop on a case with a missing fact.
+
+40
+00:02:41.844 --> 00:02:46.857
+A live trace should show how the system chose its next tool and where its authority ended.
+
+41
+00:02:47.457 --> 00:02:51.809
+If pass to the k supports only gated execution, price that version.
+
+42
+00:02:51.909 --> 00:02:54.789
+Compare attack success rates with and without the defense.
+
+43
+00:02:54.889 --> 00:02:58.836
+Address the most serious finding first and name the owner and approvers.
+
+44
+00:02:58.936 --> 00:03:04.312
+I'd extend Northline's pilot to measure review time across easy and difficult cases.
+
+45
+00:03:04.412 --> 00:03:07.015
+Four minutes on average would erase the return.
+
+46
+00:03:07.115 --> 00:03:12.299
+On February twenty-second, you'll present findings from testing other teams' prototypes.
+
+47
+00:03:12.399 --> 00:03:15.108
+There's no decision memo or final report.

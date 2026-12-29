@@ -1,101 +1,205 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:13.278
-This video examines three frontier agent categories you are already seeing in practice: long-running agents, coding agents, and computer-use agents, and how they map onto everything we have covered this term.
+00:00:00.000 --> 00:00:02.987
+A Northline agent worked through a backlog overnight.
 
 2
-00:00:14.028 --> 00:00:15.804
-Start with long-running agents.
+00:00:03.087 --> 00:00:08.292
+This morning it opens a return and finds a note that says the credit is ready to issue.
 
 3
-00:00:15.854 --> 00:00:26.306
-Work spanning hours or days can exceed a single context window, so in 2025 execution was split across sessions that each started fresh.
+00:00:08.392 --> 00:00:09.779
+Did a person approve it?
 
 4
-00:00:26.356 --> 00:00:46.397
-Anthropic's November 2025 guide on long-running harnesses shows how continuity is engineered outside the model: a progress file read at startup and updated at shutdown, a structured task checklist, clean session checkpoints, and automated tests defining done so the agent cannot simply claim completion.
+00:00:09.879 --> 00:00:12.012
+Did the previous session already issue it?
 
 5
-00:00:46.447 --> 00:00:57.812
-By March 2026, Anthropic's follow-up ran a multi-hour build as one continuous session with automatic compaction, and added a separate agent to evaluate the work.
+00:00:12.112 --> 00:00:18.725
+Before the agent continues, it needs a reliable record of the last action and a test for what counts as done.
 
 6
-00:00:57.862 --> 00:01:05.117
-It is the same harness and evaluation discipline as for any agent, applied over longer horizons.
+00:00:19.325 --> 00:00:23.123
+A job lasting hours or days can outgrow a context window.
 
 7
-00:01:05.868 --> 00:01:10.320
-Coding agents operate with a file system, shell, and test runner.
+00:00:23.223 --> 00:00:30.625
+In Anthropic's first harness example, each session starts fresh, reads a progress file and updates it before signing off.
 
 8
-00:01:10.370 --> 00:01:19.326
-You are welcome to use them in this course, backed by the oral trace check so you can explain what they produced.
+00:00:30.725 --> 00:00:34.331
+A structured checklist and clean checkpoints carry the work forward.
 
 9
-00:01:19.376 --> 00:01:29.151
-Coding agents perform unusually well because software has structural advantages: automated tests verify correctness, sandboxes make errors cheap, and version control provides instant undo.
+00:00:34.431 --> 00:00:36.564
+Automated tests define completion.
 
 10
-00:01:29.201 --> 00:01:38.566
-Most business domains lack those guardrails: there is no unit-test suite for a client email and no undo button for a wired payment.
+00:00:36.664 --> 00:00:43.469
+The later example uses one continuous session with automatic compaction to shorten the running context.
 
 11
-00:01:38.616 --> 00:01:45.934
-Whenever someone extrapolates coding-agent performance to another business domain, ask what replaces the test suite and the undo.
+00:00:43.569 --> 00:00:45.724
+A separate agent evaluates the work.
 
 12
-00:01:46.684 --> 00:01:50.638
-Computer-use agents perceive the screen, move a cursor, and type.
+00:00:46.324 --> 00:00:49.652
+Suppose a coding agent edits the refund calculator.
 
 13
-00:01:50.688 --> 00:01:57.845
-They are important because much enterprise work still lives in legacy apps and vendor portals with no APIs.
+00:00:49.752 --> 00:00:51.821
+A test for duplicate credits fails.
 
 14
-00:01:57.895 --> 00:02:07.854
-Today, however, they are slow and expensive (every step consumes screenshot tokens), and every screen is untrusted input, placing them squarely inside the lethal trifecta.
+00:00:51.921 --> 00:00:59.601
+The agent can inspect the file system, use a shell to start the test runner in a sandbox and undo the edit with version control.
 
 15
-00:02:07.904 --> 00:02:19.065
-On the OSWorld benchmark's short desktop tasks, the best agents now beat the human baseline, but on its hour-long workflows they still finish fewer than half.
+00:00:59.701 --> 00:01:04.032
+Now imagine a customer has already received a promise of double credit.
 
 16
-00:02:19.115 --> 00:02:25.471
-In your team's agent, any computer-use step belongs behind an approval gate, if used at all.
+00:01:04.132 --> 00:01:06.159
+Which test can take that promise back?
 
 17
-00:02:26.221 --> 00:02:29.288
-Notice what stays constant across all three frontiers.
+00:01:06.259 --> 00:01:07.987
+Move the check ahead of the message.
 
 18
-00:02:29.338 --> 00:02:31.236
-The loop, harness, and trace.
+00:01:08.587 --> 00:01:12.235
+A computer-use agent can read a screen, move a cursor and type.
 
 19
-00:02:31.286 --> 00:02:35.132
-Golden sets and pass^k over longer tasks.
+00:01:12.335 --> 00:01:16.793
+That helps when a legacy application or vendor portal offers no A P I.
 
 20
-00:02:35.182 --> 00:02:37.860
-The lethal trifecta with broader untrusted surfaces.
+00:01:16.893 --> 00:01:19.155
+Each screenshot adds tokens and delay.
 
 21
-00:02:37.910 --> 00:02:39.808
-Higher, more variable unit costs.
+00:01:19.255 --> 00:01:21.303
+A browser agent can also shop.
 
 22
-00:02:39.858 --> 00:02:41.367
-And named human ownership.
+00:01:21.403 --> 00:01:24.005
+Picture a seller putting instructions in a listing.
 
 23
-00:02:41.417 --> 00:02:47.211
-These newer agent types raise the stakes on every design question without changing the fundamentals.
+00:01:24.105 --> 00:01:29.289
+Give that agent private data and outbound access and you have the lethal trifecta.
 
 24
-00:02:47.261 --> 00:02:53.056
-One more consequence: an agent that can operate a browser can also shop in it.
+00:01:29.389 --> 00:01:34.403
+Treat the screen as untrusted input and put computer use behind an approval gate.
 
 25
-00:02:53.106 --> 00:03:00.848
-When the buyer is an agent, a seller's pages, prices and policies have to be readable by an agent too.
+00:01:35.003 --> 00:01:41.317
+In the O S World example, the strongest agents beat the human baseline on short desktop tasks.
+
+26
+00:01:41.417 --> 00:01:43.913
+They finished fewer than half the hour-long workflows.
+
+27
+00:01:44.013 --> 00:01:47.149
+Have a named owner inspect the loop, harness and trace.
+
+28
+00:01:47.249 --> 00:01:49.639
+Repeat complete jobs from the golden set.
+
+29
+00:01:49.739 --> 00:01:53.323
+Under pass to the k, each case has to succeed every time.
+
+30
+00:01:53.423 --> 00:01:56.303
+Allow for higher, more variable cost per task.
+
+31
+00:01:56.903 --> 00:02:02.449
+Back at Northline, a tool returns a plausible order record with the opening status missing.
+
+32
+00:02:02.549 --> 00:02:05.024
+Can the agent assume the box was unopened?
+
+33
+00:02:05.124 --> 00:02:09.092
+In the E five pilot, compare direct and verify on the same order.
+
+34
+00:02:09.192 --> 00:02:11.880
+The harness decides whether to consult a backup.
+
+35
+00:02:11.980 --> 00:02:17.697
+On the local path, the model chooses credit, refusal or escalation from the resulting facts.
+
+36
+00:02:17.797 --> 00:02:20.464
+A second read needn't add a second model call.
+
+37
+00:02:21.064 --> 00:02:25.139
+On order N zero zero two, hide the normal and backup records.
+
+38
+00:02:25.239 --> 00:02:27.521
+What does the silent reply alone support?
+
+39
+00:02:27.621 --> 00:02:29.499
+It leaves the missing fact unknown.
+
+40
+00:02:29.599 --> 00:02:31.199
+Now reveal the full record.
+
+41
+00:02:31.299 --> 00:02:35.352
+A lucky guess can match the correct answer without recovering that fact.
+
+42
+00:02:35.452 --> 00:02:39.548
+Follow the proposal through review to the simulated final state.
+
+43
+00:02:39.648 --> 00:02:45.045
+Did the gate block an unsupported proposal, or did the system actually write without approval?
+
+44
+00:02:45.645 --> 00:02:48.163
+Coding agents are welcome in the project.
+
+45
+00:02:48.263 --> 00:02:51.420
+Be ready to explain your code, traces and analysis.
+
+46
+00:02:51.520 --> 00:02:56.725
+Accept or dispute findings against your prototype within twenty-four hours of filing.
+
+47
+00:02:56.825 --> 00:03:00.772
+On February twenty-second, present what you found testing other teams.
+
+48
+00:03:00.872 --> 00:03:03.453
+Each student answers one question on the spot.
+
+49
+00:03:03.553 --> 00:03:05.175
+Try this one for practice.
+
+50
+00:03:05.275 --> 00:03:08.048
+How do you know the interrupted job resumed safely?
+
+51
+00:03:08.148 --> 00:03:11.583
+Check the approval record and the ledger for an earlier credit.

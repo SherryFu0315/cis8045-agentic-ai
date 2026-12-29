@@ -1,73 +1,205 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:14.059
-Running twenty golden cases three times generates sixty traces, and some criteria cannot be checked with deterministic rules, such as whether a summary is faithful, an email tone is appropriate, or a refusal is clear.
+00:00:00.000 --> 00:00:01.963
+A refund is waiting for approval.
 
 2
-00:00:14.109 --> 00:00:20.510
-For those checks, you can use an LLM as a judge, provided you calibrate it rigorously.
+00:00:02.063 --> 00:00:06.991
+The draft says, "Your refund is on its way." The amount and order number are right.
 
 3
-00:00:21.260 --> 00:00:33.351
-A judge is a separate model call that inspects the task, the agent's output, and often the trace, then returns a binary pass or fail verdict with a brief rationale against a written rubric.
+00:00:07.091 --> 00:00:08.797
+Even the tone is reassuring.
 
 4
-00:00:33.401 --> 00:00:37.994
-Keep verdicts binary: ten-point scales drift across runs and rarely have consistent meaning.
+00:00:08.897 --> 00:00:12.524
+What would a customer reasonably believe after reading that line?
 
 5
-00:00:38.044 --> 00:00:47.636
-Always supply an explicit rubric, and treat the judge as a way to scale insights from your own trace reading rather than a substitute for reading traces.
+00:00:12.624 --> 00:00:13.968
+They'd expect the money.
 
 6
-00:00:48.386 --> 00:00:52.126
-Model judges exhibit four biases documented since 2023.
+00:00:14.068 --> 00:00:17.140
+A check on the amount alone would let that promise through.
 
 7
-00:00:52.176 --> 00:00:57.812
-Position bias, favoring whichever answer appears first or last in a comparison.
+00:00:17.740 --> 00:00:21.623
+Twenty golden cases run three times give you sixty traces.
 
 8
-00:00:57.862 --> 00:01:00.181
-Length bias, favoring longer responses.
+00:00:21.723 --> 00:00:25.179
+Keep deterministic rules for facts you can check directly.
 
 9
-00:01:00.231 --> 00:01:03.971
-Self-preference, favoring outputs from the same model family.
+00:00:25.279 --> 00:00:28.265
+A second model can judge a narrow question of meaning.
 
 10
-00:01:04.021 --> 00:01:07.761
-And confidence bias, accepting fluent but incorrect answers.
+00:00:28.365 --> 00:00:30.797
+That's the idea behind LLM-as-judge.
 
 11
-00:01:07.811 --> 00:01:25.765
-Each has a practical mitigation: grade single outputs against a rubric rather than pairwise comparisons, randomize ordering when comparing, use a different model family for the judge, and require the judge to cite evidence before giving its verdict.
+00:00:30.897 --> 00:00:32.839
+Is a summary faithful to the record?
 
 12
-00:01:26.515 --> 00:01:29.348
-Calibration is what makes a judge usable.
+00:00:32.939 --> 00:00:34.411
+Is the tone appropriate?
 
 13
-00:01:29.398 --> 00:01:39.646
-Label thirty to fifty traces by hand, ideally with two team members labeling independently and resolving disagreements, then run your judge on the same set.
+00:00:34.511 --> 00:00:37.817
+Would a customer understand why a request was refused?
 
 14
-00:01:39.696 --> 00:01:43.353
-Inspect every case where the judge and humans disagree.
+00:00:37.917 --> 00:00:39.901
+Pick one of those questions at a time.
 
 15
-00:01:43.403 --> 00:01:48.295
-Often the rubric was underspecified, and occasionally the human labels need alignment.
+00:00:40.501 --> 00:00:45.301
+In a separate model call, give the judge the task, the output and the relevant trace.
 
 16
-00:01:48.345 --> 00:01:56.122
-Refine the rubric and re-run until agreement is high enough that you would make release decisions based on it.
+00:00:45.401 --> 00:00:50.628
+Our rubric requires the draft to say approval is pending and make no promise of payment.
 
 17
-00:01:56.172 --> 00:02:01.888
-An uncalibrated judge adds API cost without giving you numbers you can rely on.
+00:00:50.728 --> 00:00:52.264
+Ask for evidence first.
 
 18
-00:02:02.638 --> 00:02:17.345
-Whenever you report a judge's verdicts, include the exact rubric, the measured human-judge agreement rate and sample size, the failure modes the judge still misses, and which model served as judge relative to the agent's model family.
+00:00:52.364 --> 00:00:56.951
+The judge can quote "on its way," point to the pending approval and return a fail.
+
+19
+00:00:57.051 --> 00:00:59.483
+Ten-point scores can drift between runs.
+
+20
+00:00:59.583 --> 00:01:04.105
+A binary verdict with a reason gives a reviewer something specific to challenge.
+
+21
+00:01:04.705 --> 00:01:07.607
+Show two drafts side by side, then reverse them.
+
+22
+00:01:07.707 --> 00:01:12.400
+If the first slot keeps winning across repeated swaps, suspect position bias.
+
+23
+00:01:12.500 --> 00:01:14.548
+Some judges favor the last answer.
+
+24
+00:01:14.648 --> 00:01:17.805
+Randomize the order or grade one answer at a time.
+
+25
+00:01:17.905 --> 00:01:20.017
+Length bias favors longer answers.
+
+26
+00:01:20.117 --> 00:01:21.995
+Try adding a neutral paragraph.
+
+27
+00:01:22.095 --> 00:01:24.591
+The extra words shouldn't rescue a false promise.
+
+28
+00:01:25.191 --> 00:01:30.503
+Researchers have documented these biases in model judges since 2023.
+
+29
+00:01:30.603 --> 00:01:35.509
+Self-preference can reward writing that sounds like the judge's own model family.
+
+30
+00:01:35.609 --> 00:01:37.657
+Use a different family where possible.
+
+31
+00:01:37.757 --> 00:01:40.381
+Don't let the agent grade itself without a rubric.
+
+32
+00:01:40.481 --> 00:01:44.556
+Confidence bias shows up when a polished, emphatic claim gets a pass.
+
+33
+00:01:44.656 --> 00:01:47.280
+Ask which event in the trace authorized payment.
+
+34
+00:01:47.380 --> 00:01:52.329
+If the only event is a request for review, even a very confident promise fails.
+
+35
+00:01:52.929 --> 00:01:56.833
+Before trusting the judge, label thirty to fifty traces by hand.
+
+36
+00:01:56.933 --> 00:02:01.371
+Ideally, two teammates work independently and then resolve disagreements.
+
+37
+00:02:01.471 --> 00:02:07.657
+For instance, one reader may treat "we're processing this" as a promise while the other hears a status update.
+
+38
+00:02:07.757 --> 00:02:13.709
+Agree on what the rubric requires, settle the human labels and run the judge on those same traces.
+
+39
+00:02:14.309 --> 00:02:16.805
+Imagine thirty-six agreements out of forty.
+
+40
+00:02:16.905 --> 00:02:18.825
+Ninety percent sounds promising.
+
+41
+00:02:18.925 --> 00:02:20.717
+Now read the four disagreements.
+
+42
+00:02:20.817 --> 00:02:22.695
+One acceptable response failed.
+
+43
+00:02:22.795 --> 00:02:27.829
+The other three were the only false promises in the sample, and the judge passed every one.
+
+44
+00:02:27.929 --> 00:02:31.919
+Would you rely on that judge to flag misleading messages for review?
+
+45
+00:02:32.019 --> 00:02:34.472
+It missed the very error Northline cares about.
+
+46
+00:02:34.572 --> 00:02:37.879
+Look at each disagreement before you decide what to change.
+
+47
+00:02:38.479 --> 00:02:43.919
+Refine unclear wording, correct human labels where warranted and rerun calibration.
+
+48
+00:02:44.019 --> 00:02:49.672
+Keep reading traces until you can justify relying on the judge for the decision at hand.
+
+49
+00:02:49.772 --> 00:02:57.196
+Report the exact rubric, agreement rate and sample size, remaining blind spots, and which model judged the agent.
+
+50
+00:02:57.296 --> 00:02:59.067
+Include whether they share a family.
+
+51
+00:02:59.167 --> 00:03:03.391
+The extra API cost is worth paying only if you can trust the verdict.

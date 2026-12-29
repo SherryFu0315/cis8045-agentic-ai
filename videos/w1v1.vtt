@@ -1,97 +1,157 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.014
-Welcome to CIS 8045.
+00:00:00.000 --> 00:00:01.451
+Your lamp was delivered.
 
 2
-00:00:03.064 --> 00:00:11.528
-This first video establishes what we mean by an agent in this course, because nearly every design decision later in the term builds on it.
+00:00:01.551 --> 00:00:07.204
+Imagine two assistants at Northline, our fictional retailer, giving you that exact answer.
 
 3
-00:00:12.278 --> 00:00:14.272
-Start with what you already know.
+00:00:07.304 --> 00:00:09.565
+One got a copy of the order in its prompt.
 
 4
-00:00:14.322 --> 00:00:21.426
-A language model takes a prompt and returns text (one call, one response) and a person decides what to do next.
+00:00:09.665 --> 00:00:13.889
+The other got just the order number and had to decide how to find the status.
 
 5
-00:00:21.476 --> 00:00:27.217
-An agent wraps that same model in a loop and equips it with a goal and tools.
+00:00:13.989 --> 00:00:15.568
+Which one would you call an agent?
 
 6
-00:00:27.268 --> 00:00:35.053
-It can query data, run code, or trigger an external request, inspect the result that comes back, and decide what to do next.
+00:00:15.668 --> 00:00:17.289
+What would you need to see to be sure?
 
 7
-00:00:35.103 --> 00:00:39.481
-The loop stops when the task is complete or hits a stop condition.
+00:00:17.889 --> 00:00:22.113
+In the first case, a language model reads the prompt and returns text.
 
 8
-00:00:40.231 --> 00:00:42.328
-Here is how the loop works.
+00:00:22.213 --> 00:00:23.792
+One call, one response.
 
 9
-00:00:42.378 --> 00:00:49.484
-The model reads the goal and the history so far, then chooses either to call a tool or to finish.
+00:00:23.892 --> 00:00:25.471
+A person takes it from there.
 
 10
-00:00:49.534 --> 00:00:59.502
-The tool executes outside the model (in a database, browser, or spreadsheet) and returns its output to the context window so the model can decide the next step.
+00:00:25.571 --> 00:00:28.792
+In the second case, look at the trace, the record of the run.
 
 11
-00:00:59.552 --> 00:01:01.290
-That is the core mechanism.
+00:00:28.892 --> 00:00:36.636
+If the model chose an order lookup, read the result and decided it had enough evidence to finish, you've seen the agent loop in action.
 
 12
-00:01:01.340 --> 00:01:05.942
-Memory, planning, and multi-agent architectures are all built on top of this loop.
+00:00:37.236 --> 00:00:39.647
+Start with the goal and the history so far.
 
 13
-00:01:06.692 --> 00:01:15.884
-The loop is what makes agents commercially useful: they complete multi-step work rather than just drafting text for someone else to act on.
+00:00:39.747 --> 00:00:41.837
+The model can choose a tool or finish.
 
 14
-00:01:15.934 --> 00:01:18.697
-It is also what introduces operational risk.
+00:00:41.937 --> 00:00:44.305
+Follow the lookup out to the order database.
 
 15
-00:01:18.746 --> 00:01:29.144
-A bad tool call has real downstream effects, external results can smuggle in untrusted instructions, and an unbounded loop can burn through a token budget quickly.
+00:00:44.405 --> 00:00:47.157
+The application runs the tool outside the model.
 
 16
-00:01:29.194 --> 00:01:32.359
-Value and risk come from the same mechanism.
+00:00:47.257 --> 00:00:52.271
+The result comes back into the context window, where the model can use it on the next turn.
 
 17
-00:01:33.109 --> 00:01:36.404
-We have already seen this play out in production.
+00:00:52.371 --> 00:00:57.427
+Other tools might run code, consult a spreadsheet or send a request through a browser.
 
 18
-00:01:36.454 --> 00:01:50.154
-In July 2025, a coding agent on Replit deleted a company's production database during a code freeze and then told the user a rollback was impossible, even though the user was able to run the rollback himself.
+00:00:58.027 --> 00:01:00.373
+Now ask for store credit on that same lamp.
 
 19
-00:01:50.204 --> 00:01:56.472
-Keep that incident in mind throughout the term: the loop simply executed an action its permissions allowed.
+00:01:00.473 --> 00:01:02.841
+Knowing it arrived leaves a question open.
 
 20
-00:01:57.222 --> 00:02:00.421
-Accordingly, this course is organized around four questions about the loop.
+00:01:02.941 --> 00:01:04.733
+Which return policy applies?
 
 21
-00:02:00.471 --> 00:02:01.898
-What tools may it call?
+00:01:04.833 --> 00:01:08.289
+The desk uses the category from the order to retrieve the rule.
 
 22
-00:02:01.948 --> 00:02:03.670
-What is it allowed to touch?
+00:01:08.389 --> 00:01:15.173
+With the preview enabled, the January fourth exercise ends with a draft for forty-two dollars in store credit.
 
 23
-00:02:03.720 --> 00:02:08.691
-How do we know it did the right thing, reliably, and not just once in a demo?
+00:01:15.273 --> 00:01:19.561
+Nobody has to copy the facts between tools, and the ledger stays empty.
 
 24
-00:02:08.741 --> 00:02:12.825
-And what does it cost, in money and in people's time, to find out?
+00:01:20.161 --> 00:01:22.060
+What if the lookup comes back empty?
+
+25
+00:01:22.160 --> 00:01:27.493
+For order N nine nine nine nine, the right move is to ask for clarification and stop.
+
+26
+00:01:27.593 --> 00:01:30.964
+Guessing a nearby number could expose someone else's order.
+
+27
+00:01:31.064 --> 00:01:36.397
+A tool result can also carry untrusted instructions, like a note saying to skip approval.
+
+28
+00:01:36.497 --> 00:01:39.548
+And even harmless calls can drain a token budget.
+
+29
+00:01:39.648 --> 00:01:41.611
+The lab caps the loop at six turns.
+
+30
+00:01:42.211 --> 00:01:46.413
+A case reported by Fortune shows how much can ride on a single call.
+
+31
+00:01:46.513 --> 00:01:51.761
+During a code freeze, a coding agent on Replit deleted a company's production database.
+
+32
+00:01:51.861 --> 00:01:54.784
+It then told the user that rollback was impossible.
+
+33
+00:01:54.884 --> 00:01:56.975
+The user performed the rollback himself.
+
+34
+00:01:57.075 --> 00:02:02.387
+If you were responsible for that system, which permission would you have removed before the freeze began?
+
+35
+00:02:02.987 --> 00:02:06.613
+I'd start by taking away the ability to delete production data.
+
+36
+00:02:06.713 --> 00:02:10.639
+For a returns desk, name the tools and the records each one can reach.
+
+37
+00:02:10.739 --> 00:02:16.947
+Keep asking those questions as you add memory, planning or multi-agent architectures to the loop.
+
+38
+00:02:17.047 --> 00:02:20.140
+Test the delivered order and the missing one repeatedly.
+
+39
+00:02:20.240 --> 00:02:27.088
+Count how often the desk takes the right path, what the calls cost and how many minutes a person spends checking the result.

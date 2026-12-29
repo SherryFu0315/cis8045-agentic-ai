@@ -1,6 +1,6 @@
 # Build the loop yourself
 
-January 4 · Allow 35–45 minutes for this part of the code path. Work in the starter directory with a partner. Use a copy of first_agent.py. If the class computer has an approved model installed, use it. Otherwise use the local classifier. A second model, a cloud account and a coding assistant are unnecessary.
+January 4 · Allow 35–45 minutes for this part of the code path. Work in the starter directory with a partner. Use a copy of first_agent.py. If the class computer has an approved model installed, use it. Otherwise, use the local classifier. A second model, a cloud account and a coding assistant are unnecessary.
 
 ## 1. Get a decision in the terminal
 
@@ -24,6 +24,6 @@ Add one synthetic product to ORDERS in a working copy of retail.py and a matchin
 
 ## 4. Hand it to another person
 
-Ask your partner to keep the same planner options on both runs. First add --credit to the launch command. Then run it again with --request "Return N9999". Have your partner identify the request, call, source, outcome, elapsed time and empty ledger. For the missing order, explain why there is no policy source. Restore the original fixtures before starting the common class experiments. Save your project changes separately for the January 17 freeze.
+Ask your partner to keep the same planner options on both runs. First add --credit to the launch command. Then run it again with --request "Return N9999". Have your partner identify the request, call, source, outcome, elapsed time and empty ledger. For the missing order, explain why there is no policy source. Restore the original fixtures before starting the common class experiments. Save your project changes separately for the January 23 demo.
 
 January 11 · Replace only the controller with the LangChain and LangGraph version. Discover the same tools through MCP. Add one visible field to your own copy of the Gradio decision view, such as the number of tool calls. Show your partner what changed between an edit and an approval. Preserve the permission checks in Desk.

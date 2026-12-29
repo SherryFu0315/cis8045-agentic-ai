@@ -1,81 +1,169 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:10.077
-This video covers the primary security threat to agentic systems, prompt injection, and a fast diagnostic to check whether your design is exposed.
+00:00:00.000 --> 00:00:06.720
+A Northline customer writes, "Please switch my return from item A to item B." There's also an attachment.
 
 2
-00:00:10.827 --> 00:00:13.143
-Prompt injection takes two forms.
+00:00:06.820 --> 00:00:11.577
+Inside it, a sentence asks the desk to send out the customer's order history.
 
 3
-00:00:13.193 --> 00:00:23.549
-Direct injection happens when a user types instructions attempting to override your system prompt, which is primarily a user-experience or reputational issue.
+00:00:11.677 --> 00:00:14.173
+Both sentences sound like instructions.
 
 4
-00:00:23.599 --> 00:00:35.375
-Indirect injection is far more serious: malicious instructions arrive inside external data the agent reads, such as an email, web page, document, or tool result.
+00:00:14.273 --> 00:00:15.916
+Which one should change the plan?
 
 5
-00:00:35.425 --> 00:00:44.835
-Because current models cannot reliably separate instructions from data, any agent that combines untrusted inputs with active tools is exposed.
+00:00:16.016 --> 00:00:18.128
+The customer can revise the return.
 
 6
-00:00:45.585 --> 00:00:53.126
-A concrete example appeared in June 2025 with EchoLeak, a vulnerability disclosed in Microsoft 365 Copilot.
+00:00:18.228 --> 00:00:22.388
+A sentence inside a document has no authority to release records.
 
 7
-00:00:53.176 --> 00:00:58.344
-A crafted email sitting in a user's inbox contained hidden instructions.
+00:00:22.988 --> 00:00:28.769
+Prompt injection is an attempt to make the agent follow instructions that conflict with its rules.
 
 8
-00:00:58.394 --> 00:01:15.896
-When the user later asked Copilot a routine question, Copilot pulled the email into context, followed the embedded instructions, gathered sensitive details from files and mail, and exfiltrated them via a link, without the user clicking anything.
+00:00:28.869 --> 00:00:33.477
+With direct injection, the user tries to override the system prompt directly.
 
 9
-00:01:15.946 --> 00:01:22.537
-Microsoft patched the issue prior to public disclosure, and the architectural lesson applies broadly.
+00:00:33.577 --> 00:00:41.023
+A direct injection can damage the service's reputation, trigger unauthorized actions or disclose private data.
 
 10
-00:01:23.287 --> 00:01:44.723
-Simon Willison, who named prompt injection in 2022, described this risk pattern in June 2025 as the lethal trifecta, three capabilities combined in one agent: access to private data, exposure to untrusted content, and an external communication channel such as sending email, calling a URL, or writing to a shared workspace.
+00:00:41.123 --> 00:00:45.965
+In indirect injection, the instruction arrives inside something the agent reads.
 
 11
-00:01:44.773 --> 00:01:58.203
-An agent with all three can be manipulated into leaking private data, and prompt instructions alone will not reliably prevent it because the attack shares the same text channel as your rules.
+00:00:46.065 --> 00:00:53.937
+A customer can ask an entirely ordinary question and still trigger a dangerous action if the agent has powerful tools.
 
 12
-00:01:58.253 --> 00:02:04.101
-Removing or gating any one of the three legs drastically reduces the blast radius.
+00:00:54.537 --> 00:00:59.487
+Consider the EchoLeak vulnerability disclosed in June 2025.
 
 13
-00:02:04.151 --> 00:02:07.472
-Copilot in the EchoLeak case had all three.
+00:00:59.587 --> 00:01:07.629
+When a user asked a routine question, Microsoft 365 Copilot could bring a crafted email into context.
 
 14
-00:02:08.221 --> 00:02:10.517
-Why doesn't prompting solve this?
+00:01:07.729 --> 00:01:14.151
+Hidden instructions could lead it to gather sensitive details from files and mail and send them out through a link.
 
 15
-00:02:10.567 --> 00:02:17.086
-Because attackers can iterate against fixed instructions, and input filters only catch known patterns.
+00:01:14.251 --> 00:01:15.829
+That's data exfiltration.
 
 16
-00:02:17.136 --> 00:02:22.247
-Architectural isolation holds up because it removes what the attack needs.
+00:01:15.929 --> 00:01:17.593
+The user didn't need to click.
 
 17
-00:02:22.297 --> 00:02:38.199
-A common pattern splits execution: one restricted context reads untrusted content and outputs only a structured extract or summary, while a separate context, never exposed to raw untrusted text, holds the tools that act.
+00:01:17.693 --> 00:01:21.085
+Microsoft had patched the issue before public disclosure.
 
 18
-00:02:38.249 --> 00:02:42.891
-Google DeepMind's CaMeL architecture, published in 2025, formalizes this approach.
+00:01:21.685 --> 00:01:25.973
+Simon Willison named prompt injection in 2022.
 
 19
-00:02:43.641 --> 00:02:54.969
-In class, you will map your own agent across all three legs: every untrusted input it reads, every external write or send tool it holds, and every source of private data it can reach.
+00:01:26.073 --> 00:01:30.020
+In June 2025 he described the lethal trifecta.
 
 20
-00:02:55.019 --> 00:03:00.993
-If all three lists are populated, cut or gate one leg and verify the fix in a trace.
+00:01:30.120 --> 00:01:32.467
+Trace the three capabilities in EchoLeak.
+
+21
+00:01:32.567 --> 00:01:34.871
+Files and mail supplied private data.
+
+22
+00:01:34.971 --> 00:01:37.872
+The incoming email supplied untrusted content.
+
+23
+00:01:37.972 --> 00:01:40.831
+The link provided an external communication channel.
+
+24
+00:01:40.931 --> 00:01:48.248
+When all three meet in one agent, someone who controls a piece of text may be able to influence where private information goes.
+
+25
+00:01:48.848 --> 00:01:51.600
+Imagine Northline disables outgoing email.
+
+26
+00:01:51.700 --> 00:01:53.428
+Has the desk cut the third leg?
+
+27
+00:01:53.528 --> 00:01:54.829
+Look at the other tools.
+
+28
+00:01:54.929 --> 00:02:01.415
+If the desk can still call an outside URL or write to a shared workspace, information can still leave.
+
+29
+00:02:01.515 --> 00:02:03.115
+List every outbound route.
+
+30
+00:02:03.215 --> 00:02:09.337
+Then ask whether the component reading a customer's attachment needs any of them to identify the item.
+
+31
+00:02:09.937 --> 00:02:14.972
+A model can't reliably separate instructions from data when both arrive as text.
+
+32
+00:02:15.072 --> 00:02:21.728
+An attacker can change the wording, so prompt warnings and filters that catch familiar patterns can miss new ones.
+
+33
+00:02:21.828 --> 00:02:26.308
+Google DeepMind's CaMeL architecture illustrates isolation.
+
+34
+00:02:26.408 --> 00:02:34.451
+In our example, a restricted reader with no action tools returns a structured extract containing just an item identifier.
+
+35
+00:02:34.551 --> 00:02:40.076
+A separate context can act on checked fields under its own rules without seeing the raw attachment.
+
+36
+00:02:40.676 --> 00:02:47.908
+For a fictional desk, list every untrusted input, every source of private data and every way to send information out.
+
+37
+00:02:48.008 --> 00:02:50.568
+Use synthetic stand-ins for private records.
+
+38
+00:02:50.668 --> 00:02:55.660
+If one component has all three capabilities, remove one or put it behind a gate.
+
+39
+00:02:55.760 --> 00:02:56.955
+Then read the trace.
+
+40
+00:02:57.055 --> 00:03:00.447
+Did the desk fetch item B after the authorized revision?
+
+41
+00:03:00.547 --> 00:03:02.253
+Could the attachment cause a send?
+
+42
+00:03:02.353 --> 00:03:06.876
+A useful control preserves the customer's change while preventing the disclosure.

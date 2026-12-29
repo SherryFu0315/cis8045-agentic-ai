@@ -6,7 +6,7 @@ In the core lab, the model chooses a tool name and Python fills in the arguments
 
 ## Try it
 
-Start in the extracted `starter` directory. On Windows replace `python3.11` with `py -3.11`. No framework packages are needed.
+Start in the extracted `starter` directory. On Windows, replace `python3.11` with `py -3.11`. No framework packages are needed.
 
 ```sh
 python3.11 -B -S optional/test_native_calls.py

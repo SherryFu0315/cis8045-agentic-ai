@@ -4,7 +4,7 @@
 
 **Instructor:** [Dr. Xinyu Fu](https://xinyufu.org/)
 
-**Email:** [xinyufu@gsu.edu](mailto:xinyufu@gsu.edu). A different Dr. Xinyu Fu used to work at GSU and has since moved to another university. Please check the address before you send. :)
+**Email:** [xinyufu@gsu.edu](mailto:xinyufu@gsu.edu)[^1]
 
 **Term:** Mini-1, January 4 to February 22
 
@@ -18,8 +18,8 @@
 
 **Teaching Assistants:**
 
-- Contact the teaching assistant for all the logistics (presentation, attend via Zoom, attendance, etc.). The TA’s name and email are in iCollege.
-- Grading TA: TBD
+- Logistics: Contact Nana-Awawu Suara <nsuara1@student.gsu.edu> for all the logistics (presentation, attend via Zoom, attendance, etc.).
+- Assignment Grading: TBD
 
 **Course Materials:** We will use the [course website](https://xinyufu.org/cis8045-agentic-ai/) (https://xinyufu.org/cis8045-agentic-ai/) for all the course materials. We’ll use iCollege for submissions, quizzes, and grades.
 
@@ -31,7 +31,7 @@ No textbook is required. Watch the assigned videos and read the linked paper for
 
 ## Course Tools & Platforms
 
-Required software: Ollama (free to download and use) and we will use open weights models (free). However, you are welcome to use any of your favorite coding agents, such as Codex, Claude Code, Antigravity, or any agent frameworks (Google ADK, LangSmith, LangGraph, etc.) or any other tools or platforms (Fleet, n8n, Lovable, etc.).
+Required software: Ollama (free to download and use) and we will use open-weight models available free of charge for the course. However, you are welcome to use any of your favorite coding agents, such as Codex, Claude Code, Antigravity, or any agent frameworks (Google ADK, LangGraph, etc.) or any other tools or platforms (LangSmith, LangSmith Fleet, n8n, Lovable, etc.).
 
 ## Course Description
 
@@ -41,11 +41,10 @@ Generative AI is evolving into Agentic AI, i.e., systems that can reason, plan, 
 
 Upon completion of the course, each student will be able to:
 
-- Understand the differences among automation workflows and agentic AI systems.
+- Understand the differences between automation workflows and agentic AI systems.
 - Build agentic AI systems with tools, retrieval, an approval gate and a trace of each decision.
 - Turn a business question into a hypothesis and test it using scientific approaches.
 - Measure reliability, cost, delay and permission failures against outcomes you specify in advance. Explain what the results leave uncertain.
-- Check if a service protects its user’s interests when instructions change or a tool omits data.
 - Test another team’s agent, report its weaknesses and explain what to fix.
 
 ## Course Grading
@@ -59,7 +58,7 @@ Upon completion of the course, each student will be able to:
 | Seven team assignments: Jan 23 final project demo presentation (5 points), Paper discussion presentation (10 points), Five computational experiments (6 points each) | 45 |
 | Final project evaluation presentation | 10 |
 | *Extra credits* (see the note below the table) | |
-| Confirmed extra credits opportunities (Jan 23, Feb 15, Feb 22) | 6 |
+| Confirmed extra credit opportunities (Jan 23, Feb 15, Feb 22) | 6 |
 | Two random extra credit opportunities (uncertain dates) | 4 |
 | **Total** | **100 + 10 (extra credits)** |
 
@@ -90,7 +89,7 @@ Extra credits. If you are concerned about your grade, please take advantage of t
 
 ### Six Quizzes (20 Points)
 
-Take the closed-book iCollege quiz on that week’s videos near the start of class, right after Radar (about 5:50 pm). Quizzes are on January 4, 11 and 25 and February 1, 8 and 15. Include video 6.5, “How a model is served,” when preparing for February 8. Each quiz is worth four course points, and the best five of the six count.
+Take the closed-book iCollege quiz on that week’s videos near the start of class, at about 5:50 pm, after Radar when scheduled. Quizzes are on January 4, 11 and 25 and February 1, 8 and 15. Include video 6.5, “How a model is served,” when preparing for February 8. Each quiz is worth four course points, and the best five of the six count.
 
 ## Group Work
 
@@ -134,7 +133,7 @@ You build version 1 of your prototype in the weeks before the demo.
 
 #### Paper Discussion Presentation (10 Points)
 
-Each team presents once. Sign up in meeting 1. Present that week’s paper to the class for 20 minutes, covering the question, method, result, limits and class test. A second team responds for five minutes. I lead January 4 and 23. Team dates are January 11 and 25, February 1, 8 and 15.
+Each team presents once. Present that week’s paper to the class for 20 minutes, covering the question, method, result, limits and class test. A second team responds for five minutes. I lead paper discussion on January 4 and 23. Team dates are January 11 and 25, February 1, 8 and 15.
 
 #### Five Computational Experiments (6 Points Each)
 
@@ -192,7 +191,7 @@ No extra credit, revision or additional work is accepted after final grades are 
 
 **Attendance.** The course meets eight times, so each meeting is one eighth of the course. Attendance is expected at every meeting, including Saturday, January 23. If you must miss a meeting, please email the TA before class. Your team will cover your role that day. The demo on January 23 and the peer presentations on February 22 cannot be made up except for a valid excuse with independent documentation. Valid excuses include illness, family emergency, death of a close relative, immigration interviews, religious holidays, university-sponsored trips, and out-of-town job interviews.
 
-**Late work.** **Over the span of the course, each student has a total of five penalty-free late days for individual assignments, and each team has a total of five penalty-free late days for team assignments.** After those days are used up, any later late submission loses 20%. Late days do not apply to quizzes, presentations or in-class activities. Work due on or after February 21 is accepted until February 28 at the latest, because final grades are due March 2.
+**Late work.** **Over the span of the course, each student has a total of five penalty-free late days for individual assignments, and each team has a total of five penalty-free late days for team assignments.** After those days are used up, any further late submission loses 20%. Late days do not apply to quizzes, presentations or in-class activities. Except for peer red-team findings, work due on or after February 21 is accepted until February 28 at the latest, because final grades are due March 2.
 
 **Grading disputes.** Contact me within one week after a grade is posted. A re-grade covers the whole item. Grading errors can occur both ways, so a re-graded score may go up or down.
 
@@ -225,3 +224,5 @@ E refers to “Experiment”: E1 to E5 below are the five computational experime
 | 6 | Mon Feb 8 | **E4:** When do extra agents help at the same budget? | Paper reading: [Scaling Agent Systems](https://arxiv.org/abs/2512.08296). **Due Feb 14: E4 brief.** |
 | 7 | Mon Feb 15 | **E5:** Does verification catch a plausible but incomplete result? | Paper reading: [Silent tool failures](https://arxiv.org/abs/2611.28341). **In class: Post your prototype link.** **In class: Extra credit activity.** **Due Feb 21: E5 brief and all red-team findings.** |
 | 8 | Mon Feb 22 | **Project evaluation presentation.** Use the evidence collected by February 21. | **In class: Extra credit activity.** **In class: Teaching evaluation.** **Due Feb 24: Individual reflection and peer evaluation.** |
+
+[^1]: A different Dr. Xinyu Fu used to work at GSU and has since moved to another university. Please check the address before you send.

@@ -1,105 +1,213 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:12.232
-This video is about multi-agent architectures: popular in industry right now, effective in specific settings, and often unnecessary complexity when a single agent would perform better.
+00:00:00.000 --> 00:00:02.987
+Suppose you work at Northline, a fictional retailer.
 
 2
-00:00:12.982 --> 00:00:15.954
-Multi-agent designs generally follow two patterns.
+00:00:03.087 --> 00:00:05.625
+You have an order ID and an item ID.
 
 3
-00:00:16.004 --> 00:00:27.034
-In an orchestrator-and-workers setup, a lead agent decomposes the task, delegates sub-tasks to worker agents with separate contexts, and synthesizes the outputs.
+00:00:05.725 --> 00:00:08.648
+Two workers can look up those records at the same time.
 
 4
-00:00:27.084 --> 00:00:38.617
-In a handoff chain, the task passes sequentially across specialized agents (such as triage, specialist, and closer), each with distinct instructions and tools.
+00:00:08.748 --> 00:00:11.031
+Now give the second worker a different job.
 
 5
-00:00:38.667 --> 00:00:45.667
-Both patterns address context limits and prompt specialization, while multiplying coordination and failure points.
+00:00:11.131 --> 00:00:13.968
+Find the policy for the return code on that order.
 
 6
-00:00:46.417 --> 00:00:48.869
-Here is when it pays off.
+00:00:14.068 --> 00:00:16.223
+Can both workers still start together?
 
 7
-00:00:48.919 --> 00:00:58.458
-In June 2025, Anthropic published details on its multi-agent research system, where a lead agent spawns parallel sub-agents to search with fresh contexts.
+00:00:16.323 --> 00:00:19.501
+A guess could send the second worker straight to the wrong policy.
 
 8
-00:00:58.508 --> 00:01:10.966
-On their internal research evaluation, it outperformed a single agent using the same frontier model by roughly 90 percent, while consuming about fifteen times the tokens of a standard chat.
+00:00:19.601 --> 00:00:20.689
+Wait for the code.
 
 9
-00:01:11.016 --> 00:01:21.806
-In January 2026, Anthropic put the cost of a multi-agent setup at three to ten times the tokens of a single agent on the same task.
+00:00:21.289 --> 00:00:24.148
+Draw a fork for an orchestrator-and-workers design.
 
 10
-00:01:21.856 --> 00:01:34.314
-Their conclusion was clear: the architecture makes sense when tasks are broad, naturally parallel, and high-value enough to justify the token cost, like open-ended research, rather than routine form processing.
+00:00:24.248 --> 00:00:30.968
+One lead agent splits the job, delegates to workers with separate contexts and synthesizes their answers.
 
 11
-00:01:35.063 --> 00:01:48.663
-One day earlier, Cognition, the team behind the Devin coding agent, published the counterpoint: avoid multi-agent setups for tasks that produce one cohesive artifact, such as a codebase or unified document.
+00:00:31.068 --> 00:00:32.839
+Draw a line for a handoff chain.
 
 12
-00:01:48.713 --> 00:01:55.708
-Sub-agents operating on partial context make conflicting assumptions that look plausible individually and slip through review.
+00:00:32.939 --> 00:00:36.949
+Triage passes the case to a specialist, who passes it to a closer.
 
 13
-00:01:55.758 --> 00:02:05.395
-Their two guidelines are to share full decision context and recognize that every action encodes an implicit decision downstream steps depend on.
+00:00:37.049 --> 00:00:40.911
+Both designs help with context limits and prompt specialization.
 
 14
-00:02:05.445 --> 00:02:15.082
-In April 2026, Cognition added that multi-agent setups do work when one agent does the writing and the others review or advise.
+00:00:41.011 --> 00:00:44.915
+Every transfer adds coordination work and a chance to lose a fact.
 
 15
-00:02:15.132 --> 00:02:22.127
-So the two views align: search parallelizes cleanly, whereas several agents writing one artifact does not.
+00:00:45.515 --> 00:00:49.803
+Think of an open-ended research question with a dozen promising leads.
 
 16
-00:02:22.877 --> 00:02:34.582
-In a March 2025 paper, Berkeley researchers hand-labeled 150 execution traces from five popular multi-agent frameworks and catalogued fourteen failure modes across three clusters.
+00:00:49.903 --> 00:00:55.919
+Claude Opus four led Claude Sonnet four workers searching in parallel, each with a fresh context.
 
 17
-00:02:34.632 --> 00:02:39.969
-Specification and design flaws, like unclear roles and missing stop conditions.
+00:00:56.019 --> 00:01:05.299
+On its internal research evaluation, Anthropic reported that this team performed ninety point two percent better than a single Claude Opus four agent.
 
 18
-00:02:40.019 --> 00:02:44.867
-Inter-agent misalignment, where agents ignore or talk past each other.
+00:01:05.399 --> 00:01:06.807
+Look closely at the cost.
 
 19
-00:02:44.917 --> 00:02:49.764
-And verification failures, where agents declare tasks done without checking.
+00:01:06.907 --> 00:01:12.667
+The multi-agent system used about fifteen times as many tokens as an ordinary chat.
 
 20
-00:02:49.814 --> 00:03:03.478
-The largest share of failures, a little over 40 percent, stemmed from system design: the same lesson error analysis teaches for a single agent, compounded across multiple loops.
+00:01:12.767 --> 00:01:16.052
+Would routine form processing justify that expense?
 
 21
-00:03:04.227 --> 00:03:09.669
-Before adding a second agent, ask five questions: would a deterministic workflow step suffice?
+00:01:16.652 --> 00:01:24.311
+Imagine one worker recalculating a refund under a revised policy while another writes an explanation under the old one.
 
 22
-00:03:09.719 --> 00:03:13.592
-Is the work naturally parallel or a single cohesive artifact?
+00:01:24.411 --> 00:01:26.181
+Each sentence reads perfectly.
 
 23
-00:03:13.642 --> 00:03:18.299
-What context does each agent see, and where is decision history stored?
+00:01:26.281 --> 00:01:28.159
+Together they contradict each other.
 
 24
-00:03:18.349 --> 00:03:23.791
-How will you evaluate both individual agents and end-to-end behavior with your golden set?
+00:01:28.259 --> 00:01:35.363
+Cognition, the team behind the Devin coding agent, described this problem for shared artifacts such as codebases.
 
 25
-00:03:23.841 --> 00:03:28.106
-And how does cost per task compare with a single agent?
+00:01:35.463 --> 00:01:38.535
+Every edit can encode a decision someone else needs.
 
 26
-00:03:28.156 --> 00:03:33.990
-For most team projects in this course, a single well-tooled agent is the stronger choice.
+00:01:38.635 --> 00:01:42.923
+Share the full decision context and let reviewers advise a single writer.
+
+27
+00:01:43.523 --> 00:01:45.571
+Nobody told the closer when to stop.
+
+28
+00:01:45.671 --> 00:01:52.519
+That's a specification and system design failure, the largest group in the Berkeley researchers' hand-labeled traces.
+
+29
+00:01:52.619 --> 00:01:57.099
+If the closer ignores a specialist's warning, that's inter-agent misalignment.
+
+30
+00:01:57.199 --> 00:02:02.425
+If the closer declares success without checking the record, that's a task verification failure.
+
+31
+00:02:02.525 --> 00:02:04.211
+Which fix fits the first case?
+
+32
+00:02:04.311 --> 00:02:07.105
+Write a stop condition the closer can actually check.
+
+33
+00:02:07.705 --> 00:02:13.828
+In the E four pilot, give one worker and two workers the same starting information and total budget.
+
+34
+00:02:13.928 --> 00:02:15.613
+The harness combines the facts.
+
+35
+00:02:15.713 --> 00:02:19.063
+There's no extra model call to polish the team's answer.
+
+36
+00:02:19.163 --> 00:02:24.176
+On order N zero zero three, could identical source titles hide different facts?
+
+37
+00:02:24.276 --> 00:02:28.479
+Check each selected source and its current fact before scoring the attempt.
+
+38
+00:02:28.579 --> 00:02:29.752
+Both have to match.
+
+39
+00:02:30.352 --> 00:02:35.216
+For N zero zero two, copy the first result into the next query by hand.
+
+40
+00:02:35.316 --> 00:02:37.321
+Compare it with the handoff in the trace.
+
+41
+00:02:37.421 --> 00:02:40.941
+Now suppose three dependent cases start with the wrong code.
+
+42
+00:02:41.041 --> 00:02:43.665
+Two carry that mistake into the policy lookup.
+
+43
+00:02:43.765 --> 00:02:45.707
+How often did the error propagate?
+
+44
+00:02:45.807 --> 00:02:47.471
+Twice in three opportunities.
+
+45
+00:02:47.571 --> 00:02:51.261
+An independent dispatch error never enters that denominator.
+
+46
+00:02:51.361 --> 00:02:54.348
+With no upstream mistakes, the rate is undefined.
+
+47
+00:02:54.948 --> 00:02:57.999
+Could a deterministic workflow step handle the routing?
+
+48
+00:02:58.099 --> 00:02:59.251
+Try that first.
+
+49
+00:02:59.351 --> 00:03:01.911
+Identify who keeps the decision history.
+
+50
+00:03:02.011 --> 00:03:06.597
+Use your golden set to check each part and the whole, then compare cost per task.
+
+51
+00:03:06.697 --> 00:03:12.415
+For E four, predict first and reset both designs on at least twelve distinct paired cases.
+
+52
+00:03:12.515 --> 00:03:16.483
+Use up to two pages to show whether the second worker earned its cost.
+
+53
+00:03:16.583 --> 00:03:18.673
+Count failures, even the fast ones.

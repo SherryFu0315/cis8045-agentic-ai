@@ -1,8 +1,9 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The model market | CIS 8045</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/weekly.css"><link rel="stylesheet" href="assets/lecture.css"></head>
-<body><a href="#main" class="skip">Skip to content</a><div class="uniband"><div class="wrap"><span>Georgia State University &middot; J. Mack Robinson College of Business</span><span>CIS 8045 &middot; Spring 2027 &middot; Dr. Xinyu Fu</span></div></div>
-<nav class="top" aria-label="Course"><div class="wrap"><a class="brand" href="index.html">CIS 8045 · Agentic AI</a><a href="index.html#schedule">Schedule</a><a href="radar.html">Agent Radar</a><a href="project.html">Project</a><a href="videos.html">Videos</a><a href="labs.html">Labs</a><a class="here" aria-current="page" href="resources.html">Resources</a><a href="logistics.html">Logistics</a></div></nav>
-<main id="main" class="wrap"><p class="label">Course guide &nbsp; / &nbsp; Spring 2027</p><h1>The model market</h1><aside class="note">Optional historical reading · This is the original December 16, 2026 snapshot. A model appearing in a chart does not authorize its use. DeepSeek is prohibited. No account, key or purchase is required. <a href="logistics.html#tools">Course tool rules</a></aside><h2 id="what">What OpenRouter is</h2>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>The model market | CIS 8045</title><link href="assets/site.css" rel="stylesheet"/><link href="assets/weekly.css" rel="stylesheet"/><link href="assets/lecture.css" rel="stylesheet"/><link href="assets/studio.css" rel="stylesheet"/><link href="assets/course-editorial.css" rel="stylesheet"/></head>
+<body class="studio support-studio"><a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a><header class="studio-header"><div class="studio-shell mast"><a aria-label="CIS 8045 schedule" class="studio-brand" href="index.html"><img alt="Georgia State University Robinson College of Business" class="gsu-course-logo" src="assets/gsu-robinson-logo.png"/></a><nav aria-label="Course" class="studio-nav"><a href="index.html">Schedule</a><a aria-current="page" href="skills.html">Skills</a><a href="project.html">Final project</a><a href="fun-facts.html">Fun facts</a></nav><span class="term-mark">CIS 8045 · Spring 2027</span></div></header>
+<main class="wrap" id="main"><p class="label">Course guide   /   Spring 2027</p><h1>The model market</h1><aside class="note">Optional historical reading · This is the original December 16, 2026 snapshot. A model appearing in a chart does not authorize its use. DeepSeek is prohibited. No account, key or purchase is required. <a href="logistics.html#tools">Course tool rules</a></aside><h2 id="what">What OpenRouter is</h2>
 <p>OpenRouter is a model router sitting between applications and inference providers. Using one OpenAI-compatible endpoint and a single API key, an application specifies the model it wants. OpenRouter routes the request to an eligible provider, fails over to another provider if needed, and bills per token. Stripe agreed to acquire OpenRouter in August 2026.</p>
 <p>OpenRouter reports token traffic across model makers on its gateway. Its public data show which models receive the most tokens, which applications send them and what each model costs. We use three public sources.</p>
 <ul>
@@ -10,7 +11,6 @@
 <li>The <a href="https://openrouter.ai/models">models list</a>: each model's price for input and output tokens, its context window and the features it supports. The same list is public as JSON at <code>openrouter.ai/api/v1/models</code>, with no key needed. For any one model, <code>/api/v1/models/&lt;id&gt;/endpoints</code> lists every provider that serves it, with its price and recent uptime.</li>
 <li>The yearly State of AI reports. The <a href="https://arxiv.org/abs/2601.10088">2025 report</a>, written with a16z, studies 100 trillion tokens. The <a href="https://openrouter.ai/state-of-ai/2026">2026 report</a> covers 3.13 quadrillion tokens from December 2025 through November 2026.</li>
 </ul>
-
 <h2 id="glance">A snapshot of the models list</h2>
 <p>The December 16, 2026 snapshot counts distinct models on OpenRouter’s public models list. It excludes aliases, batch listings and routers. A free variant and its paid counterpart count as one model. The separate free offer count includes free listings that also have a paid version.</p>
 <table class="plain">
@@ -30,23 +30,23 @@
 </tbody>
 </table>
 <figure>
-<svg viewBox="0 0 1680 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pricechart-t pricechart-d" style="max-width:100%;height:auto;font-family:inherit">
+<svg aria-labelledby="pricechart-t pricechart-d" role="img" style="max-width:100%;height:auto;font-family:inherit" viewbox="0 0 1680 520" xmlns="http://www.w3.org/2000/svg">
 <title id="pricechart-t">Output price per million tokens, open-weight and closed models</title>
 <desc id="pricechart-d">Open-weight: 148 models, median 0.68 dollars. Closed: 172 models, median 6.00 dollars</desc>
-<line x1="380.0" y1="60" x2="380.0" y2="418" stroke="#e6e8eb" stroke-width="2"/>
-<text x="380.0" y="464" font-size="34" fill="#5a6069" text-anchor="middle">$0.01</text>
-<line x1="659.2" y1="60" x2="659.2" y2="418" stroke="#e6e8eb" stroke-width="2"/>
-<text x="659.2" y="464" font-size="34" fill="#5a6069" text-anchor="middle">$0.10</text>
-<line x1="938.4" y1="60" x2="938.4" y2="418" stroke="#e6e8eb" stroke-width="2"/>
-<text x="938.4" y="464" font-size="34" fill="#5a6069" text-anchor="middle">$1</text>
-<line x1="1217.6" y1="60" x2="1217.6" y2="418" stroke="#e6e8eb" stroke-width="2"/>
-<text x="1217.6" y="464" font-size="34" fill="#5a6069" text-anchor="middle">$10</text>
-<line x1="1496.8" y1="60" x2="1496.8" y2="418" stroke="#e6e8eb" stroke-width="2"/>
-<text x="1496.8" y="464" font-size="34" fill="#5a6069" text-anchor="middle">$100</text>
-<line x1="380" y1="418" x2="1630" y2="418" stroke="#9aa0a6" stroke-width="2"/>
-<text x="1005" y="514" font-size="34" fill="#5a6069" text-anchor="middle">Price of a million output tokens, in dollars (log scale)</text>
-<text x="0" y="132" font-size="38" fill="#16181d" font-weight="600">Open-weight</text>
-<text x="0" y="180" font-size="34" fill="#5a6069">148 models</text>
+<line stroke="#e6e8eb" stroke-width="2" x1="380.0" x2="380.0" y1="60" y2="418"></line>
+<text fill="#5a6069" font-size="34" text-anchor="middle" x="380.0" y="464">$0.01</text>
+<line stroke="#e6e8eb" stroke-width="2" x1="659.2" x2="659.2" y1="60" y2="418"></line>
+<text fill="#5a6069" font-size="34" text-anchor="middle" x="659.2" y="464">$0.10</text>
+<line stroke="#e6e8eb" stroke-width="2" x1="938.4" x2="938.4" y1="60" y2="418"></line>
+<text fill="#5a6069" font-size="34" text-anchor="middle" x="938.4" y="464">$1</text>
+<line stroke="#e6e8eb" stroke-width="2" x1="1217.6" x2="1217.6" y1="60" y2="418"></line>
+<text fill="#5a6069" font-size="34" text-anchor="middle" x="1217.6" y="464">$10</text>
+<line stroke="#e6e8eb" stroke-width="2" x1="1496.8" x2="1496.8" y1="60" y2="418"></line>
+<text fill="#5a6069" font-size="34" text-anchor="middle" x="1496.8" y="464">$100</text>
+<line stroke="#9aa0a6" stroke-width="2" x1="380" x2="1630" y1="418" y2="418"></line>
+<text fill="#5a6069" font-size="34" text-anchor="middle" x="1005" y="514">Price of a million output tokens, in dollars (log scale)</text>
+<text fill="#16181d" font-size="38" font-weight="600" x="0" y="132">Open-weight</text>
+<text fill="#5a6069" font-size="34" x="0" y="180">148 models</text>
 <g fill="#0039a6" fill-opacity="0.55" stroke="#ffffff" stroke-width="2">
 <circle cx="513.2" cy="158.7" r="9"><title>Mistral: Mistral Nemo: $0.03</title></circle>
 <circle cx="575.2" cy="86.2" r="9"><title>Sao10K: Llama 3 8B Lunaris: $0.05</title></circle>
@@ -197,10 +197,10 @@
 <circle cx="1217.6" cy="145.1" r="9"><title>Cohere: Command R+ (08-2024): $10.00</title></circle>
 <circle cx="1273.8" cy="94.2" r="9"><title>MoonshotAI: Kimi K3: $15.90</title></circle>
 </g>
-<line x1="890.7" y1="70" x2="890.7" y2="210" stroke="#16181d" stroke-width="4"/>
-<text x="902.7" y="62" font-size="34" fill="#16181d">median $0.68</text>
-<text x="0" y="310" font-size="38" fill="#16181d" font-weight="600">Closed</text>
-<text x="0" y="358" font-size="34" fill="#5a6069">172 models</text>
+<line stroke="#16181d" stroke-width="4" x1="890.7" x2="890.7" y1="70" y2="210"></line>
+<text fill="#16181d" font-size="34" x="902.7" y="62">median $0.68</text>
+<text fill="#16181d" font-size="38" font-weight="600" x="0" y="310">Closed</text>
+<text fill="#5a6069" font-size="34" x="0" y="358">172 models</text>
 <g fill="#0039a6" fill-opacity="0.55" stroke="#ffffff" stroke-width="2">
 <circle cx="681.3" cy="335.7" r="9"><title>Upstage: Solar Mini 4.5: $0.12</title></circle>
 <circle cx="691.0" cy="355.4" r="9"><title>Qwen: Qwen3.7 Flash: $0.13</title></circle>
@@ -375,12 +375,11 @@
 <circle cx="1568.1" cy="334.7" r="9"><title>OpenAI: GPT-5.5 Pro: $180.00</title></circle>
 <circle cx="1568.1" cy="310.9" r="9"><title>OpenAI: GPT-5.4 Pro: $180.00</title></circle>
 </g>
-<line x1="1155.7" y1="248" x2="1155.7" y2="388" stroke="#16181d" stroke-width="4"/>
-<text x="1167.7" y="240" font-size="34" fill="#16181d">median $6.00</text>
+<line stroke="#16181d" stroke-width="4" x1="1155.7" x2="1155.7" y1="248" y2="388"></line>
+<text fill="#16181d" font-size="34" x="1167.7" y="240">median $6.00</text>
 </svg>
 <figcaption>Output price per million tokens for the 320 paid models. Each dot is one model, and the line marks the median. OpenRouter models list, December 16, 2026.</figcaption>
 </figure>
-
 <h2 id="read">Reading the data carefully</h2>
 <p>OpenRouter's rankings reflect traffic through its own gateway rather than the whole market. Keep three measurement caveats in mind when interpreting these figures:</p>
 <ul>
@@ -389,7 +388,6 @@
 <li>Promotional pricing effects: In the week ending December 15, 2026, the second-busiest model was a free release, Meta's Muse Ember 1.1, whose free version was listed to expire on December 16. Temporary free access can lift a model in the rankings until paid pricing takes effect.</li>
 </ul>
 <p>Ask the room: if your company's own model spending appeared on this page, would it look like the market, and why or why not?</p>
-
 <h2 id="labs">The procurement question</h2><p>Are you buying from the model maker, from a cloud provider or through a router? If you run locally, who pays for the hardware and support? Compare the same number of successful tasks over the same period. <a href="infra.html">Work the capacity example</a></p><h2 id="sources">Sources</h2>
 <ul>
 <li>OpenRouter, <a href="https://openrouter.ai/models">Models</a>, the public JSON list at <code>openrouter.ai/api/v1/models</code>, and the provider list for DeepSeek V4.1 Flash 1017, read December 16, 2026.</li>
@@ -403,5 +401,4 @@
 <li>Stripe, <a href="https://stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter">Stripe agrees to acquire OpenRouter</a>, August 19, 2026.</li>
 <li>LangChain, <a href="https://docs.langchain.com/langsmith/fleet/essentials">Fleet essentials</a>, read December 16, 2026.</li>
 </ul>
-
-</main><footer><nav aria-label="Course links" class="wrap foots"><span>Dr. Xinyu Fu · CIS 8045 · Spring 2027</span><a href="index.html#schedule">Course schedule</a><a href="Syllabus.pdf">Syllabus</a><a href="resources.html">Resources</a><a href="https://xinyufu.org">Instructor website</a></nav></footer></body></html>
+</main><footer class="studio-footer"><div class="studio-shell"><div><b>Georgia State University</b><br/>J. Mack Robinson College of Business</div><div><a href="Syllabus.pdf">Syllabus</a><a href="logistics.html">Course policies</a><a href="https://icollege.gsu.edu/">iCollege</a><a href="https://xinyufu.org/">Instructor</a></div></div></footer></body></html>

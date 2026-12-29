@@ -8,7 +8,7 @@ Which decision does the paper inform? Who bears the cost of a wrong decision? Wh
 
 ## 2. Hypotheses
 
-Before the pilot record the time, A and B, predicted change in the primary outcome and why. Which family should fare differently? What result would change your mind? Keep this entry unchanged.
+Before the pilot, record the time, A and B, the predicted change in the primary outcome, and why. Which family should fare differently? What result would change your mind? Keep this entry unchanged.
 
 ## 3. Design
 
@@ -16,7 +16,7 @@ Record case source, seed, IDs, repeat count, execution mode, version, exact succ
 
 ## 4. Results
 
-Use one line per family and comparison. For E1 split menu sizes. For E5 also compare each fault with its own normal case.
+Use one line per family and comparison. For E1, split by menu size. For E5, also compare each fault with its corresponding normal case.
 
 | Family | A pass / n | B pass / n | B only | A only | Both | Neither | B − A in percentage points |
 |---|---|---|---|---|---|---|---|

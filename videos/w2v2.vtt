@@ -1,113 +1,185 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.370
-This video covers retrieval, commonly called RAG, short for retrieval-augmented generation.
+00:00:00.000 --> 00:00:01.109
+It's day thirty.
 
 2
-00:00:04.420 --> 00:00:12.006
-Your agent needs domain facts that are not in the base model: your team's policies, documents, and product records.
+00:00:01.209 --> 00:00:05.540
+A customer asks whether there's still time to return a standard item at Northline.
 
 3
-00:00:12.056 --> 00:00:22.856
-Retrieval brings those facts into context, and it is also where many agents quietly break down, so the second half of this video focuses on failure modes.
+00:00:05.640 --> 00:00:10.163
+A thirty-day window sounds clear until you have to decide whether today counts.
 
 4
-00:00:23.606 --> 00:00:25.386
-Here is the standard pipeline.
+00:00:10.263 --> 00:00:12.631
+The base model can guess what most stores do.
 
 5
-00:00:25.436 --> 00:00:34.901
-Ahead of time, you split source documents into chunks, convert each chunk into an embedding vector representing its meaning, and store those vectors in an index.
+00:00:12.731 --> 00:00:14.309
+You need the current policy.
 
 6
-00:00:34.951 --> 00:00:45.148
-At query time, you embed the user's question, retrieve the top k nearest chunks, and pass them into the context window so the model can answer with citations.
+00:00:14.409 --> 00:00:18.633
+Retrieval is one part of retrieval-augmented generation, or RAG.
 
 7
-00:00:45.198 --> 00:00:47.343
-Retrieval fails at four distinct points.
+00:00:18.733 --> 00:00:23.171
+Retrieval brings relevant records and passages into the model's context.
 
 8
-00:00:47.393 --> 00:00:52.101
-Chunking: the answer was split across two chunks and neither makes sense alone.
+00:00:23.271 --> 00:00:26.684
+The model then uses that evidence to generate an answer.
 
 9
-00:00:52.151 --> 00:00:57.956
-Retrieval: the right chunk exists in the index, but did not land in the top k.
+00:00:27.284 --> 00:00:28.884
+Here's one common approach.
 
 10
-00:00:58.006 --> 00:01:03.079
-Reading: the right chunk was in context, yet the model ignored or misread it.
+00:00:28.984 --> 00:00:33.656
+Before anyone asks a question, split documents into passages called chunks.
 
 11
-00:01:03.129 --> 00:01:07.471
-Refusing: nothing relevant came back, and the model fabricated an answer anyway.
+00:00:33.756 --> 00:00:40.711
+Convert each chunk into an embedding, a vector of numbers representing its meaning, and store the vectors in an index.
 
 12
-00:01:08.221 --> 00:01:13.027
-A high-leverage habit is measuring retrieval on its own before evaluating final answers.
+00:00:40.811 --> 00:00:43.093
+When a question arrives, embed it too.
 
 13
-00:01:13.077 --> 00:01:25.726
-Write a set of test questions, mark which chunks contain the actual answer, and calculate recall at k, the share of questions where at least one answering chunk appears in the top k results.
+00:00:43.193 --> 00:00:45.668
+The search returns the top k nearest chunks.
 
 14
-00:01:25.776 --> 00:01:29.835
-Ten questions gets you started, and fifty gives a stronger signal.
+00:00:45.768 --> 00:00:50.035
+For example, setting k to five gives you the five closest matches.
 
 15
-00:01:29.885 --> 00:01:39.173
-If recall at k is 60 percent, then at most 60 percent of answers can be grounded in your documents, however you tune the prompt.
+00:00:50.135 --> 00:00:54.593
+Give the model those passages and their source locations so it can cite them.
 
 16
-00:01:39.223 --> 00:01:54.114
-Once retrieval is solid, check the generated answers on three points: did the model rely on the retrieved text, does every claim carry a citation whose source actually supports it, and did the agent decline when nothing relevant was retrieved?
+00:00:55.193 --> 00:00:57.796
+Suppose a table says day thirty is included.
 
 17
-00:01:54.164 --> 00:01:59.717
-Models will usually try to answer unless you explicitly design and test a refusal path.
+00:00:57.896 --> 00:01:02.931
+If the word "inclusive" sits in a header separated from the row, that's a chunking failure.
 
 18
-00:02:00.467 --> 00:02:03.525
-Several practical fixes help across most corpora.
+00:01:03.031 --> 00:01:07.084
+If the intact table ranks sixth and you keep five, retrieval failed.
 
 19
-00:02:03.575 --> 00:02:10.629
-Chunk along document structure (keeping sections, tables, and question-and-answer pairs intact) rather than fixed character counts.
+00:01:07.184 --> 00:01:12.453
+If the model sees the complete row and header but excludes day thirty, it misread them.
 
 20
-00:02:10.679 --> 00:02:14.182
-Filter by metadata such as product or version.
+00:01:12.553 --> 00:01:17.140
+If nothing relevant comes back and it invents a deadline, the refusal path failed.
 
 21
-00:02:14.232 --> 00:02:22.618
-Combine keyword search with embeddings in hybrid search, since embeddings struggle with exact product codes, names, and error numbers.
+00:01:17.740 --> 00:01:23.351
+Hit at k is the share of answerable questions with at least one relevant chunk in the top k.
 
 22
-00:02:22.668 --> 00:02:29.278
-Rerank a broader candidate pool such as the top twenty down to the top five.
+00:01:23.451 --> 00:01:29.339
+For recall at k, average the fraction of relevant chunks retrieved in the top k for each question.
 
 23
-00:02:29.329 --> 00:02:35.051
-And store source locations with every chunk so citations link to verifiable pages.
+00:01:29.439 --> 00:01:32.575
+With one relevant chunk per question, the measures agree.
 
 24
-00:02:35.801 --> 00:02:42.190
-One key difference in agentic systems: in a basic chatbot, retrieval runs once before the model responds.
+00:01:32.675 --> 00:01:34.701
+Now suppose each question has two.
 
 25
-00:02:42.240 --> 00:02:52.416
-In an agent, search is a tool: the model decides when to call it, can rewrite queries and search again, and stops once it has enough evidence.
+00:01:34.801 --> 00:01:38.300
+For six of ten questions, the top five include just one.
 
 26
-00:02:52.466 --> 00:02:59.233
-That adds flexibility while making evaluation harder and increasing token spend, which is why trimming search results matters.
+00:01:38.400 --> 00:01:39.957
+For four, neither appears.
 
 27
-00:02:59.984 --> 00:03:11.098
-In the lab, you will build retrieval with citations over your organization's documents, write ten test questions, and report recall at k, including at least one unanswerable question.
+00:01:40.057 --> 00:01:41.764
+Hit at five is sixty percent.
 
 28
-00:03:11.148 --> 00:03:18.275
-If your agent answers it anyway instead of declining, you have found your first concrete failure to document.
+00:01:41.864 --> 00:01:43.891
+Recall at five is thirty percent.
+
+29
+00:01:44.491 --> 00:01:47.136
+Would you accept a yes that cites a lamp care note?
+
+30
+00:01:47.236 --> 00:01:53.145
+Day thirty qualifies under the inclusive rule, but the citation supports nothing about returns.
+
+31
+00:01:53.245 --> 00:01:58.323
+Check whether the model used the evidence and whether each claim follows from its citation.
+
+32
+00:01:58.423 --> 00:02:04.972
+Separately, try a question the documents can't answer, like a gift-wrapping fee in a returns-only collection.
+
+33
+00:02:05.072 --> 00:02:09.445
+Listen for a refusal such as, "I can't find that in the available policy."
+
+34
+00:02:10.045 --> 00:02:11.688
+Repair the stage that failed.
+
+35
+00:02:11.788 --> 00:02:15.372
+Chunk by document structure so the header travels with the row.
+
+36
+00:02:15.472 --> 00:02:20.464
+Use metadata filters to exclude retired versions and unrelated products.
+
+37
+00:02:20.564 --> 00:02:26.793
+Hybrid search adds keywords to embeddings, useful for exact names, product codes and error numbers.
+
+38
+00:02:26.893 --> 00:02:30.605
+You can retrieve twenty candidates and rerank them to pick five.
+
+39
+00:02:30.705 --> 00:02:33.884
+Keep the source and location attached through every step.
+
+40
+00:02:34.484 --> 00:02:37.620
+A basic chatbot might retrieve once before answering.
+
+41
+00:02:37.720 --> 00:02:41.624
+An agent can call search as a tool, rewrite a query and try again.
+
+42
+00:02:41.724 --> 00:02:43.985
+Every result uses context tokens.
+
+43
+00:02:44.085 --> 00:02:47.371
+Trim results and stop when the evidence settles the question.
+
+44
+00:02:47.471 --> 00:02:53.444
+In the lab, inspect the policy query for order N one zero zero two on day forty-five.
+
+45
+00:02:53.544 --> 00:02:57.853
+Which conditions exclude a retired passage and an unrelated care note?
+
+46
+00:02:57.953 --> 00:02:59.489
+What would the older rule change?

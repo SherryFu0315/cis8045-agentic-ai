@@ -1,81 +1,205 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:09.864
-This video is about what a task costs, because cost is usually the first number an executive asks for and the one teams most often fail to measure accurately.
+00:00:00.000 --> 00:00:05.931
+Suppose the fixed search rule costs a dollar twenty for twelve Northline orders and resolves eight.
 
 2
-00:00:10.614 --> 00:00:17.109
-Model providers bill per token, separately for input and output, typically priced per million tokens.
+00:00:06.031 --> 00:00:10.809
+Adaptive retrieval costs a dollar eighty for the same twelve and resolves nine.
 
 3
-00:00:17.159 --> 00:00:24.526
-Output tokens cost several times more than input, while cached input costs a fraction of fresh input.
+00:00:10.909 --> 00:00:12.744
+These are illustrative prices.
 
 4
-00:00:24.576 --> 00:00:29.325
-While list prices shift regularly, the underlying cost structure stays consistent.
+00:00:12.844 --> 00:00:17.367
+Which figure would you give the manager who asks what a successful return costs?
 
 5
-00:00:29.375 --> 00:00:46.777
-For agents, two consequences stand out: input tokens drive most of the bill because the full context is re-sent on every turn, and caching stable prefixes, such as system instructions and tool schemas, is usually the highest-return cost optimization available.
+00:00:17.467 --> 00:00:20.219
+Start by leaving every failed attempt on the bill.
 
 6
-00:00:47.527 --> 00:00:49.522
-Watch how multi-turn cost compounds.
+00:00:20.819 --> 00:00:25.661
+Divide total spend, including retries and failures, by the number of successes.
 
 7
-00:00:49.572 --> 00:00:59.746
-Turn six re-sends everything from turns one through five along with instructions, tools, and the latest tool output, while each turn's output remains relatively small.
+00:00:25.761 --> 00:00:29.068
+That's fifteen cents for fixed and twenty cents for adaptive.
 
 8
-00:00:59.796 --> 00:01:07.517
-Summing across turns gives the cost of one run, and multiplying across retries and failures gives total service spend.
+00:00:29.168 --> 00:00:31.280
+The difference is five cents per success.
 
 9
-00:01:07.567 --> 00:01:13.242
-As a result, a twelve-turn task costs substantially more than twice a six-turn task.
+00:00:31.380 --> 00:00:35.796
+But obtaining that one additional resolution cost sixty cents more in total.
 
 10
-00:01:13.992 --> 00:01:16.748
-Measure all of this directly from traces.
+00:00:35.896 --> 00:00:37.624
+Would it save that much staff time?
 
 11
-00:01:16.798 --> 00:01:26.368
-Per run, track input, output, and cached tokens per turn, the serving model, and wall-clock latency split between model inference and tool wait time.
+00:00:37.724 --> 00:00:41.244
+With no extra successes, skip the incremental ratio.
 
 12
-00:01:26.418 --> 00:01:41.999
-Across the service, report cost per task as both mean and 95th percentile, since tail runs often drive unexpected spend, alongside cost per successful task, calculated as total spend divided by passing runs, which gives your true unit cost.
+00:00:41.344 --> 00:00:45.440
+With no successes at all, cost per successful task is undefined.
 
 13
-00:01:42.049 --> 00:01:52.822
-Finally, estimate the cost of failure: human time spent finding and fixing errors, which is often the largest expense and never shows up on a provider invoice.
+00:00:46.040 --> 00:00:48.472
+Start with separate rates per million tokens.
 
 14
-00:01:53.572 --> 00:01:55.787
-Five levers bring costs down.
+00:00:48.572 --> 00:00:52.711
+Output tokens can cost several times as much as input tokens.
 
 15
-00:01:55.837 --> 00:01:57.147
-Cache stable prefixes.
+00:00:52.811 --> 00:00:55.584
+Cached input may cost a fraction of fresh input.
 
 16
-00:01:57.197 --> 00:02:04.397
-Route routine steps like classification or formatting to smaller, cheaper models while verifying pass rates hold.
+00:00:55.684 --> 00:00:58.223
+Count each token in its own price category.
 
 17
-00:02:04.447 --> 00:02:06.662
-Trim context and tool outputs.
+00:00:58.323 --> 00:01:06.749
+Even at a lower unit price, input can dominate the bill when the agent sends the conversation and tool results back on every turn.
 
 18
-00:02:06.712 --> 00:02:09.834
-Enforce step caps to prevent runaway loops.
+00:01:07.349 --> 00:01:13.088
+Imagine uncached input starts at a thousand tokens and grows by a thousand each turn.
 
 19
-00:02:09.884 --> 00:02:17.538
-And eliminate recurring failure categories through error analysis, which lowers retries and drops cost per successful task.
+00:01:13.188 --> 00:01:18.905
+Turn six carries the previous five turns along with instructions, tools and the latest result.
 
 20
-00:02:18.288 --> 00:02:36.365
-When you report cost, give the mean and 95th percentile cost per task, cost per successful task, median and 95th percentile latency, the per-task budget cap and cutoff behavior, and the loaded cost of a human minute so review and approval time appear explicitly.
+00:01:19.005 --> 00:01:22.547
+Add a thousand, two thousand, and so on up to six thousand.
+
+21
+00:01:22.647 --> 00:01:25.356
+That totals twenty-one thousand input tokens.
+
+22
+00:01:25.456 --> 00:01:29.467
+By turn twelve, cumulative input reaches seventy-eight thousand.
+
+23
+00:01:29.567 --> 00:01:32.681
+Doubling the turns more than triples this part of the cost.
+
+24
+00:01:32.781 --> 00:01:34.531
+Sum the turns for each attempt.
+
+25
+00:01:35.131 --> 00:01:38.309
+Record the serving model and token counts on each call.
+
+26
+00:01:38.409 --> 00:01:41.972
+Split wall-clock time into model inference and tool waits.
+
+27
+00:01:42.072 --> 00:01:47.640
+Report mean task cost and its ninety-fifth percentile so expensive runs stay visible.
+
+28
+00:01:47.740 --> 00:01:52.135
+For end-to-end latency, report the median and ninety-fifth percentile.
+
+29
+00:01:52.235 --> 00:02:00.000
+Price human review, approval and error repair separately using an explicit assumption about the loaded cost of a staff minute.
+
+30
+00:02:00.600 --> 00:02:03.779
+If caching is available, start with the stable prefix.
+
+31
+00:02:03.879 --> 00:02:09.788
+Try routing routine formatting to a smaller model and reserving a larger one for hard decisions.
+
+32
+00:02:09.888 --> 00:02:11.467
+Trim tool output carefully.
+
+33
+00:02:11.567 --> 00:02:14.148
+Losing an exception can cost another lookup.
+
+34
+00:02:14.248 --> 00:02:16.360
+Cap the steps to stop runaway loops.
+
+35
+00:02:16.460 --> 00:02:20.961
+Report the budget cap per task and what happens at the limit, such as referral.
+
+36
+00:02:21.061 --> 00:02:24.176
+Finally, count retries and fix recurring failures.
+
+37
+00:02:24.276 --> 00:02:26.473
+Recheck pass rates after each change.
+
+38
+00:02:27.073 --> 00:02:30.721
+For E2, count new required passages per extra lookup.
+
+39
+00:02:30.821 --> 00:02:33.147
+Suppose two of six follow-ups added none.
+
+40
+00:02:33.247 --> 00:02:35.380
+Divide two by all six follow-ups.
+
+41
+00:02:35.480 --> 00:02:36.931
+One third were redundant.
+
+42
+00:02:37.031 --> 00:02:39.868
+If there were no follow-ups, the share is undefined.
+
+43
+00:02:39.968 --> 00:02:44.917
+Compare extra searches, supported decisions, accuracy and delay by case type.
+
+44
+00:02:45.017 --> 00:02:50.777
+One stopping rule to test is to search again only when a passage points to a missing document.
+
+45
+00:02:50.877 --> 00:02:55.229
+Even with zero local API fees, compute and staff time still matter.
+
+46
+00:02:55.829 --> 00:02:59.627
+Keep observed charges separate from estimates and simulations.
+
+47
+00:02:59.727 --> 00:03:01.561
+Leave unknown costs unknown.
+
+48
+00:03:01.661 --> 00:03:07.016
+Report median elapsed time in milliseconds and how many attempts had a recorded time.
+
+49
+00:03:07.116 --> 00:03:11.916
+Count actual model and tool calls, errors, permission violations and timeouts.
+
+50
+00:03:12.016 --> 00:03:16.965
+Submit E1 and E2 together in iCollege by January thirty-first.
+
+51
+00:03:17.065 --> 00:03:20.415
+Each brief is worth six points and has a two-page limit.

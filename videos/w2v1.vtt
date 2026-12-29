@@ -1,105 +1,181 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.497
-On any given turn, everything the model knows about your task is whatever sits in its context window at that moment.
+00:00:00.000 --> 00:00:02.453
+You changed a lamp return to store credit.
 
 2
-00:00:07.547 --> 00:00:14.686
-This video covers what fills that window, what it costs, and why a well-designed harness treats context as a budget.
+00:00:02.553 --> 00:00:04.239
+The draft on your screen says so.
 
 3
-00:00:15.435 --> 00:00:18.929
-A typical turn breaks down into five token blocks.
+00:00:04.339 --> 00:00:09.267
+A moment later, the assistant tells you the money will go back to the original payment method.
 
 4
-00:00:18.980 --> 00:00:21.292
-System instructions, which are usually small.
+00:00:09.367 --> 00:00:10.732
+Did it ignore your edit?
 
 5
-00:00:21.342 --> 00:00:27.199
-Tool schemas, which often take more space than expected and are re-sent on every call.
+00:00:10.832 --> 00:00:14.117
+Before changing the prompt, open the input for that turn.
 
 6
-00:00:27.249 --> 00:00:29.561
-Retrieved documents, frequently the largest block.
+00:00:14.217 --> 00:00:18.505
+The application may have recorded your choice without ever showing it to the model.
 
 7
-00:00:29.611 --> 00:00:32.318
-Conversation history, which grows on every turn.
+00:00:19.105 --> 00:00:24.823
+The context window holds a limited number of tokens, the pieces of text a model processes.
 
 8
-00:00:32.368 --> 00:00:39.012
-And the latest tool output, which can range from a single line to a full web page.
+00:00:24.923 --> 00:00:27.227
+Picture five blocks competing for space.
 
 9
-00:00:39.062 --> 00:00:45.313
-All five blocks compete for the same window, and capacity is not merely a length ceiling.
+00:00:27.327 --> 00:00:29.247
+System instructions set the rules.
 
 10
-00:00:45.363 --> 00:00:52.401
-Models degrade measurably at using relevant details as the window fills up: a pattern researchers call context rot.
+00:00:29.347 --> 00:00:32.888
+Tool schemas describe the available calls and arguments.
 
 11
-00:00:52.451 --> 00:00:55.157
-Adding more text does not improve performance.
+00:00:32.988 --> 00:00:36.017
+Retrieved documents often take the largest share.
 
 12
-00:00:55.207 --> 00:00:57.914
-Keeping the window focused and relevant does.
+00:00:36.117 --> 00:00:39.040
+Conversation history grows with each exchange.
 
 13
-00:00:58.664 --> 00:01:18.424
-Anthropic's September 2025 engineering post frames the shift cleanly: prompt engineering focused on wording a single instruction, whereas context engineering curates everything the model sees on a turn (instructions, tools, documents, history, and results), aiming for the smallest set of high-signal tokens.
+00:00:39.140 --> 00:00:43.919
+The latest tool output could be a single order record or an entire web page.
 
 14
-00:01:18.474 --> 00:01:34.934
-In practice, that means concrete engineering choices: passing only the tools needed for the current step, retrieving ten relevant lines instead of an entire document, and summarizing forty prior turns rather than replaying them verbatim.
+00:00:44.519 --> 00:00:49.681
+Anthropic's September twenty twenty-five engineering post draws a useful distinction.
 
 15
-00:01:35.683 --> 00:01:37.588
-There are four main techniques.
+00:00:49.781 --> 00:00:52.576
+Prompt engineering asks how to word an instruction.
 
 16
-00:01:37.638 --> 00:01:53.611
-The first two reduce inputs: select tools per step rather than exposing every tool at once, and trim tool results to what the next decision requires, returning titles and snippets instead of entire web pages, and passages instead of full files.
+00:00:52.676 --> 00:00:58.500
+Context engineering asks what the harness, the software around the model, should include on each turn.
 
 17
-00:01:53.661 --> 00:02:07.680
-The other two replace accumulated context: compaction summarizes earlier turns and drops raw history, while external notes or sub-tasks let the agent offload working state into a file or fresh context and return only the result.
+00:00:58.600 --> 00:01:03.784
+Even when everything fits, a model can miss a relevant detail as the window fills.
 
 18
-00:02:07.730 --> 00:02:17.841
-Anthropic's harness for long-running agents leaned on the last of these: notes in files that each new session reads first, because compaction alone was not enough.
+00:01:03.884 --> 00:01:05.249
+That's context rot.
 
 19
-00:02:18.591 --> 00:02:22.784
-When you inspect traces, look closely at context rather than just tool calls.
+00:01:05.349 --> 00:01:10.875
+Imagine one correction buried among forty turns discussing the original payment method.
 
 20
-00:02:22.834 --> 00:02:27.028
-How many tokens went in on each turn, and which block grew fastest?
+00:01:11.475 --> 00:01:14.611
+Suppose the next step is finding the return policy.
 
 21
-00:02:27.078 --> 00:02:30.945
-Was an ignored instruction buried in the middle of a long history?
+00:01:14.711 --> 00:01:17.377
+First, expose the tools needed for that step.
 
 22
-00:02:30.995 --> 00:02:35.188
-Did a tool output pull in text the model treated as an instruction?
+00:01:17.477 --> 00:01:20.507
+Tool schemas can take up space again on every call.
 
 23
-00:02:35.238 --> 00:02:37.799
-That last question returns when we study security.
+00:01:20.607 --> 00:01:22.761
+Second, trim what those tools return.
 
 24
-00:02:37.849 --> 00:02:44.328
-Also check the cost: for most agents, input tokens drive most of the bill, and input is your context window.
+00:01:22.861 --> 00:01:24.952
+A search can give you titles and snippets.
 
 25
-00:02:45.078 --> 00:02:58.370
-A useful first exercise is measurement: chart tokens per turn by block for your agent's longest trace, then trim context by a third without breaking passing cases, documenting what you cut and why.
+00:01:25.052 --> 00:01:30.492
+Once you find the rule, ten relevant lines may be enough if they include its exceptions and source.
 
 26
-00:02:58.420 --> 00:03:04.030
-Most teams find their biggest savings in unused tool schemas and untrimmed tool outputs.
+00:01:31.092 --> 00:01:32.927
+The third technique is compaction.
+
+27
+00:01:33.027 --> 00:01:37.805
+Summarize those forty turns and drop the original messages from the next input.
+
+28
+00:01:37.905 --> 00:01:40.615
+Check that the summary preserves the latest choice.
+
+29
+00:01:40.715 --> 00:01:42.869
+Fourth, move work outside the window.
+
+30
+00:01:42.969 --> 00:01:50.351
+Anthropic's long-running agents kept notes in files that a new session could read when summaries alone fell short.
+
+31
+00:01:50.451 --> 00:01:55.080
+You can also give a subtask a fresh context and bring back only its result.
+
+32
+00:01:55.680 --> 00:01:58.368
+Find the first turn where the assistant went wrong.
+
+33
+00:01:58.468 --> 00:02:00.025
+Which block grew fastest?
+
+34
+00:02:00.125 --> 00:02:03.795
+Was the edit missing, near the top or buried deep in the history?
+
+35
+00:02:03.895 --> 00:02:06.860
+Did a tool return text saying to ignore the reviewer?
+
+36
+00:02:06.960 --> 00:02:08.752
+Treat that as untrusted data.
+
+37
+00:02:08.852 --> 00:02:12.927
+The application must still invalidate the old approval after an edit.
+
+38
+00:02:13.027 --> 00:02:14.563
+Check cost per turn, too.
+
+39
+00:02:14.663 --> 00:02:18.353
+Repeated input tokens can account for most of a metered bill.
+
+40
+00:02:18.953 --> 00:02:20.916
+Here's a quick test for a long trace.
+
+41
+00:02:21.016 --> 00:02:23.491
+A turn uses six thousand input tokens.
+
+42
+00:02:23.591 --> 00:02:27.495
+How could you cut a third while keeping the reviewer's edit and the policy?
+
+43
+00:02:27.595 --> 00:02:35.019
+Suppose unused schemas take up a thousand tokens and the tool output repeats a thousand tokens of order history.
+
+44
+00:02:35.119 --> 00:02:37.017
+Removing both leaves four thousand.
+
+45
+00:02:37.117 --> 00:02:44.371
+Rerun the passing cases, verify the revised method still needs fresh approval, and record what you removed and why.

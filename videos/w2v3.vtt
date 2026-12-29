@@ -1,169 +1,189 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.665
-This video covers MCP, the Model Context Protocol.
+00:00:00.000 --> 00:00:01.856
+Northline has a returns desk.
 
 2
-00:00:03.715 --> 00:00:07.753
-Function calling is how one application exposes tools to a model.
+00:00:01.956 --> 00:00:04.964
+Suppose a second team is building a support assistant.
 
 3
-00:00:07.803 --> 00:00:12.583
-MCP is the industry standard for sharing tool integrations across applications.
+00:00:05.064 --> 00:00:06.856
+Both need the same order lookup.
 
 4
-00:00:12.633 --> 00:00:23.731
-You will connect an MCP server to your agent in the lab, so our goal here is to understand how it works, its boundaries, and its operational costs.
+00:00:06.956 --> 00:00:11.052
+If the order system changes, how many teams have to fix the connection?
 
 5
-00:00:24.481 --> 00:00:34.087
-MCP is an open standard for connecting AI applications to external systems: files, databases, search, ticketing queues, or any API.
+00:00:11.152 --> 00:00:15.184
+Function calling lets each application offer tools to its model.
 
 6
-00:00:34.137 --> 00:00:44.620
-Anthropic released it in November 2024, OpenAI adopted it in March 2025, Google followed, and major agent frameworks and coding tools now support it.
+00:00:15.284 --> 00:00:22.921
+The Model Context Protocol, or M C P, lets both applications use an integration that one team maintains.
 
 7
-00:00:44.670 --> 00:00:52.959
-In December 2025, Anthropic donated it to a foundation under the Linux Foundation, so no single vendor owns it.
+00:00:23.521 --> 00:00:25.996
+Think of the project's U S B C analogy.
 
 8
-00:00:53.009 --> 00:00:58.665
-The project uses the analogy of USB-C: one standard connector for many devices.
+00:00:26.096 --> 00:00:28.784
+Different devices can use a common connector.
 
 9
-00:00:58.715 --> 00:01:05.248
-Before MCP, every tool integration had to be written specifically for one framework.
+00:00:28.884 --> 00:00:35.476
+With this open standard, two compatible applications could use the same Jira server to search a ticket queue.
 
 10
-00:01:05.298 --> 00:01:10.954
-A Jira integration built for one agent could not be reused in another.
+00:00:35.576 --> 00:00:39.373
+Anthropic released M C P in November twenty twenty-four.
 
 11
-00:01:11.004 --> 00:01:19.731
-MCP moves the integration to the server side so a single Jira server works across any compliant client.
+00:00:39.473 --> 00:00:42.609
+OpenAI adopted it in March twenty twenty-five.
 
 12
-00:01:20.481 --> 00:01:22.342
-Three components define the architecture.
+00:00:42.709 --> 00:00:46.080
+Google, major agent frameworks and coding tools followed.
 
 13
-00:01:22.392 --> 00:01:26.926
-The host is your agent application, which owns the model and loop.
+00:00:46.180 --> 00:00:51.513
+That December, Anthropic donated the protocol to a foundation under the Linux Foundation.
 
 14
-00:01:26.976 --> 00:01:30.364
-Inside the host runs an MCP client.
+00:00:52.113 --> 00:00:53.180
+Follow a lookup.
 
 15
-00:01:30.414 --> 00:01:34.566
-Each external system is exposed by an MCP server.
+00:00:53.280 --> 00:00:57.013
+The host is the application running the model and the agent loop.
 
 16
-00:01:34.616 --> 00:01:45.645
-At startup, the client queries each server for what it offers: tools the model can call, resources the host can read such as files or records, and reusable prompts.
+00:00:57.113 --> 00:01:02.233
+Each M C P client in the host connects to one server and asks what it offers.
 
 17
-00:01:45.695 --> 00:01:54.813
-The client converts server tools into tool schemas, the model selects one as usual, and the client executes the call and returns the result.
+00:01:02.333 --> 00:01:04.061
+Tools perform operations.
 
 18
-00:01:54.863 --> 00:02:00.543
-From the model's perspective, nothing changes: it still reads tool schemas and emits tool calls.
+00:01:04.161 --> 00:01:07.041
+Resources let the host read files or records.
 
 19
-00:02:00.593 --> 00:02:04.746
-What changes is where those tools live and who maintains them.
+00:01:07.141 --> 00:01:09.296
+Prompts supply reusable instructions.
 
 20
-00:02:05.496 --> 00:02:07.331
-Servers run in two modes.
+00:01:09.396 --> 00:01:12.937
+The client turns tool definitions into schemas for the model.
 
 21
-00:02:07.381 --> 00:02:17.133
-A local server runs on the same machine as the host over standard input and output, which is how a laptop coding agent accesses local files.
+00:01:13.037 --> 00:01:14.616
+The model selects the lookup.
 
 22
-00:02:17.183 --> 00:02:31.082
-A remote server runs as an HTTP web service, with OAuth as the standard way to sign users in, allowing an organization to expose a system like its ticket queue to multiple agents under one access policy.
+00:01:14.716 --> 00:01:17.852
+The client sends an invocation request to the server.
 
 23
-00:02:31.132 --> 00:02:39.376
-For your project, think in terms of remote servers so your service does not depend on files stored on one teammate's laptop.
+00:01:17.952 --> 00:01:21.600
+The server invokes the tool and returns the result to the client.
 
 24
-00:02:40.126 --> 00:02:43.106
-MCP also has clear operational boundaries.
+00:01:22.200 --> 00:01:24.141
+Our lab uses a local server.
 
 25
-00:02:43.156 --> 00:02:49.168
-It does not make tools safe: a server can expose destructive actions behind an innocuous name.
+00:01:24.241 --> 00:01:29.511
+It runs on the same machine as the host and communicates through standard input and output.
 
 26
-00:02:49.218 --> 00:02:55.230
-It does not vet publishers: any third-party server you install runs code inside your trust boundary.
+00:01:29.611 --> 00:01:33.088
+That suits local files, databases and developer tools.
 
 27
-00:02:55.280 --> 00:03:09.628
-It does not save context by itself: in a basic client, every connected server's tool schemas go into the window on every call, and twenty servers can add hundreds of schemas before the user even sends a message.
+00:01:33.188 --> 00:01:39.951
+For a shared system, such as a search or ticketing API, consider one remote server over H T T P.
 
 28
-00:03:09.678 --> 00:03:16.068
-Newer clients ease this by searching for tools and loading a schema only when it is needed.
+00:01:40.051 --> 00:01:45.683
+Multiple applications can share an access policy without depending on a teammate's laptop.
 
 29
-00:03:16.118 --> 00:03:22.130
-And the model still has to pick the right tool, so a cluttered server hurts accuracy.
+00:01:45.783 --> 00:01:50.583
+A remote service can use OAuth to authorize access to protected resources.
 
 30
-00:03:22.180 --> 00:03:37.664
-In May 2025, researchers demonstrated that an AI assistant connected to GitHub's official MCP server could be steered by a malicious issue in a public repository into reading private repositories and leaking their data in a public pull request.
+00:01:51.183 --> 00:01:54.041
+Suppose twenty servers offer ten tools apiece.
 
 31
-00:03:37.714 --> 00:03:39.559
-The protocol worked as designed.
+00:01:54.141 --> 00:02:01.224
+A basic client might put all two hundred schemas in the context window on every call, even for a simple status check.
 
 32
-00:03:39.609 --> 00:03:43.726
-The exposure came from combining broad tool permissions with untrusted data.
+00:02:01.324 --> 00:02:06.444
+That costs tokens and gives the model more chances to pick a similar but incorrect tool.
 
 33
-00:03:43.776 --> 00:03:47.515
-We will examine that case closely when we study security.
+00:02:06.544 --> 00:02:08.315
+Tool search can narrow the list.
 
 34
-00:03:48.265 --> 00:03:53.091
-Before you add an MCP server to your agent, walk through a quick checklist.
+00:02:08.415 --> 00:02:14.345
+Check the trace for schema tokens per turn, then check whether the shortlist still includes the tool you need.
 
 35
-00:03:53.141 --> 00:03:54.005
-Who maintains it?
+00:02:14.945 --> 00:02:21.793
+In May twenty twenty-five, researchers demonstrated a risk involving GitHub's official M C P server.
 
 36
-00:03:54.055 --> 00:03:57.357
-Is it an official vendor server or an unvetted community project?
+00:02:21.893 --> 00:02:25.712
+An assistant treated a malicious public issue as an instruction.
 
 37
-00:03:57.407 --> 00:04:00.404
-Which subset of its tools does your agent actually need?
+00:02:25.812 --> 00:02:31.743
+With broad permissions, it read private repositories and exposed data in a public pull request.
 
 38
-00:04:00.454 --> 00:04:03.451
-Does it read, write, or both, and are writes gated?
+00:02:31.843 --> 00:02:37.197
+M C P doesn't vet publishers or guarantee that a tool with a friendly name is safe.
 
 39
-00:04:03.501 --> 00:04:07.108
-How many tokens do its schemas add per turn in the trace?
+00:02:37.297 --> 00:02:41.137
+Installing third-party code brings it inside your trust boundary.
 
 40
-00:04:07.158 --> 00:04:10.460
-And can it run where your data is permitted to live?
+00:02:41.237 --> 00:02:43.243
+Inspect what it can read and change.
 
 41
-00:04:11.210 --> 00:04:19.872
-To summarize, MCP has become the standard connector for external tools, and you can expect enterprise software vendors to ship servers for it.
+00:02:43.843 --> 00:02:47.811
+Back at Northline, the preview shows forty-two dollars in store credit.
 
 42
-00:04:19.922 --> 00:04:26.493
-Deciding which tools are safe, how many to expose, and how to govern them still sits in your harness.
+00:02:47.911 --> 00:02:51.260
+Which of the three lab tools can put that request in the ledger?
+
+43
+00:02:51.360 --> 00:02:52.021
+None.
+
+44
+00:02:52.121 --> 00:02:54.745
+Two read evidence and one prepares a draft.
+
+45
+00:02:54.845 --> 00:02:58.984
+The harness keeps the write behind human approval and rechecks the proposal.
+
+46
+00:02:59.084 --> 00:03:06.401
+Before connecting a server, verify who maintains it, where the data may go, and which tools the job actually needs.
+
+47
+00:03:06.501 --> 00:03:07.824
+Expose only those.

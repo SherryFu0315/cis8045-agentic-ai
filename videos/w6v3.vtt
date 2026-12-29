@@ -1,105 +1,169 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.478
-This video takes up a practical question: how capable are agents right now, and how fast are they advancing?
+00:00:00.000 --> 00:00:02.048
+A customer wants to return a gift.
 
 2
-00:00:07.528 --> 00:00:15.006
-Answering that requires reading benchmarks critically, a skill that will set you apart in vendor reviews and executive discussions.
+00:00:02.148 --> 00:00:06.244
+The receipt names the buyer, and the customer wants credit on her own account.
 
 3
-00:00:15.756 --> 00:00:17.658
-Start with the overall trajectory.
+00:00:06.344 --> 00:00:11.016
+Northline needs an agent that checks the gift policy before promising anything.
 
 4
-00:00:17.708 --> 00:00:30.156
-In March 2025, METR introduced a practical capability metric: the length of a task, measured by how long it takes a skilled human, that an agent can complete at 50 percent reliability.
+00:00:11.116 --> 00:00:14.124
+A vendor points to an eighty-five percent benchmark score.
 
 5
-00:00:30.206 --> 00:00:34.452
-They found that horizon doubling roughly every seven months since 2019.
+00:00:14.224 --> 00:00:17.317
+What, exactly, would that score tell us about this return?
 
 6
-00:00:34.502 --> 00:00:47.731
-In its November 2026 update, METR measured a doubling about every three and a half months, with the best models now at tens of hours, give or take a very wide margin of error.
+00:00:17.417 --> 00:00:19.700
+Start by asking what counted as success.
 
 7
-00:00:47.781 --> 00:00:55.932
-Keep the caveats in mind: these are software-engineering tasks at 50 percent reliability, and extrapolating the trend is still a forecast.
+00:00:20.300 --> 00:00:24.631
+Imagine a software task that takes an experienced developer four hours.
 
 8
-00:00:55.982 --> 00:01:03.353
-Even so, measuring task horizon at a stated reliability threshold matches the exact framing we have used all term.
+00:00:24.731 --> 00:00:28.144
+An agent succeeds about half the time on tasks of that length.
 
 9
-00:01:04.103 --> 00:01:06.694
-Benchmarks generally fall into three categories.
+00:00:28.244 --> 00:00:31.721
+Its fifty percent task horizon would be about four hours.
 
 10
-00:01:06.744 --> 00:01:14.617
-First, tasks with programmatic tests (software, math, and puzzles), where scores climb fastest and headline most product launches.
+00:00:31.821 --> 00:00:35.064
+The hours measure how long a skilled person needs for the work.
 
 11
-00:01:14.667 --> 00:01:31.343
-Second, expert-graded work such as GDPval, where professionals evaluate real deliverables blind and, as of April 2026, the top model matches or beats the professional in about 85 percent of comparisons on fully specified briefs.
+00:00:35.164 --> 00:00:38.599
+The agent might finish in minutes and still get half the tasks wrong.
 
 12
-00:01:31.393 --> 00:01:37.065
-Third, interactive benchmarks like τ-bench, featuring simulated users, real tools, and policy rules.
+00:00:39.199 --> 00:00:45.129
+From twenty nineteen to twenty twenty-five, the estimated horizon doubled about every seven months.
 
 13
-00:01:37.115 --> 00:01:48.949
-The best single-run scores were under 50 percent in 2024 and are above 85 percent on the current version, and these tasks most closely resemble enterprise services.
+00:00:45.229 --> 00:00:51.736
+In its November twenty twenty-six update, M E T R put the doubling time at about three and a half months.
 
 14
-00:01:48.999 --> 00:01:53.791
-Whenever someone cites a benchmark, ask which category it belongs to.
+00:00:51.836 --> 00:00:56.935
+Estimates for leading models reached tens of human hours, with wide margins of error.
 
 15
-00:01:54.541 --> 00:02:07.621
-Compare GDPval with GDPx, a benchmark where partner firms wrote 206 tasks and their grading rubrics from their own operations and models ran with their own harnesses.
+00:00:57.035 --> 00:00:59.019
+Extending that trend is a forecast.
 
 16
-00:02:07.671 --> 00:02:21.548
-While the top model matched or beat professionals on about 85 percent of GDPval's clean briefs, the leading score on GDPx in late December 2026 was roughly 34 percent.
+00:00:59.119 --> 00:01:02.895
+It still leaves Northline's question about gift returns open.
 
 17
-00:02:21.598 --> 00:02:27.516
-GDPx tasks reflect real jobs: messy inputs, judgment calls, and unstated context.
+00:01:03.495 --> 00:01:08.487
+Scores have climbed fastest on tasks a program can check, like code with tests.
 
 18
-00:02:27.566 --> 00:02:33.882
-The gap between those two numbers is precisely where harness design, evaluation, and human oversight live.
+00:01:08.587 --> 00:01:11.488
+For expert grading, consider G D P val.
 
 19
-00:02:34.632 --> 00:02:39.388
-Use a five-question checklist for any benchmark claim: who authored and graded the tasks?
+00:01:11.588 --> 00:01:14.660
+Professionals compare work without knowing who produced it.
 
 20
-00:02:39.438 --> 00:02:43.165
-Is the metric a single run or pass^k?
+00:01:14.760 --> 00:01:21.736
+On fully specified briefs, the leading model matched or beat a professional in about eighty-five percent of comparisons.
 
 21
-00:02:43.215 --> 00:02:48.314
-Was the task fully specified up front, or did the agent have to gather context?
+00:01:21.836 --> 00:01:23.777
+A tie counts toward that figure.
 
 22
-00:02:48.364 --> 00:02:52.777
-Which harness was used, and could the test have appeared in training data?
+00:01:23.877 --> 00:01:26.587
+Think about how much the brief already told the model.
 
 23
-00:02:52.827 --> 00:02:59.643
-And most importantly for a decision memo, how does that benchmark compare to your organization's actual data, systems, and users?
+00:01:27.187 --> 00:01:31.688
+On G D P X, partner firms supplied work from their own operations.
 
 24
-00:03:00.394 --> 00:03:03.500
-A benchmark reports what a model did on someone else's tasks.
+00:01:31.788 --> 00:01:35.479
+Messy inputs and unstated context left room for judgment.
 
 25
-00:03:03.550 --> 00:03:18.995
-The four questions of this course ask about your agent on your tasks: what tools may the loop call, what is it allowed to touch, how do we know it did the right thing reliably rather than once in a demo, and what does it cost, in money and people's time, to find out?
+00:01:35.579 --> 00:01:39.653
+Each model used its own harness, the software that manages the run.
 
 26
-00:03:19.045 --> 00:03:25.021
-When your team can answer all four with its own numbers and traces, you can weigh any benchmark claim against them.
+00:01:39.753 --> 00:01:45.023
+Can we blame missing context for the whole gap between thirty-four and eighty-five percent?
+
+27
+00:01:45.123 --> 00:01:45.784
+No.
+
+28
+00:01:45.884 --> 00:01:51.111
+The tasks and scoring rules also differed, so that comparison can't isolate a cause.
+
+29
+00:01:51.711 --> 00:01:57.300
+In tau bench, agents use tools and follow policy while talking to simulated customers.
+
+30
+00:01:57.400 --> 00:02:05.443
+In twenty twenty-four, the best single-run scores were about sixty-one percent in retail and thirty-five percent in airline tasks.
+
+31
+00:02:05.543 --> 00:02:09.020
+A later version reported scores above eighty-five percent.
+
+32
+00:02:09.120 --> 00:02:15.093
+Now suppose our agent handles the gift return correctly twice, then promises credit prematurely.
+
+33
+00:02:15.193 --> 00:02:16.367
+Does the case pass?
+
+34
+00:02:16.467 --> 00:02:19.411
+Under pass to the k, all k runs must succeed.
+
+35
+00:02:19.511 --> 00:02:21.303
+With three runs, this case fails.
+
+36
+00:02:21.903 --> 00:02:23.908
+Ask who wrote and graded the tasks.
+
+37
+00:02:24.008 --> 00:02:32.221
+Check how many runs had to pass, what context the agent gathered, which harness it used and whether training data could include the test.
+
+38
+00:02:32.321 --> 00:02:35.031
+Then try the gift return with synthetic records.
+
+39
+00:02:35.131 --> 00:02:36.923
+Which tools can the agent call?
+
+40
+00:02:37.023 --> 00:02:38.601
+Which accounts may it change?
+
+41
+00:02:38.701 --> 00:02:42.584
+Do repeated traces show the policy check before each promise?
+
+42
+00:02:42.684 --> 00:02:45.713
+What does verification cost in money and staff time?

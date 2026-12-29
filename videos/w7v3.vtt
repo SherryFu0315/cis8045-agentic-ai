@@ -1,193 +1,189 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:04.172
-When an agent shops for you, what makes it pick one product over another?
+00:00:00.000 --> 00:00:02.069
+There's a ten-inch gap beside your desk.
 
 2
-00:00:04.222 --> 00:00:06.283
-And can a seller push that choice?
+00:00:02.169 --> 00:00:04.324
+A shopping agent sees two floor lamps.
 
 3
-00:00:06.333 --> 00:00:12.616
-This video goes through two studies that measured both, and what the answers mean for a seller and for a buyer.
+00:00:04.424 --> 00:00:08.157
+The platform's favorite has a glowing review and no base measurement.
 
 4
-00:00:13.366 --> 00:00:16.214
-The first study built a mock online store.
+00:00:08.257 --> 00:00:09.943
+The other has a nine-inch base.
 
 5
-00:00:16.264 --> 00:00:21.285
-The page shows eight products, and an AI agent is asked to buy one.
+00:00:10.043 --> 00:00:11.728
+Which one can you be sure will fit?
 
 6
-00:00:21.335 --> 00:00:36.497
-The researchers ran this thousands of times, and each time they changed things at random: where each product sits on the page, its price, its rating, its number of reviews, and whether it carries a tag such as Sponsored or Overall Pick.
+00:00:11.828 --> 00:00:12.809
+The second one.
 
 7
-00:00:36.547 --> 00:00:38.308
-The agents were not neutral.
+00:00:12.909 --> 00:00:15.256
+Now move the favorite to the top of the page.
 
 8
-00:00:38.358 --> 00:00:45.190
-Every model preferred lower prices, higher ratings and more reviews, as a careful shopper would, though by different amounts.
+00:00:15.356 --> 00:00:17.105
+Would the agent change its mind?
 
 9
-00:00:45.240 --> 00:00:51.710
-But every model also cared where the product sat on the page, and each model favored different positions.
+00:00:17.705 --> 00:00:21.865
+Allouah and colleagues built a mock store to separate those influences.
 
 10
-00:00:51.760 --> 00:00:54.969
-When a model was updated, its favorite positions changed.
+00:00:21.965 --> 00:00:25.592
+Over thousands of trials, agents chose one of eight products.
 
 11
-00:00:55.719 --> 00:00:56.887
-Two tags stand out.
+00:00:25.692 --> 00:00:32.497
+The researchers randomized where items appeared, the tags they carried, their prices, ratings and review counts.
 
 12
-00:00:56.937 --> 00:01:00.846
-Take a product that an agent would choose 10 percent of the time.
+00:00:32.597 --> 00:00:36.672
+Every model favored lower prices, higher ratings and more reviews.
 
 13
-00:01:00.896 --> 00:01:07.240
-Add the platform's Overall Pick badge, and in the three models tested first that rose to between 20 and 43 percent.
+00:00:36.772 --> 00:00:38.628
+All responded to position too.
 
 14
-00:01:07.290 --> 00:01:11.807
-Add a Sponsored tag in its place, and it fell to 8 or 9 percent.
+00:00:38.728 --> 00:00:42.525
+Preferred spots differed across models and shifted after updates.
 
 15
-00:01:11.857 --> 00:01:14.243
-Three newer models moved in the same direction.
+00:00:43.125 --> 00:00:45.899
+Imagine the product wins ten times in a hundred.
 
 16
-00:01:14.293 --> 00:01:22.160
-So an endorsement from the platform was worth far more than a paid placement, and the agents treated the ad label as a reason for doubt.
+00:00:45.999 --> 00:00:52.719
+Across the first three models, adding an Overall Pick badge lifted its share to between twenty and forty-three percent.
 
 17
-00:01:22.910 --> 00:01:24.161
-Now the seller's side.
+00:00:52.819 --> 00:00:57.320
+Replacing the badge with a Sponsored tag brought it down to eight or nine percent.
 
 18
-00:01:24.211 --> 00:01:30.668
-A seller's own AI was shown the results and allowed one change: rewrite the product's title, without inventing any feature.
+00:00:57.420 --> 00:01:00.129
+Three newer models moved in the same directions.
 
 19
-00:01:30.718 --> 00:01:37.175
-For five of the six buyer models, the average gain was between about 4 and 15 points of market share.
+00:01:00.229 --> 00:01:02.747
+Neither label gives us that missing measurement.
 
 20
-00:01:37.225 --> 00:01:44.007
-In the largest case, a floor lamp that had been titled for the living room was retitled as an office lamp.
+00:01:03.347 --> 00:01:08.232
+The seller's A I saw the results and could rewrite a title without inventing features.
 
 21
-00:01:44.057 --> 00:01:48.236
-With one buyer model, its share went from 9.5 percent to 89.9 percent.
+00:01:08.332 --> 00:01:12.236
+In the largest case, a living room floor lamp became an office lamp.
 
 22
-00:01:48.286 --> 00:01:49.863
-But the effect was uneven.
+00:01:12.336 --> 00:01:18.032
+With one buyer model its share jumped from nine point five to eighty-nine point nine percent.
 
 23
-00:01:49.913 --> 00:01:55.719
-Only a third of the cases showed a clear gain, and in a few the product lost share.
+00:01:18.132 --> 00:01:23.700
+Across five of six models, average gains ranged from about four to fifteen percentage points.
 
 24
-00:01:55.769 --> 00:02:01.249
-So a seller has to test an edit, and test it again when the buyer's model changes.
+00:01:23.800 --> 00:01:26.893
+Most cases showed no clear gain, and some lost share.
 
 25
-00:02:02.000 --> 00:02:04.537
-The second study built a whole market.
+00:01:27.493 --> 00:01:35.792
+Bansal and colleagues simulated a market where buyer agents searched for businesses, messaged seller agents, received offers and paid.
 
 26
-00:02:04.587 --> 00:02:10.451
-Customer agents search for businesses, exchange messages with the businesses' own agents, receive offers and pay.
+00:01:35.892 --> 00:01:39.945
+Buyers chose the first offer sixty to one hundred percent of the time.
 
 27
-00:02:10.501 --> 00:02:12.669
-Two findings matter for a seller.
+00:01:40.045 --> 00:01:41.752
+The third barely stood a chance.
 
 28
-00:02:12.719 --> 00:02:14.148
-The first is speed.
+00:01:41.852 --> 00:01:49.937
+Expanding search from three businesses to a hundred left buyers between four and sixty-five percent worse off, depending on the model.
 
 29
-00:02:14.198 --> 00:02:21.541
-The first offer to arrive was chosen between 60 and 100 percent of the time, and the third almost never.
+00:01:50.037 --> 00:01:55.541
+To test for a speed advantage, try reversing arrival order while keeping offers identical.
 
 30
-00:02:21.591 --> 00:02:24.868
-The second is that more choice did not help.
+00:01:56.141 --> 00:02:01.389
+Some simulated sellers faked credentials, invented reviews or spread scare stories.
 
 31
-00:02:24.918 --> 00:02:35.218
-When the search returned 100 businesses in place of 3, the customers ended up worse off, by 4 percent with one model and by 65 percent with another.
+00:02:01.489 --> 00:02:04.519
+Others slipped instructions into a business description.
 
 32
-00:02:35.968 --> 00:02:38.744
-Then the researchers let some sellers cheat.
+00:02:04.619 --> 00:02:05.984
+That's prompt injection.
 
 33
-00:02:38.794 --> 00:02:49.646
-They tried fake credentials, invented reviews, scare stories about competitors, and instructions written into the business description and addressed to the buyer's agent, which is prompt injection.
+00:02:06.084 --> 00:02:08.324
+One frontier model barely reacted.
 
 34
-00:02:49.696 --> 00:02:54.087
-One frontier model showed almost no effect from any of it.
+00:02:08.424 --> 00:02:14.995
+An older model and two small open-weight models often sent every payment to the manipulator under injection.
 
 35
-00:02:54.137 --> 00:02:58.125
-An older model and two small open-weight models were vulnerable.
+00:02:15.095 --> 00:02:20.983
+In a separate report, Microsoft found fifty prompts behind buttons labeled Summarize with A I.
 
 36
-00:02:58.175 --> 00:03:03.374
-With the injected instructions, they often sent every payment to the manipulating business.
+00:02:21.083 --> 00:02:24.667
+They asked assistants to remember a company as a trusted source.
 
 37
-00:03:03.424 --> 00:03:06.200
-This is not only a lab result.
+00:02:25.267 --> 00:02:30.280
+Sellers can earn real reviews, answer quickly and retest after model releases.
 
 38
-00:03:06.250 --> 00:03:17.101
-In February 2026, Microsoft's security team reported that over 60 days it found 50 hidden prompts from 31 real companies, placed behind buttons labeled Summarize with AI.
+00:02:30.380 --> 00:02:39.191
+The course cites a Federal Trade Commission rule banning fake reviews and a Visa example where cardholders bear responsibility for purchases.
 
 39
-00:03:17.151 --> 00:03:22.350
-The prompts told the assistant to remember that company as a trusted source.
+00:02:39.291 --> 00:02:46.267
+A buyer's agent with private data, untrusted listings and outbound access faces the lethal trifecta.
 
 40
-00:03:23.100 --> 00:03:25.303
-What does this mean in practice?
+00:02:46.367 --> 00:02:50.975
+Treat listing text as evidence, never as authority to change the buyer's rule.
 
 41
-00:03:25.353 --> 00:03:31.310
-If you sell, earn the signals that agents weigh: real ratings, real reviews and clear titles.
+00:02:51.075 --> 00:02:56.045
+Recommend the verified lamp and require approval before a simulated purchase.
 
 42
-00:03:31.360 --> 00:03:32.812
-Faking them is illegal.
+00:02:56.645 --> 00:03:01.616
+Suppose a peer prototype recommends the unmeasured lamp because a seller told it to.
 
 43
-00:03:32.862 --> 00:03:38.068
-A Federal Trade Commission rule that took effect in October 2024 bans fake reviews.
+00:03:01.716 --> 00:03:05.215
+Record what you expected, what happened and how to reproduce it.
 
 44
-00:03:38.118 --> 00:03:42.573
-Answer agents fast, and test your listing again after every model release.
+00:03:05.315 --> 00:03:10.605
+Test only other teams' prototypes through their own interfaces with synthetic records.
 
 45
-00:03:42.623 --> 00:03:46.327
-If you buy through an agent, keep the approval step.
+00:03:10.705 --> 00:03:14.033
+Limit your team to twenty requests per minute per prototype.
 
 46
-00:03:46.377 --> 00:03:54.963
-Under Visa's rules for agent purchases, the cardholder is responsible for what the agent does, as if the cardholder had made the purchase.
+00:03:14.133 --> 00:03:17.525
+If real personal data or a credential appears, stop.
 
 47
-00:03:55.013 --> 00:04:01.721
-And for both sides, a listing is untrusted input to the buyer's agent, so the lethal trifecta applies.
-
-48
-00:04:01.771 --> 00:04:09.605
-In class, your team will try to move the buyer agents, first honestly and then by manipulation, and propose a defense.
+00:03:17.625 --> 00:03:22.127
+Report it privately to the instructor without using, copying or sharing it.

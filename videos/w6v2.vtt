@@ -1,185 +1,185 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.945
-Your agent has to run on some model.
+00:00:00.000 --> 00:00:03.648
+A Northline customer returns one of two identical lamps.
 
 2
-00:00:02.995 --> 00:00:09.685
-This video covers three choices: one frontier closed model, one open-weight model, or a team of open-weight models.
+00:00:03.748 --> 00:00:05.753
+A model drafts a refund for both.
 
 3
-00:00:09.735 --> 00:00:16.051
-It also covers how to compare them, which is by successes per dollar on your own tasks.
+00:00:05.853 --> 00:00:08.776
+A reviewer catches the mistake and corrects the amount.
 
 4
-00:00:16.801 --> 00:00:20.776
-A frontier closed model is the strongest model a lab sells.
+00:00:08.876 --> 00:00:12.225
+How much did Northline save by choosing a cheaper model?
 
 5
-00:00:20.826 --> 00:00:25.532
-You rent it by the token, and the lab decides when it changes.
+00:00:12.325 --> 00:00:19.600
+That depends on how often the first draft is correct, what each attempt costs and how much time reviewers spend on corrections.
 
 6
-00:00:25.582 --> 00:00:31.387
-An open-weight model has public weights, so many providers can serve it and compete on price.
+00:00:20.200 --> 00:00:24.040
+Northline could pay by the token for a frontier closed-weight model.
 
 7
-00:00:31.437 --> 00:00:33.582
-Open-weight does not mean open source.
+00:00:24.140 --> 00:00:27.041
+Frontier means it's among the most capable models.
 
 8
-00:00:33.632 --> 00:00:42.730
-Several of the current flagship models carry custom licenses with conditions on commercial use, so read the license before you build a product on one.
+00:00:27.141 --> 00:00:29.467
+Closed-weight means its weights aren't public.
 
 9
-00:00:42.780 --> 00:00:44.925
-The third choice is a team.
+00:00:29.567 --> 00:00:31.167
+The lab controls updates.
 
 10
-00:00:44.975 --> 00:00:51.146
-Several models each propose an answer, and one more model combines the proposals into a final answer.
+00:00:31.267 --> 00:00:35.427
+With an open-weight model, public weights let providers compete on price.
 
 11
-00:00:51.896 --> 00:00:52.975
-Start with price.
+00:00:35.527 --> 00:00:37.852
+Check the license before building a product.
 
 12
-00:00:53.025 --> 00:00:59.753
-On a public price list in December 2026, one frontier model cost 20 dollars per million output tokens.
+00:00:37.952 --> 00:00:44.117
+Public weights alone don't guarantee open source rights, and some licenses restrict commercial use.
 
 13
-00:00:59.803 --> 00:01:02.388
-A small open-weight model cost 10 cents.
+00:00:44.717 --> 00:00:50.861
+In the December twenty twenty-six example, a million output tokens cost twenty dollars or ten cents.
 
 14
-00:01:02.438 --> 00:01:05.024
-That is a gap of 200 times.
+00:00:50.961 --> 00:00:52.540
+That's a factor of two hundred.
 
 15
-00:01:05.074 --> 00:01:08.413
-But price per token is not cost per task.
+00:00:52.640 --> 00:00:54.432
+How about cost per solved task?
 
 16
-00:01:08.463 --> 00:01:18.202
-On a public benchmark of coding-agent tasks that same month, the frontier model solved 70 percent of its trials, at about 16 dollars per solved task.
+00:00:54.532 --> 00:01:00.783
+Sixteen dollars divided by thirty-seven cents gives about forty-three, close to the reported forty-four.
 
 17
-00:01:18.252 --> 00:01:22.344
-The open-weight model solved 57 percent, at about 37 cents each.
+00:01:00.883 --> 00:01:04.680
+The frontier model solved thirteen percentage points more trials.
 
 18
-00:01:22.394 --> 00:01:29.122
-So the cheaper model cost about 44 times less per success, and it succeeded 13 points less often.
+00:01:04.780 --> 00:01:11.628
+Another open-weight model cost about ten dollars per success, more than a closed model with a higher success rate.
 
 19
-00:01:29.172 --> 00:01:34.016
-Whether that is a good trade depends on what a failure costs you.
+00:01:12.228 --> 00:01:15.300
+What if several open-weight models each draft a refund?
 
 20
-00:01:34.066 --> 00:01:36.652
-And open-weight does not always mean cheaper.
+00:01:15.400 --> 00:01:19.752
+An aggregator model reads their proposals and writes the final answer.
 
 21
-00:01:36.702 --> 00:01:45.312
-On the same benchmark, another open-weight model cost about 10 dollars per solved task, more than a closed model that solved many more.
+00:01:19.852 --> 00:01:23.287
+Wang and colleagues call this approach Mixture of Agents.
 
 22
-00:01:46.062 --> 00:01:49.407
-The team idea comes from a paper called Mixture-of-Agents.
+00:01:23.387 --> 00:01:28.997
+Their team outscored GPT four oh on one benchmark and trailed it slightly on a harder one.
 
 23
-00:01:49.457 --> 00:01:52.048
-Several open models each propose an answer.
+00:01:29.097 --> 00:01:30.868
+Every proposer spends tokens.
 
 24
-00:01:52.098 --> 00:01:57.329
-An aggregator model then reads all of the proposals and writes one final answer.
+00:01:30.968 --> 00:01:35.192
+The aggregator adds its own token cost and waits for the last proposal.
 
 25
-00:01:57.379 --> 00:02:05.251
-On one benchmark, the team of open models scored 65.1 percent, against 57.5 for the leading closed model of the time.
+00:01:35.792 --> 00:01:42.043
+If both record IDs are available, Northline can check the order and the return receipt independently.
 
 26
-00:02:05.301 --> 00:02:12.040
-On a harder benchmark in the published version, the same team scored a little below that closed model.
+00:01:42.143 --> 00:01:44.617
+Calculating credit has to wait for both.
 
 27
-00:02:12.091 --> 00:02:14.304
-A team is also not free.
+00:01:44.717 --> 00:01:53.507
+In Google's twenty twenty-six study, a centrally coordinated team improved performance by about eighty-one percent on work that split cleanly.
 
 28
-00:02:14.354 --> 00:02:22.225
-Every proposer and the aggregator spend tokens on every request, and the answer cannot start until the last model has run.
+00:01:53.607 --> 00:01:57.063
+On step-by-step planning, every team design lost ground.
 
 29
-00:02:22.975 --> 00:02:25.132
-When does a team pay off?
+00:01:57.163 --> 00:02:03.861
+The single agent also achieved about three times as many successes per token as the centralized team.
 
 30
-00:02:25.182 --> 00:02:29.544
-A 2026 study from Google tested five designs on six agent benchmarks.
+00:02:04.461 --> 00:02:10.733
+One follow-up study let the strongest single model propose several answers and combine them itself.
 
 31
-00:02:29.594 --> 00:02:36.898
-On a task that split into independent parts, a centrally coordinated team beat a single agent by about 81 percent.
+00:02:10.833 --> 00:02:12.796
+It beat a mix of six different models.
 
 32
-00:02:36.948 --> 00:02:42.781
-On step-by-step planning, every team design did worse than one agent, by 39 to 70 percent.
+00:02:12.896 --> 00:02:15.285
+That's a useful comparison for Northline.
 
 33
-00:02:42.831 --> 00:02:49.032
-Counted per token, the single agent produced about three times as many successes as the centralized team.
+00:02:15.385 --> 00:02:18.628
+Give each option the same returns and repeat each case.
 
 34
-00:02:49.082 --> 00:02:52.709
-There is also a cheaper rival to any mixed team.
+00:02:18.728 --> 00:02:22.504
+If the lamp refund takes three tries, all three belong in the bill.
 
 35
-00:02:52.759 --> 00:02:57.857
-Ask your best single model several times, and have it combine its own answers.
+00:02:22.604 --> 00:02:24.439
+Record reviewer time separately.
 
 36
-00:02:57.907 --> 00:03:02.637
-One follow-up study found that this beat a mix of six different models.
+00:02:25.039 --> 00:02:28.921
+Suppose eight of ten Northline drafts pass for four dollars total.
 
 37
-00:03:03.388 --> 00:03:05.009
-So how do you choose?
+00:02:29.021 --> 00:02:34.568
+That's an eighty percent success rate and two successes per dollar, or fifty cents per success.
 
 38
-00:03:05.059 --> 00:03:07.016
-Measure it on your own tasks.
+00:02:34.668 --> 00:02:38.081
+Staff time spent fixing the other two could decide the purchase.
 
 39
-00:03:07.066 --> 00:03:11.362
-Give every option the same tasks, the same checks and the same instructions.
+00:02:38.181 --> 00:02:41.339
+Keep token counts to recalculate when prices change.
 
 40
-00:03:11.412 --> 00:03:15.040
-Run each task several times, because one run tells you little.
+00:02:41.439 --> 00:02:46.303
+Name a backup in case a lab withdraws a model or a provider stops serving it.
 
 41
-00:03:15.090 --> 00:03:20.724
-Count every dollar, including failed runs, retries, and every call made by every member of a team.
+00:02:46.903 --> 00:02:51.212
+Suppose the single worker uses one model and the team uses a different one.
 
 42
-00:03:20.774 --> 00:03:29.084
-Then report successes per dollar next to the success rate, because the cheapest option per success can be one that fails most of your tasks.
+00:02:51.312 --> 00:02:53.403
+If the team wins, what made the difference?
 
 43
-00:03:29.134 --> 00:03:31.424
-One more thing belongs in the decision.
+00:02:53.503 --> 00:02:55.273
+You've changed two things at once.
 
 44
-00:03:31.474 --> 00:03:37.443
-A lab can change or withdraw a closed model, and a provider can stop serving an open-weight one.
+00:02:55.373 --> 00:02:59.448
+In the E four pilot, keep the model fixed when you change the worker count.
 
 45
-00:03:37.493 --> 00:03:43.796
-So name a second choice, and keep your token counts so you can redo the arithmetic when prices move.
+00:02:59.548 --> 00:03:01.191
+A second model is optional.
 
 46
-00:03:43.846 --> 00:03:49.146
-Your team will run this comparison in class and bring the numbers to its decision memo.
+00:03:01.291 --> 00:03:05.579
+If you use one, run both treatments on both models with the same cases.

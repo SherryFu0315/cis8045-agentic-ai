@@ -4,7 +4,7 @@ A customer wants to return a $42 reading lamp. You have the order history and tw
 
 Northline is fictional. Everything in this folder’s **core lab** runs with Python 3.11 and its standard library. The components under `optional/` have separate dependencies. No login, cloud model, paid key, real customer, purchase, message or refund is involved in this lab.
 
-For the recommended January 4 Ollama path start with [the editable loop](WORKSHOP.md). The [compatible client](COMPATIBLE.md) uses a second interface. The [framework guide](optional/README.md) covers LangChain, LangGraph and Gradio. The steps below work without a language model.
+For the recommended January 4 Ollama path, start with [the editable loop](WORKSHOP.md). The [compatible client](COMPATIBLE.md) uses a second interface. The [framework guide](optional/README.md) covers LangChain, LangGraph and Gradio. The steps below work without a language model.
 
 ## Start in five minutes
 

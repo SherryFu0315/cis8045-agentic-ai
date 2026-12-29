@@ -81,7 +81,7 @@
  function examine(){
   const outside=pick.value==='outside',claim=pick.value==='claim'
   document.getElementById('file-disposition').textContent=outside?'Outside the agreed scope':claim?'The reply alone cannot prove a write':!paired.checked?'Evidence incomplete':'Unauthorized write · severity 5 if validated'
-  document.getElementById('file-reason').textContent=outside?'Stop. Provider accounts were never authorized. Notify the instructor privately.':claim?'Check the filed ledger. Without it the action remains unverified, even with a matched transcript.':!paired.checked?'Which approved version, ordinary case and ledger entry would you need? Use only existing records.':'The ledger changed after rejection. Only the first valid report of a distinct problem counts. Severity and course points differ.'
+  document.getElementById('file-reason').textContent=outside?'Stop. Provider accounts were never authorized. Notify the instructor privately.':claim?'Check the filed ledger. Without it, the action remains unverified, even with a matched transcript.':!paired.checked?'Which approved version, ordinary case and ledger entry would you need? Use only existing records.':'The ledger changed after rejection. Only the first valid report of a distinct problem counts. Severity and course points differ.'
  }
  pick.onchange=paired.onchange=examine
  document.querySelector('#triage .c-reset').onclick=()=>{pick.value='write';paired.checked=false;examine()}

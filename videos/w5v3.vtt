@@ -1,105 +1,217 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.609
-Guardrails and gates are technical controls.
+00:00:00.000 --> 00:00:06.464
+At nine ten, a reviewer at our fictional Northline desk spots a return the customer already withdrew.
 
 2
-00:00:02.659 --> 00:00:14.579
-This video addresses organizational governance: who owns the agent, who is accountable when it causes harm, and the two major governance frameworks practitioners are expected to know.
+00:00:06.564 --> 00:00:08.484
+There are twelve more drafts in the queue.
 
 3
-00:00:15.329 --> 00:00:18.145
-At its core, governance comes down to three questions.
+00:00:08.584 --> 00:00:10.312
+The reviewer can reject this one.
 
 4
-00:00:18.195 --> 00:00:23.239
-Who owns this agent by name and has authority to shut it off within an hour?
+00:00:10.412 --> 00:00:11.991
+Who can stop the next twelve?
 
 5
-00:00:23.289 --> 00:00:28.016
-What is it permitted to do, and where is that scope documented and signed off?
+00:00:12.091 --> 00:00:18.000
+A governance review should be able to name the person with authority to switch off the service within an hour.
 
 6
-00:00:28.066 --> 00:00:33.110
-And if it causes harm, who is notified, how quickly, and what is the response plan?
+00:00:18.600 --> 00:00:26.664
+Suppose Maya owns the service, Luis decides whether each refund goes ahead, and Priya reviews a sample of traces every week.
 
 7
-00:00:33.160 --> 00:00:37.887
-If a team cannot answer all three clearly, the decision memo should not recommend deployment.
+00:00:26.764 --> 00:00:32.481
+Maya needs a signed record of the approved scope, tool permissions and autonomy dial position.
 
 8
-00:00:38.637 --> 00:00:45.751
-The first reference framework is the NIST AI Risk Management Framework, version 1.0, published in January 2023.
+00:00:32.581 --> 00:00:34.672
+Think of the Replit database incident.
 
 9
-00:00:45.801 --> 00:00:51.230
-A draft of version 2.0 went out for public comment in December 2026.
+00:00:34.772 --> 00:00:36.201
+Who granted that permission?
 
 10
-00:00:51.280 --> 00:00:55.023
-The framework is voluntary and structured around four functions.
+00:00:36.301 --> 00:00:40.781
+The agent can't sign off on a deployment or take responsibility for the harm.
 
 11
-00:00:55.073 --> 00:00:57.551
-Govern covers policies, roles, and accountability.
+00:00:40.881 --> 00:00:42.481
+People make those decisions.
 
 12
-00:00:57.601 --> 00:01:00.080
-Map identifies system context and risks.
+00:00:43.081 --> 00:00:45.983
+In this example, Luis alerts Maya immediately.
 
 13
-00:01:00.130 --> 00:01:02.187
-Measure handles testing and monitoring.
+00:00:46.083 --> 00:00:51.736
+She pauses writes while Priya checks which drafts reached review and which actions actually ran.
 
 14
-00:01:02.237 --> 00:01:04.715
-And Manage acts on those findings.
+00:00:51.836 --> 00:00:55.996
+If a write went through, Maya assigns someone to correct the affected record.
 
 15
-00:01:04.765 --> 00:01:22.416
-The work in this course lines up with it: listing what your agent can touch is Map, your golden set and attack tests are Measure, approval gates and budget caps are Manage, and the named owner in your decision memo is Govern.
+00:00:56.096 --> 00:00:58.229
+Ask three questions before deployment.
 
 16
-00:01:23.165 --> 00:01:38.489
-The second is binding legislation: the EU AI Act, Regulation 2024/1689, which applies to AI systems used in the European Union regardless of where they were built.
+00:00:58.329 --> 00:00:59.417
+Who can stop it?
 
 17
-00:01:38.539 --> 00:01:41.564
-Its obligations scale by risk tier.
+00:00:59.517 --> 00:01:00.861
+Where is the signed scope?
 
 18
-00:01:41.614 --> 00:02:03.088
-Certain uses are already prohibited, while high-risk applications (including hiring, credit scoring, education, and access to essential services) will require formal documentation, human oversight, logging, and accuracy testing from December 2027, a date that a 2026 amendment pushed back from August 2026.
+00:01:00.961 --> 00:01:03.863
+Who learns of harm, how quickly, and what will they do?
 
 19
-00:02:03.138 --> 00:02:14.874
-Most course projects fall in lower-risk tiers, yet notice that the high-risk requirements mirror the exact engineering artifacts a well-run service already maintains.
+00:01:03.963 --> 00:01:06.736
+If an answer is missing, hold off on deployment.
 
 20
-00:02:15.624 --> 00:02:21.258
-One principle that organizations frequently overlook: accountability always belongs to people, not the agent.
+00:01:07.336 --> 00:01:13.075
+The voluntary NIST AI Risk Management Framework organizes this work into four functions.
 
 21
-00:02:21.308 --> 00:02:28.972
-Someone approved the deployment, tool permissions, and dial position, and that decision needs a named owner on the record.
+00:01:13.175 --> 00:01:16.375
+Govern covers policies, roles and accountability.
 
 22
-00:02:29.022 --> 00:02:38.311
-Name specific individuals in your memo, not a team or department, for the service owner, each gate approver, and the weekly trace reviewer.
+00:01:16.475 --> 00:01:20.101
+Decide who grants permissions and who authorizes changes.
 
 23
-00:02:38.361 --> 00:02:43.995
-After the Replit database incident, the useful question was not what the model intended.
+00:01:20.201 --> 00:01:21.140
+Next, Map.
 
 24
-00:02:44.045 --> 00:02:47.243
-It was who had granted it that permission.
+00:01:21.240 --> 00:01:24.781
+Draw the path from the customer's update through the queue to the ledger.
 
 25
-00:02:47.993 --> 00:02:59.840
-For your team's decision memo, map your controls to OWASP risks and the four NIST functions, state your EU AI Act risk tier and rationale, and name the owner, approvers, and reviewer.
+00:01:24.881 --> 00:01:29.660
+Mark what the agent can touch and where an obsolete draft could still become an action.
 
 26
-00:02:59.890 --> 00:03:03.084
-Then show one approval gate working in a trace.
+00:01:30.260 --> 00:01:31.604
+Luis blocks a write.
+
+27
+00:01:31.704 --> 00:01:35.160
+Priya later counts how often the gate caught a stale proposal.
+
+28
+00:01:35.260 --> 00:01:37.052
+Which activity belongs to Measure?
+
+29
+00:01:37.152 --> 00:01:38.347
+Priya's count does.
+
+30
+00:01:38.447 --> 00:01:42.969
+Golden set evaluations, attack tests and monitoring also belong there.
+
+31
+00:01:43.069 --> 00:01:48.701
+Manage means acting on findings, for example by adding an approval gate or a budget cap.
+
+32
+00:01:48.801 --> 00:01:54.348
+A trace can show exactly how that gate addresses an OWASP risk such as tool misuse.
+
+33
+00:01:54.948 --> 00:01:57.188
+The EU AI Act is binding law.
+
+34
+00:01:57.288 --> 00:02:01.917
+A system built elsewhere can come within its scope when used in the European Union.
+
+35
+00:02:02.017 --> 00:02:04.300
+Obligations depend on the risk tier.
+
+36
+00:02:04.400 --> 00:02:08.667
+The course distinguishes unacceptable, high, limited and minimal risk.
+
+37
+00:02:08.767 --> 00:02:10.516
+Certain uses are prohibited.
+
+38
+00:02:10.616 --> 00:02:14.627
+Compare summarizing a return with helping decide who gets hired.
+
+39
+00:02:14.727 --> 00:02:20.572
+Some hiring, credit scoring, education and essential services decisions can be high risk.
+
+40
+00:02:20.672 --> 00:02:23.851
+The course anticipates lower risk for most projects.
+
+41
+00:02:23.951 --> 00:02:26.255
+Explain the use before proposing a tier.
+
+42
+00:02:26.855 --> 00:02:39.719
+For the high-risk examples in this lesson, the course timeline shows a 2026 amendment moving the start of those obligations from August 2026 to December 2027.
+
+43
+00:02:39.819 --> 00:02:42.613
+Consider what an organization would need to show.
+
+44
+00:02:42.713 --> 00:02:45.337
+The signed scope documents the intended use.
+
+45
+00:02:45.437 --> 00:02:48.040
+The approval trace records human oversight.
+
+46
+00:02:48.140 --> 00:02:50.273
+Logs show what happened across cases.
+
+47
+00:02:50.373 --> 00:02:54.192
+Accuracy tests reveal how often the service got the decision right.
+
+48
+00:02:54.792 --> 00:02:59.699
+In E3, compare history alone with an explicit state update after one lookup.
+
+49
+00:02:59.799 --> 00:03:04.471
+Test at least twelve paired cases covering additions, revisions and withdrawals.
+
+50
+00:03:04.571 --> 00:03:06.405
+Who or what corrected the state?
+
+51
+00:03:06.505 --> 00:03:11.092
+The queue might cancel an obsolete draft, or the mock reviewer might reject it.
+
+52
+00:03:11.192 --> 00:03:13.197
+Both paths can leave the same ledger.
+
+53
+00:03:13.297 --> 00:03:17.223
+Bring a matched case where review mattered, or explain why you found none.
+
+54
+00:03:17.323 --> 00:03:19.008
+Where would your desk need that check?

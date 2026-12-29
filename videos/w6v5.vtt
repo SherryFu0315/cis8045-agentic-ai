@@ -1,221 +1,209 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.214
-Every agent you have built this term calls a model, and some computer has to run that model.
+00:00:00.000 --> 00:00:05.739
+Northline asks for a one-line answer and sends along five thousand tokens of order history.
 
 2
-00:00:05.264 --> 00:00:10.772
-This video follows one request through that computer, and shows what fills the memory of a GPU.
+00:00:05.839 --> 00:00:07.673
+For two seconds the screen is blank.
 
 3
-00:00:10.822 --> 00:00:20.424
-It ends with the question you will work on in class: how many GPU chips does a service need, and when does renting them cost less than an API?
+00:00:07.773 --> 00:00:09.373
+Then the words arrive quickly.
 
 4
-00:00:21.174 --> 00:00:23.410
-A request may first wait in line.
+00:00:09.473 --> 00:00:11.564
+Which part would you investigate first?
 
 5
-00:00:23.460 --> 00:00:26.675
-Then the model reads the whole input in one pass.
+00:00:11.664 --> 00:00:13.605
+Follow the request through the server.
 
 6
-00:00:26.725 --> 00:00:27.981
-Engineers call this prefill.
+00:00:13.705 --> 00:00:18.292
+It can wait in a queue before the model reads the prompt in a stage called prefill.
 
 7
-00:00:28.031 --> 00:00:31.246
-Then it writes the answer one token at a time.
+00:00:18.392 --> 00:00:21.571
+During decode, the model writes one token at a time.
 
 8
-00:00:31.296 --> 00:00:32.552
-That is called decode.
+00:00:22.171 --> 00:00:27.931
+Time to first token includes the queue and prefill, so a long prompt can delay the first token.
 
 9
-00:00:32.602 --> 00:00:34.185
-Two numbers follow from this.
+00:00:28.031 --> 00:00:31.529
+Tokens per second measures the pace once the answer starts.
 
 10
-00:00:34.235 --> 00:00:37.777
-Time to first token is the wait before the answer starts.
+00:00:31.629 --> 00:00:34.360
+Suppose the first token appears at two seconds.
 
 11
-00:00:37.827 --> 00:00:42.348
-It covers the line and the reading, so a long input makes it longer.
+00:00:34.460 --> 00:00:38.215
+At ten tokens a second, the remaining twenty take two more seconds.
 
 12
-00:00:42.398 --> 00:00:45.287
-Tokens per second is the speed of the writing.
+00:00:38.315 --> 00:00:44.480
+To investigate that initial pause, compare queue time and prompt length before you change the output limit.
 
 13
-00:00:45.337 --> 00:00:50.511
-The whole request takes the time to first token, plus the time to write the rest.
+00:00:45.080 --> 00:00:48.835
+During prefill the model stores keys and values for each token.
 
 14
-00:00:51.261 --> 00:00:55.417
-While it reads, the model stores a few numbers for every token.
+00:00:48.935 --> 00:00:51.431
+Decode reuses them through the K V cache.
 
 15
-00:00:55.467 --> 00:00:58.923
-This is the key value cache, or KV cache.
+00:00:51.531 --> 00:00:57.056
+Servers that retain a matching prefix across requests can reuse the opening of your prompt.
 
 16
-00:00:58.973 --> 00:01:03.830
-Every step of the writing reuses it, so the input is never read twice.
+00:00:57.156 --> 00:00:59.225
+That's why cached input may cost less.
 
 17
-00:01:03.880 --> 00:01:06.635
-A server can also keep it between requests.
+00:00:59.325 --> 00:01:01.928
+Now let the answer grow to five hundred tokens.
 
 18
-00:01:06.685 --> 00:01:15.398
-That is why a provider can charge less for cached input, and why week 4 told you to keep the opening of your prompt stable.
+00:01:02.028 --> 00:01:09.772
+For Llama three point three seventy B, the cache for all fifty-five hundred tokens takes about one point eight gigabytes.
 
 19
-00:01:15.448 --> 00:01:16.801
-The cache costs memory.
+00:01:10.372 --> 00:01:13.956
+This open-weight model has about seventy billion parameters.
 
 20
-00:01:16.851 --> 00:01:23.812
-For Llama 3.3 70B, an open-weight model, it comes to about a third of a megabyte for every token.
+00:01:14.056 --> 00:01:21.565
+On two NVIDIA H one hundred chips with eighty gigabytes each, sixteen-bit weights leave nineteen gigabytes for caches.
 
 21
-00:01:23.862 --> 00:01:29.771
-A request with 5,000 tokens of input and 500 of output holds 1.8 gigabytes while it runs.
+00:01:21.665 --> 00:01:24.375
+Divide by about one point eight and round down.
 
 22
-00:01:30.521 --> 00:01:34.037
-A GPU has a fixed amount of memory.
+00:01:24.475 --> 00:01:25.733
+That's ten requests.
 
 23
-00:01:34.087 --> 00:01:36.533
-An NVIDIA H100 has 80 gigabytes.
-
-24
-00:01:36.583 --> 00:01:37.959
-Two things fill it.
-
-25
-00:01:38.009 --> 00:01:40.812
-The first is the weights of the model.
-
-26
-00:01:40.862 --> 00:01:44.021
-Llama 3.3 70B has about 70 billion parameters.
-
-27
-00:01:44.071 --> 00:01:47.230
-At 16 bits each, the weights take 141 gigabytes.
-
-28
-00:01:47.280 --> 00:01:51.866
-At 8 bits they take 71, and at 4 bits they take 35.
-
-29
-00:01:51.916 --> 00:01:54.719
+00:01:25.833 --> 00:01:29.033
 Storing weights in fewer bits is called quantization.
 
+24
+00:01:29.133 --> 00:01:32.739
+At eight bits we can fit roughly forty-nine requests on paper.
+
+25
+00:01:32.839 --> 00:01:36.359
+Allow for system overhead and check whether quality changes.
+
+26
+00:01:36.959 --> 00:01:39.412
+Picture three requests decoding together.
+
+27
+00:01:39.512 --> 00:01:41.624
+One finishes after a single word.
+
+28
+00:01:41.724 --> 00:01:45.777
+With continuous batching, a waiting request can enter at the next step.
+
+29
+00:01:45.877 --> 00:01:51.808
+In their study, Kwon and colleagues found that earlier systems wasted much of the reserved cache memory.
+
 30
-00:01:54.769 --> 00:01:58.641
-The second is the cache, one for every request in progress.
+00:01:51.908 --> 00:01:57.519
+Their engine, v L L M, allocated small blocks like pages in an operating system.
 
 31
-00:01:58.691 --> 00:02:04.703
-On two of these chips, 16-bit weights leave room for about 10 of our requests at once.
+00:01:57.619 --> 00:02:01.800
+They served two to four times as many requests at the same latency.
 
 32
-00:02:04.753 --> 00:02:06.842
-8-bit weights leave room for 49.
+00:02:02.400 --> 00:02:04.000
+Suppose one copy fits.
 
 33
-00:02:06.892 --> 00:02:11.122
-Fewer bits buy room for more requests, and they can cost quality.
+00:02:04.100 --> 00:02:07.577
+Can its memory tell you how many requests finish each second?
 
 34
-00:02:11.872 --> 00:02:15.584
-Serving one request at a time wastes a GPU.
+00:02:07.677 --> 00:02:10.237
+You need a load test or a comparable measurement.
 
 35
-00:02:15.634 --> 00:02:22.768
-So a serving engine runs many requests together, in a batch, and lets a new request join at the next step.
+00:02:10.337 --> 00:02:14.561
+Imagine one copy finishes two per second at the required latency.
 
 36
-00:02:22.818 --> 00:02:24.479
-This is called continuous batching.
+00:02:14.661 --> 00:02:17.947
+Our busiest minute averages three arrivals per second.
 
 37
-00:02:24.529 --> 00:02:28.241
-The limit on the batch is memory for all those caches.
+00:02:18.047 --> 00:02:21.055
+Divide three by two and round up to two copies.
 
 38
-00:02:28.291 --> 00:02:35.425
-The authors of this paper found that earlier systems used only 20 to 38 percent of that memory for actual tokens.
+00:02:21.155 --> 00:02:22.477
+Each takes two chips.
 
 39
-00:02:35.475 --> 00:02:42.609
-Their engine, vLLM, hands out cache memory in small blocks, the way an operating system hands out pages.
+00:02:22.577 --> 00:02:25.201
+Check bursts before relying on those four chips.
 
 40
-00:02:42.659 --> 00:02:46.714
-It served 2 to 4 times the requests at the same latency.
+00:02:25.801 --> 00:02:30.644
+The course illustration puts four rented chips at eighty-four hundred dollars a month.
 
 41
-00:02:46.764 --> 00:02:53.213
-A laptop tool such as Ollama usually takes one request at a time, and the rest wait in line.
+00:02:30.744 --> 00:02:35.075
+The lowest example A P I bill for that workload is twelve hundred dollars.
 
 42
-00:02:53.963 --> 00:03:02.628
-Here is the question for class, and a common interview question: how many GPU chips does it take to serve this model at this load?
+00:02:35.175 --> 00:02:40.188
+At fixed volume, the price per request could rise sevenfold before the bills matched.
 
 43
-00:03:02.678 --> 00:03:04.242
-Answer it in four steps.
+00:02:40.288 --> 00:02:41.717
+These are teaching figures.
 
 44
-00:03:04.292 --> 00:03:10.052
-First, does one copy of the model fit in memory, with a cache for every request in progress?
+00:02:41.817 --> 00:02:44.740
+If volume grows instead, check capacity again.
 
 45
-00:03:10.102 --> 00:03:13.280
-Second, how many requests does one copy finish per second?
+00:02:44.840 --> 00:02:48.232
+You may need another copy to meet the same latency target.
 
 46
-00:03:13.330 --> 00:03:14.894
-That number cannot be computed.
+00:02:48.832 --> 00:02:54.165
+Two workers can request a model at once and still wait in line on a laptop running Ollama.
 
 47
-00:03:14.944 --> 00:03:19.413
-It has to be measured, by a load test or from a published table.
+00:02:54.265 --> 00:02:58.084
+The E four harness records reads together after workers finish.
 
 48
-00:03:19.463 --> 00:03:22.318
-Third, how many copies does the busiest minute take?
+00:02:58.184 --> 00:03:00.936
+Event order alone can't establish overlap.
 
 49
-00:03:22.368 --> 00:03:28.450
-Fourth, what does that cost a month, and what would an API charge for the same requests?
+00:03:01.036 --> 00:03:03.703
+Compare the sum of worker times with elapsed time.
 
 50
-00:03:28.500 --> 00:03:33.615
-In our worked example, the answer is four rented chips for about 8,400 dollars a month.
+00:03:03.803 --> 00:03:06.832
+If the team seems faster, could running second have helped?
 
 51
-00:03:33.665 --> 00:03:37.811
-The cheapest API for the same model would cost about 1,200.
+00:03:06.932 --> 00:03:09.641
+Varying run order can help probe queue effects.
 
 52
-00:03:37.861 --> 00:03:41.684
-Change the price of the API, and the answer changes.
-
-53
-00:03:42.434 --> 00:03:48.870
-In class you will measure one model yourself, on your laptop or from a public table of providers.
-
-54
-00:03:48.920 --> 00:03:54.996
-Then you size a service for your own organization, and practice five interview questions with your team.
-
-55
-00:03:55.046 --> 00:03:56.437
-See you in class.
+00:03:09.741 --> 00:03:11.299
+Check for cache reuse too.
